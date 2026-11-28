@@ -199,3 +199,8 @@ export const membraneWave = {
   lifetimeSeconds: 3.3,
 };
 export const membranePluckForce = 1;
+export const tapComboFloater = {
+  rise: 56,
+  startScale: 0.6,
+  transition: { duration: 0.8, ease: heartEaseOut },
+};

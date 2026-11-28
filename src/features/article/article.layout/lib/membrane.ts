@@ -113,7 +113,13 @@ const layoutPoint = (canvas: HTMLCanvasElement, { x, y }: Point): Point => {
   };
 };
 
-const driveMembrane = (scene: Scene, canvas: HTMLCanvasElement) => {
+export type MembraneTap = { pageX: number; pageY: number };
+
+const driveMembrane = (
+  scene: Scene,
+  canvas: HTMLCanvasElement,
+  onTap: (tap: MembraneTap) => void,
+) => {
   const { gpu, canvasSurface, illustration, membrane } = scene;
   const origin = secondsNow();
   const plucks: Pluck[] = [];
@@ -162,6 +168,7 @@ const driveMembrane = (scene: Scene, canvas: HTMLCanvasElement) => {
 
   const onPointerDown = (event: PointerEvent) => {
     pluck(layoutPoint(canvas, { x: event.clientX, y: event.clientY }));
+    onTap({ pageX: event.pageX, pageY: event.pageY });
   };
 
   const resizeObserver = new ResizeObserver(drawOnce);
@@ -190,6 +197,7 @@ const driveMembrane = (scene: Scene, canvas: HTMLCanvasElement) => {
 export function startMembrane(
   canvas: HTMLCanvasElement,
   image: HTMLImageElement,
+  onTap: (tap: MembraneTap) => void,
 ) {
   const prefersReducedMotion = matchMedia(reducedMotionQuery).matches;
   if (prefersReducedMotion) return undefined;
@@ -203,7 +211,7 @@ export function startMembrane(
         scene.gpu.dispose();
         return;
       }
-      stop = driveMembrane(scene, canvas);
+      stop = driveMembrane(scene, canvas, onTap);
     },
     () => undefined,
   );

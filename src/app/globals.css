@@ -26,6 +26,9 @@
   --text-inline-code: 0.875em;
   --container-article: 76ch;
   --container-page: 68rem;
+  --leading-hero-title: 1.15;
+  --tracking-hero-title: -0.01em;
+  --leading-hero-description: 1.6;
   --spacing-hero-title: 22%;
   --spacing-hero-title-tall: 44%;
 

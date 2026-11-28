@@ -59,11 +59,11 @@ export function ArticleLayout({ topic, article, children }: Props) {
               aria-hidden
               className="absolute -inset-x-10 -inset-y-8 -z-10 max-w-3xl rounded-full bg-hero-paper/80 blur-2xl lg:hidden"
             />
-            <h1 className="relative max-w-2xl pl-5 before:absolute before:inset-y-4 before:left-0 before:w-1 before:rounded-full before:bg-ink-red font-sans text-3xl/tight font-bold tracking-tight text-balance text-foreground sm:text-4xl/tight lg:text-5xl/tight">
+            <h1 className="relative max-w-2xl pl-5 before:absolute before:inset-y-4 before:left-0 before:w-1 before:rounded-full before:bg-ink-red font-sans text-3xl leading-hero-title font-bold tracking-hero-title text-balance text-foreground sm:text-4xl lg:text-5xl">
               {headline.lead}{' '}
               <span className="text-ink-red">{headline.emphasis}</span>
             </h1>
-            <p className="mt-3 max-w-xl pl-5 text-lg/relaxed text-foreground/80">
+            <p className="mt-3 max-w-xl pl-5 text-lg leading-hero-description text-foreground/80">
               {article.description}
             </p>
           </div>

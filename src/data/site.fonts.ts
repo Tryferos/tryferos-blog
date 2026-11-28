@@ -35,8 +35,8 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-export const fontVariables = [
-  poppins.variable,
-  wotfard.variable,
-  geistMono.variable,
-];
+export const fontVariables = {
+  poppins: poppins.variable,
+  wotfard: wotfard.variable,
+  geistMono: geistMono.variable,
+};

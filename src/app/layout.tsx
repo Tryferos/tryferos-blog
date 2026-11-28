@@ -22,7 +22,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(fontVariables, 'h-full antialiased')}
+      className={cn(
+        fontVariables.poppins,
+        fontVariables.wotfard,
+        fontVariables.geistMono,
+        'h-full antialiased',
+      )}
     >
       <Column asChild className="min-h-full">
         <body id="top">

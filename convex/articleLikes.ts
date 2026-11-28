@@ -1,12 +1,29 @@
+import { MINUTE, RateLimiter } from '@convex-dev/rate-limiter';
 import { NoOp } from 'convex-helpers/server/customFunctions';
 import { zCustomMutation, zCustomQuery } from 'convex-helpers/server/zod4';
 import * as z from 'zod';
 
+import { components } from './_generated/api';
 import type { MutationCtx, QueryCtx } from './_generated/server';
 import { mutation, query } from './_generated/server';
 
 const zodQuery = zCustomQuery(query, NoOp);
 const zodMutation = zCustomMutation(mutation, NoOp);
+
+const rateLimiter = new RateLimiter(components.rateLimiter, {
+  visitorLikeToggle: {
+    kind: 'token bucket',
+    rate: 10,
+    period: MINUTE,
+    capacity: 5,
+  },
+  allLikeToggles: {
+    kind: 'fixed window',
+    rate: 600,
+    period: MINUTE,
+    shards: 4,
+  },
+});
 
 const likeArgs = {
   articleSlug: z.string().min(1).max(200),
@@ -66,6 +83,11 @@ export const toggle = zodMutation({
   args: likeArgs,
   returns: likeState,
   handler: async (ctx, { articleSlug, visitorId }) => {
+    await rateLimiter.limit(ctx, 'visitorLikeToggle', {
+      key: visitorId,
+      throws: true,
+    });
+    await rateLimiter.limit(ctx, 'allLikeToggles', { throws: true });
     const like = await findLike(ctx, articleSlug, visitorId);
     if (like) {
       const { _id: likeId } = like;

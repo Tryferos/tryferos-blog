@@ -76,7 +76,7 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
         type="button"
         onClick={tap}
         aria-label={label}
-        className="relative flex size-11 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-background/50 shadow-sm ring-1 ring-border backdrop-blur-md outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="relative flex size-11 cursor-pointer touch-manipulation items-center justify-center rounded-full transition-colors outline-none hover:bg-accent select-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         {bursts.map(burst => (
           <HeartBurst
@@ -87,7 +87,7 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
             }}
           />
         ))}
-        <span ref={scope} className="relative block size-7">
+        <span ref={scope} className="relative block size-8">
           <HeartMascot
             fill={fillOf(hearts.taps)}
             taps={hearts.taps}

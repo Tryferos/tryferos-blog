@@ -1,0 +1,5 @@
+@supports not (animation-timeline: scroll()) {
+  [data-slot='code-block-content'] {
+    mask-image: none;
+  }
+}

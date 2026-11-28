@@ -199,7 +199,7 @@ export const membraneWave = {
   lifetimeSeconds: 3.3,
 };
 export const membranePluckForce = 1;
-export const tapComboBadge = {
+export const tapComboTooltip = {
   rise: 40,
   startScale: 0.6,
   bumpScale: 1.25,

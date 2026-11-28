@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, useRef } from 'react';
 
-import { TapComboBadge } from './TapComboBadge';
+import { TapComboTooltip } from './TapComboTooltip';
 import { useTapCombo } from '../../hooks/useTapCombo';
 import { startMembrane, type MembraneTap } from '../../lib/membrane';
 
@@ -27,7 +27,7 @@ export function IllustrationMembrane({ image }: Props) {
         aria-hidden
         className="pointer-events-none absolute inset-0 size-full scale-110"
       />
-      <TapComboBadge combo={combo} />
+      <TapComboTooltip combo={combo} />
     </>
   );
 }

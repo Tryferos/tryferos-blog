@@ -6,22 +6,23 @@ import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
 import type { TapCombo } from '../../hooks/useTapCombo';
-import { Badge } from '@/components/ui/Badge';
-import { tapComboBadge } from '@/data/motion.tokens';
+import { tapComboCursorGap } from '@/data/illustration-membrane.config';
+import { tapComboTooltip } from '@/data/motion.tokens';
 
 type Props = { combo: TapCombo | undefined };
 
-export function TapComboBadge({ combo }: Props) {
+export function TapComboTooltip({ combo }: Props) {
   const [scope, animate] = useAnimate<HTMLSpanElement>();
   const count = combo?.count ?? 0;
+  const anchorY = (combo?.pageY ?? 0) - tapComboCursorGap;
 
   useEffect(() => {
     const isStacking = count > 1;
     if (isStacking) {
       void animate(
         scope.current,
-        { scale: [tapComboBadge.bumpScale, 1] },
-        tapComboBadge.bump,
+        { scale: [tapComboTooltip.bumpScale, 1] },
+        tapComboTooltip.bump,
       );
     }
   }, [count, animate, scope]);
@@ -34,23 +35,25 @@ export function TapComboBadge({ combo }: Props) {
           aria-hidden
           initial={{
             x: combo.pageX,
-            y: combo.pageY,
+            y: anchorY,
             opacity: 0,
-            scale: tapComboBadge.startScale,
+            scale: tapComboTooltip.startScale,
           }}
-          animate={{ x: combo.pageX, y: combo.pageY, opacity: 1, scale: 1 }}
+          animate={{ x: combo.pageX, y: anchorY, opacity: 1, scale: 1 }}
           exit={{
-            y: combo.pageY - tapComboBadge.rise,
+            y: anchorY - tapComboTooltip.rise,
             opacity: 0,
-            transition: tapComboBadge.exit,
+            transition: tapComboTooltip.exit,
           }}
-          transition={tapComboBadge.follow}
+          transition={tapComboTooltip.follow}
           className="pointer-events-none absolute top-0 left-0 z-50"
         >
-          <span ref={scope} className="block -translate-1/2">
-            <Badge variant="white">
-              <NumberFlow value={combo.count} prefix="+" />
-            </Badge>
+          <span
+            ref={scope}
+            className="relative block origin-bottom -translate-x-1/2 -translate-y-full rounded-md bg-foreground px-3 py-1.5 text-xs font-bold text-background tabular-nums"
+          >
+            <NumberFlow value={combo.count} prefix="+" />
+            <span className="absolute top-full left-1/2 size-2.5 -translate-1/2 rotate-45 rounded-xs bg-foreground" />
           </span>
         </motion.span>
       )}

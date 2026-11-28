@@ -20,6 +20,8 @@ import { HeartMascot } from './HeartMascot';
 import { HeartNudge } from './HeartNudge';
 import { useArticleHearts } from '../../hooks/useArticleHearts';
 import { useHeartNudge } from '../../hooks/useHeartNudge';
+import { Eyebrow } from '@/components/shared/Eyebrow';
+import { Row } from '@/components/shared/Row';
 import { heartsToFill } from '@/data/article-hearts.config';
 import { heartFillBounce, heartTapBounce } from '@/data/motion.tokens';
 
@@ -67,45 +69,50 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
   }
 
   return (
-    <div className="flex w-fit flex-col items-center">
-      <div className="relative">
-        <button
-          type="button"
-          onClick={tap}
-          aria-label={label}
-          className="relative flex size-11 cursor-pointer touch-manipulation items-center justify-center rounded-full transition-colors outline-none hover:bg-accent select-none focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          {bursts.map(burst => (
-            <HeartBurst
-              key={burst.id}
-              burst={burst}
-              onDone={() => {
-                setBursts(current =>
-                  current.filter(({ id }) => id !== burst.id),
-                );
-              }}
-            />
-          ))}
-          <span ref={scope} className="relative block size-8">
-            <HeartMascot
-              fill={fillOf(hearts.taps)}
-              taps={hearts.taps}
-              isHappy={isHappy}
-            />
-          </span>
-        </button>
+    <section aria-labelledby="article-heart-title">
+      <Eyebrow id="article-heart-title" className="mb-2">
+        Enjoyed it?
+      </Eyebrow>
+      <Row align="center" gap="sm" className="relative -ml-1.5 w-fit">
+        <div className="relative">
+          <button
+            type="button"
+            onClick={tap}
+            aria-label={label}
+            className="relative flex size-11 cursor-pointer touch-manipulation items-center justify-center rounded-full transition-colors outline-none hover:bg-accent select-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            {bursts.map(burst => (
+              <HeartBurst
+                key={burst.id}
+                burst={burst}
+                onDone={() => {
+                  setBursts(current =>
+                    current.filter(({ id }) => id !== burst.id),
+                  );
+                }}
+              />
+            ))}
+            <span ref={scope} className="relative block size-8">
+              <HeartMascot
+                fill={fillOf(hearts.taps)}
+                taps={hearts.taps}
+                isHappy={isHappy}
+              />
+            </span>
+          </button>
+          <HeartFloaters
+            floaters={floaters}
+            onFloaterDone={id => {
+              setFloaters(current =>
+                current.filter(floater => floater.id !== id),
+              );
+            }}
+          />
+        </div>
+        <HeartCount total={hearts.total} />
         <HeartNudge isShown={isNudging} />
-        <HeartFloaters
-          floaters={floaters}
-          onFloaterDone={id => {
-            setFloaters(current =>
-              current.filter(floater => floater.id !== id),
-            );
-          }}
-        />
-      </div>
-      <HeartCount total={hearts.total} />
-    </div>
+      </Row>
+    </section>
   );
 }
 

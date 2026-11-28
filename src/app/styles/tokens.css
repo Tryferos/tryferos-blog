@@ -1,3 +1,15 @@
+@custom-variant dark {
+  &:where([data-color-scheme='dark'], [data-color-scheme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-color-scheme='light'], [data-color-scheme='light'] *)) {
+      @slot;
+    }
+  }
+}
+@custom-variant current (&[aria-current='location']);
+
 @theme inline {
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-header:

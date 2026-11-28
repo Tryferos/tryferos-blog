@@ -3,7 +3,7 @@
 @import 'shadcn/tailwind.css';
 
 @import './styles/variants.css';
-@import './styles/theme.css';
+@import './styles/tokens.css';
 @import './styles/colors.css';
 @import './styles/syntax.css';
 @import './styles/base.css';

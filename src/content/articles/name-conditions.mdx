@@ -1,14 +1,12 @@
-A draft reminder shows up after seven days without an edit. In the code, that rule is an inline comparison with `'draft'` and a bare `7`. You can read both comparisons and still have to guess what the seven days are for.
-
-Give each part of the rule a name, and let a lint rule enforce it for numbers. The next person or coding agent can read the decision where it happens and find the policy when it changes.
+A bare `7` or an inline `'draft'` makes the reader guess what the rule means. Name them, and let a lint rule catch the numbers for you.
 
 <IntendedAudience>
-  For developers and coding agents reading or changing existing business rules.
+  For developers and coding agents reading or changing business rules.
 </IntendedAudience>
 
 ## The problem
 
-An editorial dashboard shows a reminder for drafts that have gone a week without an edit. When the team decides to wait ten days, the line you need to change looks like this.
+A dashboard reminds editors about drafts left untouched for a week:
 
 ```ts
 if (article.status === 'draft' && daysSinceLastEdit >= 7) {
@@ -16,55 +14,38 @@ if (article.status === 'draft' && daysSinceLastEdit >= 7) {
 }
 ```
 
-`daysSinceLastEdit` tells you the unit. You still have to read the body of the branch to find out that `7` controls a reminder. If the dashboard also has a seven-day activity filter, searching for `7` turns up both rules.
+To change the wait to ten days, you first have to work out what `7` is for.
 
 ## Why it hurts
 
-- **The rule is buried in the comparison.** Each time you read the branch, you have to translate the comparisons back into editorial terms.
-- **Status strings can drift.** Each inline `'draft'` is another place a typo or a status rename can leave behind.
-- **Matching numbers can mean different things.** Searching for `7` mixes unrelated rules. A search for `draftReminderAfterDays` takes you to the reminder threshold.
+- **The rule hides in the comparison.** You translate it back to its meaning on every read.
+- **Strings drift.** Each inline `'draft'` is one more place a typo or rename can miss.
+- **Same number, different rules.** Searching `7` also finds the unrelated 7-day filter.
 
 ## The fix
 
-Name the question the branch asks. `isDraft` describes the answer you need from the status check, and `statuses.draft` reuses the value from the shared status definitions. Give the reminder threshold a name that says what it controls and includes its unit.
+<Recommended label="lint magic numbers">
 
-Two fixes cover it: a lint rule for numbers, and a rule in `AGENTS.md` for conditions.
-
-### Recommended: lint magic numbers
-
-A check catches what a written rule only asks for. Turn on `no-magic-numbers` in your linter, so every bare number outside `0`, `1` and `-1` fails until it gets a name. It works the same in ESLint and oxlint:
+Turn on `no-magic-numbers`, in ESLint or oxlint. Every number other than `0`, `1` and `-1` fails until it gets a name.
 
 ```ts
-rules: {
-  'no-magic-numbers': [
-    'error',
-    {
-      ignore: [0, 1, -1],
-      enforceConst: true,
-      ignoreNumericLiteralTypes: true,
-      ignoreTypeIndexes: true,
-    },
-  ],
-},
+'no-magic-numbers': [
+  'error',
+  { ignore: [0, 1, -1], enforceConst: true, ignoreNumericLiteralTypes: true, ignoreTypeIndexes: true },
+],
 ```
 
-`enforceConst` makes the named value a `const`, so nobody reassigns the threshold later. Turn the rule off for generated code, such as shadcn components, that you don't maintain by hand.
+</Recommended>
 
-### Name conditions in `AGENTS.md`
-
-No lint rule can tell what a condition means. Add one rule to `AGENTS.md`:
+A linter can't tell what a condition means, so add this rule to `AGENTS.md`:
 
 ```md
 - Name conditions and compared strings: `const isDraft = article.status === statuses.draft`, not `article.status === 'draft'` inline.
 ```
 
-Then ask the agent to apply both rules to the codebase. The linter lists every bare number for it to name.
-
-Keep a name close to where it is used. A threshold used by one feature can live there. When two callers enforce the same policy, give them one source for the value. When two policies happen to use `7`, give each its own name so either can change independently. An ordinary operation such as `count + 1` can stay inline when it simply increments a counter.
+Then ask the agent to apply both rules to the codebase.
 
 ## Before & after
-
-Both versions show the reminder on day seven and on later days while the article is still a draft.
 
 <ComparisonCodeSection
   file="editor/draft-reminder.ts"
@@ -88,19 +69,19 @@ export function shouldShowDraftReminder(
   changes={[
     {
       before: 'An inline status string',
-      after: '`statuses.draft` from the shared status definitions',
+      after: '`statuses.draft` from shared definitions',
     },
     {
-      before: 'Two comparisons inside the return expression',
-      after: 'Two booleans name the parts of the rule',
+      before: 'Comparisons inside the return',
+      after: 'Booleans name each part of the rule',
     },
     {
       before: '`7` as the threshold',
-      after: '`draftReminderAfterDays` names the policy and its unit',
+      after: '`draftReminderAfterDays` names the policy and unit',
     },
   ]}
 />
 
 ## Sum up
 
-Name the condition for the question it answers and the threshold for the policy it controls. When the team moves the reminder from seven days to ten, `draftReminderAfterDays` tells you where to make the change.
+Lint the numbers, write the rule for conditions. Changing the reminder to ten days becomes a one-line edit you can find by name.

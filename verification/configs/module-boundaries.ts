@@ -12,6 +12,7 @@ const independentModules = createIndependentModules({
     shared: sharedFolders.map(folder => `src/${folder}/**`),
     ui: ['src/components/ui/**'],
     content: ['src/content/**'],
+    convex: ['convex/_generated/api*'],
     features: ['src/features/*/index.tsx', 'src/features/*'],
   },
   modules: [
@@ -38,9 +39,9 @@ const independentModules = createIndependentModules({
     {
       name: 'Features',
       pattern: 'src/features/**',
-      allowImportsFrom: ['{family_3}/**', '{shared}'],
+      allowImportsFrom: ['{family_3}/**', '{shared}', '{convex}'],
       errorMessage:
-        'A feature imports its own files and shared code. It never imports another feature or the app.',
+        'A feature imports its own files, shared code and the Convex API. It never imports another feature or the app.',
     },
     {
       name: 'App',

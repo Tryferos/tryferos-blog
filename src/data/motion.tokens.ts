@@ -189,3 +189,13 @@ export const heartTapBounce = {
     transition: tapBounceTransition,
   },
 };
+
+export const membraneWave = {
+  pixelsPerSecond: 650,
+  ringWidth: 40,
+  decayPerSecond: 1.4,
+  spread: 240,
+  displacement: 7,
+  lifetimeSeconds: 3.3,
+};
+export const membranePluckForce = 1;

@@ -1,10 +1,14 @@
 import createMDX from '@next/mdx';
+import { wgslTurbopackRule } from '@vgpu/wgsl/next';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
   cacheComponents: true,
   partialPrefetching: true,
+  turbopack: {
+    rules: { '*.wgsl': wgslTurbopackRule() },
+  },
   async redirects() {
     return [
       {

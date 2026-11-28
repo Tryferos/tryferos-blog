@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { ArticleBreadcrumb } from './components/ArticleBreadcrumb';
 import { ArticleIllustration } from './components/ArticleIllustration';
+import { HeaderMembrane } from './components/HeaderMembrane';
 import { headerFade, headerPaper } from '@/data/article-header.images';
 import * as articleModel from '@/models/article.model';
 import type { Article, Topic } from '@/types/content.types';
@@ -53,6 +54,7 @@ export function ArticleLayout({ topic, article, children }: Props) {
           sizes={cardSizes}
           className="-z-10 hidden object-cover object-left-bottom dark:lg:block"
         />
+        <HeaderMembrane />
         <div className="flex flex-col px-6 pt-hero-title-tall pb-6 md:px-10 md:pb-8 lg:pt-hero-title">
           <div className="relative">
             <div

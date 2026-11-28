@@ -8,7 +8,7 @@
  * @module
  */
 
-import type * as articleLikes from "../articleLikes.js";
+import type * as articleHearts from "../articleHearts.js";
 
 import type {
   ApiFromModules,
@@ -17,7 +17,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  articleLikes: typeof articleLikes;
+  articleHearts: typeof articleHearts;
 }>;
 
 /**

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AppPreferences } from '@/components/shared/AppPreferences';
 import { Column } from '@/components/shared/Column';
+import { ConvexClientProvider } from '@/components/shared/ConvexClientProvider';
 import { Toaster } from '@/components/ui/Toaster';
 import { siteDescription, siteName } from '@/data/site.config';
 import { fontVariables } from '@/data/site.fonts';
@@ -31,10 +32,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <Column asChild className="min-h-full">
         <body id="top">
-          <AppPreferences>
-            <SiteLayout>{children}</SiteLayout>
-            <Toaster />
-          </AppPreferences>
+          <ConvexClientProvider>
+            <AppPreferences>
+              <SiteLayout>{children}</SiteLayout>
+              <Toaster />
+            </AppPreferences>
+          </ConvexClientProvider>
         </body>
       </Column>
     </html>

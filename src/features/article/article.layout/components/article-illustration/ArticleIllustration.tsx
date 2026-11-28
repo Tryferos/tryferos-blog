@@ -5,6 +5,7 @@ import * as m from 'motion/react-m';
 import Image from 'next/image';
 import { useState } from 'react';
 
+import { IllustrationMembrane } from './IllustrationMembrane';
 import { thumbnailSizes } from '@/data/article-illustration.sizes';
 import {
   illustrationHidden,
@@ -16,7 +17,8 @@ import type { Article } from '@/types/content.types';
 type Props = { illustration: Article['illustration']; sizes: string };
 
 export function ArticleIllustration({ illustration, sizes }: Props) {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [loadedImage, setLoadedImage] = useState<HTMLImageElement>();
+  const isLoaded = loadedImage !== undefined;
 
   return (
     <LazyMotion features={domAnimation}>
@@ -40,11 +42,12 @@ export function ArticleIllustration({ illustration, sizes }: Props) {
           alt={illustration.alt}
           sizes={sizes}
           loading="eager"
-          onLoad={() => {
-            setIsLoaded(true);
+          onLoad={event => {
+            setLoadedImage(event.currentTarget);
           }}
           className="aspect-2/1 w-full scale-110 object-cover object-right lg:aspect-3/1"
         />
+        {loadedImage && <IllustrationMembrane image={loadedImage} />}
       </m.div>
     </LazyMotion>
   );

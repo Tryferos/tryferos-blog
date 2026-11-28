@@ -195,7 +195,7 @@ export const membraneWave = {
   ringWidth: 40,
   decayPerSecond: 1.4,
   spread: 240,
-  displacement: 7,
+  displacement: 14,
   lifetimeSeconds: 3.3,
 };
 export const membranePluckForce = 1;

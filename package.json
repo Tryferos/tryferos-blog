@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "prepare": "husky",
-    "dev": "next dev",
+    "dev": "bun run --parallel dev:next dev:convex",
+    "dev:next": "next dev",
+    "dev:convex": "convex dev",
     "build": "next build",
     "start": "next start",
     "lint": "oxlint --deny-warnings",

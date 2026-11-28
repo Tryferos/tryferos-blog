@@ -71,7 +71,7 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
   }
 
   return (
-    <div className="relative">
+    <div className="relative w-fit">
       <button
         type="button"
         onClick={tap}

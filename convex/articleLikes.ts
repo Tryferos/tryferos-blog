@@ -1,27 +1,22 @@
-import { v } from 'convex/values';
+import { NoOp } from 'convex-helpers/server/customFunctions';
+import { zCustomMutation, zCustomQuery } from 'convex-helpers/server/zod4';
+import * as z from 'zod';
 
 import type { MutationCtx, QueryCtx } from './_generated/server';
 import { mutation, query } from './_generated/server';
 
-const maxSlugLength = 200;
-const maxVisitorIdLength = 64;
+const zodQuery = zCustomQuery(query, NoOp);
+const zodMutation = zCustomMutation(mutation, NoOp);
 
-const likeArgs = { articleSlug: v.string(), visitorId: v.string() };
+const likeArgs = {
+  articleSlug: z.string().min(1).max(200),
+  visitorId: z.uuid(),
+};
 
-const likeStateValidator = v.object({
-  count: v.number(),
-  isLiked: v.boolean(),
+const likeState = z.object({
+  count: z.number().int().nonnegative(),
+  isLiked: z.boolean(),
 });
-
-function assertValidArgs(articleSlug: string, visitorId: string) {
-  const isSlugValid =
-    articleSlug.length > 0 && articleSlug.length <= maxSlugLength;
-  const isVisitorIdValid =
-    visitorId.length > 0 && visitorId.length <= maxVisitorIdLength;
-  if (!isSlugValid || !isVisitorIdValid) {
-    throw new Error('Invalid article like arguments');
-  }
-}
 
 function findLike(ctx: QueryCtx, articleSlug: string, visitorId: string) {
   return ctx.db
@@ -55,11 +50,10 @@ async function changeCount(
   return count;
 }
 
-export const get = query({
+export const get = zodQuery({
   args: likeArgs,
-  returns: likeStateValidator,
+  returns: likeState,
   handler: async (ctx, { articleSlug, visitorId }) => {
-    assertValidArgs(articleSlug, visitorId);
     const [counter, like] = await Promise.all([
       findCount(ctx, articleSlug),
       findLike(ctx, articleSlug, visitorId),
@@ -68,11 +62,10 @@ export const get = query({
   },
 });
 
-export const toggle = mutation({
+export const toggle = zodMutation({
   args: likeArgs,
-  returns: likeStateValidator,
+  returns: likeState,
   handler: async (ctx, { articleSlug, visitorId }) => {
-    assertValidArgs(articleSlug, visitorId);
     const like = await findLike(ctx, articleSlug, visitorId);
     if (like) {
       const { _id: likeId } = like;

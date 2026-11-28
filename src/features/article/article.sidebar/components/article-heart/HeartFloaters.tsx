@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 
-import type { Floater } from './heart-floater';
+import type { Floater } from '../../lib/article-heart/heart-floater';
 import { heartFloater } from '@/data/motion.tokens';
 
 type Props = {

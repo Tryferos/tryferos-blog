@@ -2,7 +2,8 @@
 
 import { motion } from 'motion/react';
 
-import { heartGeometry, smilePath } from './heart-geometry';
+import { heartGeometry } from '../../data/heart.geometry';
+import { smilePath } from '../../lib/article-heart/heart-smile';
 import {
   heartBlink,
   heartBounceSpring,

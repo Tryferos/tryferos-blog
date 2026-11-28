@@ -3,23 +3,25 @@
 import { useAnimate } from 'motion/react';
 import { useState } from 'react';
 
-import { type Burst, createBurst } from './heart-burst';
-import { fillOf } from './heart-fill';
-import { createFloater, type Floater } from './heart-floater';
-import { playHeartBurst, playHeartTap } from './heart-sound';
+import { type Burst, createBurst } from '../../lib/article-heart/heart-burst';
+import { fillOf } from '../../lib/article-heart/heart-fill';
+import {
+  createFloater,
+  type Floater,
+} from '../../lib/article-heart/heart-floater';
+import {
+  playHeartBurst,
+  playHeartTap,
+} from '../../lib/article-heart/heart-sound';
 import { HeartBurst } from './HeartBurst';
 import { HeartCount } from './HeartCount';
 import { HeartFloaters } from './HeartFloaters';
 import { HeartMascot } from './HeartMascot';
 import { HeartNudge } from './HeartNudge';
-import { useArticleHearts } from './useArticleHearts';
-import { useHeartNudge } from './useHeartNudge';
+import { useArticleHearts } from '../../hooks/useArticleHearts';
+import { useHeartNudge } from '../../hooks/useHeartNudge';
 import { heartsToFill } from '@/data/article-hearts.config';
-import {
-  heartFillBounce,
-  heartTapBounce,
-  heartTapTilt,
-} from '@/data/motion.tokens';
+import { heartFillBounce, heartTapBounce } from '@/data/motion.tokens';
 
 const fillBuzz = { first: 12, pause: 40, echo: 24 };
 const vibration = {
@@ -59,8 +61,8 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
       setBursts(current => [...current, createBurst()]);
     }
     const isOddTap = nextTaps % tiltSides === 1;
-    const tilt = isOddTap ? -heartTapTilt : heartTapTilt;
-    const bounce = isFilled ? heartFillBounce : heartTapBounce(tilt);
+    const tapBounce = isOddTap ? heartTapBounce.left : heartTapBounce.right;
+    const bounce = isFilled ? heartFillBounce : tapBounce;
     void animate(scope.current, bounce.keyframes, bounce.transition);
   }
 

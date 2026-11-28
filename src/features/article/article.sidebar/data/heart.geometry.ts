@@ -21,10 +21,3 @@ export const heartGeometry = {
   waveLength: 100,
   fullEyeGrowth: 0.4,
 };
-
-export function smilePath(eyeX: number) {
-  const { smileHalfWidth, smileBaseY, smileTopY } = heartGeometry;
-  const left = String(eyeX - smileHalfWidth);
-  const right = String(eyeX + smileHalfWidth);
-  return `M${left} ${String(smileBaseY)}Q${String(eyeX)} ${String(smileTopY)} ${right} ${String(smileBaseY)}`;
-}

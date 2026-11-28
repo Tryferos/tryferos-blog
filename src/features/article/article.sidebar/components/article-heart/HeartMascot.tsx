@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { useId } from 'react';
 
 import { HeartEyes } from './HeartEyes';
-import { heartGeometry } from './heart-geometry';
+import { heartGeometry } from '../../data/heart.geometry';
 import { heartLiquidSpring, heartWaveLoop } from '@/data/motion.tokens';
 
 type Props = { fill: number; taps: number; isHappy: boolean };

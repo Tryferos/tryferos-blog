@@ -145,9 +145,10 @@ export const heartParticleScale = { min: 0.5, spread: 0.8, overshoot: 1.2 };
 export const heartParticleSeconds = { min: 0.55, spread: 0.35 };
 export const heartParticleDistance = { min: 44, spread: 56 };
 const heartParticleDelaySeconds = 0.06;
-export function heartParticleTransition(duration: number) {
-  return { duration, ease: heartEaseOut, delay: heartParticleDelaySeconds };
-}
+export const heartParticleTransition = {
+  ease: heartEaseOut,
+  delay: heartParticleDelaySeconds,
+};
 export const heartFloater = {
   rise: 44,
   spread: 28,
@@ -175,14 +176,16 @@ export const heartFillBounce = {
   },
   transition: { duration: 0.55, ease: heartEaseOut },
 };
-export const heartTapTilt = 6;
-const tapBounce = { squash: 0.85, overshoot: 1.12 };
-export function heartTapBounce(tilt: number) {
-  return {
-    keyframes: {
-      scale: [tapBounce.squash, tapBounce.overshoot, 1],
-      rotate: [0, tilt, 0],
-    },
-    transition: { duration: 0.3, ease: heartEaseOut },
-  };
-}
+const tapBounce = { squash: 0.85, overshoot: 1.12, tilt: 6 };
+const tapBounceScale = [tapBounce.squash, tapBounce.overshoot, 1];
+const tapBounceTransition = { duration: 0.3, ease: heartEaseOut };
+export const heartTapBounce = {
+  left: {
+    keyframes: { scale: tapBounceScale, rotate: [0, -tapBounce.tilt, 0] },
+    transition: tapBounceTransition,
+  },
+  right: {
+    keyframes: { scale: tapBounceScale, rotate: [0, tapBounce.tilt, 0] },
+    transition: tapBounceTransition,
+  },
+};

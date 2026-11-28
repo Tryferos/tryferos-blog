@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 
-import type { Burst } from './heart-burst';
+import type { Burst } from '../../lib/article-heart/heart-burst';
 import {
   heartFlash,
   heartParticleScale,
@@ -47,7 +47,10 @@ export function HeartBurst({ burst, onDone }: Props) {
             ],
             opacity: [1, 1, 1, 0],
           }}
-          transition={heartParticleTransition(particle.duration)}
+          transition={{
+            ...heartParticleTransition,
+            duration: particle.duration,
+          }}
           className={cn('absolute size-2.5 rounded-full', particle.tone)}
         />
       ))}

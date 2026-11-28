@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 
 import { heartsToFill } from '@/data/article-hearts.config';
 import { heartFlushDelayMilliseconds } from '@/data/motion.tokens';
-import { useVisitorId } from '@/lib/visitor-id';
+import { useVisitorId } from '@/hooks/useVisitorId';
 
 export function useArticleHearts(articleSlug: string) {
   const visitorId = useVisitorId();

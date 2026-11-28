@@ -18,7 +18,10 @@ export function ArticleLayout({ topic, article, children }: Props) {
   return (
     <header>
       <ArticleBreadcrumb topic={topic} />
-      <div className="relative isolate mt-6 overflow-hidden rounded-2xl bg-hero-paper md:-mx-4 xl:-mx-16">
+      <div
+        data-membrane-area
+        className="relative isolate mt-6 overflow-hidden rounded-2xl bg-hero-paper md:-mx-4 xl:-mx-16"
+      >
         <Image
           src={headerPaper.light}
           alt=""
@@ -33,10 +36,7 @@ export function ArticleLayout({ topic, article, children }: Props) {
           sizes={cardSizes}
           className="-z-10 hidden object-cover object-bottom dark:block"
         />
-        <div
-          data-illustration-frame
-          className="absolute inset-x-0 top-0 -z-10 overflow-hidden mask-b-from-45% mask-b-to-100% lg:mask-b-from-85%"
-        >
+        <div className="absolute inset-x-0 top-0 -z-10 overflow-hidden mask-b-from-45% mask-b-to-100% lg:mask-b-from-85%">
           <ArticleIllustration
             illustration={article.illustration}
             sizes={cardSizes}

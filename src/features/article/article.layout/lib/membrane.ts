@@ -105,13 +105,6 @@ const createScene = async (
   return { gpu, canvasSurface, illustration, membrane };
 };
 
-const isWithin = (element: Element, { x, y }: Point) => {
-  const bounds = element.getBoundingClientRect();
-  const isInsideX = x >= bounds.left && x <= bounds.right;
-  const isInsideY = y >= bounds.top && y <= bounds.bottom;
-  return isInsideX && isInsideY;
-};
-
 const layoutPoint = (canvas: HTMLCanvasElement, { x, y }: Point): Point => {
   const bounds = canvas.getBoundingClientRect();
   return {
@@ -167,18 +160,14 @@ const driveMembrane = (scene: Scene, canvas: HTMLCanvasElement) => {
     animate();
   };
 
-  const frameElement = canvas.closest('[data-illustration-frame]') ?? canvas;
-
   const onPointerDown = (event: PointerEvent) => {
-    const pointer = { x: event.clientX, y: event.clientY };
-    if (!isWithin(frameElement, pointer)) return;
-    pluck(layoutPoint(canvas, pointer));
+    pluck(layoutPoint(canvas, { x: event.clientX, y: event.clientY }));
   };
 
   const resizeObserver = new ResizeObserver(drawOnce);
   resizeObserver.observe(canvas);
 
-  const host = canvas.closest('header');
+  const host = canvas.closest<HTMLElement>('[data-membrane-area]');
   host?.addEventListener('pointerdown', onPointerDown);
   pluck({
     x: canvas.clientWidth / halves,

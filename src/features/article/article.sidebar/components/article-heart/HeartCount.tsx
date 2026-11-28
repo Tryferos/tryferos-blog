@@ -11,6 +11,9 @@ type Props = { total: number };
 export function HeartCount({ total }: Props) {
   const [scope, animate] = useAnimate<HTMLSpanElement>();
 
+  const isSingular = total === 1;
+  const unit = isSingular ? ' tap' : ' taps';
+
   useEffect(() => {
     const hasHearts = total > 0;
     if (hasHearts) {
@@ -26,9 +29,9 @@ export function HeartCount({ total }: Props) {
     <span
       ref={scope}
       aria-hidden
-      className="text-sm font-semibold text-muted-foreground tabular-nums"
+      className="text-sm text-muted-foreground tabular-nums"
     >
-      <NumberFlow value={total} />
+      <NumberFlow value={total} suffix={unit} />
     </span>
   );
 }

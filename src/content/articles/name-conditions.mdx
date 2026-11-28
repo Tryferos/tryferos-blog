@@ -1,12 +1,12 @@
-A bare `7` or an inline `'draft'` makes the reader guess what the rule means. Name them, and let a lint rule catch the ones you miss.
+Bare numbers and inline strings in conditions make the reader guess what the rule means. Name them, and let a lint rule catch the ones you miss.
 
 <IntendedAudience>
-  For developers and coding agents reading or changing business rules.
+  For developers and coding agents writing or changing conditions in code.
 </IntendedAudience>
 
 ## The problem
 
-A dashboard reminds editors about drafts left untouched for a week:
+A condition with literal values says what it checks, never why. Take a dashboard that reminds editors about drafts left untouched for a week:
 
 ```ts
 if (article.status === 'draft' && daysSinceLastEdit >= 7) {
@@ -19,21 +19,21 @@ To change the wait to ten days, you first have to work out what `7` is for.
 ## Why it hurts
 
 - **The rule hides in the comparison.** You translate it back to its meaning on every read.
-- **Strings drift.** Each inline `'draft'` is one more place a typo or rename can miss.
-- **Same number, different rules.** Searching `7` also finds the unrelated 7-day filter.
+- **Strings drift.** Every inline copy of a value is one more place a typo or rename can miss.
+- **Same number, different rules.** Searching for a bare number finds every unrelated rule that uses it.
 
 ## The fix
 
 ### Lint it <Recommended />
 
-`no-restricted-syntax` in ESLint flags every string or number above `1` used directly in a comparison, and shows your own message:
+ESLint's `no-restricted-syntax` flags any string, or number above `1`, written directly in a comparison, and shows your own message:
 
 ```ts
 'no-restricted-syntax': [
   'error',
   {
     selector: 'BinaryExpression > Literal:matches([value=/./], [value>1])',
-    message: 'Name this value: statuses.draft, draftReminderAfterDays.',
+    message: 'Name this value in a constant or a shared definition.',
   },
 ],
 ```
@@ -42,10 +42,10 @@ Then ask the agent to fix every error.
 
 ### Otherwise, write it in `AGENTS.md`
 
-If your linter has no such rule, add this rule to `AGENTS.md`:
+If your linter has no such rule, add one to `AGENTS.md`:
 
 ```md
-- Name conditions and compared values: `const isDraft = article.status === statuses.draft`, not `article.status === 'draft'` inline.
+- Name conditions and compared values: `const isAdmin = user.role === roles.admin`, not `user.role === 'admin'` inline.
 ```
 
 ## Before & after
@@ -87,4 +87,4 @@ export function shouldShowDraftReminder(
 
 ## Sum up
 
-Lint inline values, or write the rule down. Changing the reminder to ten days becomes a one-line edit you can find by name.
+Lint inline values, or write the rule down. Every condition then reads as what it means, and every value changes in one place you can find by name.

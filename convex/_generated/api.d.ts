@@ -8,13 +8,17 @@
  * @module
  */
 
+import type * as articleLikes from "../articleLikes.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  articleLikes: typeof articleLikes;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.

@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { createPortal } from 'react-dom';
 
 import type { ComboFloater } from '../../hooks/useTapCombo';
+import { Badge } from '@/components/ui/Badge';
 import { tapComboFloater } from '@/data/motion.tokens';
 
 type Props = {
@@ -34,9 +35,9 @@ export function TapComboFloaters({ floaters, onFloaterDone }: Props) {
         }}
         className="pointer-events-none absolute top-0 left-0 z-50"
       >
-        <span className="block -translate-1/2 text-lg font-bold text-primary">
+        <Badge variant="white" className="-translate-1/2">
           +{floater.count}
-        </span>
+        </Badge>
       </motion.span>
     )),
     document.body,

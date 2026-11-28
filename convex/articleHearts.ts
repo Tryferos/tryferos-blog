@@ -1,25 +1,9 @@
-import { MINUTE, RateLimiter } from '@convex-dev/rate-limiter';
 import * as z from 'zod';
 
 import { heartsToFill } from '../src/data/article-hearts.config';
-import { components } from './_generated/api';
 import type { MutationCtx, QueryCtx } from './_generated/server';
 import { zodMutation, zodQuery } from './lib/functions';
-
-const rateLimiter = new RateLimiter(components.rateLimiter, {
-  visitorHeartBatches: {
-    kind: 'token bucket',
-    rate: 60,
-    period: MINUTE,
-    capacity: 20,
-  },
-  allHeartBatches: {
-    kind: 'fixed window',
-    rate: 3000,
-    period: MINUTE,
-    shards: 8,
-  },
-});
+import { rateLimiter } from './lib/rateLimiter';
 
 const heartArgs = {
   articleSlug: z.string().min(1).max(200),

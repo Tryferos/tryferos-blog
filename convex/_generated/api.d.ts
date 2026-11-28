@@ -10,6 +10,7 @@
 
 import type * as articleHearts from "../articleHearts.js";
 import type * as lib_functions from "../lib/functions.js";
+import type * as lib_rateLimiter from "../lib/rateLimiter.js";
 
 import type {
   ApiFromModules,
@@ -20,6 +21,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   articleHearts: typeof articleHearts;
   "lib/functions": typeof lib_functions;
+  "lib/rateLimiter": typeof lib_rateLimiter;
 }>;
 
 /**

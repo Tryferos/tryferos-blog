@@ -1,5 +1,5 @@
 import type { MembraneTap } from './membrane';
-import { tapBurstTones } from '@/data/illustration-membrane.config';
+import { tapBurstEmojis } from '@/data/illustration-membrane.config';
 import { tapParticle } from '@/data/motion.tokens';
 import { randomFraction } from '@/lib/random-fraction';
 
@@ -12,7 +12,7 @@ type Particle = {
   xs: number[];
   ys: number[];
   scale: number;
-  tone: string;
+  emoji: string;
   duration: number;
 };
 
@@ -42,12 +42,12 @@ function createParticle(id: number): Particle {
   const isClockwise = randomFraction() < centeredOffset;
   const direction = isClockwise ? 1 : -1;
   const sweep = direction * between(tapParticle.turns) * fullTurn;
-  const toneIndex = Math.floor(randomFraction() * tapBurstTones.length);
+  const emojiIndex = Math.floor(randomFraction() * tapBurstEmojis.length);
   return {
     id,
     ...spiral(angle, between(tapParticle.distance), sweep),
     scale: between(tapParticle.scale),
-    tone: tapBurstTones[toneIndex] ?? 'bg-foreground',
+    emoji: tapBurstEmojis[emojiIndex] ?? '✨',
     duration: between(tapParticle.seconds),
   };
 }

@@ -5,4 +5,4 @@ export const tapComboWindowMilliseconds = 500;
 export const tapComboCursorGap = 12;
 export const tapComboFirstShownCount = 2;
 export const tapComboBubbleHalfHeight = 14;
-export const tapBurstTones = ['bg-foreground', 'bg-primary', 'bg-ink-red'];
+export const tapBurstEmojis = ['✨', '🎉', '💥', '🔥', '⭐', '💖', '🫧', '🌟'];

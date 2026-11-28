@@ -208,11 +208,11 @@ export const tapComboTooltip = {
   exit: { duration: 0.5, ease: heartEaseOut },
 } as const;
 export const tapParticle = {
-  count: 10,
+  count: 8,
   steps: 8,
-  distance: { min: 28, spread: 40 },
+  distance: { min: 36, spread: 48 },
   turns: { min: 0.15, spread: 0.35 },
-  scale: { min: 0.5, spread: 0.7 },
+  scale: { min: 0.6, spread: 1 },
   seconds: { min: 0.5, spread: 0.35 },
   ease: heartEaseOut,
 };

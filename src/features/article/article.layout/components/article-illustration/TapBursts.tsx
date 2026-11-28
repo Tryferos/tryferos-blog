@@ -5,7 +5,6 @@ import { createPortal } from 'react-dom';
 
 import type { TapBurst } from '../../lib/tap-burst';
 import { tapParticle } from '@/data/motion.tokens';
-import { cn } from '@/lib/utils';
 
 type Props = { bursts: TapBurst[]; onBurstDone: (id: number) => void };
 
@@ -45,11 +44,10 @@ export function TapBursts({ bursts, onBurstDone }: Props) {
                       }
                     : undefined
                 }
-                className={cn(
-                  'absolute size-1.5 -translate-1/2 rounded-full',
-                  particle.tone,
-                )}
-              />
+                className="absolute -translate-1/2 text-lg leading-none"
+              >
+                {particle.emoji}
+              </motion.span>
             );
           })}
         </motion.span>

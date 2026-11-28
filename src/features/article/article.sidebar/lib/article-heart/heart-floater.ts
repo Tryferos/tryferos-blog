@@ -1,4 +1,4 @@
-import { randomFraction } from '@/lib/random-fraction';
+import { randomFraction } from './heart-random';
 import { heartFloater } from '@/data/motion.tokens';
 
 const centeredOffset = 0.5;

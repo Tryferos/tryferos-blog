@@ -6,22 +6,21 @@ import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
 import type { TapCombo } from '../../hooks/useTapCombo';
-import {
-  tapComboCursorGap,
-  tapComboFirstShownCount,
-} from '@/data/illustration-membrane.config';
+import { tapComboCursorGap } from '@/data/illustration-membrane.config';
 import { tapComboTooltip } from '@/data/motion.tokens';
+
+const firstShownCount = 2;
 
 type Props = { combo: TapCombo | undefined };
 
 export function TapComboTooltip({ combo }: Props) {
   const [scope, animate] = useAnimate<HTMLSpanElement>();
   const count = combo?.count ?? 0;
-  const isShown = count >= tapComboFirstShownCount;
+  const isShown = count >= firstShownCount;
   const anchorY = (combo?.pageY ?? 0) - tapComboCursorGap;
 
   useEffect(() => {
-    const isStacking = count > tapComboFirstShownCount;
+    const isStacking = count > firstShownCount;
     if (isStacking) {
       void animate(
         scope.current,

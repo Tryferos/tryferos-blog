@@ -1,6 +1,6 @@
 A draft reminder shows up after seven days without an edit. In the code, that rule is an inline comparison with `'draft'` and a bare `7`. You can read both comparisons and still have to guess what the seven days are for.
 
-Give each part of the rule a name. The next person or coding agent can read the decision where it happens and find the policy when it changes.
+Give each part of the rule a name, and let a lint rule enforce it for numbers. The next person or coding agent can read the decision where it happens and find the policy when it changes.
 
 <IntendedAudience>
   For developers and coding agents reading or changing existing business rules.
@@ -28,11 +28,37 @@ if (article.status === 'draft' && daysSinceLastEdit >= 7) {
 
 Name the question the branch asks. `isDraft` describes the answer you need from the status check, and `statuses.draft` reuses the value from the shared status definitions. Give the reminder threshold a name that says what it controls and includes its unit.
 
-Add one rule to `AGENTS.md`.
+Two fixes cover it: a lint rule for numbers, and a rule in `AGENTS.md` for conditions.
+
+### Recommended: lint magic numbers
+
+A check catches what a written rule only asks for. Turn on `no-magic-numbers` in your linter, so every bare number outside `0`, `1` and `-1` fails until it gets a name. It works the same in ESLint and oxlint:
+
+```ts
+rules: {
+  'no-magic-numbers': [
+    'error',
+    {
+      ignore: [0, 1, -1],
+      enforceConst: true,
+      ignoreNumericLiteralTypes: true,
+      ignoreTypeIndexes: true,
+    },
+  ],
+},
+```
+
+`enforceConst` makes the named value a `const`, so nobody reassigns the threshold later. Turn the rule off for generated code, such as shadcn components, that you don't maintain by hand.
+
+### Name conditions in `AGENTS.md`
+
+No lint rule can tell what a condition means. Add one rule to `AGENTS.md`:
 
 ```md
-- Name conditions, compared status values, and numeric policy thresholds. Include units in threshold names.
+- Name conditions and compared strings: `const isDraft = article.status === statuses.draft`, not `article.status === 'draft'` inline.
 ```
+
+Then ask the agent to apply both rules to the codebase. The linter lists every bare number for it to name.
 
 Keep a name close to where it is used. A threshold used by one feature can live there. When two callers enforce the same policy, give them one source for the value. When two policies happen to use `7`, give each its own name so either can change independently. An ordinary operation such as `count + 1` can stay inline when it simply increments a counter.
 

@@ -40,7 +40,7 @@ export function ArticleListItem({ topic, article }: Props) {
               <PublishedDate date={article.publishedAt} />
             ) : (
               <span className="text-sm text-muted-foreground">
-                [Coming Soon...]
+                [Coming Soon]
               </span>
             )}
           </Item.Content>

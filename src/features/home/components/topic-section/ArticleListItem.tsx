@@ -36,7 +36,13 @@ export function ArticleListItem({ topic, article }: Props) {
               {topic.title}
             </span>
             <Item.Title size="lg">{article.title}</Item.Title>
-            {isPublished && <PublishedDate date={article.publishedAt} />}
+            {isPublished ? (
+              <PublishedDate date={article.publishedAt} />
+            ) : (
+              <span className="text-sm text-muted-foreground">
+                [Coming Soon...]
+              </span>
+            )}
           </Item.Content>
         </Link>
       </Item>

@@ -1,0 +1,80 @@
+A draft reminder shows up after seven days without an edit. In the code, that rule is an inline comparison with `'draft'` and a bare `7`. You can read both comparisons and still have to guess what the seven days are for.
+
+Give each part of the rule a name. The next person or coding agent can read the decision where it happens and find the policy when it changes.
+
+<IntendedAudience>
+  For developers and coding agents reading or changing existing business rules.
+</IntendedAudience>
+
+## The problem
+
+An editorial dashboard shows a reminder for drafts that have gone a week without an edit. When the team decides to wait ten days, the line you need to change looks like this.
+
+```ts
+if (article.status === 'draft' && daysSinceLastEdit >= 7) {
+  showDraftReminder();
+}
+```
+
+`daysSinceLastEdit` tells you the unit. You still have to read the body of the branch to find out that `7` controls a reminder. If the dashboard also has a seven-day activity filter, searching for `7` turns up both rules.
+
+## Why it hurts
+
+- **The rule is buried in the comparison.** Each time you read the branch, you have to translate the comparisons back into editorial terms.
+- **Status strings can drift.** Each inline `'draft'` is another place a typo or a status rename can leave behind.
+- **Matching numbers can mean different things.** Searching for `7` mixes unrelated rules. A search for `draftReminderAfterDays` takes you to the reminder threshold.
+
+## The fix
+
+Name the question the branch asks. `isDraft` describes the answer you need from the status check, and `statuses.draft` reuses the value from the shared status definitions. Give the reminder threshold a name that says what it controls and includes its unit.
+
+Add one rule to `AGENTS.md`.
+
+```md
+- Name conditions, compared status values, and numeric policy thresholds. Include units in threshold names.
+```
+
+Keep a name close to where it is used. A threshold used by one feature can live there. When two callers enforce the same policy, give them one source for the value. When two policies happen to use `7`, give each its own name so either can change independently. An ordinary operation such as `count + 1` can stay inline when it simply increments a counter.
+
+## Before & after
+
+Both versions show the reminder on day seven and on later days while the article is still a draft.
+
+<ComparisonCodeSection
+  file="editor/draft-reminder.ts"
+  language="ts"
+  before={`export function shouldShowDraftReminder(
+  article: Article,
+  daysSinceLastEdit: number,
+) {
+  return article.status === 'draft' && daysSinceLastEdit >= 7;
+}`}
+  after={`import { statuses } from './statuses';
+const draftReminderAfterDays = 7;
+export function shouldShowDraftReminder(
+  article: Article,
+  daysSinceLastEdit: number,
+) {
+  const isDraft = article.status === statuses.draft;
+  const isReminderDue = daysSinceLastEdit >= draftReminderAfterDays;
+  return isDraft && isReminderDue;
+}`}
+  changes={[
+    {
+      before: 'An inline status string',
+      after: '`statuses.draft` from the shared status definitions',
+    },
+    {
+      before: 'Two comparisons inside the return expression',
+      after: 'Two booleans name the parts of the rule',
+    },
+    {
+      before: '`7` as the threshold',
+      after: '`draftReminderAfterDays` names the policy and its unit',
+    },
+  ]}
+/>
+
+## Sum up
+
+Name the condition for the question it answers and the threshold for the policy it controls. When the team moves the reminder from seven days to ten, `draftReminderAfterDays` tells you where to make the change.

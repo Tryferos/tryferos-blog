@@ -24,15 +24,19 @@ export const understandBetter: Topic = {
       },
     },
     {
-      status: upcoming,
+      status: articleStatuses.published,
       slug: 'name-conditions',
       title: 'Name conditions and numbers',
       description:
-        'roles.admin carries meaning that === 2 and a three-clause boolean do not.',
+        'Use named conditions, status values and thresholds to make rules readable where they run.',
       illustration: {
         src: nameConditionsIllustration,
         alt: 'A flame marker gives one tick on a temperature dial a recognizable meaning.',
       },
+      publishedAt: '2026-11-28',
+      prompt:
+        'Name conditions and compared status values. Give policy numbers names that say what they control and include the unit where it matters. Keep these names close to their use, reuse the existing source for shared values, and preserve behavior.',
+      load: () => import('@/content/articles/name-conditions.mdx'),
     },
     {
       status: upcoming,

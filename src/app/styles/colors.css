@@ -19,7 +19,7 @@
   --border: oklch(0.91 0.008 80);
   --input: oklch(0.62 0.008 80);
   --ring: oklch(0.56 0.15 5);
-  --heart: oklch(0.65 0.21 12);
+  --heart: var(--primary);
 
   --chart-1: oklch(0.56 0.15 5);
   --chart-2: oklch(0.6 0.1 180);
@@ -74,7 +74,7 @@
     --border: oklch(1 0 0 / 9%);
     --input: oklch(1 0 0 / 38%);
     --ring: oklch(0.72 0.14 5);
-    --heart: oklch(0.7 0.19 14);
+    --heart: var(--ring);
 
     --chart-1: oklch(0.72 0.14 5);
     --chart-2: oklch(0.72 0.1 180);

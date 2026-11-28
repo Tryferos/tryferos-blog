@@ -161,30 +161,6 @@ export const heartFlushDelayMilliseconds = 800;
 export const heartBubbleHidden = { opacity: 0, x: -heartLift, scale: 0.8 };
 export const heartBubbleExit = { opacity: 0, x: -heartNudge, scale: 0.9 };
 
-const wave = {
-  firstSwing: -16,
-  secondSwing: 14,
-  thirdSwing: -12,
-  fourthSwing: 10,
-  lastSwing: -6,
-  firstHop: -4,
-  secondHop: -3,
-  lastHop: -1,
-};
-export const heartWaveKeyframes = {
-  rotate: [
-    0,
-    wave.firstSwing,
-    wave.secondSwing,
-    wave.thirdSwing,
-    wave.fourthSwing,
-    wave.lastSwing,
-    0,
-  ],
-  y: [0, wave.firstHop, 0, wave.secondHop, 0, wave.lastHop, 0],
-};
-export const heartNudgeWave = { duration: 1.4, ease: heartEaseInOut };
-
 const fillBounce = {
   squash: 0.75,
   overshoot: 1.3,

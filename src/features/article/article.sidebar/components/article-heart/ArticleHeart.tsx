@@ -17,10 +17,8 @@ import { useHeartNudge } from './useHeartNudge';
 import { heartsToFill } from '@/data/article-hearts.config';
 import {
   heartFillBounce,
-  heartNudgeWave,
   heartTapBounce,
   heartTapTilt,
-  heartWaveKeyframes,
 } from '@/data/motion.tokens';
 
 const fillBuzz = { first: 12, pause: 40, echo: 24 };
@@ -37,9 +35,7 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
   const [scope, animate] = useAnimate<HTMLSpanElement>();
   const [bursts, setBursts] = useState<Burst[]>([]);
   const [floaters, setFloaters] = useState<Floater[]>([]);
-  const isNudging = useHeartNudge(hearts?.isUntouched ?? false, () => {
-    void animate(scope.current, heartWaveKeyframes, heartNudgeWave);
-  });
+  const isNudging = useHeartNudge(hearts?.isUntouched ?? false);
 
   if (!hearts) return null;
 

@@ -1,23 +1,19 @@
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import {
   heartNudgeDelayMilliseconds,
   heartNudgeVisibleMilliseconds,
 } from '@/data/motion.tokens';
 
-export function useHeartNudge(isUntouched: boolean, wave: () => void) {
+export function useHeartNudge(isUntouched: boolean) {
   const [isNudging, setIsNudging] = useState(false);
-  const startNudge = useEffectEvent(() => {
-    setIsNudging(true);
-    wave();
-  });
 
   useEffect(() => {
     let show: number | undefined;
     let hide: number | undefined;
     if (isUntouched) {
       show = window.setTimeout(() => {
-        startNudge();
+        setIsNudging(true);
         hide = window.setTimeout(() => {
           setIsNudging(false);
         }, heartNudgeVisibleMilliseconds);

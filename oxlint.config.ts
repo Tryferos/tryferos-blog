@@ -21,7 +21,12 @@ export default defineConfig({
   categories: { correctness: 'error', suspicious: 'warn' },
   env: { browser: true, node: true },
   options: { reportUnusedDisableDirectives: 'warn' },
-  ignorePatterns: ['.agents/**', '.claude/**', 'next-env.d.ts'],
+  ignorePatterns: [
+    '.agents/**',
+    '.claude/**',
+    'next-env.d.ts',
+    'convex/_generated/**',
+  ],
   extends: [
     jsxRuntime,
     sideEffectImports,

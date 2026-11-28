@@ -1,4 +1,4 @@
-A bare `7` or an inline `'draft'` makes the reader guess what the rule means. Name them, and let a lint rule catch the numbers for you.
+A bare `7` or an inline `'draft'` makes the reader guess what the rule means. Name them, and let a lint rule catch the ones you miss.
 
 <IntendedAudience>
   For developers and coding agents reading or changing business rules.
@@ -24,26 +24,29 @@ To change the wait to ten days, you first have to work out what `7` is for.
 
 ## The fix
 
-<Recommended label="lint magic numbers">
+### Lint it <Recommended />
 
-Turn on `no-magic-numbers`, in ESLint or oxlint. Every number other than `0`, `1` and `-1` fails until it gets a name.
+`no-restricted-syntax` in ESLint flags every string or number above `1` used directly in a comparison, and shows your own message:
 
 ```ts
-'no-magic-numbers': [
+'no-restricted-syntax': [
   'error',
-  { ignore: [0, 1, -1], enforceConst: true, ignoreNumericLiteralTypes: true, ignoreTypeIndexes: true },
+  {
+    selector: 'BinaryExpression > Literal:matches([value=/./], [value>1])',
+    message: 'Name this value: statuses.draft, draftReminderAfterDays.',
+  },
 ],
 ```
 
-</Recommended>
+Then ask the agent to fix every error.
 
-A linter can't tell what a condition means, so add this rule to `AGENTS.md`:
+### Otherwise, write it in `AGENTS.md`
+
+If your linter has no such rule, add this rule to `AGENTS.md`:
 
 ```md
-- Name conditions and compared strings: `const isDraft = article.status === statuses.draft`, not `article.status === 'draft'` inline.
+- Name conditions and compared values: `const isDraft = article.status === statuses.draft`, not `article.status === 'draft'` inline.
 ```
-
-Then ask the agent to apply both rules to the codebase.
 
 ## Before & after
 
@@ -84,4 +87,4 @@ export function shouldShowDraftReminder(
 
 ## Sum up
 
-Lint the numbers, write the rule for conditions. Changing the reminder to ten days becomes a one-line edit you can find by name.
+Lint inline values, or write the rule down. Changing the reminder to ten days becomes a one-line edit you can find by name.

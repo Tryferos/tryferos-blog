@@ -9,15 +9,18 @@ import type { TapCombo } from '../../hooks/useTapCombo';
 import { tapComboCursorGap } from '@/data/illustration-membrane.config';
 import { tapComboTooltip } from '@/data/motion.tokens';
 
+const firstShownCount = 2;
+
 type Props = { combo: TapCombo | undefined };
 
 export function TapComboTooltip({ combo }: Props) {
   const [scope, animate] = useAnimate<HTMLSpanElement>();
   const count = combo?.count ?? 0;
+  const isShown = count >= firstShownCount;
   const anchorY = (combo?.pageY ?? 0) - tapComboCursorGap;
 
   useEffect(() => {
-    const isStacking = count > 1;
+    const isStacking = count > firstShownCount;
     if (isStacking) {
       void animate(
         scope.current,
@@ -29,7 +32,7 @@ export function TapComboTooltip({ combo }: Props) {
 
   return createPortal(
     <AnimatePresence>
-      {combo && (
+      {combo && isShown && (
         <motion.span
           key={combo.id}
           aria-hidden

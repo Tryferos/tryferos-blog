@@ -105,6 +105,17 @@ const createScene = async (
   return { gpu, canvasSurface, illustration, membrane };
 };
 
+const contentSelector = 'a, button, input, label, svg, [role="button"]';
+
+const hasOwnText = (element: Element) =>
+  [...element.childNodes].some(
+    node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+  );
+
+const isOverContent = (target: EventTarget | null) =>
+  target instanceof Element &&
+  (target.closest(contentSelector) !== null || hasOwnText(target));
+
 const layoutPoint = (canvas: HTMLCanvasElement, { x, y }: Point): Point => {
   const bounds = canvas.getBoundingClientRect();
   return {
@@ -168,6 +179,7 @@ const driveMembrane = (
 
   const onPointerDown = (event: PointerEvent) => {
     pluck(layoutPoint(canvas, { x: event.clientX, y: event.clientY }));
+    if (isOverContent(event.target)) return;
     onTap({ pageX: event.pageX, pageY: event.pageY });
   };
 

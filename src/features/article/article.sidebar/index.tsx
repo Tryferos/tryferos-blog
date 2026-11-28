@@ -6,6 +6,7 @@ import type {
   Topic,
 } from '@/types/content.types';
 
+import { ArticleHeart } from './components/article-heart/ArticleHeart';
 import { KeepReading } from './components/KeepReading';
 import { TableOfContents } from './components/TableOfContents';
 
@@ -25,6 +26,7 @@ export function ArticleSidebar({ topic, article, tableOfContents }: Props) {
       <aside aria-label="Article navigation">
         <TableOfContents sections={articleModel.sectionsOf(tableOfContents)} />
         <KeepReading topic={topic} article={article} />
+        <ArticleHeart articleSlug={article.slug} articleTitle={article.title} />
       </aside>
     </Column>
   );

@@ -161,8 +161,8 @@ export const heartScoreVisibleMilliseconds = 1400;
 export const heartNudgeDelayMilliseconds = 5000;
 export const heartNudgeVisibleMilliseconds = 4000;
 export const heartFlushDelayMilliseconds = 800;
-export const heartBubbleHidden = { opacity: 0, x: heartLift, scale: 0.8 };
-export const heartBubbleExit = { opacity: 0, x: heartNudge, scale: 0.9 };
+export const heartBubbleHidden = { opacity: 0, x: -heartLift, scale: 0.8 };
+export const heartBubbleExit = { opacity: 0, x: -heartNudge, scale: 0.9 };
 
 const wave = {
   firstSwing: -16,

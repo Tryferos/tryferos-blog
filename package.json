@@ -65,6 +65,7 @@
     "@types/node": "^26.6.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@webgpu/types": "^0.1.74",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint-plugin-project-structure": "^3.14.6",
     "eslint-plugin-sonarjs": "^4.2.2",

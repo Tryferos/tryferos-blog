@@ -30,12 +30,16 @@ export function TapBursts({ bursts, onBurstDone }: Props) {
                 animate={{
                   x: particle.xs,
                   y: particle.ys,
-                  scale: [0, particle.scale, particle.scale, 0],
-                  opacity: [1, 1, 1, 0],
+                  scale: particle.scale,
+                  opacity: 0,
                 }}
                 transition={{
                   duration: particle.duration,
                   ease: tapParticle.ease,
+                  opacity: {
+                    duration: particle.duration,
+                    ease: tapParticle.fadeEase,
+                  },
                 }}
                 onAnimationComplete={
                   isLast

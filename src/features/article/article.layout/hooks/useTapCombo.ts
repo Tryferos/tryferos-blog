@@ -38,7 +38,8 @@ export function useTapCombo() {
         pageX: tap.pageX,
         pageY: tap.pageY - tapComboCursorGap - tapComboBubbleHalfHeight,
       };
-      setBursts(all => [...all, createTapBurst(bubbleCenter)]);
+      const burst = createTapBurst(bubbleCenter);
+      setBursts(all => [...all, burst]);
     }
     clearTimeout(endTimer.current);
     endTimer.current = setTimeout(() => {

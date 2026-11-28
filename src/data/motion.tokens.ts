@@ -213,6 +213,7 @@ export const tapParticle = {
   distance: { min: 36, spread: 48 },
   turns: { min: 0.15, spread: 0.35 },
   scale: { min: 0.6, spread: 1 },
-  seconds: { min: 0.5, spread: 0.35 },
+  seconds: { min: 0.9, spread: 0.6 },
   ease: heartEaseOut,
-};
+  fadeEase: 'easeIn',
+} as const;

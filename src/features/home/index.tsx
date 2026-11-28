@@ -15,13 +15,12 @@ export function HomeScreen() {
       <PageMain className="pt-16">
         <m.header {...headerReveal} className="mb-18 max-w-2xl">
           <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
-            Your AI writes code that works. Just not{' '}
-            <span className="text-link">your</span> code.
+            Tryfon Mazarakis
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-prose">
-            Better prompts won’t fix it. Agents copy whatever they find, so the
-            fix is a codebase they can search, read and imitate. These are the
-            conventions that get you there.
+            What I’ve learned getting AI agents to write code that fits{' '}
+            <span className="text-link">my</span> codebase. Make sure you adapt
+            lessons learned to your style.
           </p>
           <HeaderActions />
         </m.header>

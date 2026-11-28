@@ -1,19 +1,8 @@
-import * as z from 'zod';
-
 import { heartsToFill } from '../src/data/article-hearts.config';
 import type { MutationCtx, QueryCtx } from './_generated/server';
 import { zodMutation, zodQuery } from './lib/functions';
 import { rateLimiter } from './lib/rateLimiter';
-
-const heartArgs = {
-  articleSlug: z.string().min(1).max(200),
-  visitorId: z.uuid(),
-};
-
-const heartState = z.object({
-  total: z.number().int().nonnegative(),
-  taps: z.number().int().min(0).max(heartsToFill),
-});
+import { heartArgs, heartState, tapBatch } from './validators/articleHearts';
 
 function findVisitorHearts(
   ctx: QueryCtx,
@@ -76,7 +65,7 @@ export const get = zodQuery({
 });
 
 export const add = zodMutation({
-  args: { ...heartArgs, taps: z.number().int().min(1).max(heartsToFill) },
+  args: { ...heartArgs, taps: tapBatch },
   returns: heartState,
   handler: async (ctx, { articleSlug, visitorId, taps }) => {
     await rateLimiter.limit(ctx, 'visitorHeartBatches', {

@@ -33,7 +33,10 @@ export function ArticleLayout({ topic, article, children }: Props) {
           sizes={cardSizes}
           className="-z-10 hidden object-cover object-bottom dark:block"
         />
-        <div className="absolute inset-x-0 top-0 -z-10 overflow-hidden mask-b-from-45% mask-b-to-100% lg:mask-b-from-85%">
+        <div
+          data-illustration-frame
+          className="absolute inset-x-0 top-0 -z-10 overflow-hidden mask-b-from-45% mask-b-to-100% lg:mask-b-from-85%"
+        >
           <ArticleIllustration
             illustration={article.illustration}
             sizes={cardSizes}

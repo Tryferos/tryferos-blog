@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, useRef } from 'react';
 
-import { TapComboFloaters } from './TapComboFloaters';
+import { TapComboBadge } from './TapComboBadge';
 import { useTapCombo } from '../../hooks/useTapCombo';
 import { startMembrane, type MembraneTap } from '../../lib/membrane';
 
@@ -10,7 +10,7 @@ type Props = { image: HTMLImageElement };
 
 export function IllustrationMembrane({ image }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { floaters, registerTap, removeFloater } = useTapCombo();
+  const { combo, registerTap } = useTapCombo();
   const onTap = useEffectEvent((tap: MembraneTap) => {
     registerTap(tap);
   });
@@ -27,7 +27,7 @@ export function IllustrationMembrane({ image }: Props) {
         aria-hidden
         className="pointer-events-none absolute inset-0 size-full scale-110"
       />
-      <TapComboFloaters floaters={floaters} onFloaterDone={removeFloater} />
+      <TapComboBadge combo={combo} />
     </>
   );
 }

@@ -1,31 +1,36 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import type { MembraneTap } from '../lib/membrane';
 import { tapComboWindowMilliseconds } from '@/data/illustration-membrane.config';
 
-export type ComboFloater = MembraneTap & { id: number; count: number };
+export type TapCombo = MembraneTap & { id: number; count: number };
 
 export function useTapCombo() {
-  const [floaters, setFloaters] = useState<ComboFloater[]>([]);
-  const combo = useRef({ count: 0, lastTapAt: 0, nextId: 0 });
+  const [combo, setCombo] = useState<TapCombo>();
+  const current = useRef<TapCombo | undefined>(undefined);
+  const nextId = useRef(0);
+  const endTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(
+    () => () => {
+      clearTimeout(endTimer.current);
+    },
+    [],
+  );
 
   const registerTap = (tap: MembraneTap) => {
-    const now = performance.now();
-    const isStreaking =
-      now - combo.current.lastTapAt <= tapComboWindowMilliseconds;
-    combo.current.count = isStreaking ? combo.current.count + 1 : 1;
-    combo.current.lastTapAt = now;
-    const floater = {
-      ...tap,
-      id: combo.current.nextId++,
-      count: combo.current.count,
-    };
-    setFloaters(current => [...current, floater]);
+    const ongoing = current.current;
+    const next = ongoing
+      ? { ...tap, id: ongoing.id, count: ongoing.count + 1 }
+      : { ...tap, id: nextId.current++, count: 1 };
+    current.current = next;
+    setCombo(next);
+    clearTimeout(endTimer.current);
+    endTimer.current = setTimeout(() => {
+      current.current = undefined;
+      setCombo(undefined);
+    }, tapComboWindowMilliseconds);
   };
 
-  const removeFloater = (id: number) => {
-    setFloaters(current => current.filter(floater => floater.id !== id));
-  };
-
-  return { floaters, registerTap, removeFloater };
+  return { combo, registerTap };
 }

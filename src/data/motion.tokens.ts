@@ -199,8 +199,11 @@ export const membraneWave = {
   lifetimeSeconds: 3.3,
 };
 export const membranePluckForce = 1;
-export const tapComboFloater = {
-  rise: 56,
+export const tapComboBadge = {
+  rise: 40,
   startScale: 0.6,
-  transition: { duration: 0.8, ease: heartEaseOut },
-};
+  bumpScale: 1.25,
+  follow: { type: 'spring', stiffness: 520, damping: 32 },
+  bump: { type: 'spring', stiffness: 550, damping: 15 },
+  exit: { duration: 0.5, ease: heartEaseOut },
+} as const;

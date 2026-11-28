@@ -1,4 +1,4 @@
-import { randomFraction } from './heart-random';
+import { randomFraction } from '@/lib/random-fraction';
 import { heartsToFill } from '@/data/article-hearts.config';
 
 const semitonesPerOctave = 12;

@@ -207,3 +207,12 @@ export const tapComboTooltip = {
   bump: { type: 'spring', stiffness: 550, damping: 15 },
   exit: { duration: 0.5, ease: heartEaseOut },
 } as const;
+export const tapParticle = {
+  count: 10,
+  steps: 8,
+  distance: { min: 28, spread: 40 },
+  turns: { min: 0.15, spread: 0.35 },
+  scale: { min: 0.5, spread: 0.7 },
+  seconds: { min: 0.5, spread: 0.35 },
+  ease: heartEaseOut,
+};

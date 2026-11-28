@@ -8,12 +8,12 @@ import { fillOf } from './heart-fill';
 import { createFloater, type Floater } from './heart-floater';
 import { playHeartBurst, playHeartTap } from './heart-sound';
 import { HeartBurst } from './HeartBurst';
+import { HeartCount } from './HeartCount';
+import { HeartFloaters } from './HeartFloaters';
 import { HeartMascot } from './HeartMascot';
 import { HeartNudge } from './HeartNudge';
-import { HeartScore } from './HeartScore';
 import { useArticleHearts } from './useArticleHearts';
 import { useHeartNudge } from './useHeartNudge';
-import { useRevealedScore } from './useRevealedScore';
 import { heartsToFill } from '@/data/article-hearts.config';
 import {
   heartFillBounce,
@@ -37,7 +37,6 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
   const [scope, animate] = useAnimate<HTMLSpanElement>();
   const [bursts, setBursts] = useState<Burst[]>([]);
   const [floaters, setFloaters] = useState<Floater[]>([]);
-  const [isScoreShown, revealScore] = useRevealedScore();
   const isNudging = useHeartNudge(hearts?.isUntouched ?? false, () => {
     void animate(scope.current, heartWaveKeyframes, heartNudgeWave);
   });
@@ -52,7 +51,6 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
     : `Give ${articleTitle} a heart, ${total} so far`;
 
   function tap() {
-    revealScore();
     if (!hearts || isFull) return;
     const nextTaps = hearts.taps + 1;
     const isFilled = nextTaps === heartsToFill;
@@ -71,39 +69,44 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
   }
 
   return (
-    <div className="relative w-fit">
-      <button
-        type="button"
-        onClick={tap}
-        aria-label={label}
-        className="relative flex size-11 cursor-pointer touch-manipulation items-center justify-center rounded-full transition-colors outline-none hover:bg-accent select-none focus-visible:ring-3 focus-visible:ring-ring/50"
-      >
-        {bursts.map(burst => (
-          <HeartBurst
-            key={burst.id}
-            burst={burst}
-            onDone={() => {
-              setBursts(current => current.filter(({ id }) => id !== burst.id));
-            }}
-          />
-        ))}
-        <span ref={scope} className="relative block size-8">
-          <HeartMascot
-            fill={fillOf(hearts.taps)}
-            taps={hearts.taps}
-            isHappy={isHappy}
-          />
-        </span>
-      </button>
-      <HeartNudge isShown={isNudging} />
-      <HeartScore
-        total={hearts.total}
-        isShown={isScoreShown}
-        floaters={floaters}
-        onFloaterDone={id => {
-          setFloaters(current => current.filter(floater => floater.id !== id));
-        }}
-      />
+    <div className="flex w-fit flex-col items-center">
+      <div className="relative">
+        <button
+          type="button"
+          onClick={tap}
+          aria-label={label}
+          className="relative flex size-11 cursor-pointer touch-manipulation items-center justify-center rounded-full transition-colors outline-none hover:bg-accent select-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          {bursts.map(burst => (
+            <HeartBurst
+              key={burst.id}
+              burst={burst}
+              onDone={() => {
+                setBursts(current =>
+                  current.filter(({ id }) => id !== burst.id),
+                );
+              }}
+            />
+          ))}
+          <span ref={scope} className="relative block size-8">
+            <HeartMascot
+              fill={fillOf(hearts.taps)}
+              taps={hearts.taps}
+              isHappy={isHappy}
+            />
+          </span>
+        </button>
+        <HeartNudge isShown={isNudging} />
+        <HeartFloaters
+          floaters={floaters}
+          onFloaterDone={id => {
+            setFloaters(current =>
+              current.filter(floater => floater.id !== id),
+            );
+          }}
+        />
+      </div>
+      <HeartCount total={hearts.total} />
     </div>
   );
 }

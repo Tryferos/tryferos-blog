@@ -155,9 +155,6 @@ export const heartFloater = {
   transition: { duration: 0.8, ease: heartEaseOut },
 };
 export const heartScoreBumpScale = 1.2;
-export const heartPillHidden = { opacity: 0, y: -heartLift, scale: 0.5 };
-export const heartPillExit = { opacity: 0, y: -heartLift, scale: 0.7 };
-export const heartScoreVisibleMilliseconds = 1400;
 export const heartNudgeDelayMilliseconds = 5000;
 export const heartNudgeVisibleMilliseconds = 4000;
 export const heartFlushDelayMilliseconds = 800;

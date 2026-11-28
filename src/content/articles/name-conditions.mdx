@@ -26,13 +26,14 @@ To change the wait to ten days, you first have to work out what `7` is for.
 
 ### Lint it <Recommended />
 
-ESLint's `no-restricted-syntax` flags any string, or number above `1`, written directly in a comparison, and shows your own message:
+Two ESLint rules cover it. `no-magic-numbers` flags every number other than `0`, `1` and `-1`, anywhere in the code. `no-restricted-syntax` flags strings written directly in a comparison, and shows your own message:
 
 ```ts
+'no-magic-numbers': ['error', { ignore: [0, 1, -1], enforceConst: true }],
 'no-restricted-syntax': [
   'error',
   {
-    selector: 'BinaryExpression > Literal:matches([value=/./], [value>1])',
+    selector: 'BinaryExpression > Literal[value=/./]',
     message: 'Name this value in a constant or a shared definition.',
   },
 ],

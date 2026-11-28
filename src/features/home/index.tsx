@@ -6,6 +6,7 @@ import { PageMain } from '@/components/shared/PageMain';
 import { topics } from '@/data/topics/content.topics';
 import { headerReveal } from '@/data/motion.tokens';
 
+import { HeaderActions } from './components/HeaderActions';
 import { TopicSection } from './components/topic-section/TopicSection';
 
 export function HomeScreen() {
@@ -22,6 +23,7 @@ export function HomeScreen() {
             fix is a codebase they can search, read and imitate. These are the
             conventions that get you there.
           </p>
+          <HeaderActions />
         </m.header>
         <Column gap="2xl">
           {topics.map((topic, position) => (

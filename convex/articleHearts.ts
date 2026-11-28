@@ -1,15 +1,10 @@
 import { MINUTE, RateLimiter } from '@convex-dev/rate-limiter';
-import { NoOp } from 'convex-helpers/server/customFunctions';
-import { zCustomMutation, zCustomQuery } from 'convex-helpers/server/zod4';
 import * as z from 'zod';
 
 import { heartsToFill } from '../src/data/article-hearts.config';
 import { components } from './_generated/api';
 import type { MutationCtx, QueryCtx } from './_generated/server';
-import { mutation, query } from './_generated/server';
-
-const zodQuery = zCustomQuery(query, NoOp);
-const zodMutation = zCustomMutation(mutation, NoOp);
+import { zodMutation, zodQuery } from './lib/functions';
 
 const rateLimiter = new RateLimiter(components.rateLimiter, {
   visitorHeartBatches: {

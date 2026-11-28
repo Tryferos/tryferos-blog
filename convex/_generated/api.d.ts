@@ -9,6 +9,7 @@
  */
 
 import type * as articleHearts from "../articleHearts.js";
+import type * as lib_functions from "../lib/functions.js";
 
 import type {
   ApiFromModules,
@@ -18,6 +19,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   articleHearts: typeof articleHearts;
+  "lib/functions": typeof lib_functions;
 }>;
 
 /**

@@ -1,14 +1,12 @@
 import { IconStarFilled } from '@tabler/icons-react';
-import type { ReactNode } from 'react';
 
-import { Callout } from '@/components/shared/Callout';
+import { Badge } from '@/components/ui/Badge';
 
-type Props = { label: string; children: ReactNode };
-
-export function Recommended({ label, children }: Props) {
+export function Recommended() {
   return (
-    <Callout icon={IconStarFilled} label={`Recommended: ${label}`}>
-      {children}
-    </Callout>
+    <Badge className="ml-2 align-middle">
+      <IconStarFilled aria-hidden data-icon="inline-start" />
+      Recommended
+    </Badge>
   );
 }

@@ -1,7 +1,10 @@
 Bare numbers and inline strings in conditions make the reader guess what the rule means. Name them, and let a lint rule catch the ones you miss.
 
 <IntendedAudience>
-  For developers and coding agents writing or changing conditions in code.
+  Game developers especially: gameplay code is full of tuning values like jump
+  force, cooldowns and damage, and state checks like `state === 'attacking'`.
+  It's just as useful anywhere business rules compare against thresholds or
+  statuses.
 </IntendedAudience>
 
 ## The problem

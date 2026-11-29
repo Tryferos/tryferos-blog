@@ -48,6 +48,7 @@
   --after-surface: oklch(0.975 0.01 240);
   --hero-paper: oklch(0.91 0.06 81);
   --ink-red: oklch(0.56 0.19 28);
+  --noise-opacity: 0.3;
 
   color-scheme: light;
 }
@@ -57,6 +58,7 @@
     color-scheme: dark;
 
     --background: oklch(0.17 0.006 60);
+    --noise-opacity: 0.3;
     --foreground: oklch(0.93 0.01 85);
     --card: oklch(0.2 0.007 60);
     --card-foreground: oklch(0.93 0.01 85);

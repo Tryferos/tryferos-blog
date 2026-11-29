@@ -46,7 +46,7 @@ Then ask the agent to fix every error.
 If you live under a rock and don't utilize linters, add one to `AGENTS.md`:
 
 ```md
-- Name conditions and compared values: `const isAdmin = user.role === roles.admin`, not `user.role === 'admin'` inline.
+- Name conditions, compared strings and numbers other than 0, 1 and -1: `const isAdmin = user.role === roles.admin`, not `user.role === 'admin'`; `const maxLoginAttempts = 5`, not a bare `5`.
 ```
 
 ## Before & after

@@ -15,7 +15,7 @@ export const heartGeometry = {
   smileBaseY: 48,
   smileTopY: 37,
   strokeWidth: 7,
-  outlineWidth: 8,
+  outlineWidth: 6,
   emptyLiquidY: 94,
   liquidTravel: 100,
   waveLength: 100,

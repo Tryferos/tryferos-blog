@@ -60,19 +60,26 @@ If you live under a rock and don't utilize linters, add one to `AGENTS.md`:
 
 ## Before & after
 
-<ComparisonCodeSection
-  file="player/dash.ts"
-  language="ts"
-  before={`export function canDash(player: Player, msSinceLastDash: number) {
+export const beforeCode = `export function canDash(player: Player, msSinceLastDash: number) {
   return player.state === 'idle' && msSinceLastDash >= 800;
-}`}
-  after={`import { playerStates } from './player.states';
+}`;
+
+export const afterCode = `import { playerStates } from './player.states';
+
 const dashCooldownMs = 800;
+
 export function canDash(player: Player, msSinceLastDash: number) {
   const isIdle = player.state === playerStates.idle;
   const isDashReady = msSinceLastDash >= dashCooldownMs;
+  
   return isIdle && isDashReady;
-}`}
+}`;
+
+<ComparisonCodeSection
+  file="player/dash.ts"
+  language="ts"
+  before={beforeCode}
+  after={afterCode}
   changes={[
     {
       before: 'An inline state string',

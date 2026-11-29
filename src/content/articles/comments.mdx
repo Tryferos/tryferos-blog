@@ -56,25 +56,29 @@ Then ask the agent to apply the rule to the codebase. It removes every comment t
 
 A stagger delay from this blog's home page.
 
-<ComparisonCodeSection
-  file="home/TopicSection.tsx"
-  language="ts"
-  before={`/*
+export const beforeCode = `/*
  * Returns the animation delay for a topic.
  * Starts each topic 50 ms after the previous one and adds 1
  * to the zero-based index so the first topic also has a delay.
  */
 function calc(i: number) {
   return 0.05 * (i + 1);
-}`}
-  after={`const firstSectionDelaySeconds = 0.05;
+}`;
+
+export const afterCode = `const firstSectionDelaySeconds = 0.05;
 const sectionStaggerSeconds = 0.05;
 function topicRevealDelaySeconds(topicIndex: number) {
   return (
     firstSectionDelaySeconds +
     sectionStaggerSeconds * topicIndex
   );
-}`}
+}`;
+
+<ComparisonCodeSection
+  file="home/TopicSection.tsx"
+  language="ts"
+  before={beforeCode}
+  after={afterCode}
   changes={[
     {
       before: 'A comment explains what the code does',

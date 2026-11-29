@@ -18,7 +18,7 @@ import { HeartCount } from './HeartCount';
 import { HeartFloaters } from './HeartFloaters';
 import { HeartMascot } from './HeartMascot';
 import { HeartNudge } from './HeartNudge';
-import { useArticleHearts } from '../../hooks/useArticleHearts';
+import { useArticleHearts } from '../../hooks/use-article-hearts/useArticleHearts';
 import { useHeartNudge } from '../../hooks/useHeartNudge';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';

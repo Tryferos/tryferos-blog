@@ -28,7 +28,6 @@ type Point = { x: number; y: number };
 type Pluck = Point & { startedAt: number; force: number };
 
 const silentPluckSlot = [0, 0, 0, 0];
-const halves = 2;
 const millisecondsPerSecond = 1000;
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 
@@ -188,10 +187,7 @@ const driveMembrane = (
 
   const host = canvas.closest<HTMLElement>('[data-membrane-area]');
   host?.addEventListener('pointerdown', onPointerDown);
-  pluck({
-    x: canvas.clientWidth / halves,
-    y: canvas.clientHeight / halves,
-  });
+  drawOnce();
 
   return () => {
     host?.removeEventListener('pointerdown', onPointerDown);

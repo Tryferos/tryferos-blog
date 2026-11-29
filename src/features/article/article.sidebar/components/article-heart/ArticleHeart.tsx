@@ -18,7 +18,10 @@ import { HeartCount } from './HeartCount';
 import { HeartFloaters } from './HeartFloaters';
 import { HeartMascot } from './HeartMascot';
 import { HeartNudge } from './HeartNudge';
-import { useArticleHearts } from '../../hooks/use-article-hearts/useArticleHearts';
+import {
+  type ArticleHearts,
+  useArticleHearts,
+} from '../../hooks/use-article-hearts/useArticleHearts';
 import { useHeartNudge } from '../../hooks/useHeartNudge';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
@@ -39,19 +42,15 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
   const [scope, animate] = useAnimate<HTMLSpanElement>();
   const [bursts, setBursts] = useState<Burst[]>([]);
   const [floaters, setFloaters] = useState<Floater[]>([]);
-  const isNudging = useHeartNudge(hearts?.isUntouched ?? false);
+  const isNudging = useHeartNudge(hearts.isUntouched);
 
-  if (!hearts) return null;
-
-  const isFull = hearts.taps >= heartsToFill;
+  const { isFull } = hearts;
   const isHappy = bursts.length > 0 || isFull || isNudging;
-  const total = String(hearts.total);
-  const label = isFull
-    ? `You loved ${articleTitle}, ${total} hearts`
-    : `Give ${articleTitle} a heart, ${total} so far`;
+  const label = labelOf(hearts, articleTitle);
 
   function tap() {
-    if (!hearts || isFull) return;
+    const canTap = hearts.isLoaded && !isFull;
+    if (!canTap) return;
     const nextTaps = hearts.taps + 1;
     const isFilled = nextTaps === heartsToFill;
     hearts.tap();
@@ -109,11 +108,18 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
             }}
           />
         </div>
-        <HeartCount total={hearts.total} />
+        {hearts.isLoaded && <HeartCount total={hearts.total} />}
         <HeartNudge isShown={isNudging} />
       </Row>
     </section>
   );
+}
+
+function labelOf(hearts: ArticleHearts, articleTitle: string) {
+  if (!hearts.isLoaded) return `Give ${articleTitle} a heart`;
+  const total = String(hearts.total);
+  if (hearts.isFull) return `You loved ${articleTitle}, ${total} hearts`;
+  return `Give ${articleTitle} a heart, ${total} so far`;
 }
 
 function vibrate(pattern: number | number[]) {

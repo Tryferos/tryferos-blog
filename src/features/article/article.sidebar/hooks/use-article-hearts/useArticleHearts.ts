@@ -6,17 +6,21 @@ export function useArticleHearts(articleSlug: string) {
   const { saved, save } = useSavedHearts(articleSlug);
   const batch = useTapBatch(save);
 
-  if (!saved) return null;
-
-  const taps = saved.taps + batch.pendingTaps;
+  const isLoaded = saved !== undefined;
+  const taps = (saved?.taps ?? 0) + batch.pendingTaps;
+  const isFull = taps >= heartsToFill;
 
   return {
+    isLoaded,
     taps,
-    total: saved.total + batch.pendingTaps,
-    isUntouched: taps === 0,
+    total: (saved?.total ?? 0) + batch.pendingTaps,
+    isFull,
+    isUntouched: isLoaded && taps === 0,
     tap: () => {
-      const isFull = taps >= heartsToFill;
-      if (!isFull) batch.add();
+      const canTap = isLoaded && !isFull;
+      if (canTap) batch.add();
     },
   };
 }
+
+export type ArticleHearts = ReturnType<typeof useArticleHearts>;

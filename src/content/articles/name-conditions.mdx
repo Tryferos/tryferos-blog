@@ -9,21 +9,21 @@ Bare numbers and inline strings in conditions make the reader guess what the rul
 
 ## The problem
 
-A condition with literal values says what it checks, never why. Take a dashboard that reminds editors about drafts left untouched for a week:
+A condition with literal values says what it checks, never why. Take a player who can dash while standing still, once the last dash was long enough ago:
 
 ```ts
-if (article.status === 'draft' && daysSinceLastEdit >= 7) {
-  showDraftReminder();
+if (player.state === 'idle' && msSinceLastDash >= 800) {
+  dash(player);
 }
 ```
 
-To change the wait to ten days, you first have to work out what `7` is for.
+To make dashing feel snappier, you first have to work out what `800` is for, and whether the `800` in the enemy code is the same rule.
 
 ## Why it hurts
 
 - **The rule hides in the comparison.** You translate it back to its meaning on every read.
 - **Strings drift.** Every inline copy of a value is one more place a typo or rename can miss.
-- **Same number, different rules.** Searching for a bare number finds every unrelated rule that uses it.
+- **Same number, different rules.** Searching for a bare number finds every unrelated rule that uses it, so tuning one risks breaking another.
 
 ## The fix
 
@@ -54,43 +54,37 @@ Then ask the agent to fix every error.
 If you live under a rock and don't utilize linters, add one to `AGENTS.md`:
 
 ```md
-- Name conditions and compared strings: `const isAdmin = user.role === roles.admin`, not `user.role === 'admin'` inline.
-- Name every number other than 0, 1 and -1: `const maxLoginAttempts = 5`, not a bare `5`.
+- Name conditions and compared strings: `const isJumping = player.state === playerStates.jumping`, not `player.state === 'jumping'` inline.
+- Name every number other than 0, 1 and -1: `const maxHealth = 100`, not a bare `100`.
 ```
 
 ## Before & after
 
 <ComparisonCodeSection
-  file="editor/draft-reminder.ts"
+  file="player/dash.ts"
   language="ts"
-  before={`export function shouldShowDraftReminder(
-  article: Article,
-  daysSinceLastEdit: number,
-) {
-  return article.status === 'draft' && daysSinceLastEdit >= 7;
+  before={`export function canDash(player: Player, msSinceLastDash: number) {
+  return player.state === 'idle' && msSinceLastDash >= 800;
 }`}
-  after={`import { statuses } from './statuses';
-const draftReminderAfterDays = 7;
-export function shouldShowDraftReminder(
-  article: Article,
-  daysSinceLastEdit: number,
-) {
-  const isDraft = article.status === statuses.draft;
-  const isReminderDue = daysSinceLastEdit >= draftReminderAfterDays;
-  return isDraft && isReminderDue;
+  after={`import { playerStates } from './player.states';
+const dashCooldownMs = 800;
+export function canDash(player: Player, msSinceLastDash: number) {
+  const isIdle = player.state === playerStates.idle;
+  const isDashReady = msSinceLastDash >= dashCooldownMs;
+  return isIdle && isDashReady;
 }`}
   changes={[
     {
-      before: 'An inline status string',
-      after: '`statuses.draft` from shared definitions',
+      before: 'An inline state string',
+      after: '`playerStates.idle` from shared definitions',
     },
     {
       before: 'Comparisons inside the return',
       after: 'Booleans name each part of the rule',
     },
     {
-      before: '`7` as the threshold',
-      after: '`draftReminderAfterDays` names the policy and unit',
+      before: '`800` as the threshold',
+      after: '`dashCooldownMs` names the tuning value and unit',
     },
   ]}
 />

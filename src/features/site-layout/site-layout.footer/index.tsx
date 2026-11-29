@@ -21,7 +21,7 @@ const footerLinkClass =
 
 export function SiteLayoutFooter() {
   return (
-    <footer className="border-t bg-sidebar">
+    <footer className="border-t bg-background">
       <div className="mx-auto w-full max-w-page px-6 pt-14 pb-8">
         <Row wrap gap="xl">
           <FooterBrand />

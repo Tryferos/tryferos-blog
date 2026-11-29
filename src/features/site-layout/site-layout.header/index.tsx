@@ -10,7 +10,7 @@ import * as topicModel from '@/models/topic.model';
 
 export function SiteLayoutHeader() {
   return (
-    <header className="border-b">
+    <header className="border-b bg-background">
       <Row
         asChild
         align="center"

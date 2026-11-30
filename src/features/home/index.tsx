@@ -18,7 +18,7 @@ export function HomeScreen() {
       <PageMain className="pt-16">
         <m.header {...headerReveal} className="mb-18 max-w-2xl">
           <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
-            Tryfon Mazarakis
+            The perfect TS codebase
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-prose">
             What I’ve learned getting AI agents to write code that fits{' '}

@@ -6,6 +6,7 @@ import { PageMain } from '@/components/shared/PageMain';
 import { topics } from '@/data/topics/content.topics';
 import { headerReveal } from '@/data/motion.tokens';
 
+import { DistantSun } from './components/DistantSun';
 import { HeaderActions } from './components/HeaderActions';
 import { TopicSection } from './components/topic-section/TopicSection';
 
@@ -13,16 +14,19 @@ export function HomeScreen() {
   return (
     <LazyMotion features={domAnimation}>
       <PageMain className="pt-16">
-        <m.header {...headerReveal} className="mb-18 max-w-2xl">
-          <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
-            Tryfon Mazarakis
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-prose">
-            What I’ve learned getting AI agents to write code that fits{' '}
-            <span className="text-link">my</span> codebase. Make sure you adapt
-            lessons learned to your style.
-          </p>
-          <HeaderActions />
+        <m.header {...headerReveal} className="relative mb-18">
+          <DistantSun />
+          <div className="relative max-w-2xl">
+            <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
+              Tryfon Mazarakis
+            </h1>
+            <p className="mt-4 text-lg leading-relaxed text-prose">
+              What I’ve learned getting AI agents to write code that fits{' '}
+              <span className="text-link">my</span> codebase. Make sure you
+              adapt lessons learned to your style.
+            </p>
+            <HeaderActions />
+          </div>
         </m.header>
         <Column gap="2xl">
           {topics.map((topic, position) => (

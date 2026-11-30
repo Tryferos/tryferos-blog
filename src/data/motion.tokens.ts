@@ -40,6 +40,20 @@ export const illustrationRevealTransition = {
   ease: [easeOutQuint.x1, easeOutQuint.y1, easeOutQuint.x2, easeOutQuint.y2],
 } as const;
 
+const distantSunStart = { scale: 0.35, blur: 'blur(10px)' };
+export const distantSunArrival = {
+  initial: {
+    opacity: 0,
+    scale: distantSunStart.scale,
+    filter: distantSunStart.blur,
+  },
+  animate: { opacity: 0.55, scale: 1, filter: 'blur(1px)' },
+  transition: {
+    duration: 2.4,
+    ease: [easeOutQuint.x1, easeOutQuint.y1, easeOutQuint.x2, easeOutQuint.y2],
+  },
+} as const;
+
 const easeOutQuart = { x1: 0.23, y1: 1, x2: 0.32, y2: 1 };
 const easeInOutQuart = { x1: 0.77, y1: 0, x2: 0.175, y2: 1 };
 const heartEaseOut = [

@@ -6,9 +6,9 @@ import { Button } from '@/components/ui/Button';
 export function HeaderActions() {
   return (
     <Row gap="sm" className="mt-8 flex-wrap">
-      <Button size="pill" variant="outline">
+      <Button size="pill">
         <IconSparkles data-icon="inline-start" />
-        Get skills
+        Get skill
       </Button>
       <Button size="pill" variant="outline">
         <IconChecklist data-icon="inline-start" />

@@ -22,5 +22,5 @@ export function HeaderActions() {
 }
 
 function announceComingSoon() {
-  toast('Coming soon');
+  toast('Not done yet. Check back soon!');
 }

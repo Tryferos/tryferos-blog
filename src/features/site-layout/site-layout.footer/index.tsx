@@ -61,7 +61,7 @@ function FooterBrand() {
     <Column gap="md" className="flex-2 basis-70">
       <Row asChild align="center" gap="sm" className="w-fit">
         <Link href="/">
-          <BrandMark className="size-7 rounded-md text-base" />
+          <BrandMark className="size-7" />
           <span className="font-header font-semibold">
             {siteHandle}
             <span className="font-medium text-muted-foreground">

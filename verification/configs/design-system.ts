@@ -34,6 +34,19 @@ export default defineConfig({
             ],
           },
         ],
+        'react/forbid-component-props': [
+          'error',
+          {
+            forbid: [
+              {
+                propName: 'size',
+                disallowedForPatterns: ['Icon*', '*Icon'],
+                message:
+                  'Size icons with a size-* class, like className="size-5", not a size prop.',
+              },
+            ],
+          },
+        ],
         'shadcn/no-raw-colors': 'error',
         'shadcn/no-arbitrary-values': 'error',
         'shadcn/no-inline-styles': 'error',

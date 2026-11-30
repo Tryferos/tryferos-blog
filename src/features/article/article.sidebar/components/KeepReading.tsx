@@ -43,7 +43,6 @@ function UpNext({ topic, article }: UpNextProps) {
         </Item.Header>
         <Item.Content>
           <Item.Title size="md">{article.title}</Item.Title>
-          <Item.Description>{article.description}</Item.Description>
           <PartLabel topic={topic} article={article} />
         </Item.Content>
       </Link>

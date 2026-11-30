@@ -1,8 +1,6 @@
 'use client';
 
-import { IconDownload, IconLink, IconTerminal } from '@tabler/icons-react';
-import { toast } from 'sonner';
-
+import { IconLink, IconTerminal } from '@tabler/icons-react';
 import { Row } from '@/components/shared/Row';
 import { Button } from '@/components/ui/Button';
 import { copyToClipboard } from '@/lib/copy-to-clipboard';
@@ -31,15 +29,6 @@ export function ArticleActions({ prompt }: Props) {
       >
         <IconTerminal data-icon="inline-start" />
         Copy prompt
-      </Button>
-      <Button
-        size="pill"
-        onClick={() => {
-          toast.error('The MCP server isn’t available yet');
-        }}
-      >
-        <IconDownload data-icon="inline-start" />
-        Install MCP
       </Button>
     </Row>
   );

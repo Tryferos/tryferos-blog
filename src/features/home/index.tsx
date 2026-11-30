@@ -3,9 +3,12 @@ import { LazyMotion, domAnimation } from 'motion/react';
 
 import { Column } from '@/components/shared/Column';
 import { PageMain } from '@/components/shared/PageMain';
+import { Row } from '@/components/shared/Row';
+import { Separator } from '@/components/ui/Separator';
 import { topics } from '@/data/topics/content.topics';
 import { headerReveal } from '@/data/motion.tokens';
 
+import { AgentBrands } from './components/AgentBrands';
 import { HeaderActions } from './components/HeaderActions';
 import { TopicSection } from './components/topic-section/TopicSection';
 
@@ -22,7 +25,11 @@ export function HomeScreen() {
             <span className="text-link">my</span> codebase. Make sure you adapt
             lessons learned to your style.
           </p>
-          <HeaderActions />
+          <Row align="center" gap="md" wrap className="mt-8">
+            <HeaderActions />
+            <Separator variant="strong" className="data-horizontal:w-2" />
+            <AgentBrands />
+          </Row>
         </m.header>
         <Column gap="2xl">
           {topics.map((topic, position) => (

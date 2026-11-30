@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 
 export function HeaderActions() {
   return (
-    <Row gap="sm" className="mt-8 flex-wrap">
+    <Row gap="sm" wrap>
       <Button size="pill" onClick={announceComingSoon}>
         <IconSparkles data-icon="inline-start" />
         Get skill

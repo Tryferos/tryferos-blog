@@ -2,14 +2,9 @@
 
 import { ConvexProvider, ConvexReactClient } from 'convex/react';
 import type { ReactNode } from 'react';
+import { environment } from '@/data/environment';
 
-const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
-
-if (!convexUrl) {
-  throw new Error('NEXT_PUBLIC_CONVEX_URL is not set');
-}
-
-const convex = new ConvexReactClient(convexUrl);
+const convex = new ConvexReactClient(environment.convexUrl);
 
 type Props = { children: ReactNode };
 

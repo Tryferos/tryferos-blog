@@ -9,15 +9,14 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: { '*.wgsl': wgslTurbopackRule() },
   },
-  async redirects() {
-    return [
+  redirects: () =>
+    Promise.resolve([
       {
         source: '/codebase-conventions/comments',
         destination: '/understand-better/comments',
         permanent: true,
       },
-    ];
-  },
+    ]),
 };
 
 const withMDX = createMDX({

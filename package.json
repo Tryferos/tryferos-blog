@@ -60,10 +60,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@oxlint/plugins": "^1.96.0",
     "@shadcn/lint": "^0.2.5",
     "@tailwindcss/postcss": "4.3.3",
-    "@tstr/linter": "^0.3.1",
+    "@tstr/linter": "^0.4.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",

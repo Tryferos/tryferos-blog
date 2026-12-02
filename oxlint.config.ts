@@ -10,10 +10,10 @@ import { namedValues } from '@tstr/linter/oxlint/named-values';
 import { naming } from '@tstr/linter/oxlint/naming';
 import { reactCompiler } from '@tstr/linter/oxlint/react-compiler';
 import { strictTypes } from '@tstr/linter/oxlint/strict-types';
+import { structure } from '@tstr/linter/oxlint/structure';
 import { types } from '@tstr/linter/oxlint/types';
 import { defineConfig } from 'oxlint';
 import componentFileNames from './verification/configs/component-file-names.ts';
-import concernFolders from './verification/configs/concern-folders.ts';
 import designSystemContracts from './verification/configs/design-system.ts';
 import jsxRuntime from './verification/configs/jsx-runtime.ts';
 import lintConfig from './verification/configs/lint-config.ts';
@@ -47,13 +47,13 @@ export default defineConfig({
     naming,
     reactCompiler,
     strictTypes,
+    structure,
     types,
     jsxRuntime,
     sideEffectImports,
     lintConfig,
     typeDeclarations,
     sharedValues,
-    concernFolders,
     designSystemContracts,
     componentFileNames,
     moduleBoundaries,

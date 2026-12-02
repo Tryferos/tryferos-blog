@@ -1,10 +1,7 @@
 // WHY: components/ui and its helpers in lib hold shadcn code, which follows shadcn's shape, styling and typing rather than the app's conventions.
 // SOLVES: Keeps shadcn code flexible by turning off the app's style, structure, strictness and size rules there, while correctness checks, unknown Tailwind classes and module boundaries still apply.
-import path from 'node:path';
+import { strictTypes } from '@tstr/linter/oxlint/strict-types';
 import { defineConfig } from 'oxlint';
-import { typescriptStrict } from '../rule-sets/typescript.strict.ts';
-
-const pluginsDir = path.join(import.meta.dirname, '../plugins');
 
 const shadcnFiles = [
   'src/components/ui/**',
@@ -14,7 +11,7 @@ const shadcnFiles = [
 ];
 
 const strictTypesOff = Object.fromEntries(
-  Object.keys(typescriptStrict).map(rule => [rule, 'off' as const]),
+  Object.keys(strictTypes.rules ?? {}).map(rule => [rule, 'off' as const]),
 );
 
 export default defineConfig({
@@ -24,19 +21,17 @@ export default defineConfig({
       jsPlugins: [
         'eslint-plugin-project-structure',
         'eslint-plugin-sonarjs',
-        path.join(pluginsDir, 'components.plugin.ts'),
-        path.join(pluginsDir, 'naming.plugin.ts'),
-        path.join(pluginsDir, 'shadcn.plugin.ts'),
+        '@shadcn/lint',
+        '@tstr/linter',
       ],
       rules: {
         ...strictTypesOff,
-        'typescript/no-unsafe-type-assertion': 'off',
+        'no-unused-vars': 'error',
         'typescript/consistent-return': 'off',
         'project-structure/file-composition': 'off',
-        'components/main-component-first': 'off',
-        'components/no-utility-types': 'off',
-        'components/props-above-component': 'off',
-        'naming/identifier-casing': 'off',
+        'tstr/identifier-casing': 'off',
+        'tstr/no-type-casts': 'off',
+        'tstr/no-utility-types': 'off',
         'shadcn/no-restyle': 'off',
         'shadcn/no-arbitrary-values': 'off',
         'shadcn/no-inline-styles': 'off',
@@ -58,6 +53,11 @@ export default defineConfig({
         'jsx-a11y/click-events-have-key-events': 'off',
         'jsx-a11y/anchor-has-content': 'off',
       },
+    },
+    {
+      files: ['src/components/ui/**'],
+      jsPlugins: ['@tstr/linter'],
+      rules: { 'no-magic-numbers': 'off', 'tstr/no-literal-duration': 'off' },
     },
   ],
 });

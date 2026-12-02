@@ -1,18 +1,12 @@
 // WHY: Pages that pick their own colors, sizes and one-off values drift away from the theme in globals.css.
-// SOLVES: Lets components/ui own the look of its components, so app code may only place them, and allows only Tailwind classes built from theme tokens, written so the linter can read them.
-import path from 'node:path';
+// SOLVES: Lets components/ui own the look of its components, so app code may only place them, sizes icons with classes and points scrolling content to this app's ScrollArea.
 import { defineConfig } from 'oxlint';
-
-const shadcnPlugin = path.join(
-  import.meta.dirname,
-  '../plugins/shadcn.plugin.ts',
-);
 
 export default defineConfig({
   overrides: [
     {
       files: ['src/**/*.{ts,tsx}'],
-      jsPlugins: [shadcnPlugin],
+      jsPlugins: ['@shadcn/lint', '@tstr/linter'],
       rules: {
         'shadcn/no-restyle': [
           'error',
@@ -47,11 +41,10 @@ export default defineConfig({
             ],
           },
         ],
-        'shadcn/no-raw-colors': 'error',
-        'shadcn/no-arbitrary-values': 'error',
-        'shadcn/no-inline-styles': 'error',
-        'shadcn/no-unknown-classes': 'error',
-        'shadcn/require-static-classes': 'error',
+        'tstr/scroll-area-only': [
+          'error',
+          { importPath: '@/components/ui/ScrollArea' },
+        ],
       },
     },
   ],

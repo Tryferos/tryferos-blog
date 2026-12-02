@@ -10,13 +10,13 @@ const kinds = {
 
 type Kind = (typeof kinds)[keyof typeof kinds];
 
-type ExportKind = Exclude<Kind, 'data'> | 'value';
+type ExportKind = 'components' | 'hooks' | 'lib' | 'value';
 
 const componentName = /^[A-Z]/;
 const hookName = /^use[A-Z]/;
 const componentExtension = '.tsx';
 
-const allowedExports: Record<Kind, ExportKind[]> = {
+const allowedExports: { [kind in Kind]: ExportKind[] } = {
   components: ['components', 'value'],
   hooks: ['hooks', 'value'],
   lib: ['lib', 'value'],
@@ -57,7 +57,7 @@ function exportsOf(declaration: ESTree.Declaration): NamedExport[] {
   });
 }
 
-const homeOf: Record<ExportKind, string> = {
+const homeOf: { [kind in ExportKind]: string } = {
   components: 'components/',
   hooks: 'hooks/',
   lib: 'lib/',

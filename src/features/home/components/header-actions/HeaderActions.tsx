@@ -1,8 +1,9 @@
 'use client';
 
-import { IconChecklist, IconSparkles } from '@tabler/icons-react';
+import { IconSparkles } from '@tabler/icons-react';
 import { toast } from 'sonner';
 
+import { LintRulesPopover } from './LintRulesPopover';
 import { Row } from '@/components/shared/Row';
 import { Button } from '@/components/ui/Button';
 
@@ -13,10 +14,7 @@ export function HeaderActions() {
         <IconSparkles data-icon="inline-start" />
         Get skill
       </Button>
-      <Button size="pill" variant="outline" onClick={announceComingSoon}>
-        <IconChecklist data-icon="inline-start" />
-        Get lint rules
-      </Button>
+      <LintRulesPopover />
     </Row>
   );
 }

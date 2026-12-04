@@ -9,7 +9,7 @@ import { topics } from '@/data/topics/content.topics';
 import { headerReveal } from '@/data/motion.tokens';
 
 import { AgentBrands } from './components/AgentBrands';
-import { HeaderActions } from './components/HeaderActions';
+import { HeaderActions } from './components/header-actions/HeaderActions';
 import { TopicSection } from './components/topic-section/TopicSection';
 
 export function HomeScreen() {

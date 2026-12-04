@@ -11,7 +11,7 @@ const shadcnFiles = [
 ];
 
 const strictTypesOff = Object.fromEntries(
-  Object.keys(strictTypes.rules ?? {}).map(rule => [rule, 'off' as const]),
+  Object.keys(strictTypes().rules ?? {}).map(rule => [rule, 'off' as const]),
 );
 
 export default defineConfig({
@@ -37,7 +37,6 @@ export default defineConfig({
         'shadcn/no-inline-styles': 'off',
         'shadcn/require-static-classes': 'off',
         'no-restricted-imports': 'off',
-        complexity: 'off',
         'sonarjs/cognitive-complexity': 'off',
         'max-lines': 'off',
         'max-lines-per-function': 'off',

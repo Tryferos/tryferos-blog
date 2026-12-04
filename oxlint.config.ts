@@ -1,5 +1,4 @@
 import { components } from '@tstr/linter/oxlint/components';
-import { designSystem } from '@tstr/linter/oxlint/design-system';
 import { explicitBehavior } from '@tstr/linter/oxlint/explicit-behavior';
 import { maintaining } from '@tstr/linter/oxlint/maintaining';
 import { meta } from '@tstr/linter/oxlint/meta';
@@ -14,11 +13,9 @@ import { structure } from '@tstr/linter/oxlint/structure';
 import { types } from '@tstr/linter/oxlint/types';
 import { defineConfig } from 'oxlint';
 import componentFileNames from './verification/configs/component-file-names.ts';
-import designSystemContracts from './verification/configs/design-system.ts';
+import designSystem from './verification/configs/design-system.ts';
 import jsxRuntime from './verification/configs/jsx-runtime.ts';
-import lintConfig from './verification/configs/lint-config.ts';
 import moduleBoundaries from './verification/configs/module-boundaries.ts';
-import sharedValues from './verification/configs/shared-values.ts';
 import sideEffectImports from './verification/configs/side-effect-imports.ts';
 import typeDeclarations from './verification/configs/type-declarations.ts';
 import uiComponents from './verification/configs/ui-components.ts';
@@ -35,26 +32,29 @@ export default defineConfig({
     'convex/_generated/**',
   ],
   extends: [
-    components,
+    components(),
     designSystem,
-    explicitBehavior,
-    maintaining,
-    meta,
-    models,
-    modernSyntax,
-    modularCode,
-    namedValues,
-    naming,
-    reactCompiler,
-    strictTypes,
-    structure,
-    types,
+    explicitBehavior(),
+    maintaining({
+      'no-literal-duration': { allowedFiles: ['src/data/motion.tokens.ts'] },
+    }),
+    meta({
+      'root-config-without-rules': {
+        bannedKeys: ['rules', 'overrides', 'jsPlugins'],
+      },
+    }),
+    models(),
+    modernSyntax(),
+    modularCode(),
+    namedValues(),
+    naming(),
+    reactCompiler(),
+    strictTypes(),
+    structure(),
+    types(),
     jsxRuntime,
     sideEffectImports,
-    lintConfig,
     typeDeclarations,
-    sharedValues,
-    designSystemContracts,
     componentFileNames,
     moduleBoundaries,
     uiComponents,

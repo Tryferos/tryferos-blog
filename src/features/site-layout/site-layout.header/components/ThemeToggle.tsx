@@ -3,7 +3,7 @@
 import { IconMoon, IconSun } from '@tabler/icons-react';
 import { useTheme } from 'next-themes';
 
-import { Button } from '@/components/ui/Button';
+import { IconButton } from '@/components/shared/IconButton';
 import { playSound } from '@/lib/sounds';
 
 const themes = { light: 'light', dark: 'dark' } as const;
@@ -13,10 +13,9 @@ export function ThemeToggle() {
   const next = resolvedTheme === themes.dark ? themes.light : themes.dark;
 
   return (
-    <Button
+    <IconButton
       variant="subtle"
-      size="icon"
-      aria-label="Toggle theme"
+      tooltip="Toggle theme"
       onClick={() => {
         setTheme(next);
         playSound('themeChanged');
@@ -25,6 +24,6 @@ export function ThemeToggle() {
     >
       <IconMoon className="size-4.5 dark:hidden" />
       <IconSun className="hidden size-4.5 dark:block" />
-    </Button>
+    </IconButton>
   );
 }

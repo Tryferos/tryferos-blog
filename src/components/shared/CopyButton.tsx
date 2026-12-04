@@ -6,7 +6,7 @@ import * as m from 'motion/react-m';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
-import { Button } from '@/components/ui/Button';
+import { IconButton } from '@/components/shared/IconButton';
 import {
   copiedConfirmationMilliseconds,
   copyIconHidden,
@@ -44,10 +44,10 @@ export function CopyButton({ value }: Props) {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <Button
-        variant="plain"
+      <IconButton
+        variant="secondary"
         size="icon-xs"
-        aria-label={isCopied ? 'Copied' : 'Copy'}
+        tooltip={isCopied ? 'Copied' : 'Copy'}
         onClick={copy}
       >
         <span className="grid *:col-start-1 *:row-start-1">
@@ -63,7 +63,7 @@ export function CopyButton({ value }: Props) {
             </m.span>
           </AnimatePresence>
         </span>
-      </Button>
+      </IconButton>
       <span aria-live="polite" className="sr-only">
         {isCopied ? 'Copied' : ''}
       </span>

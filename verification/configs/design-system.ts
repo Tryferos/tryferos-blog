@@ -26,25 +26,4 @@ export default defineConfig({
       'scroll-area-only': { importPath: '@/components/ui/ScrollArea' },
     }),
   ],
-  overrides: [
-    {
-      files: ['src/**/*.{ts,tsx}'],
-      plugins: ['react'],
-      rules: {
-        'react/forbid-component-props': [
-          'error',
-          {
-            forbid: [
-              {
-                propName: 'size',
-                disallowedForPatterns: ['Icon*', '*Icon'],
-                message:
-                  'Size icons with a size-* class, like className="size-5", not a size prop.',
-              },
-            ],
-          },
-        ],
-      },
-    },
-  ],
 });

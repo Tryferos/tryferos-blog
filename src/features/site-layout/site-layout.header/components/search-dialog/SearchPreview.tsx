@@ -47,7 +47,7 @@ export function SearchPreview({ groups }: Props) {
                   {link.description}
                 </p>
               </Column>
-              <Row align="center" justify="between" gap="md">
+              <Row gap="md" className="items-center justify-between">
                 <ArticleAvailability publishedAt={link.publishedAt} />
                 <Dialog.Close asChild>
                   <Button asChild size="lg">

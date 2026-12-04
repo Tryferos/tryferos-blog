@@ -18,8 +18,8 @@ export function SearchFooter() {
     <div className="shrink-0 max-md:hidden">
       <Separator />
       <div className="bg-muted/50 px-4 py-2.5 text-xs text-muted-foreground">
-        <Row align="center" gap="md">
-          <Row align="center" gap="xs">
+        <Row gap="md" className="items-center">
+          <Row gap="xs" className="items-center">
             <Kbd.Group>
               <Kbd>
                 <IconArrowUp />
@@ -30,7 +30,7 @@ export function SearchFooter() {
             </Kbd.Group>
             to move
           </Row>
-          <Row align="center" gap="xs">
+          <Row gap="xs" className="items-center">
             <Kbd>
               <IconCornerDownLeft />
             </Kbd>

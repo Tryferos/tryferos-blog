@@ -34,7 +34,7 @@ function UpNext({ topic, article }: UpNextProps) {
     <Item asChild variant="plain" size="flush">
       <Link href={topicModel.articleHref(topic, article)} prefetch>
         <Item.Header className="justify-start">
-          <Row asChild align="center" gap="sm">
+          <Row asChild gap="sm" className="items-center">
             <span className="text-xs font-semibold text-link">
               Up next in this series
               <IconArrowRight className="size-3.5" />
@@ -100,7 +100,7 @@ type WholeSeriesLinkProps = { topic: Topic };
 
 function WholeSeriesLink({ topic }: WholeSeriesLinkProps) {
   return (
-    <Row asChild align="center" gap="sm" className="mt-3.5 w-fit">
+    <Row asChild gap="sm" className="items-center mt-3.5 w-fit">
       <Link
         href={topicModel.sectionHref(topic)}
         className="text-sm font-medium text-link hover:text-foreground"

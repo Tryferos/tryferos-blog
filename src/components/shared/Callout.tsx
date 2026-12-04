@@ -13,7 +13,7 @@ export function Callout({ icon: LabelIcon, label, children }: Props) {
       aria-labelledby={labelId}
       className="my-8 rounded-r-xl border-l-3 border-primary bg-accent/40 px-5 py-4"
     >
-      <Row asChild align="center" gap="sm">
+      <Row asChild gap="sm" className="items-center">
         <h2
           id={labelId}
           className="font-sans text-base font-semibold text-foreground"

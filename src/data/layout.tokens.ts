@@ -7,18 +7,3 @@ export const gaps = {
   xl: 'gap-12',
   '2xl': 'gap-16',
 } as const;
-
-export const alignments = {
-  start: 'items-start',
-  center: 'items-center',
-  end: 'items-end',
-  baseline: 'items-baseline',
-  stretch: 'items-stretch',
-} as const;
-
-export const justifications = {
-  start: 'justify-start',
-  center: 'justify-center',
-  end: 'justify-end',
-  between: 'justify-between',
-} as const;

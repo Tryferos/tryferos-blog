@@ -25,7 +25,7 @@ export function TopicSection({ topic, position }: Props) {
       }}
       className="scroll-mt-16"
     >
-      <Row align="center" gap="md">
+      <Row gap="md" className="items-center">
         <h2 id={titleId} className="shrink-0 text-2xl font-semibold">
           {topic.title}
         </h2>

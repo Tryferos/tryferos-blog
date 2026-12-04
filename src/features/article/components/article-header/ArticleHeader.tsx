@@ -12,9 +12,9 @@ type Props = { topic: Topic; article: PublishedArticle };
 export function ArticleHeader({ topic, article }: Props) {
   return (
     <ArticleLayout topic={topic} article={article}>
-      <Row wrap align="center" justify="between" gap="md">
+      <Row wrap gap="md" className="items-center justify-between">
         <ArticleActions prompt={article.prompt} />
-        <Row align="center" gap="lg" className="h-8">
+        <Row gap="lg" className="h-8 items-center">
           <Separator
             orientation="vertical"
             variant="strong"
@@ -29,7 +29,7 @@ export function ArticleHeader({ topic, article }: Props) {
               aria-hidden
               className="absolute -top-6 -right-12 -bottom-2 -left-4 -z-10 -rotate-6 bg-hero-paper/10 mask-radial-from-10% backdrop-blur-xs"
             />
-            <Row align="center" gap="sm">
+            <Row gap="sm" className="items-center">
               <IconCalendar className="size-5 text-foreground" />
               <PublishedDate
                 date={article.publishedAt}

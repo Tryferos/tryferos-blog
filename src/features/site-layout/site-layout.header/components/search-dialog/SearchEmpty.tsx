@@ -23,7 +23,7 @@ export function SearchEmpty({ search, topics, onTopicPick }: Props) {
         </Empty.Description>
       </Empty.Header>
       <Empty.Content>
-        <Row asChild wrap justify="center" gap="sm" className="max-w-xl">
+        <Row asChild wrap gap="sm" className="max-w-xl justify-center">
           <ul>
             {topics.map(topic => (
               <li key={topic}>

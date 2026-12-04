@@ -12,7 +12,7 @@ export function SeriesNavigation({ topic, article }: Props) {
   const { previous, next } = topicModel.neighboursOf(topic, article);
 
   return (
-    <Row asChild wrap justify="between" gap="lg" className="mt-18">
+    <Row asChild wrap gap="lg" className="justify-between mt-18">
       <nav aria-label="More articles" className="border-t pt-7">
         {previous ? (
           <PagerLink

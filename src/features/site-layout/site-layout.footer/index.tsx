@@ -59,7 +59,7 @@ export function SiteLayoutFooter() {
 function FooterBrand() {
   return (
     <Column gap="md" className="flex-2 basis-70">
-      <Row asChild align="center" gap="sm" className="w-fit">
+      <Row asChild gap="sm" className="w-fit items-center">
         <Link href="/">
           <BrandMark className="size-7" />
           <span className="font-header font-semibold">
@@ -117,7 +117,7 @@ function FooterNav({ id, title, children }: FooterNavProps) {
 
 function FooterBottomBar() {
   return (
-    <Row wrap justify="between" gap="md" asChild className="mt-12">
+    <Row wrap gap="md" asChild className="justify-between mt-12">
       <div className="border-t pt-5 text-sm text-muted-foreground">
         <span>© {siteName}</span>
         <a

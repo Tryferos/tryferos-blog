@@ -16,7 +16,7 @@ const agentBrands = [
 
 export function AgentBrands() {
   return (
-    <Row asChild align="center" gap="md" wrap>
+    <Row asChild gap="md" wrap className="items-center">
       <ul aria-label="AI agents">
         {agentBrands.map(({ name, BrandIcon }) => (
           <li key={name} className="text-muted-foreground">

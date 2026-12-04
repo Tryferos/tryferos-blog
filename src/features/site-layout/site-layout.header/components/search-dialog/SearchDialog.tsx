@@ -52,7 +52,7 @@ function SearchPalette({ groups, onSelect }: SearchPaletteProps) {
   return (
     <Command variant="bare" filter={matchScore}>
       <div className="shrink-0 pr-3">
-        <Row align="center">
+        <Row className="items-center">
           <Command.Input
             variant="bare"
             value={search}

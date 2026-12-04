@@ -25,7 +25,7 @@ export function HomeScreen() {
             <span className="text-link">my</span> codebase. Make sure you adapt
             lessons learned to your style.
           </p>
-          <Row align="center" gap="md" wrap className="mt-8">
+          <Row gap="md" wrap className="mt-8 items-center">
             <HeaderActions />
             <Separator variant="strong" className="data-horizontal:w-2" />
             <AgentBrands />

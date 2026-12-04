@@ -15,7 +15,7 @@ export function ComingSoon({ topic, article }: Props) {
   return (
     <PageMain>
       <ArticleLayout topic={topic} article={article}>
-        <Row wrap align="center" gap="md">
+        <Row wrap gap="md" className="items-center">
           <Button asChild variant="outline" size="pill">
             <Link href={topicModel.sectionHref(topic)}>
               <IconArrowLeft data-icon="inline-start" />

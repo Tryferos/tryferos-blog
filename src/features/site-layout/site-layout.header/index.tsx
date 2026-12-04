@@ -13,12 +13,12 @@ export function SiteLayoutHeader() {
     <header className="border-b bg-background">
       <Row
         asChild
-        align="center"
+
         gap="lg"
-        className="mx-auto h-18 w-full max-w-page"
+        className="items-center mx-auto h-18 w-full max-w-page"
       >
         <div className="px-6">
-          <Row asChild align="center" gap="sm" className="shrink-0">
+          <Row asChild gap="sm" className="shrink-0 items-center">
             <Link href="/">
               <BrandMark />
               <span className="font-header text-lg font-semibold tracking-tight">

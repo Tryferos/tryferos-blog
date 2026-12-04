@@ -71,7 +71,7 @@ type ChangeCellProps = {
 
 function ChangeCell({ icon, textClassName, children }: ChangeCellProps) {
   return (
-    <Row align="start" gap="sm">
+    <Row gap="sm" className="items-start">
       {icon}
       <span
         className={cn(

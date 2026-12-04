@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
 import type { ComponentProps } from 'react';
 
-import { alignments, gaps, justifications } from '@/data/layout.tokens';
+import { gaps } from '@/data/layout.tokens';
 import { cn } from '@/lib/utils';
 
 type Props = ComponentProps<'div'> &
@@ -11,8 +11,6 @@ type Props = ComponentProps<'div'> &
 export function Row({
   className,
   gap,
-  align,
-  justify,
   wrap,
   asChild = false,
   ...props
@@ -21,7 +19,7 @@ export function Row({
   return (
     <Comp
       data-slot="row"
-      className={cn(rowVariants({ gap, align, justify, wrap, className }))}
+      className={cn(rowVariants({ gap, wrap, className }))}
       {...props}
     />
   );
@@ -30,8 +28,6 @@ export function Row({
 const rowVariants = cva('flex flex-row', {
   variants: {
     gap: gaps,
-    align: alignments,
-    justify: justifications,
     wrap: { true: 'flex-wrap', false: 'flex-nowrap' },
   },
   defaultVariants: { gap: 'none' },

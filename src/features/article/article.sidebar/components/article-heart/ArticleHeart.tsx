@@ -72,7 +72,7 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
       <Eyebrow id="article-heart-title" className="mb-2">
         Enjoyed it?
       </Eyebrow>
-      <Row align="center" gap="sm" className="relative -ml-1.5 w-fit">
+      <Row gap="sm" className="relative -ml-1.5 w-fit items-center">
         <div className="relative">
           <button
             type="button"

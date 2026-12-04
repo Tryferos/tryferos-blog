@@ -29,13 +29,12 @@ export function VersionSwitch({ caption, before, after }: Props) {
       <figcaption className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground">
         {caption}
         <ToggleGroup
-          type="single"
           variant="segmented"
           size="sm"
           spacing={0.5}
-          value={shownVersion}
-          onValueChange={value => {
-            if (isVersion(value)) setShownVersion(value);
+          value={[shownVersion]}
+          onValueChange={([version]) => {
+            if (isVersion(version)) setShownVersion(version);
           }}
           aria-label="Show the code before or after the change"
           className="ms-auto"
@@ -59,7 +58,7 @@ export function VersionSwitch({ caption, before, after }: Props) {
   );
 }
 
-function isVersion(value: string): value is Version {
+function isVersion(value: string | undefined): value is Version {
   return value === versions.before || value === versions.after;
 }
 

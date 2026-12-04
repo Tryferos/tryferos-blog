@@ -1,6 +1,5 @@
 'use client';
 
-import { Column } from '@/components/shared/Column';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import type { Section } from '@/types/content.types';
 
@@ -17,18 +16,13 @@ export function TableOfContents({ sections }: Props) {
       <Eyebrow id="toc-title" className="mb-3.5">
         On this page
       </Eyebrow>
-      <Column asChild>
-        <ol className="border-l">
-          {sections.map(section => (
-            <li key={section.id} className="-ml-px">
-              <SectionLink
-                section={section}
-                isActive={section.id === activeId}
-              />
-            </li>
-          ))}
-        </ol>
-      </Column>
+      <ol className="border-l">
+        {sections.map(section => (
+          <li key={section.id} className="-ml-px">
+            <SectionLink section={section} isActive={section.id === activeId} />
+          </li>
+        ))}
+      </ol>
     </nav>
   );
 }

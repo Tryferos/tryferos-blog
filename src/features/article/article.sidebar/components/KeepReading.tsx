@@ -31,21 +31,23 @@ type UpNextProps = { topic: Topic; article: PublishedArticle };
 
 function UpNext({ topic, article }: UpNextProps) {
   return (
-    <Item asChild variant="plain" size="flush">
-      <Link href={topicModel.articleHref(topic, article)} prefetch>
-        <Item.Header className="justify-start">
-          <Row asChild gap="sm" className="items-center">
-            <span className="text-xs font-semibold text-link">
-              Up next in this series
-              <IconArrowRight className="size-3.5" />
-            </span>
+    <Item
+      render={<Link href={topicModel.articleHref(topic, article)} prefetch />}
+      variant="plain"
+      size="flush"
+    >
+      <Item.Header className="justify-start">
+        <span className="text-xs font-semibold text-link">
+          <Row render={<span />} gap="sm" className="items-center">
+            Up next in this series
+            <IconArrowRight className="size-3.5" />
           </Row>
-        </Item.Header>
-        <Item.Content>
-          <Item.Title size="md">{article.title}</Item.Title>
-          <PartLabel topic={topic} article={article} />
-        </Item.Content>
-      </Link>
+        </span>
+      </Item.Header>
+      <Item.Content>
+        <Item.Title size="md">{article.title}</Item.Title>
+        <PartLabel topic={topic} article={article} />
+      </Item.Content>
     </Item>
   );
 }
@@ -58,14 +60,12 @@ function MoreInSeries({ topic, articles }: MoreInSeriesProps) {
       <p className="mt-6 mb-1 text-sm font-medium text-prose">
         More in this series
       </p>
-      <Column asChild>
-        <ul>
-          {articles.map(article => (
-            <li key={article.slug} className="border-b py-3">
-              <SeriesArticleLink topic={topic} article={article} />
-            </li>
-          ))}
-        </ul>
+      <Column render={<ul />}>
+        {articles.map(article => (
+          <li key={article.slug} className="border-b py-3">
+            <SeriesArticleLink topic={topic} article={article} />
+          </li>
+        ))}
       </Column>
     </>
   );
@@ -75,13 +75,15 @@ type SeriesArticleLinkProps = { topic: Topic; article: PublishedArticle };
 
 function SeriesArticleLink({ topic, article }: SeriesArticleLinkProps) {
   return (
-    <Item asChild variant="plain" size="flush">
-      <Link href={topicModel.articleHref(topic, article)} prefetch>
-        <Item.Content>
-          <Item.Title size="sm">{article.title}</Item.Title>
-          <PartLabel topic={topic} article={article} />
-        </Item.Content>
-      </Link>
+    <Item
+      render={<Link href={topicModel.articleHref(topic, article)} prefetch />}
+      variant="plain"
+      size="flush"
+    >
+      <Item.Content>
+        <Item.Title size="sm">{article.title}</Item.Title>
+        <PartLabel topic={topic} article={article} />
+      </Item.Content>
     </Item>
   );
 }
@@ -100,14 +102,14 @@ type WholeSeriesLinkProps = { topic: Topic };
 
 function WholeSeriesLink({ topic }: WholeSeriesLinkProps) {
   return (
-    <Row asChild gap="sm" className="items-center mt-3.5 w-fit">
-      <Link
-        href={topicModel.sectionHref(topic)}
-        className="text-sm font-medium text-link hover:text-foreground"
-      >
+    <Link
+      href={topicModel.sectionHref(topic)}
+      className="mt-3.5 block w-fit text-sm font-medium text-link hover:text-foreground"
+    >
+      <Row render={<span />} gap="sm" className="items-center">
         View the whole series
         <IconArrowRight className="size-3.5" />
-      </Link>
-    </Row>
+      </Row>
+    </Link>
   );
 }

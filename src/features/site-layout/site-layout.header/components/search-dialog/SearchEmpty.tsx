@@ -23,22 +23,26 @@ export function SearchEmpty({ search, topics, onTopicPick }: Props) {
         </Empty.Description>
       </Empty.Header>
       <Empty.Content>
-        <Row asChild wrap gap="sm" className="max-w-xl justify-center">
-          <ul>
-            {topics.map(topic => (
-              <li key={topic}>
-                <Button
-                  variant="outline"
-                  size="chip"
-                  onClick={() => {
-                    onTopicPick(topic);
-                  }}
-                >
-                  {topic}
-                </Button>
-              </li>
-            ))}
-          </ul>
+        <Row
+          render={<ul />}
+          wrap
+
+          gap="sm"
+          className="max-w-xl justify-center"
+        >
+          {topics.map(topic => (
+            <li key={topic}>
+              <Button
+                variant="outline"
+                size="chip"
+                onClick={() => {
+                  onTopicPick(topic);
+                }}
+              >
+                {topic}
+              </Button>
+            </li>
+          ))}
         </Row>
       </Empty.Content>
     </Empty>

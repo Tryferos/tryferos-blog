@@ -12,8 +12,8 @@ export function SeriesNavigation({ topic, article }: Props) {
   const { previous, next } = topicModel.neighboursOf(topic, article);
 
   return (
-    <Row asChild wrap gap="lg" className="justify-between mt-18">
-      <nav aria-label="More articles" className="border-t pt-7">
+    <nav aria-label="More articles" className="mt-18 border-t pt-7">
+      <Row wrap gap="lg" className="justify-between">
         {previous ? (
           <PagerLink
             href={topicModel.articleHref(topic, previous)}
@@ -37,8 +37,8 @@ export function SeriesNavigation({ topic, article }: Props) {
             direction="next"
           />
         )}
-      </nav>
-    </Row>
+      </Row>
+    </nav>
   );
 }
 
@@ -53,23 +53,21 @@ function PagerLink({ href, label, title, direction }: PagerLinkProps) {
   const isNext = direction === 'next';
   return (
     <Item
-      asChild
+      render={<Link href={href} prefetch />}
       variant="plain"
       size="flush"
       className={isNext ? 'flex-1 basis-55 justify-end' : 'flex-1 basis-55'}
     >
-      <Link href={href} prefetch>
-        <Item.Header className={isNext ? 'justify-end' : 'justify-start'}>
-          <span className="text-sm font-medium text-muted-foreground">
-            {label}
-          </span>
-        </Item.Header>
-        <Item.Title size="lg">
-          {!isNext && <IconArrowLeft className="size-4.5 text-primary" />}
-          {title}
-          {isNext && <IconArrowRight className="size-4.5 text-primary" />}
-        </Item.Title>
-      </Link>
+      <Item.Header className={isNext ? 'justify-end' : 'justify-start'}>
+        <span className="text-sm font-medium text-muted-foreground">
+          {label}
+        </span>
+      </Item.Header>
+      <Item.Title size="lg">
+        {!isNext && <IconArrowLeft className="size-4.5 text-primary" />}
+        {title}
+        {isNext && <IconArrowRight className="size-4.5 text-primary" />}
+      </Item.Title>
     </Item>
   );
 }

@@ -16,14 +16,17 @@ const agentBrands = [
 
 export function AgentBrands() {
   return (
-    <Row asChild gap="md" wrap className="items-center">
-      <ul aria-label="AI agents">
-        {agentBrands.map(({ name, BrandIcon }) => (
-          <li key={name} className="text-muted-foreground">
-            <BrandIcon className="size-6" />
-          </li>
-        ))}
-      </ul>
+    <Row
+      render={<ul aria-label="AI agents" />}
+      gap="md"
+      wrap
+      className="items-center"
+    >
+      {agentBrands.map(({ name, BrandIcon }) => (
+        <li key={name} className="text-muted-foreground">
+          <BrandIcon className="size-6" />
+        </li>
+      ))}
     </Row>
   );
 }

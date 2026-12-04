@@ -1,9 +1,8 @@
 import { IconArrowLeft } from '@tabler/icons-react';
-import Link from 'next/link';
 
 import { ArticleLayout } from '../article.layout';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import { Link } from '@/components/shared/Link';
 import { PageMain } from '@/components/shared/PageMain';
 import { Row } from '@/components/shared/Row';
 import * as topicModel from '@/models/topic.model';
@@ -16,12 +15,14 @@ export function ComingSoon({ topic, article }: Props) {
     <PageMain>
       <ArticleLayout topic={topic} article={article}>
         <Row wrap gap="md" className="items-center">
-          <Button asChild variant="outline" size="pill">
-            <Link href={topicModel.sectionHref(topic)}>
-              <IconArrowLeft data-icon="inline-start" />
-              Back to all articles
-            </Link>
-          </Button>
+          <Link
+            href={topicModel.sectionHref(topic)}
+            variant="outline"
+            size="pill"
+          >
+            <IconArrowLeft data-icon="inline-start" />
+            Back to all articles
+          </Link>
           <Badge variant="secondary">Coming soon</Badge>
         </Row>
       </ArticleLayout>

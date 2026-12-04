@@ -19,15 +19,13 @@ type Props = {
 export function ArticleSidebar({ topic, article, tableOfContents }: Props) {
   return (
     <Column
-      asChild
+      render={<aside aria-label="Article navigation" />}
       gap="lg"
       className="shrink-0 lg:sticky lg:top-8 lg:w-fit lg:max-w-58"
     >
-      <aside aria-label="Article navigation">
-        <TableOfContents sections={articleModel.sectionsOf(tableOfContents)} />
-        <KeepReading topic={topic} article={article} />
-        <ArticleHeart articleSlug={article.slug} articleTitle={article.title} />
-      </aside>
+      <TableOfContents sections={articleModel.sectionsOf(tableOfContents)} />
+      <KeepReading topic={topic} article={article} />
+      <ArticleHeart articleSlug={article.slug} articleTitle={article.title} />
     </Column>
   );
 }

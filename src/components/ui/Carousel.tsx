@@ -231,11 +231,12 @@ function CarouselNext({
   );
 }
 
+export { useCarousel };
+export type { CarouselApi };
+
 export const Carousel = Object.assign(CarouselRoot, {
   Content: CarouselContent,
   Item: CarouselItem,
   Previous: CarouselPrevious,
   Next: CarouselNext,
 });
-export { useCarousel };
-export type { CarouselApi };

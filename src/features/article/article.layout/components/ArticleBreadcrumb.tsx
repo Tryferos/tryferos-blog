@@ -11,14 +11,15 @@ export function ArticleBreadcrumb({ topic }: Props) {
     <Breadcrumb>
       <Breadcrumb.List>
         <Breadcrumb.Item>
-          <Breadcrumb.Link asChild>
-            <Link href="/">Articles</Link>
-          </Breadcrumb.Link>
+          <Breadcrumb.Link render={<Link href="/" />}>Articles</Breadcrumb.Link>
         </Breadcrumb.Item>
         <Breadcrumb.Separator />
         <Breadcrumb.Item>
-          <Breadcrumb.Link asChild variant="accent">
-            <Link href={topicModel.sectionHref(topic)}>{topic.title}</Link>
+          <Breadcrumb.Link
+            render={<Link href={topicModel.sectionHref(topic)} />}
+            variant="accent"
+          >
+            {topic.title}
           </Breadcrumb.Link>
         </Breadcrumb.Item>
       </Breadcrumb.List>

@@ -59,17 +59,15 @@ export function SiteLayoutFooter() {
 function FooterBrand() {
   return (
     <Column gap="md" className="flex-2 basis-70">
-      <Row asChild gap="sm" className="w-fit items-center">
-        <Link href="/">
-          <BrandMark className="size-7" />
-          <span className="font-header font-semibold">
-            {siteHandle}
-            <span className="font-medium text-muted-foreground">
-              {' '}
-              / {siteSection}
-            </span>
+      <Row render={<Link href="/" />} gap="sm" className="w-fit items-center">
+        <BrandMark className="size-7" />
+        <span className="font-header font-semibold">
+          {siteHandle}
+          <span className="font-medium text-muted-foreground">
+            {' '}
+            / {siteSection}
           </span>
-        </Link>
+        </span>
       </Row>
       <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
         {siteDescription}
@@ -81,21 +79,19 @@ function FooterBrand() {
 
 function SocialLinks() {
   return (
-    <Row asChild gap="xs" className="-ml-2.5">
-      <ul>
-        {socialLinks.map(link => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              aria-label={link.label}
-              target="_blank"
-              className="flex size-11 items-center justify-center rounded-lg text-secondary-foreground hover:bg-accent hover:text-foreground"
-            >
-              <link.icon aria-hidden className="size-5" />
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <Row render={<ul />} gap="xs" className="-ml-2.5">
+      {socialLinks.map(link => (
+        <li key={link.href}>
+          <Link
+            href={link.href}
+            aria-label={link.label}
+            target="_blank"
+            className="flex size-11 items-center justify-center rounded-lg text-secondary-foreground hover:bg-accent hover:text-foreground"
+          >
+            <link.icon aria-hidden className="size-5" />
+          </Link>
+        </li>
+      ))}
     </Row>
   );
 }
@@ -108,17 +104,19 @@ function FooterNav({ id, title, children }: FooterNavProps) {
       <Eyebrow id={id} className="mb-3.5">
         {title}
       </Eyebrow>
-      <Column asChild gap="sm">
-        <ul className="text-sm">{children}</ul>
-      </Column>
+      <div className="text-sm">
+        <Column render={<ul />} gap="sm">
+          {children}
+        </Column>
+      </div>
     </nav>
   );
 }
 
 function FooterBottomBar() {
   return (
-    <Row wrap gap="md" asChild className="justify-between mt-12">
-      <div className="border-t pt-5 text-sm text-muted-foreground">
+    <div className="mt-12 border-t pt-5 text-sm text-muted-foreground">
+      <Row wrap gap="md" className="justify-between">
         <span>© {siteName}</span>
         <a
           href="#top"
@@ -126,7 +124,7 @@ function FooterBottomBar() {
         >
           Back to top
         </a>
-      </div>
-    </Row>
+      </Row>
+    </div>
   );
 }

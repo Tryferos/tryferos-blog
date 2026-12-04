@@ -30,15 +30,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         'h-full antialiased',
       )}
     >
-      <Column asChild className="min-h-full">
-        <body id="top">
-          <ConvexClientProvider>
-            <AppPreferences>
-              <SiteLayout>{children}</SiteLayout>
-              <Toaster />
-            </AppPreferences>
-          </ConvexClientProvider>
-        </body>
+      <Column render={<body id="top" />} className="min-h-full">
+        <ConvexClientProvider>
+          <AppPreferences>
+            <SiteLayout>{children}</SiteLayout>
+            <Toaster />
+          </AppPreferences>
+        </ConvexClientProvider>
       </Column>
     </html>
   );

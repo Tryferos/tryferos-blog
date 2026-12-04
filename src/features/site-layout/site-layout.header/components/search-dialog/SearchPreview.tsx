@@ -1,12 +1,10 @@
 import { IconCornerDownLeft } from '@tabler/icons-react';
 import { useCommandState } from 'cmdk';
 import Image from 'next/image';
-import Link from 'next/link';
 
 import { Column } from '@/components/shared/Column';
+import { Link } from '@/components/shared/Link';
 import { Row } from '@/components/shared/Row';
-import { Button } from '@/components/ui/Button';
-import { Dialog } from '@/components/ui/Dialog';
 import { Kbd } from '@/components/ui/Kbd';
 import { ScrollArea } from '@/components/ui/ScrollArea';
 import { Separator } from '@/components/ui/Separator';
@@ -14,9 +12,9 @@ import type { SearchGroup } from '@/types/content.types';
 
 import { ArticleAvailability } from './ArticleAvailability.shared';
 
-type Props = { groups: SearchGroup[] };
+type Props = { groups: SearchGroup[]; onNavigate: () => void };
 
-export function SearchPreview({ groups }: Props) {
+export function SearchPreview({ groups, onNavigate }: Props) {
   const activeHref = useCommandState(state => state.value);
   const hasResults = useCommandState(state => state.filtered.count > 0);
   const group = groups.find(candidate =>
@@ -49,16 +47,17 @@ export function SearchPreview({ groups }: Props) {
               </Column>
               <Row gap="md" className="items-center justify-between">
                 <ArticleAvailability publishedAt={link.publishedAt} />
-                <Dialog.Close asChild>
-                  <Button asChild size="lg">
-                    <Link href={link.href}>
-                      Open article
-                      <Kbd variant="inverted">
-                        <IconCornerDownLeft />
-                      </Kbd>
-                    </Link>
-                  </Button>
-                </Dialog.Close>
+                <Link
+                  href={link.href}
+                  onNavigate={onNavigate}
+                  variant="default"
+                  size="lg"
+                >
+                  Open article
+                  <Kbd variant="inverted">
+                    <IconCornerDownLeft />
+                  </Kbd>
+                </Link>
               </Row>
             </Column>
           </div>

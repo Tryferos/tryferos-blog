@@ -66,13 +66,11 @@ function ComboboxInput({
           <InputGroup.Button
             size="icon-xs"
             variant="ghost"
-            asChild
+            render={<ComboboxTrigger />}
             data-slot="input-group-button"
             className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
             disabled={disabled}
-          >
-            <ComboboxTrigger />
-          </InputGroup.Button>
+          />
         )}
         {showClear && <ComboboxClear disabled={disabled} />}
       </InputGroup.Addon>

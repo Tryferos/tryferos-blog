@@ -35,14 +35,13 @@ const components: MDXComponents = {
     <strong className="font-semibold text-foreground" {...props} />
   ),
   ul: (props: ComponentProps<'ul'>) => (
-    <Column asChild gap="sm" className="my-5">
-      <ul {...props} />
-    </Column>
+    <Column render={<ul {...props} />} gap="sm" className="my-5" />
   ),
   ol: (props: ComponentProps<'ol'>) => (
-    <Column asChild gap="sm" className="my-5">
-      <ol className="list-decimal pl-6 marker:text-primary" {...props} />
-    </Column>
+    <ol
+      className="my-5 flex list-decimal flex-col gap-2 pl-6 marker:text-primary"
+      {...props}
+    />
   ),
   li: ({ children, ...props }: ComponentProps<'li'>) => (
     <li className="pl-1 [ul>&]:flex [ul>&]:gap-2 [ul>&]:pl-0" {...props}>

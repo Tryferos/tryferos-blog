@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { cn } from '@/lib/utils';
-import { Slot } from 'radix-ui';
 import { IconChevronRight, IconDots } from '@tabler/icons-react';
 
 function BreadcrumbRoot({ className, ...props }: React.ComponentProps<'nav'>) {
@@ -49,23 +50,25 @@ const breadcrumbLinkVariants = cva('transition-colors', {
 });
 
 function BreadcrumbLink({
-  asChild,
   variant,
   className,
+  render,
   ...props
-}: React.ComponentProps<'a'> &
-  VariantProps<typeof breadcrumbLinkVariants> & {
-    asChild?: boolean;
-  }) {
-  const Comp = asChild ? Slot.Root : 'a';
-
-  return (
-    <Comp
-      data-slot="breadcrumb-link"
-      className={cn(breadcrumbLinkVariants({ variant, className }))}
-      {...props}
-    />
-  );
+}: useRender.ComponentProps<'a'> &
+  VariantProps<typeof breadcrumbLinkVariants>) {
+  return useRender({
+    defaultTagName: 'a',
+    props: mergeProps<'a'>(
+      {
+        className: cn(breadcrumbLinkVariants({ variant, className })),
+      },
+      props,
+    ),
+    render,
+    state: {
+      slot: 'breadcrumb-link',
+    },
+  });
 }
 
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>) {

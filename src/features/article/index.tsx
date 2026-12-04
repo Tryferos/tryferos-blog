@@ -28,20 +28,18 @@ async function PublishedArticleScreen({
   const { default: Content, tableOfContents } = await article.load();
 
   return (
-    <Column asChild gap="xl">
-      <PageMain>
-        <ReadingProgress />
-        <ArticleHeader topic={topic} article={article} />
-        <Separator />
-        <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-24">
-          <ArticleBody topic={topic} article={article} Content={Content} />
-          <ArticleSidebar
-            topic={topic}
-            article={article}
-            tableOfContents={tableOfContents}
-          />
-        </div>
-      </PageMain>
+    <Column render={<PageMain />} gap="xl">
+      <ReadingProgress />
+      <ArticleHeader topic={topic} article={article} />
+      <Separator />
+      <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-24">
+        <ArticleBody topic={topic} article={article} Content={Content} />
+        <ArticleSidebar
+          topic={topic}
+          article={article}
+          tableOfContents={tableOfContents}
+        />
+      </div>
     </Column>
   );
 }

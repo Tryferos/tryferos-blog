@@ -11,25 +11,23 @@ import * as topicModel from '@/models/topic.model';
 export function SiteLayoutHeader() {
   return (
     <header className="border-b bg-background">
-      <Row
-        asChild
+      <div className="mx-auto w-full max-w-page px-6">
+        <Row gap="lg" className="h-18 items-center">
+          <Row
+            render={<Link href="/" />}
 
-        gap="lg"
-        className="items-center mx-auto h-18 w-full max-w-page"
-      >
-        <div className="px-6">
-          <Row asChild gap="sm" className="shrink-0 items-center">
-            <Link href="/">
-              <BrandMark />
-              <span className="font-header text-lg font-semibold tracking-tight">
-                {siteHandle}
-              </span>
-            </Link>
+            gap="sm"
+            className="shrink-0 items-center"
+          >
+            <BrandMark />
+            <span className="font-header text-lg font-semibold tracking-tight">
+              {siteHandle}
+            </span>
           </Row>
           <ArticleSearch groups={topics.map(topicModel.searchGroup)} />
           <ThemeToggle />
-        </div>
-      </Row>
+        </Row>
+      </div>
     </header>
   );
 }

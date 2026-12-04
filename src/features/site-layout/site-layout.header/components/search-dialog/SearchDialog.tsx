@@ -28,7 +28,13 @@ export function SearchDialog({ open, onOpenChange, groups, onSelect }: Props) {
       description="Find an article by its title, description or topic."
       variant="search"
     >
-      <SearchPalette groups={groups} onSelect={onSelect} />
+      <SearchPalette
+        groups={groups}
+        onSelect={onSelect}
+        onNavigate={() => {
+          onOpenChange(false);
+        }}
+      />
     </Command.Dialog>
   );
 }
@@ -45,9 +51,10 @@ function matchScore(_value: string, search: string, keywords: string[] = []) {
 type SearchPaletteProps = {
   groups: SearchGroup[];
   onSelect: (href: string) => void;
+  onNavigate: () => void;
 };
 
-function SearchPalette({ groups, onSelect }: SearchPaletteProps) {
+function SearchPalette({ groups, onSelect, onNavigate }: SearchPaletteProps) {
   const [search, setSearch] = useState('');
   return (
     <Command variant="bare" filter={matchScore}>
@@ -70,7 +77,7 @@ function SearchPalette({ groups, onSelect }: SearchPaletteProps) {
           onSelect={onSelect}
           onTopicPick={setSearch}
         />
-        <SearchPreview groups={groups} />
+        <SearchPreview groups={groups} onNavigate={onNavigate} />
       </div>
       <SearchFooter />
     </Command>

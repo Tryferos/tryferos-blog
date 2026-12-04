@@ -1,22 +1,23 @@
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Slot } from 'radix-ui';
-import type { ComponentProps } from 'react';
 
 import { gaps } from '@/data/layout.tokens';
 import { cn } from '@/lib/utils';
 
-type Props = ComponentProps<'div'> &
-  VariantProps<typeof columnVariants> & { asChild?: boolean };
+type Props = useRender.ComponentProps<'div'> &
+  VariantProps<typeof columnVariants>;
 
-export function Column({ className, gap, asChild = false, ...props }: Props) {
-  const Comp = asChild ? Slot.Root : 'div';
-  return (
-    <Comp
-      data-slot="column"
-      className={cn(columnVariants({ gap, className }))}
-      {...props}
-    />
-  );
+export function Column({ className, gap, render, ...props }: Props) {
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(
+      { className: cn(columnVariants({ gap, className })) },
+      props,
+    ),
+    render,
+    state: { slot: 'column' },
+  });
 }
 
 const columnVariants = cva('flex flex-col', {

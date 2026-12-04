@@ -1,28 +1,22 @@
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Slot } from 'radix-ui';
-import type { ComponentProps } from 'react';
 
 import { gaps } from '@/data/layout.tokens';
 import { cn } from '@/lib/utils';
 
-type Props = ComponentProps<'div'> &
-  VariantProps<typeof rowVariants> & { asChild?: boolean };
+type Props = useRender.ComponentProps<'div'> & VariantProps<typeof rowVariants>;
 
-export function Row({
-  className,
-  gap,
-  wrap,
-  asChild = false,
-  ...props
-}: Props) {
-  const Comp = asChild ? Slot.Root : 'div';
-  return (
-    <Comp
-      data-slot="row"
-      className={cn(rowVariants({ gap, wrap, className }))}
-      {...props}
-    />
-  );
+export function Row({ className, gap, wrap, render, ...props }: Props) {
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(
+      { className: cn(rowVariants({ gap, wrap, className })) },
+      props,
+    ),
+    render,
+    state: { slot: 'row' },
+  });
 }
 
 const rowVariants = cva('flex flex-row', {

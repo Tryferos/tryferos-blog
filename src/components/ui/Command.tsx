@@ -37,11 +37,12 @@ function CommandDialog({
   showCloseButton = false,
   variant = 'default',
   ...props
-}: React.ComponentProps<typeof Dialog> & {
+}: Omit<React.ComponentProps<typeof Dialog>, 'children'> & {
   title?: string;
   description?: string;
   className?: string;
   showCloseButton?: boolean;
+  children: React.ReactNode;
   variant?: 'default' | 'search';
 }) {
   return (

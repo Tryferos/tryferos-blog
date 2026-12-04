@@ -1,9 +1,8 @@
 'use client';
 
-import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+import { Separator as SeparatorPrimitive } from '@base-ui/react/separator';
 import { cn } from '@/lib/utils';
-import { Separator as SeparatorPrimitive } from 'radix-ui';
 
 const separatorVariants = cva(
   'shrink-0 data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch',
@@ -26,13 +25,13 @@ function Separator({
   decorative = true,
   variant,
   ...props
-}: React.ComponentProps<typeof SeparatorPrimitive.Root> &
-  VariantProps<typeof separatorVariants>) {
+}: SeparatorPrimitive.Props &
+  VariantProps<typeof separatorVariants> & { decorative?: boolean }) {
   return (
-    <SeparatorPrimitive.Root
+    <SeparatorPrimitive
       data-slot="separator"
-      decorative={decorative}
       orientation={orientation}
+      {...(decorative && { role: 'none', 'aria-orientation': undefined })}
       className={cn(separatorVariants({ variant }), className)}
       {...props}
     />

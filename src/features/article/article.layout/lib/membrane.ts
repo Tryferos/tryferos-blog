@@ -21,7 +21,7 @@ import {
   membraneFoldShading,
   membraneMaxDpr,
   membranePluckSlots,
-} from '@/data/illustration-membrane.config';
+} from '../data/illustration-membrane.config';
 import { membranePluckForce, membraneWave } from '@/data/motion.tokens';
 
 type Point = { x: number; y: number };

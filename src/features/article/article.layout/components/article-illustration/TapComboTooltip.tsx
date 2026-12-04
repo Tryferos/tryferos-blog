@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
 import type { TapCombo } from '../../hooks/useTapCombo';
-import { tapComboCursorGap } from '@/data/illustration-membrane.config';
+import { tapComboCursorGap } from '../../data/illustration-membrane.config';
 import { tapComboTooltip } from '@/data/motion.tokens';
 
 const firstShownCount = 2;

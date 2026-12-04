@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import { loadHighlighter } from '@/lib/code-block/highlighter';
+import { loadHighlighter } from '@/lib/highlighter';
 
 const newline = '\n';
 

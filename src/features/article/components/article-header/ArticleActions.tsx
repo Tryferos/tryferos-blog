@@ -3,7 +3,7 @@
 import { IconLink, IconTerminal } from '@tabler/icons-react';
 import { Row } from '@/components/shared/Row';
 import { Button } from '@/components/ui/Button';
-import { copyToClipboard } from '@/lib/copy-to-clipboard';
+import { copyToClipboard } from '../../lib/copy-to-clipboard';
 
 type Props = { prompt: string };
 

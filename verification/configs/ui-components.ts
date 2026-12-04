@@ -5,7 +5,7 @@ import { defineConfig } from 'oxlint';
 
 const shadcnFiles = [
   'src/components/ui/**',
-  'src/lib/code-block/highlighter.tsx',
+  'src/lib/highlighter.tsx',
   'src/hooks/useHighlightedCode.ts',
   'src/hooks/useIsMobile.ts',
 ];

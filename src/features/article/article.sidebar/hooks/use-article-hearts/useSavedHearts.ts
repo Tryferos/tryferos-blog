@@ -3,7 +3,7 @@ import { useMutation, useQuery } from 'convex/react';
 import { toast } from 'sonner';
 
 import { heartsToFill } from '@/data/article-hearts.config';
-import { useVisitorId } from '@/hooks/useVisitorId';
+import { useVisitorId } from './useVisitorId';
 
 export function useSavedHearts(articleSlug: string) {
   const visitorId = useVisitorId();

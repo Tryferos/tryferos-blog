@@ -4,9 +4,9 @@ import type {
   Topic,
 } from '@/types/content.types';
 
-import { ArticleCodeBlock } from './components/ArticleCodeBlock';
+import { ArticleCodeBlock } from './components/article-code-block/ArticleCodeBlock';
 import { ComparisonCodeSection } from './components/comparison-code-section/ComparisonCodeSection';
-import { IntendedAudience } from './components/IntendedAudience';
+import { IntendedAudience } from './components/intended-audience/IntendedAudience';
 import { Recommended } from './components/Recommended';
 import { SectionHeading } from './components/SectionHeading';
 import { SeriesNavigation } from './components/SeriesNavigation';

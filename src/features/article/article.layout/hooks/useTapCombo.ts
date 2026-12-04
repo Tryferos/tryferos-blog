@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import type { MembraneTap } from '../lib/membrane';
-import { tapComboWindowMilliseconds } from '@/data/illustration-membrane.config';
+import { tapComboWindowMilliseconds } from '../data/illustration-membrane.config';
 
 export type TapCombo = MembraneTap & { id: number; count: number };
 

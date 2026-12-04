@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 
 import { heartFlushDelayMilliseconds } from '@/data/motion.tokens';
-import { useDebouncedCallback } from '@/hooks/useDebouncedCallback';
-import { useOnPageLeave } from '@/hooks/useOnPageLeave';
+import { useDebouncedCallback } from './useDebouncedCallback';
+import { useOnPageLeave } from './useOnPageLeave';
 
 export function useTapBatch(onFlush: (taps: number) => void) {
   const [pendingTaps, setPendingTaps] = useState(0);

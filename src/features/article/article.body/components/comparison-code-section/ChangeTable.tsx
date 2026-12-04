@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { InlineCode } from '@/components/shared/InlineCode';
 import { Row } from '@/components/shared/Row';
 import { Table } from '@/components/ui/Table';
-import { inlineCodeParts } from '@/lib/inline-code';
+import { inlineCodeParts } from '../../lib/inline-code';
 import { cn } from '@/lib/utils';
 import type { ComparisonChange } from '@/types/content.types';
 

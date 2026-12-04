@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { ArticleBreadcrumb } from './components/ArticleBreadcrumb';
 import { ArticleIllustration } from './components/article-illustration/ArticleIllustration';
-import { headerFade, headerPaper } from '@/data/article-header.images';
+import { headerFade, headerPaper } from './data/article-header.images';
 import * as articleModel from '@/models/article.model';
 import type { Article, Topic } from '@/types/content.types';
 

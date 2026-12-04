@@ -1,5 +1,5 @@
 // WHY: Pages that pick their own colors, sizes and one-off values drift away from the theme in globals.css.
-// SOLVES: Lets components/ui own the look of its components, so app code may only place them, sizes icons with classes and points scrolling content to this app's ScrollArea.
+// SOLVES: Lets components/ui own the look of its components, so app code may only place them, and points icon-only buttons to this app's IconButton and scrolling content to its ScrollArea.
 import { designSystem } from '@tstr/linter/oxlint/design-system';
 import { defineConfig } from 'oxlint';
 
@@ -10,7 +10,7 @@ export default defineConfig({
         allow: ['layout'],
         componentImports: [
           '^@/components/ui(/|$)',
-          '^@/components/shared/(Row|Column)$',
+          '^@/components/shared/(Row|Column|IconButton)$',
         ],
         contracts: [
           {
@@ -22,6 +22,9 @@ export default defineConfig({
             },
           },
         ],
+      },
+      'icon-button-tooltip': {
+        hint: 'Use IconButton from @/components/shared/IconButton.',
       },
       'scroll-area-only': { importPath: '@/components/ui/ScrollArea' },
     }),

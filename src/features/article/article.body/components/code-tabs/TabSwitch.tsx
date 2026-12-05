@@ -3,9 +3,9 @@
 import Image from 'next/image';
 import { type ReactNode, useState } from 'react';
 
-import { IconButton } from '@/components/shared/IconButton';
+import { Button } from '@/components/ui/Button';
 
-const logoSize = 24;
+const logoSize = 18;
 
 type Tab = { label: string; logo: string; content: ReactNode };
 
@@ -18,15 +18,12 @@ export function TabSwitch({ tabs }: Props) {
 
   return (
     <div className="relative my-6">
-      <div className="mb-3 flex gap-2 xl:absolute xl:top-0 xl:right-full xl:mr-4 xl:mb-0 xl:flex-col">
+      <div className="mb-3 flex gap-2 xl:absolute xl:top-0 xl:right-full xl:mr-4 xl:mb-0 xl:flex-col xl:items-end">
         {tabs.map(({ label, logo }) => {
           const isShown = label === shownLabel;
           return (
-            <IconButton
+            <Button
               key={label}
-              tooltip={label}
-              size="icon-lg"
-              tooltipSide="left"
               variant={isShown ? 'secondary' : 'ghost'}
               aria-pressed={isShown}
               onClick={() => {
@@ -39,9 +36,11 @@ export function TabSwitch({ tabs }: Props) {
                 width={logoSize}
                 height={logoSize}
                 unoptimized
+                data-icon="inline-start"
                 className="object-contain"
               />
-            </IconButton>
+              {label}
+            </Button>
           );
         })}
       </div>

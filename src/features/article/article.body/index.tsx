@@ -5,6 +5,8 @@ import type {
 } from '@/types/content.types';
 
 import { ArticleCodeBlock } from './components/article-code-block/ArticleCodeBlock';
+import { CodeTab } from './components/code-tabs/CodeTab';
+import { CodeTabs } from './components/code-tabs/CodeTabs';
 import { ComparisonCodeSection } from './components/comparison-code-section/ComparisonCodeSection';
 import { IntendedAudience } from './components/intended-audience/IntendedAudience';
 import { Recommended } from './components/Recommended';
@@ -23,6 +25,8 @@ const articleComponents = {
   IntendedAudience,
   Recommended,
   ComparisonCodeSection,
+  CodeTabs,
+  CodeTab,
 };
 
 export function ArticleBody({ topic, article, Content }: Props) {

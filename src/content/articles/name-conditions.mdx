@@ -54,7 +54,9 @@ Use the `named-values` preset from [`@tstr/linter`](https://github.com/Tryferos/
    });
    ```
 
-   **Optional:** Allow values that already say what they mean. Each `ignore` replaces its default, so keep the defaults in the list:
+   <Optional>
+
+   Allow values that already say what they mean. Each `ignore` replaces its default, so keep the defaults in the list:
 
    ```ts
    namedValues({
@@ -64,6 +66,8 @@ Use the `named-values` preset from [`@tstr/linter`](https://github.com/Tryferos/
    ```
 
    `2` keeps `width / 2` legal for centering, and `'Enter'` and `'Escape'` keep `event.key === 'Enter'` legal for key checks.
+
+   </Optional>
 
 3. Run `npx oxlint`, then ask your agent to fix every error.
 
@@ -91,7 +95,9 @@ Use the `named-values` preset from [`@tstr/linter`](https://github.com/Tryferos/
    ];
    ```
 
-   **Optional:** Allow values that already say what they mean. Each `ignore` replaces its default, so keep the defaults in the list:
+   <Optional>
+
+   Allow values that already say what they mean. Each `ignore` replaces its default, so keep the defaults in the list:
 
    ```ts
    namedValues({
@@ -101,6 +107,8 @@ Use the `named-values` preset from [`@tstr/linter`](https://github.com/Tryferos/
    ```
 
    `2` keeps `width / 2` legal for centering, and `'Enter'` and `'Escape'` keep `event.key === 'Enter'` legal for key checks.
+
+   </Optional>
 
 3. Run `npx eslint .`, then ask your agent to fix every error.
 

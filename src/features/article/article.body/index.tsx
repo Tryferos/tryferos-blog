@@ -9,6 +9,7 @@ import { CodeTab } from './components/code-tabs/CodeTab';
 import { CodeTabs } from './components/code-tabs/CodeTabs';
 import { ComparisonCodeSection } from './components/comparison-code-section/ComparisonCodeSection';
 import { IntendedAudience } from './components/IntendedAudience';
+import { Optional } from './components/Optional';
 import { Recommended } from './components/Recommended';
 import { SectionHeading } from './components/SectionHeading';
 import { SeriesNavigation } from './components/SeriesNavigation';
@@ -24,6 +25,7 @@ const articleComponents = {
   pre: ArticleCodeBlock,
   IntendedAudience,
   Recommended,
+  Optional,
   ComparisonCodeSection,
   CodeTabs,
   CodeTab,

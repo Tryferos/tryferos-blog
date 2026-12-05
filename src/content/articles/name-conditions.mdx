@@ -31,6 +31,9 @@ To make dashing feel snappier, you first have to work out what `800` is for, and
 
 For numbers, use the `named-values` preset from [`@tstr/linter`](https://github.com/Tryferos/linter/tree/main/packages/linter#readme). It flags every number other than `0`, `1` and `-1`, and skips numeric literal types and type indexes, so `type Grid = [number, number]` and `Tuple[2]` stay legal. It runs in both oxlint and ESLint:
 
+<CodeTabs>
+<CodeTab label="oxlint">
+
 ```sh
 npm i -D @tstr/linter oxlint
 ```
@@ -45,7 +48,31 @@ export default defineConfig({
 });
 ```
 
-On ESLint, import from `@tstr/linter/eslint/named-values`, spread `...namedValues()` into the config and add `typescript-eslint`. Pass `namedValues({ ignore: [0, 1, -1, 100] })` to allow more numbers.
+</CodeTab>
+<CodeTab label="ESLint">
+
+```sh
+npm i -D @tstr/linter eslint typescript-eslint
+```
+
+```ts
+// eslint.config.ts
+import tseslint from 'typescript-eslint';
+import namedValues from '@tstr/linter/eslint/named-values';
+
+export default [
+  {
+    files: ['**/*.ts', '**/*.tsx'],
+    languageOptions: { parser: tseslint.parser },
+  },
+  ...namedValues(),
+];
+```
+
+</CodeTab>
+</CodeTabs>
+
+Pass `namedValues({ ignore: [0, 1, -1, 100] })` to allow more numbers.
 
 For strings, `no-restricted-syntax` flags any written directly in a comparison, and shows your own message:
 

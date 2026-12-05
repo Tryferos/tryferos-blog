@@ -15,7 +15,7 @@ export function SegmentedTrigger({ value, isSelected, children }: Props) {
         <m.span
           layoutId="selected-segment"
           transition={selectedSegmentTransition}
-          className="absolute inset-0 -z-10 rounded-md border bg-background shadow-sm"
+          className="absolute inset-0 -z-10 rounded-lg border bg-background shadow-sm"
         />
       )}
       {children}

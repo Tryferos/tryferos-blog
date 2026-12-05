@@ -1,4 +1,7 @@
-import { playSound as playLibrarySound } from 'react-sounds';
+import {
+  playSound as playLibrarySound,
+  preloadSounds as preloadLibrarySounds,
+} from 'react-sounds';
 
 const sounds = {
   themeChanged: 'notification/popup',
@@ -6,6 +9,10 @@ const sounds = {
 } as const;
 
 const volume = 0.15;
+
+export function preloadSounds() {
+  preloadLibrarySounds(Object.values(sounds)).catch(() => null);
+}
 
 export function playSound(sound: keyof typeof sounds) {
   playLibrarySound(sounds[sound], { volume }).catch(() => null);

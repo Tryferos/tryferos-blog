@@ -17,8 +17,8 @@ export function TabSwitch({ tabs }: Props) {
   const shownTab = tabs.find(({ label }) => label === shownLabel);
 
   return (
-    <div className="relative my-6">
-      <div className="mb-3 flex gap-2 xl:absolute xl:top-0 xl:right-full xl:mr-4 xl:mb-0 xl:flex-col xl:items-end">
+    <div className="my-6">
+      <div className="mb-3 flex gap-2">
         {tabs.map(({ label, logo }) => {
           const isShown = label === shownLabel;
           return (

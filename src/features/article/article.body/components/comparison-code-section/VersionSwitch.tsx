@@ -10,8 +10,9 @@ import {
   codeVersionHidden,
   codeVersionShown,
   codeVersionSwitchSeconds,
-  selectedSegmentTransition,
 } from '@/data/motion.tokens';
+
+import { SegmentedTrigger } from '../SegmentedTrigger.shared';
 
 const versions = { before: 'before', after: 'after' } as const;
 
@@ -40,12 +41,18 @@ export function VersionSwitch({ caption, before, after }: Props) {
           className="ms-auto"
         >
           <LayoutGroup id={switchId}>
-            <VersionTrigger value={versions.before} isSelected={isBeforeShown}>
+            <SegmentedTrigger
+              value={versions.before}
+              isSelected={isBeforeShown}
+            >
               Before
-            </VersionTrigger>
-            <VersionTrigger value={versions.after} isSelected={!isBeforeShown}>
+            </SegmentedTrigger>
+            <SegmentedTrigger
+              value={versions.after}
+              isSelected={!isBeforeShown}
+            >
               After
-            </VersionTrigger>
+            </SegmentedTrigger>
           </LayoutGroup>
         </ToggleGroup>
       </figcaption>
@@ -60,27 +67,6 @@ export function VersionSwitch({ caption, before, after }: Props) {
 
 function isVersion(value: string | undefined): value is Version {
   return value === versions.before || value === versions.after;
-}
-
-type VersionTriggerProps = {
-  value: Version;
-  isSelected: boolean;
-  children: string;
-};
-
-function VersionTrigger({ value, isSelected, children }: VersionTriggerProps) {
-  return (
-    <ToggleGroup.Item value={value}>
-      {isSelected && (
-        <m.span
-          layoutId="selected-version"
-          transition={selectedSegmentTransition}
-          className="absolute inset-0 -z-10 rounded-md border bg-background shadow-sm"
-        />
-      )}
-      {children}
-    </ToggleGroup.Item>
-  );
 }
 
 type VersionPaneProps = { isShown: boolean; children: ReactNode };

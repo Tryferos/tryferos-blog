@@ -1,47 +1,39 @@
 // WHY: components/ui and its helpers in lib hold shadcn code, which follows shadcn's shape, styling and typing rather than the app's conventions.
 // SOLVES: Keeps shadcn code flexible by turning off the app's style, structure, strictness and size rules there, while correctness checks, unknown Tailwind classes and module boundaries still apply.
+import { modularCode } from '@tstr/linter/oxlint/modular-code';
+import { namedValues } from '@tstr/linter/oxlint/named-values';
+import { naming } from '@tstr/linter/oxlint/naming';
+import { reactCompiler } from '@tstr/linter/oxlint/react-compiler';
 import { strictTypes } from '@tstr/linter/oxlint/strict-types';
+import { types } from '@tstr/linter/oxlint/types';
+import { vendored } from '@tstr/linter/oxlint/vendored';
 import { defineConfig } from 'oxlint';
+import { layout } from '../layout.ts';
 
-const shadcnFiles = [
-  'src/components/ui/**',
-  'src/lib/highlighter.tsx',
-  'src/hooks/useHighlightedCode.ts',
-  'src/hooks/useIsMobile.ts',
-];
-
-const strictTypesOff = Object.fromEntries(
-  Object.keys(strictTypes().rules ?? {}).map(rule => [rule, 'off' as const]),
-);
+const shadcnFiles = layout.vendored ?? [];
 
 export default defineConfig({
+  extends: [
+    vendored(layout, [
+      strictTypes(),
+      types(),
+      naming(),
+      modularCode(),
+      namedValues(),
+      reactCompiler(),
+    ]),
+  ],
   overrides: [
     {
-      files: shadcnFiles,
-      jsPlugins: [
-        'eslint-plugin-project-structure',
-        'eslint-plugin-sonarjs',
-        '@shadcn/lint',
-        '@tstr/linter',
-      ],
+      files: shadcnFiles.flatMap(entry => [`src/${entry}`, `src/${entry}/**`]),
+      jsPlugins: ['@shadcn/lint', '@tstr/linter'],
       rules: {
-        ...strictTypesOff,
         'no-unused-vars': 'error',
         'typescript/consistent-return': 'off',
-        'project-structure/file-composition': 'off',
-        'tstr/identifier-casing': 'off',
-        'tstr/no-type-casts': 'off',
-        'tstr/no-utility-types': 'off',
         'shadcn/no-restyle': 'off',
         'shadcn/no-arbitrary-values': 'off',
         'shadcn/no-inline-styles': 'off',
         'shadcn/require-static-classes': 'off',
-        'no-restricted-imports': 'off',
-        'sonarjs/cognitive-complexity': 'off',
-        'max-lines': 'off',
-        'max-lines-per-function': 'off',
-        'no-nested-ternary': 'off',
-        'no-param-reassign': 'off',
         'no-shadow': 'off',
         'no-underscore-dangle': 'off',
         'react/no-unstable-nested-components': 'off',
@@ -56,7 +48,7 @@ export default defineConfig({
     {
       files: ['src/components/ui/**'],
       jsPlugins: ['@tstr/linter'],
-      rules: { 'no-magic-numbers': 'off', 'tstr/no-literal-duration': 'off' },
+      rules: { 'tstr/no-literal-duration': 'off' },
     },
   ],
 });

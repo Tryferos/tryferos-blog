@@ -30,9 +30,7 @@ Run `bun check`, then `bun run build`. Fix findings in the code, never by disabl
 - Each screen lives in `src/features/<name>/`, whose `index.tsx` exports only `<Name>Screen`. A part of a screen with its own components can be a sub-feature in `src/features/<name>/<name>.<part>/`, whose `index.tsx` exports only `<Name><Part>`, like `article.sidebar/` exporting `ArticleSidebar`. Routes in `src/app/` handle params and metadata, then render the screen.
 - Keep data, hooks, lib and components in the feature or sub-feature that uses them. Move a file up only when something outside needs it, and only to the closest parent of everything that uses it.
 - Name conditions and compared strings: `const isDraft = article.status === statuses.draft`, not `article.status === 'draft'` inline.
-- Environment variables never get default values.
 - Animations take their values from `src/data/motion.tokens.ts`. Add a token there rather than an inline duration, delay or offset.
-- Do not use border-b or border-t as a means of separating sections, use Separator.tsx instead,
 
 ### Model Convention
 

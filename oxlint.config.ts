@@ -12,13 +12,11 @@ import { strictTypes } from '@tstr/linter/oxlint/strict-types';
 import { structure } from '@tstr/linter/oxlint/structure';
 import { types } from '@tstr/linter/oxlint/types';
 import { defineConfig } from 'oxlint';
-import componentFileNames from './verification/configs/component-file-names.ts';
 import designSystem from './verification/configs/design-system.ts';
 import jsxRuntime from './verification/configs/jsx-runtime.ts';
-import moduleBoundaries from './verification/configs/module-boundaries.ts';
 import sideEffectImports from './verification/configs/side-effect-imports.ts';
-import typeDeclarations from './verification/configs/type-declarations.ts';
 import uiComponents from './verification/configs/ui-components.ts';
+import { layout } from './verification/layout.ts';
 
 export default defineConfig({
   plugins: ['typescript', 'react', 'nextjs', 'jsx-a11y', 'import', 'unicorn'],
@@ -32,7 +30,7 @@ export default defineConfig({
     'convex/_generated/**',
   ],
   extends: [
-    components(),
+    components({ layout }),
     designSystem,
     explicitBehavior(),
     maintaining({
@@ -50,13 +48,10 @@ export default defineConfig({
     naming(),
     reactCompiler(),
     strictTypes(),
-    structure(),
+    structure({ layout, 'module-boundaries': { allowUnlayered: false } }),
     types(),
     jsxRuntime,
     sideEffectImports,
-    typeDeclarations,
-    componentFileNames,
-    moduleBoundaries,
     uiComponents,
   ],
 });

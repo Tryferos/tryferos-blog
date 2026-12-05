@@ -177,8 +177,8 @@ const driveMembrane = (
   };
 
   const onPointerDown = (event: PointerEvent) => {
-    pluck(layoutPoint(canvas, { x: event.clientX, y: event.clientY }));
     if (isOverContent(event.target)) return;
+    pluck(layoutPoint(canvas, { x: event.clientX, y: event.clientY }));
     onTap({ pageX: event.pageX, pageY: event.pageY });
   };
 

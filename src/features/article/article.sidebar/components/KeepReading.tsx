@@ -5,6 +5,7 @@ import { Column } from '@/components/shared/Column';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
 import { Item } from '@/components/ui/Item';
+import { Separator } from '@/components/ui/Separator';
 import * as topicModel from '@/models/topic.model';
 import type { PublishedArticle, Topic } from '@/types/content.types';
 
@@ -62,8 +63,11 @@ function MoreInSeries({ topic, articles }: MoreInSeriesProps) {
       </p>
       <Column render={<ul />}>
         {articles.map(article => (
-          <li key={article.slug} className="border-b py-3">
-            <SeriesArticleLink topic={topic} article={article} />
+          <li key={article.slug}>
+            <div className="py-3">
+              <SeriesArticleLink topic={topic} article={article} />
+            </div>
+            <Separator />
           </li>
         ))}
       </Column>

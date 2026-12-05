@@ -5,6 +5,7 @@ import { BrandMark } from '../components/BrandMark.shared';
 import { Column } from '@/components/shared/Column';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
+import { Separator } from '@/components/ui/Separator';
 import { topics } from '@/data/topics/content.topics';
 import { socialLinks } from './data/footer.links';
 import {
@@ -21,7 +22,8 @@ const footerLinkClass =
 
 export function SiteLayoutFooter() {
   return (
-    <footer className="border-t bg-background">
+    <footer className="bg-background">
+      <Separator />
       <div className="mx-auto w-full max-w-page px-6 pt-14 pb-8">
         <Row wrap gap="xl">
           <FooterBrand />
@@ -115,7 +117,8 @@ function FooterNav({ id, title, children }: FooterNavProps) {
 
 function FooterBottomBar() {
   return (
-    <div className="mt-12 border-t pt-5 text-sm text-muted-foreground">
+    <div className="mt-12 flex flex-col gap-5 text-sm text-muted-foreground">
+      <Separator />
       <Row wrap gap="md" className="justify-between">
         <span>© {siteName}</span>
         <a

@@ -4,13 +4,14 @@ import { ArticleSearch } from './components/ArticleSearch';
 import { ThemeToggle } from './components/ThemeToggle';
 import { BrandMark } from '../components/BrandMark.shared';
 import { Row } from '@/components/shared/Row';
+import { Separator } from '@/components/ui/Separator';
 import { topics } from '@/data/topics/content.topics';
 import { siteHandle } from '@/data/site.config';
 import * as topicModel from '@/models/topic.model';
 
 export function SiteLayoutHeader() {
   return (
-    <header className="border-b bg-background">
+    <header className="bg-background">
       <div className="mx-auto w-full max-w-page px-6">
         <Row gap="lg" className="h-18 items-center">
           <Row
@@ -28,6 +29,7 @@ export function SiteLayoutHeader() {
           <ThemeToggle />
         </Row>
       </div>
+      <Separator />
     </header>
   );
 }

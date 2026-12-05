@@ -75,14 +75,16 @@ export default [
 </CodeTab>
 </CodeTabs>
 
-Allow more values with options:
+Allow values that already say what they mean. Each `ignore` replaces its default, so keep the defaults in the list:
 
 ```ts
 namedValues({
-  ignore: [0, 1, -1, 100],
-  'no-literal-comparison': { ignore: ['', 'production'] },
+  ignore: [0, 1, -1, 2],
+  'no-literal-comparison': { ignore: ['', 'Enter', 'Escape'] },
 });
 ```
+
+`2` keeps `width / 2` legal for centering, and `'Enter'` and `'Escape'` keep `event.key === 'Enter'` legal for key checks.
 
 On Biome, `noMagicNumbers` covers numbers only.
 

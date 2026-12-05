@@ -36,7 +36,7 @@ export function PromptPopover({ prompts }: Props) {
           <Popover.Header>
             <Popover.Title>Prompt</Popover.Title>
             <Popover.Description>
-              Paste it into your agent to apply this article
+              Paste it into your agent to apply
             </Popover.Description>
           </Popover.Header>
           <Tabs defaultValue={defaultKind}>

@@ -12,12 +12,16 @@ type Props = { children: ReactNode };
 export function CodeTabs({ children }: Props) {
   const tabs = Children.toArray(children)
     .filter(isCodeTab)
-    .map(({ props }) => ({ label: props.label, content: props.children }));
+    .map(({ props }) => ({
+      label: props.label,
+      icon: props.icon,
+      content: props.children,
+    }));
 
   return <TabSwitch tabs={tabs} />;
 }
 
-type TabProps = { label: string; children: ReactNode };
+type TabProps = { label: string; icon: ReactNode; children: ReactNode };
 
 type ElementProps = { label?: unknown };
 

@@ -8,7 +8,7 @@ import { ArticleCodeBlock } from './components/article-code-block/ArticleCodeBlo
 import { CodeTab } from './components/code-tabs/CodeTab';
 import { CodeTabs } from './components/code-tabs/CodeTabs';
 import { ComparisonCodeSection } from './components/comparison-code-section/ComparisonCodeSection';
-import { IntendedAudience } from './components/intended-audience/IntendedAudience';
+import { IntendedAudience } from './components/IntendedAudience';
 import { Recommended } from './components/Recommended';
 import { SectionHeading } from './components/SectionHeading';
 import { SeriesNavigation } from './components/SeriesNavigation';

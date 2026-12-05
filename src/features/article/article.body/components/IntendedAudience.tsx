@@ -1,7 +1,7 @@
 import { IconUsers } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 
-import { Callout } from './Callout';
+import { Callout } from './Callout.shared';
 
 type Props = { children: ReactNode };
 

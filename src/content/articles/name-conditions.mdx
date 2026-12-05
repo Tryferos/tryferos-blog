@@ -1,5 +1,3 @@
-import { SiEslint, SiOxc } from '@icons-pack/react-simple-icons';
-
 Bare numbers and inline strings in conditions make the reader guess what the rule means. Name them, and let a lint rule catch the ones you miss.
 
 <IntendedAudience>
@@ -37,7 +35,7 @@ Use the `named-values` preset from [`@tstr/linter`](https://github.com/Tryferos/
 - **Strings** compared with `===`, like `state === 'idle'`. Comparing with `''` and `typeof value === 'string'` stay legal.
 
 <CodeTabs>
-<CodeTab label="oxlint" icon={<SiOxc />}>
+<CodeTab label="oxlint" logo="oxlint">
 
 ```sh
 npm i -D @tstr/linter oxlint
@@ -54,7 +52,7 @@ export default defineConfig({
 ```
 
 </CodeTab>
-<CodeTab label="ESLint" icon={<SiEslint />}>
+<CodeTab label="ESLint" logo="eslint">
 
 ```sh
 npm i -D @tstr/linter eslint typescript-eslint

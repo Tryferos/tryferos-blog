@@ -5,9 +5,8 @@ import { useRef } from 'react';
 
 import { LinterLinks } from './LinterLinks';
 import { Row } from '@/components/shared/Row';
-import { CopyButton } from '@/components/shared/CopyButton';
+import { CopySnippet } from '@/components/shared/CopySnippet';
 import { Button } from '@/components/ui/Button';
-import { CodeBlock } from '@/components/ui/CodeBlock';
 import { Popover } from '@/components/ui/Popover';
 import { Tabs } from '@/components/ui/Tabs';
 import {
@@ -65,32 +64,14 @@ export function LintRulesPopover() {
               </Tabs.Trigger>
             </Tabs.List>
             <Tabs.Content value={installMethods.manual}>
-              <InstallSnippet title="Terminal" text={linterInstallCommand} />
+              <CopySnippet title="Terminal" text={linterInstallCommand} />
             </Tabs.Content>
             <Tabs.Content value={installMethods.agent}>
-              <InstallSnippet title="Prompt" text={linterInstallPrompt} />
+              <CopySnippet title="Prompt" text={linterInstallPrompt} />
             </Tabs.Content>
           </Tabs>
         </Column>
       </Popover.Content>
     </Popover>
-  );
-}
-
-type InstallSnippetProps = { title: string; text: string };
-
-function InstallSnippet({ title, text }: InstallSnippetProps) {
-  return (
-    <CodeBlock variant="prose" size="sm">
-      <CodeBlock.Header>
-        <CodeBlock.Title>{title}</CodeBlock.Title>
-        <CodeBlock.Actions>
-          <CopyButton value={text} />
-        </CodeBlock.Actions>
-      </CodeBlock.Header>
-      <CodeBlock.Content wrap className="max-h-40">
-        {text}
-      </CodeBlock.Content>
-    </CodeBlock>
   );
 }

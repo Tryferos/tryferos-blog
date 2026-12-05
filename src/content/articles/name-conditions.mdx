@@ -29,7 +29,10 @@ To make dashing feel snappier, you first have to work out what `800` is for, and
 
 ### Lint it <Recommended />
 
-For numbers, use the `named-values` preset from [`@tstr/linter`](https://github.com/Tryferos/linter/tree/main/packages/linter#readme). It flags every number other than `0`, `1` and `-1`, and skips numeric literal types and type indexes, so `type Grid = [number, number]` and `Tuple[2]` stay legal. It runs in both oxlint and ESLint:
+Use the `named-values` preset from [`@tstr/linter`](https://github.com/Tryferos/linter/tree/main/packages/linter#readme). It runs in both oxlint and ESLint and flags:
+
+- **Numbers** other than `0`, `1` and `-1`. Numeric literal types and type indexes stay legal, like `Tuple[2]`.
+- **Strings** compared with `===`, like `state === 'idle'`. Comparing with `''` and `typeof value === 'string'` stay legal.
 
 <CodeTabs>
 <CodeTab label="oxlint">
@@ -72,24 +75,16 @@ export default [
 </CodeTab>
 </CodeTabs>
 
-Pass `namedValues({ ignore: [0, 1, -1, 100] })` to allow more numbers.
-
-For strings, `no-restricted-syntax` flags any written directly in a comparison, and shows your own message:
+Allow more values with options:
 
 ```ts
-'no-restricted-syntax': [
-  'error',
-  {
-    selector: 'BinaryExpression > Literal[value=/./]',
-    message: 'Name this value in a constant or a shared definition.',
-  },
-],
+namedValues({
+  ignore: [0, 1, -1, 100],
+  'no-literal-comparison': { ignore: ['', 'production'] },
+});
 ```
 
-| Rule                                   | ESLint | oxlint | Biome                    |
-| -------------------------------------- | ------ | ------ | ------------------------ |
-| `named-values` preset (`@tstr/linter`) | Yes    | Yes    | No, use `noMagicNumbers` |
-| `no-restricted-syntax`                 | Yes    | Custom | Custom                   |
+On Biome, `noMagicNumbers` covers numbers only.
 
 Then ask the agent to fix every error.
 

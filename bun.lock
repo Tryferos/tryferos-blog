@@ -48,7 +48,7 @@
       "devDependencies": {
         "@shadcn/lint": "^0.2.5",
         "@tailwindcss/postcss": "4.3.3",
-        "@tstr/linter": "^0.8.0",
+        "@tstr/linter": "^0.9.0",
         "@types/howler": "^2.2.13",
         "@types/node": "^26.6.6",
         "@types/react": "^19",
@@ -678,7 +678,7 @@
 
     "@ts-morph/common": ["@ts-morph/common@0.27.0", "", { "dependencies": { "fast-glob": "3.3.3", "minimatch": "10.2.6", "path-browserify": "1.0.1" } }, "sha512-Wf29UqxWDpc+i61k3oIOzcUfQt79PIT9y/MWfAGlrkjg6lBC1hwDECLXPVJAhWjiGbfBCxZd65F/LIZF3+jeJQ=="],
 
-    "@tstr/linter": ["@tstr/linter@0.8.0", "", { "dependencies": { "@typescript-eslint/utils": "^8.74.0" }, "peerDependencies": { "@eslint-react/eslint-plugin": "^5.0.0", "@shadcn/lint": "^0.2.5", "eslint": "^9.0.0 || ^10.0.0", "eslint-plugin-sonarjs": "^4.0.0", "eslint-plugin-unicorn": ">=60.0.0", "oxlint": "^1.96.0", "oxlint-tsgolint": ">=7.0.2008", "typescript-eslint": "^8.0.0" }, "optionalPeers": ["@eslint-react/eslint-plugin", "@shadcn/lint", "eslint", "eslint-plugin-sonarjs", "eslint-plugin-unicorn", "oxlint", "oxlint-tsgolint", "typescript-eslint"] }, "sha512-lm8dnJE6VvMiXy/+JJEQGa+4aJd1gEn3iuAGTMUBzKuIBgHklPuwKcBj6a5hzm9FBQJIlPfHgsdSTZKBfvRNbQ=="],
+    "@tstr/linter": ["@tstr/linter@0.9.0", "", { "dependencies": { "@typescript-eslint/utils": "^8.74.0" }, "peerDependencies": { "@eslint-react/eslint-plugin": "^5.0.0", "@shadcn/lint": "^0.2.5", "eslint": "^9.0.0 || ^10.0.0", "eslint-plugin-sonarjs": "^4.0.0", "eslint-plugin-unicorn": ">=60.0.0", "oxlint": "^1.96.0", "oxlint-tsgolint": ">=7.0.2008", "typescript-eslint": "^8.0.0" }, "optionalPeers": ["@eslint-react/eslint-plugin", "@shadcn/lint", "eslint", "eslint-plugin-sonarjs", "eslint-plugin-unicorn", "oxlint", "oxlint-tsgolint", "typescript-eslint"] }, "sha512-ESX4bqQGE3U9mkFNj17QZXKhzHHelP/oDMtmkTqn/t3S/L8khbDrKvZ/Nny+L/UbZdOxtPJOC82GreIzW5ZcTQ=="],
 
     "@tybys/wasm-util": ["@tybys/wasm-util@0.10.4", "", { "dependencies": { "tslib": "2.9.1" } }, "sha512-W3c4gRigFS0T/Ma4qIYF3GDAc5AQdHb1yL5znJT1Zv1YaD9Kitx656wBjvr19qbiosmZT8lWDM5BEMynUqX65A=="],
 

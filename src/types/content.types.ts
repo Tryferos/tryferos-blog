@@ -22,6 +22,7 @@ export type PublishedArticle = ArticleSummary & {
   status: typeof articleStatuses.published;
   publishedAt: string;
   prompts: ArticlePrompts;
+  manualInstallSectionId?: string;
   load: () => Promise<ArticleModule>;
 };
 

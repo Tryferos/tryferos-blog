@@ -48,6 +48,7 @@ export const understandBetter: Topic = {
 
 Then apply them to the codebase. Give numbers names that say what they control and include the unit where it matters, reuse the existing source for shared values, and preserve behavior.`,
       },
+      manualInstallSectionId: 'lint-it-',
       load: () => import('@/content/articles/name-conditions.mdx'),
     },
     {

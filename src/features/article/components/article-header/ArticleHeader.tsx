@@ -1,5 +1,6 @@
 import { IconCalendar } from '@tabler/icons-react';
 
+import { ManualInstallLink } from './ManualInstallLink';
 import { PromptPopover } from './PromptPopover';
 import { ShareButton } from './ShareButton';
 import { ArticleLayout } from '../../article.layout';
@@ -18,7 +19,12 @@ export function ArticleHeader({ topic, article }: Props) {
       action={<ShareButton title={article.title} />}
     >
       <Row wrap gap="md" className="items-center justify-between">
-        <PromptPopover prompts={article.prompts} />
+        <Row wrap gap="sm">
+          <PromptPopover prompts={article.prompts} />
+          {article.manualInstallSectionId && (
+            <ManualInstallLink sectionId={article.manualInstallSectionId} />
+          )}
+        </Row>
         <Row gap="lg" className="h-8 items-center">
           <Separator
             orientation="vertical"

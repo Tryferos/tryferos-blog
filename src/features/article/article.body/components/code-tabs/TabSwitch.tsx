@@ -26,6 +26,7 @@ export function TabSwitch({ tabs }: Props) {
               key={label}
               tooltip={label}
               size="icon-lg"
+              tooltipSide="left"
               variant={isShown ? 'secondary' : 'ghost'}
               aria-pressed={isShown}
               onClick={() => {

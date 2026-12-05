@@ -29,10 +29,27 @@ To make dashing feel snappier, you first have to work out what `800` is for, and
 
 ### Lint it <Recommended />
 
-Two ESLint rules cover it. `no-magic-numbers` flags every number other than `0`, `1` and `-1`, anywhere in the code. `no-restricted-syntax` flags strings written directly in a comparison, and shows your own message:
+For numbers, use the `named-values` preset from [`@tstr/linter`](https://github.com/Tryferos/linter/tree/main/packages/linter#readme). It flags every number other than `0`, `1` and `-1`, and skips numeric literal types and type indexes, so `type Grid = [number, number]` and `Tuple[2]` stay legal. It runs in both oxlint and ESLint:
+
+```sh
+npm i -D @tstr/linter oxlint
+```
 
 ```ts
-'no-magic-numbers': ['error', { ignore: [0, 1, -1], enforceConst: true }],
+// oxlint.config.ts
+import { defineConfig } from 'oxlint';
+import namedValues from '@tstr/linter/oxlint/named-values';
+
+export default defineConfig({
+  extends: [namedValues()],
+});
+```
+
+On ESLint, import from `@tstr/linter/eslint/named-values`, spread `...namedValues()` into the config and add `typescript-eslint`. Pass `namedValues({ ignore: [0, 1, -1, 100] })` to allow more numbers.
+
+For strings, `no-restricted-syntax` flags any written directly in a comparison, and shows your own message:
+
+```ts
 'no-restricted-syntax': [
   'error',
   {
@@ -42,10 +59,10 @@ Two ESLint rules cover it. `no-magic-numbers` flags every number other than `0`,
 ],
 ```
 
-| Rule                   | ESLint | oxlint | Biome                    |
-| ---------------------- | ------ | ------ | ------------------------ |
-| `no-magic-numbers`     | Yes    | Yes    | Yes, as `noMagicNumbers` |
-| `no-restricted-syntax` | Yes    | Custom | Custom                   |
+| Rule                                   | ESLint | oxlint | Biome                    |
+| -------------------------------------- | ------ | ------ | ------------------------ |
+| `named-values` preset (`@tstr/linter`) | Yes    | Yes    | No, use `noMagicNumbers` |
+| `no-restricted-syntax`                 | Yes    | Custom | Custom                   |
 
 Then ask the agent to fix every error.
 

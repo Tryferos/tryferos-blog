@@ -1,6 +1,6 @@
 import { IconCalendar } from '@tabler/icons-react';
 
-import { ManualInstallLink } from './ManualInstallLink';
+import { InstallManuallyButton } from './InstallManuallyButton';
 import { PromptPopover } from './PromptPopover';
 import { ShareButton } from './ShareButton';
 import { ArticleLayout } from '../../article.layout';
@@ -22,7 +22,7 @@ export function ArticleHeader({ topic, article }: Props) {
         <Row wrap gap="sm">
           <PromptPopover prompts={article.prompts} />
           {article.manualInstallSectionId && (
-            <ManualInstallLink sectionId={article.manualInstallSectionId} />
+            <InstallManuallyButton sectionId={article.manualInstallSectionId} />
           )}
         </Row>
         <Row gap="lg" className="h-8 items-center">

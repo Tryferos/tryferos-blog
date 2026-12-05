@@ -1,6 +1,7 @@
 import { IconCalendar } from '@tabler/icons-react';
 
 import { ArticleActions } from './ArticleActions';
+import { ShareButton } from './ShareButton';
 import { ArticleLayout } from '../../article.layout';
 import { PublishedDate } from '@/components/shared/PublishedDate';
 import { Row } from '@/components/shared/Row';
@@ -11,7 +12,11 @@ type Props = { topic: Topic; article: PublishedArticle };
 
 export function ArticleHeader({ topic, article }: Props) {
   return (
-    <ArticleLayout topic={topic} article={article}>
+    <ArticleLayout
+      topic={topic}
+      article={article}
+      action={<ShareButton title={article.title} />}
+    >
       <Row wrap gap="md" className="items-center justify-between">
         <ArticleActions prompt={article.prompt} />
         <Row gap="lg" className="h-8 items-center">

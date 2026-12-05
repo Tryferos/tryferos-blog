@@ -7,12 +7,17 @@ import { headerFade, headerPaper } from './data/article-header.images';
 import * as articleModel from '@/models/article.model';
 import type { Article, Topic } from '@/types/content.types';
 
-type Props = { topic: Topic; article: Article; children: ReactNode };
+type Props = {
+  topic: Topic;
+  article: Article;
+  action?: ReactNode;
+  children: ReactNode;
+};
 
 const cardSizes =
   '(min-width: 80rem) 73rem, (min-width: 48rem) calc(100vw - 1rem), calc(100vw - 3rem)';
 
-export function ArticleLayout({ topic, article, children }: Props) {
+export function ArticleLayout({ topic, article, action, children }: Props) {
   const headline = articleModel.headlineParts(article);
 
   return (
@@ -56,6 +61,11 @@ export function ArticleLayout({ topic, article, children }: Props) {
           sizes={cardSizes}
           className="-z-10 hidden object-cover object-left-bottom dark:lg:block"
         />
+        {action && (
+          <div className="absolute top-4 right-4 md:top-6 md:right-6">
+            {action}
+          </div>
+        )}
         <div className="flex flex-col px-6 pt-hero-title-tall pb-6 md:px-10 md:pb-8 lg:pt-hero-title">
           <div className="relative">
             <div

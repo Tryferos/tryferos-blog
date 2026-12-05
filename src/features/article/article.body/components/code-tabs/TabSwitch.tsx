@@ -1,11 +1,14 @@
 'use client';
 
+import { LayoutGroup, LazyMotion, domMax } from 'motion/react';
 import Image from 'next/image';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useId, useState } from 'react';
 
-import { Button } from '@/components/ui/Button';
+import { ToggleGroup } from '@/components/ui/ToggleGroup';
 
-const logoSize = 18;
+import { SegmentedTrigger } from '../SegmentedTrigger.shared';
+
+const logoSize = 16;
 
 type Tab = { label: string; logo: string; content: ReactNode };
 
@@ -15,36 +18,45 @@ export function TabSwitch({ tabs }: Props) {
   const [firstTab] = tabs;
   const [shownLabel, setShownLabel] = useState(firstTab?.label);
   const shownTab = tabs.find(({ label }) => label === shownLabel);
+  const switchId = useId();
 
   return (
-    <div className="my-6">
-      <div className="mb-3 flex gap-2">
-        {tabs.map(({ label, logo }) => {
-          const isShown = label === shownLabel;
-          return (
-            <Button
-              key={label}
-              variant={isShown ? 'secondary' : 'ghost'}
-              aria-pressed={isShown}
-              onClick={() => {
-                setShownLabel(label);
-              }}
-            >
-              <Image
-                src={logo}
-                alt=""
-                width={logoSize}
-                height={logoSize}
-                unoptimized
-                data-icon="inline-start"
-                className="object-contain"
-              />
-              {label}
-            </Button>
-          );
-        })}
+    <LazyMotion features={domMax} strict>
+      <div className="my-6">
+        <ToggleGroup
+          variant="segmented"
+          size="sm"
+          spacing={0.5}
+          value={shownLabel ? [shownLabel] : []}
+          onValueChange={([label]) => {
+            if (label) setShownLabel(label);
+          }}
+          aria-label="Choose the linter"
+          className="mb-3"
+        >
+          <LayoutGroup id={switchId}>
+            {tabs.map(({ label, logo }) => (
+              <SegmentedTrigger
+                key={label}
+                value={label}
+                isSelected={label === shownLabel}
+              >
+                <Image
+                  src={logo}
+                  alt=""
+                  width={logoSize}
+                  height={logoSize}
+                  unoptimized
+                  data-icon="inline-start"
+                  className="object-contain"
+                />
+                {label}
+              </SegmentedTrigger>
+            ))}
+          </LayoutGroup>
+        </ToggleGroup>
+        <div className="*:first:mt-0 *:last:mb-0">{shownTab?.content}</div>
       </div>
-      <div className="*:first:mt-0 *:last:mb-0">{shownTab?.content}</div>
-    </div>
+    </LazyMotion>
   );
 }

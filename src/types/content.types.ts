@@ -16,10 +16,12 @@ type ArticleSummary = {
   illustration: { src: StaticImageData; alt: string };
 };
 
+type ArticlePrompts = { agentsMd: string; linter?: string };
+
 export type PublishedArticle = ArticleSummary & {
   status: typeof articleStatuses.published;
   publishedAt: string;
-  prompt: string;
+  prompts: ArticlePrompts;
   load: () => Promise<ArticleModule>;
 };
 

@@ -1,6 +1,6 @@
 import { IconCalendar } from '@tabler/icons-react';
 
-import { ArticleActions } from './ArticleActions';
+import { PromptPopover } from './PromptPopover';
 import { ShareButton } from './ShareButton';
 import { ArticleLayout } from '../../article.layout';
 import { PublishedDate } from '@/components/shared/PublishedDate';
@@ -18,7 +18,7 @@ export function ArticleHeader({ topic, article }: Props) {
       action={<ShareButton title={article.title} />}
     >
       <Row wrap gap="md" className="items-center justify-between">
-        <ArticleActions prompt={article.prompt} />
+        <PromptPopover prompts={article.prompts} />
         <Row gap="lg" className="h-8 items-center">
           <Separator
             orientation="vertical"

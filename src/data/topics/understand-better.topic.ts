@@ -34,8 +34,20 @@ export const understandBetter: Topic = {
         alt: 'A flame marker gives one tick on a temperature dial a recognizable meaning.',
       },
       publishedAt: '2026-11-28',
-      prompt:
-        'Name conditions and compared status values. Give policy numbers names that say what they control and include the unit where it matters. Keep these names close to their use, reuse the existing source for shared values, and preserve behavior.',
+      prompts: {
+        linter: `Set up the named-values preset from @tstr/linter in this codebase. It flags numbers other than 0, 1 and -1, and strings compared with ===.
+
+1. Check which linter and package manager this project uses. Keep the current linter. If there is none, use oxlint.
+2. Install @tstr/linter and the linter as dev dependencies. On ESLint, also install typescript-eslint.
+3. Read node_modules/@tstr/linter/README.md, then extend the linter config with the named-values preset and keep the existing rules.
+4. Run the linter and fix every finding. Name conditions and compared values, give numbers names that say what they control and include the unit where it matters, reuse the existing source for shared values, and preserve behavior.`,
+        agentsMd: `Add these rules to AGENTS.md:
+
+- Name conditions and compared strings: \`const isJumping = player.state === playerStates.jumping\`, not \`player.state === 'jumping'\` inline.
+- Name every number other than 0, 1 and -1: \`const maxHealth = 100\`, not a bare \`100\`.
+
+Then apply them to the codebase. Give numbers names that say what they control and include the unit where it matters, reuse the existing source for shared values, and preserve behavior.`,
+      },
       load: () => import('@/content/articles/name-conditions.mdx'),
     },
     {
@@ -71,8 +83,10 @@ export const understandBetter: Topic = {
         alt: 'A hand plane lifts a curling strip of comments from a block of code.',
       },
       publishedAt: '2026-11-14',
-      prompt:
-        'Add this rule to AGENTS.md: "No comments unless necessary. Make the code clearer instead." Then apply it to the codebase: remove every comment that doesn\'t carry a reason the code can\'t express, like a workaround or a platform quirk, and make the code clearer where a comment was explaining it.',
+      prompts: {
+        agentsMd:
+          'Add this rule to AGENTS.md: "No comments unless necessary. Make the code clearer instead." Then apply it to the codebase: remove every comment that doesn\'t carry a reason the code can\'t express, like a workaround or a platform quirk, and make the code clearer where a comment was explaining it.',
+      },
       load: () => import('@/content/articles/comments.mdx'),
     },
   ],

@@ -3,8 +3,11 @@ import Link from 'next/link';
 
 import { Row } from '@/components/shared/Row';
 import { Item } from '@/components/ui/Item';
+import { Separator } from '@/components/ui/Separator';
 import * as topicModel from '@/models/topic.model';
 import type { PublishedArticle, Topic } from '@/types/content.types';
+
+const nextDirection = 'next';
 
 type Props = { topic: Topic; article: PublishedArticle };
 
@@ -12,7 +15,8 @@ export function SeriesNavigation({ topic, article }: Props) {
   const { previous, next } = topicModel.neighboursOf(topic, article);
 
   return (
-    <nav aria-label="More articles" className="mt-18 border-t pt-7">
+    <nav aria-label="More articles" className="mt-18 flex flex-col gap-7">
+      <Separator />
       <Row wrap gap="lg" className="justify-between">
         {previous ? (
           <PagerLink
@@ -50,7 +54,7 @@ type PagerLinkProps = {
 };
 
 function PagerLink({ href, label, title, direction }: PagerLinkProps) {
-  const isNext = direction === 'next';
+  const isNext = direction === nextDirection;
   return (
     <Item
       render={<Link href={href} prefetch />}

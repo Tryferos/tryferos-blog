@@ -57,6 +57,7 @@ const pop = {
   noiseSpan: 2,
 };
 
+const suspendedState: AudioContextState = 'suspended';
 let context: AudioContext | null = null;
 
 type Tone = {
@@ -103,7 +104,7 @@ export function playHeartBurst() {
 function audio() {
   if (!('AudioContext' in window)) return null;
   context ??= new AudioContext();
-  const isSuspended = context.state === 'suspended';
+  const isSuspended = context.state === suspendedState;
   if (isSuspended) void context.resume();
   return context;
 }

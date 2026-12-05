@@ -61,6 +61,7 @@
     "@shadcn/lint": "^0.2.5",
     "@tailwindcss/postcss": "4.3.3",
     "@tstr/linter": "^0.7.0",
+    "@types/howler": "^2.2.13",
     "@types/node": "^26.6.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",

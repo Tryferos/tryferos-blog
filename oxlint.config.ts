@@ -1,57 +1,21 @@
-import { components } from '@tstr/linter/oxlint/components';
-import { explicitBehavior } from '@tstr/linter/oxlint/explicit-behavior';
-import { maintaining } from '@tstr/linter/oxlint/maintaining';
-import { meta } from '@tstr/linter/oxlint/meta';
-import { models } from '@tstr/linter/oxlint/models';
-import { modernSyntax } from '@tstr/linter/oxlint/modern-syntax';
-import { modularCode } from '@tstr/linter/oxlint/modular-code';
-import { namedValues } from '@tstr/linter/oxlint/named-values';
-import { naming } from '@tstr/linter/oxlint/naming';
-import { reactCompiler } from '@tstr/linter/oxlint/react-compiler';
-import { strictTypes } from '@tstr/linter/oxlint/strict-types';
-import { structure } from '@tstr/linter/oxlint/structure';
-import { types } from '@tstr/linter/oxlint/types';
+import { tstr } from '@tstr/linter/oxlint';
 import { defineConfig } from 'oxlint';
 import designSystem from './verification/configs/design-system.ts';
-import jsxRuntime from './verification/configs/jsx-runtime.ts';
-import sideEffectImports from './verification/configs/side-effect-imports.ts';
-import uiComponents from './verification/configs/ui-components.ts';
 import { layout } from './verification/layout.ts';
 
-export default defineConfig({
-  plugins: ['typescript', 'react', 'nextjs', 'jsx-a11y', 'import', 'unicorn'],
-  categories: { correctness: 'error', suspicious: 'warn' },
-  env: { browser: true, node: true },
-  options: { reportUnusedDisableDirectives: 'warn' },
-  ignorePatterns: [
-    '.agents/**',
-    '.claude/**',
-    'next-env.d.ts',
-    'convex/_generated/**',
-  ],
-  extends: [
-    components({ layout }),
+export default defineConfig(
+  tstr({
+    layout,
+    ignorePatterns: ['.agents/**', '.claude/**'],
     designSystem,
-    explicitBehavior(),
-    maintaining({
+    maintaining: {
       'no-literal-duration': { allowedFiles: ['src/data/motion.tokens.ts'] },
-    }),
-    meta({
+    },
+    meta: {
       'root-config-without-rules': {
         bannedKeys: ['rules', 'overrides', 'jsPlugins'],
       },
-    }),
-    models(),
-    modernSyntax(),
-    modularCode(),
-    namedValues(),
-    naming(),
-    reactCompiler(),
-    strictTypes(),
-    structure({ layout, 'module-boundaries': { allowUnlayered: false } }),
-    types(),
-    jsxRuntime,
-    sideEffectImports,
-    uiComponents,
-  ],
-});
+    },
+    structure: { 'module-boundaries': { allowUnlayered: false } },
+  }),
+);

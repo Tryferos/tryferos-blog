@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 
 import { CodeBlock } from '@/components/ui/CodeBlock';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const notFocusable = -1;
 

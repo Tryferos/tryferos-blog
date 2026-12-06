@@ -9,7 +9,7 @@ import {
   heartParticleTransition,
   heartRing,
 } from '@/data/motion.tokens';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 type Props = { burst: Burst; onDone: () => void };
 

@@ -3,7 +3,7 @@ import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 import { gaps } from '@/data/layout.tokens';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 type Props = useRender.ComponentProps<'div'> & VariantProps<typeof rowVariants>;
 

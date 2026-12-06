@@ -2,7 +2,7 @@ import { useCommandState } from 'cmdk';
 
 import { Command } from '@/components/ui/Command';
 import { ScrollArea } from '@/components/ui/ScrollArea';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 import type { SearchGroup } from '@/types/content.types';
 
 import { SearchEmpty } from './SearchEmpty';

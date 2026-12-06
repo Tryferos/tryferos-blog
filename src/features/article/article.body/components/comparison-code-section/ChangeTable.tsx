@@ -5,7 +5,7 @@ import { InlineCode } from '@/components/shared/InlineCode';
 import { Row } from '@/components/shared/Row';
 import { Table } from '@/components/ui/Table';
 import { inlineCodeParts } from '../../lib/inline-code';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 import type { ComparisonChange } from '@/types/content.types';
 
 type Props = { changes: ComparisonChange[] };

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 import { IconChevronRight, IconDots } from '@tabler/icons-react';
 
 function BreadcrumbRoot({ className, ...props }: React.ComponentProps<'nav'>) {

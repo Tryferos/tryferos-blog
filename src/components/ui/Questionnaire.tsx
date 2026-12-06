@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Questionnaire as QuestionnairePrimitive } from '@shadcn/react/questionnaire';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 import { Button, buttonVariants } from '@/components/ui/Button';
 import { IconCheck } from '@tabler/icons-react';

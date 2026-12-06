@@ -6,7 +6,7 @@ import { Toaster } from '@/components/ui/Toaster';
 import { siteDescription, siteName } from '@/data/site.config';
 import { fontVariables } from '@/data/site.fonts';
 import { SiteLayout } from '@/features/site-layout';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 import './globals.css';
 

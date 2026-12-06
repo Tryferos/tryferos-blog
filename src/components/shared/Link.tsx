@@ -3,7 +3,7 @@ import NextLink from 'next/link';
 import type { ComponentProps } from 'react';
 
 import { buttonVariants } from '@/components/ui/Button';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 type Props = ComponentProps<typeof NextLink> &
   VariantProps<typeof buttonVariants>;

@@ -1,5 +1,5 @@
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
 
 function AccordionRoot({ className, ...props }: AccordionPrimitive.Root.Props) {

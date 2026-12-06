@@ -1,5 +1,5 @@
 import { formatDate } from '@/lib/format-date';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 type Props = { date: string; className?: string };
 

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { siteIcon } from '@/data/site.config';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 type Props = { className?: string };
 

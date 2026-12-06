@@ -7,7 +7,7 @@ import {
   useMessageScrollerScrollable,
   useMessageScrollerVisibility,
 } from '@shadcn/react/message-scroller';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 import { Button } from '@/components/ui/Button';
 import { IconArrowDown } from '@tabler/icons-react';

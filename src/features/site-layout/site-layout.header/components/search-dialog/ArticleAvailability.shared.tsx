@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/Badge';
 type Props = { publishedAt?: string; className?: string };
 
 export function ArticleAvailability({ publishedAt, className }: Props) {
-  if (publishedAt) {
+  if (publishedAt !== undefined) {
     return <PublishedDate date={publishedAt} className={className} />;
   }
   return (

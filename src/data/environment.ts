@@ -1,6 +1,6 @@
 const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
 
-if (!convexUrl) {
+if (convexUrl === undefined || convexUrl === '') {
   throw new Error('NEXT_PUBLIC_CONVEX_URL is not set');
 }
 

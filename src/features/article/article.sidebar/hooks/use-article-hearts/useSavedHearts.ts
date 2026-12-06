@@ -9,7 +9,7 @@ export function useSavedHearts(articleSlug: string) {
   const visitorId = useVisitorId();
   const saved = useQuery(
     api.articleHearts.get,
-    visitorId ? { articleSlug, visitorId } : 'skip',
+    visitorId === null ? 'skip' : { articleSlug, visitorId },
   );
   const addHearts = useMutation(api.articleHearts.add).withOptimisticUpdate(
     (store, args) => {
@@ -28,7 +28,7 @@ export function useSavedHearts(articleSlug: string) {
   );
 
   function save(taps: number) {
-    if (!visitorId) return;
+    if (visitorId === null) return;
     addHearts({ articleSlug, visitorId, taps }).catch(() => {
       toast.error('Too many hearts at once. Try again in a moment.');
     });

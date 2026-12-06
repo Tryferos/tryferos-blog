@@ -9,7 +9,7 @@ export function isPublished(article: Article): article is PublishedArticle {
 
 export function sectionsOf(tableOfContents: Toc): Section[] {
   return tableOfContents.flatMap(entry =>
-    entry.id ? [{ id: entry.id, title: entry.value }] : [],
+    entry.id === undefined ? [] : [{ id: entry.id, title: entry.value }],
   );
 }
 

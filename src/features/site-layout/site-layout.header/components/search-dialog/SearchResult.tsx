@@ -65,7 +65,7 @@ function ResultSubtitle({ part, publishedAt }: ResultSubtitleProps) {
   return (
     <span className="truncate text-xs text-muted-foreground max-md:hidden">
       Part {part} ·{' '}
-      {publishedAt ? (
+      {publishedAt !== undefined ? (
         <PublishedDate date={publishedAt} className="text-xs" />
       ) : (
         'Coming soon'

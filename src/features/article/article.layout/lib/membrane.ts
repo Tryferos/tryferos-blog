@@ -108,7 +108,9 @@ const contentSelector = 'a, button, input, label, svg, [role="button"]';
 
 const hasOwnText = (element: Element) =>
   [...element.childNodes].some(
-    node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+    node =>
+      node.nodeType === Node.TEXT_NODE &&
+      (node.textContent?.trim() ?? '') !== '',
   );
 
 const isOverContent = (target: EventTarget | null) =>

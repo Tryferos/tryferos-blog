@@ -61,7 +61,7 @@ export function ArticleLayout({ topic, article, action, children }: Props) {
           sizes={cardSizes}
           className="-z-10 hidden object-cover object-left-bottom dark:lg:block"
         />
-        {action && (
+        {action !== undefined && (
           <div className="absolute top-4 right-4 md:top-6 md:right-6">
             {action}
           </div>

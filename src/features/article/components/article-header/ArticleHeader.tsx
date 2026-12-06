@@ -21,7 +21,7 @@ export function ArticleHeader({ topic, article }: Props) {
       <Row wrap gap="md" className="items-center justify-between">
         <Row wrap gap="sm">
           <PromptPopover prompts={article.prompts} />
-          {article.manualInstallSectionId && (
+          {article.manualInstallSectionId !== undefined && (
             <InstallManuallyButton sectionId={article.manualInstallSectionId} />
           )}
         </Row>

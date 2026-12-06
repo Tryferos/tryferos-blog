@@ -27,9 +27,9 @@ export function TabSwitch({ tabs }: Props) {
           variant="segmented"
           size="sm"
           spacing={0.5}
-          value={shownLabel ? [shownLabel] : []}
+          value={shownLabel === undefined ? [] : [shownLabel]}
           onValueChange={([label]) => {
-            if (label) setShownLabel(label);
+            if (label !== undefined) setShownLabel(label);
           }}
           aria-label="Choose the linter"
           className="mb-3"

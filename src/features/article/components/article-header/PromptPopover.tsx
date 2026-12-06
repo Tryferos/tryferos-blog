@@ -16,9 +16,8 @@ type Props = { prompts: PublishedArticle['prompts'] };
 
 export function PromptPopover({ prompts }: Props) {
   const popoverRef = useRef<HTMLDivElement>(null);
-  const defaultKind = prompts.linter
-    ? promptKinds.linter
-    : promptKinds.agentsMd;
+  const defaultKind =
+    prompts.linter !== undefined ? promptKinds.linter : promptKinds.agentsMd;
 
   return (
     <Popover>
@@ -41,7 +40,7 @@ export function PromptPopover({ prompts }: Props) {
           </Popover.Header>
           <Tabs defaultValue={defaultKind}>
             <Tabs.List className="w-full">
-              {prompts.linter && (
+              {prompts.linter !== undefined && (
                 <Tabs.Trigger value={promptKinds.linter}>
                   <IconChecklist data-icon="inline-start" />
                   Linter
@@ -52,7 +51,7 @@ export function PromptPopover({ prompts }: Props) {
                 AGENTS.md
               </Tabs.Trigger>
             </Tabs.List>
-            {prompts.linter && (
+            {prompts.linter !== undefined && (
               <Tabs.Content value={promptKinds.linter}>
                 <CopySnippet title="Prompt" text={prompts.linter} />
               </Tabs.Content>

@@ -7,7 +7,7 @@ let visitorId: string | null = null;
 function readVisitorId() {
   try {
     const stored = localStorage.getItem(storageKey);
-    if (stored) return stored;
+    if (stored !== null) return stored;
     const created = crypto.randomUUID();
     localStorage.setItem(storageKey, created);
     return created;

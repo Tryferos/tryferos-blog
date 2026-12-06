@@ -60,7 +60,7 @@ function SearchTrigger({ onOpen }: SearchTriggerProps) {
       <span className="flex-1 truncate text-left max-sm:sr-only">
         Search articles…
       </span>
-      {modLabel && (
+      {modLabel !== null && (
         <Kbd className="max-sm:hidden">
           {modLabel} {shortcutKey.toUpperCase()}
         </Kbd>

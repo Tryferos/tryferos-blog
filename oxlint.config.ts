@@ -1,6 +1,6 @@
 import { tstr } from '@tstr/linter/oxlint';
 import { defineConfig } from 'oxlint';
-import designSystem from './verification/configs/design-system.ts';
+import { designSystem } from './verification/configs/design-system.ts';
 import { layout } from './verification/layout.ts';
 
 export default defineConfig(

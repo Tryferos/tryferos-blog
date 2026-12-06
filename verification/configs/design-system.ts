@@ -2,7 +2,7 @@
 // SOLVES: Lets components/ui own the look of its components, so app code may only place them, and points icon-only buttons to this app's IconButton, scrolling content to its ScrollArea and dividers to its Separator.
 import type { DesignSystemOptions } from '@tstr/linter/oxlint/design-system';
 
-const designSystem: DesignSystemOptions = {
+export const designSystem: DesignSystemOptions = {
   'no-restyle': {
     allow: ['layout'],
     componentImports: [
@@ -38,5 +38,3 @@ const designSystem: DesignSystemOptions = {
     ],
   },
 };
-
-export default designSystem;

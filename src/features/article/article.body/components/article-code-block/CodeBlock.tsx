@@ -14,8 +14,8 @@ export function CodeBlock({ code, lines }: Props) {
         <CopyButton value={code} />
       </CodeBlockFrame.Actions>
       <CodeBlockFrame.Content>
-        {lines.map((line, index) => (
-          <CodeBlockFrame.Line key={index}>{line}</CodeBlockFrame.Line>
+        {Array.from(lines.entries(), ([lineNumber, line]) => (
+          <CodeBlockFrame.Line key={lineNumber}>{line}</CodeBlockFrame.Line>
         ))}
       </CodeBlockFrame.Content>
     </CodeBlockFrame>

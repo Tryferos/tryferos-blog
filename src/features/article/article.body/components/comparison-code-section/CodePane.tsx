@@ -13,8 +13,8 @@ export function CodePane({ lines, className }: Props) {
   return (
     <div className={cn('text-sm', className)}>
       <CodeBlock.Content wrap tabIndex={notFocusable}>
-        {lines.map((line, index) => (
-          <CodeBlock.Line key={index}>{line}</CodeBlock.Line>
+        {Array.from(lines.entries(), ([lineNumber, line]) => (
+          <CodeBlock.Line key={lineNumber}>{line}</CodeBlock.Line>
         ))}
       </CodeBlock.Content>
     </div>

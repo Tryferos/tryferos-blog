@@ -79,9 +79,9 @@ function ChangeCell({ icon, textClassName, children }: ChangeCellProps) {
           textClassName,
         )}
       >
-        {inlineCodeParts(children).map((part, index) =>
+        {inlineCodeParts(children).map(part =>
           part.isCode ? (
-            <InlineCode key={index}>{part.text}</InlineCode>
+            <InlineCode key={part.start}>{part.text}</InlineCode>
           ) : (
             part.text
           ),

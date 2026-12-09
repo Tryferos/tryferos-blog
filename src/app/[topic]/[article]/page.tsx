@@ -4,7 +4,6 @@ import { Suspense } from 'react';
 
 import { topics } from '@/data/topics/content.topics';
 import { ArticleScreen } from '@/features/article';
-import { ArticleLoadingScreen } from '@/features/article-loading';
 import * as articleModel from '@/models/article.model';
 import * as topicModel from '@/models/topic.model';
 
@@ -31,7 +30,7 @@ type ArticleRouteProps = { params: ArticlePageProps['params'] };
 
 export default function ArticlePage({ params }: ArticlePageProps) {
   return (
-    <Suspense fallback={<ArticleLoadingScreen />}>
+    <Suspense>
       <ArticleRoute params={params} />
     </Suspense>
   );

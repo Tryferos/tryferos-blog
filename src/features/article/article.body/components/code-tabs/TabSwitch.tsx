@@ -2,15 +2,14 @@
 
 import { LayoutGroup, LazyMotion, domMax } from 'motion/react';
 import Image from 'next/image';
-import { type ReactNode, useId, useState } from 'react';
+import { useId, useState } from 'react';
 
 import { ToggleGroup } from '@/components/ui/ToggleGroup';
 
 import { SegmentedTrigger } from '../SegmentedTrigger.shared';
+import type { Tab } from '../../types/tab-switch.types';
 
 const logoSize = 16;
-
-type Tab = { label: string; logo: string; content: ReactNode };
 
 type Props = { tabs: Tab[] };
 

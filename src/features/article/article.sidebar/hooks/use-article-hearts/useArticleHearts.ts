@@ -22,5 +22,3 @@ export function useArticleHearts(articleSlug: string) {
     },
   };
 }
-
-export type ArticleHearts = ReturnType<typeof useArticleHearts>;

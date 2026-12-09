@@ -1,9 +1,8 @@
 'use client';
 
 import { motion } from 'motion/react';
-
-import type { Floater } from '../../lib/article-heart/heart-floater';
 import { heartFloater } from '@/data/motion.tokens';
+import type { Floater } from '../../types/heart-floater.types';
 
 type Props = {
   floaters: Floater[];

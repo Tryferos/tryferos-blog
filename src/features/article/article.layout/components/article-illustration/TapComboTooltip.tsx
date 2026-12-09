@@ -4,10 +4,9 @@ import NumberFlow from '@number-flow/react';
 import { AnimatePresence, motion, useAnimate } from 'motion/react';
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-
-import type { TapCombo } from '../../hooks/useTapCombo';
 import { tapComboCursorGap } from '../../data/illustration-membrane.config';
 import { tapComboTooltip } from '@/data/motion.tokens';
+import type { TapCombo } from '../../types/use-tap-combo.types';
 
 const firstShownCount = 2;
 

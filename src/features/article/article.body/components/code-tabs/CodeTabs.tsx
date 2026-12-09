@@ -8,6 +8,11 @@ import {
 import { codeTabLogos } from '../../data/code-tab.logos';
 
 import { TabSwitch } from './TabSwitch';
+import type {
+  ElementProps,
+  LogoName,
+  TabProps,
+} from '../../types/code-tabs.types';
 
 type Props = { children: ReactNode };
 
@@ -22,12 +27,6 @@ export function CodeTabs({ children }: Props) {
 
   return <TabSwitch tabs={tabs} />;
 }
-
-type LogoName = keyof typeof codeTabLogos;
-
-type TabProps = { label: string; logo: LogoName; children: ReactNode };
-
-type ElementProps = { label?: unknown; logo?: unknown };
 
 function isCodeTab(
   child: ReturnType<typeof Children.toArray>[number],

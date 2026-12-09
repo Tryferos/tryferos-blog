@@ -7,14 +7,7 @@ import {
   surface,
   texture,
 } from 'vgpu';
-import type {
-  Effect,
-  Frame,
-  FrameLoopHandle,
-  Gpu,
-  Surface,
-  Texture,
-} from 'vgpu';
+import type { Frame, FrameLoopHandle, Gpu } from 'vgpu';
 
 import membraneShader from '../shaders/membrane.wgsl';
 import {
@@ -23,9 +16,7 @@ import {
   membranePluckSlots,
 } from '../data/illustration-membrane.config';
 import { membranePluckForce, membraneWave } from '@/data/motion.tokens';
-
-type Point = { x: number; y: number };
-type Pluck = Point & { startedAt: number; force: number };
+import type { MembraneTap, Pluck, Point, Scene } from '../types/membrane.types';
 
 const silentPluckSlot = [0, 0, 0, 0];
 const millisecondsPerSecond = 1000;
@@ -58,13 +49,6 @@ const uploadImage = async (gpu: Gpu, image: HTMLImageElement) => {
   );
   bitmap.close();
   return illustration;
-};
-
-type Scene = {
-  gpu: Gpu;
-  canvasSurface: Surface;
-  illustration: Texture;
-  membrane: Effect;
 };
 
 const createScene = async (
@@ -124,8 +108,6 @@ const layoutPoint = (canvas: HTMLCanvasElement, { x, y }: Point): Point => {
     y: ((y - bounds.top) * canvas.clientHeight) / bounds.height,
   };
 };
-
-export type MembraneTap = { pageX: number; pageY: number };
 
 const driveMembrane = (
   scene: Scene,

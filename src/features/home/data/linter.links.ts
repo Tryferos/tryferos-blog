@@ -1,13 +1,7 @@
-import {
-  IconBook,
-  IconBrandGithub,
-  IconBrandNpm,
-  type Icon,
-} from '@tabler/icons-react';
+import { IconBook, IconBrandGithub, IconBrandNpm } from '@tabler/icons-react';
 
 import { linterDocsUrl, linterPackage } from './linter.install';
-
-type LinterLink = { label: string; href: string; icon: Icon };
+import type { LinterLink } from '../types/linter-links.types';
 
 export const linterLinks: LinterLink[] = [
   {

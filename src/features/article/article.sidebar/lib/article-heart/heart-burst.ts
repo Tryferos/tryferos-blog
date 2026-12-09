@@ -4,6 +4,7 @@ import {
   heartParticleScale,
   heartParticleSeconds,
 } from '@/data/motion.tokens';
+import type { Burst, Particle } from '../../types/heart-burst.types';
 
 const halfTurns = 2;
 
@@ -14,17 +15,6 @@ const particles = {
   fullTurn: Math.PI * halfTurns,
   centeredOffset: 0.5,
 };
-
-type Particle = {
-  id: number;
-  x: number;
-  y: number;
-  scale: number;
-  tone: string;
-  duration: number;
-};
-
-export type Burst = { id: number; particles: Particle[] };
 
 let nextBurstId = 0;
 

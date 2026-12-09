@@ -1,8 +1,6 @@
 'use client';
 
 import { motion } from 'motion/react';
-
-import type { Burst } from '../../lib/article-heart/heart-burst';
 import {
   heartFlash,
   heartParticleScale,
@@ -10,6 +8,7 @@ import {
   heartRing,
 } from '@/data/motion.tokens';
 import { cn } from 'cn';
+import type { Burst } from '../../types/heart-burst.types';
 
 type Props = { burst: Burst; onDone: () => void };
 

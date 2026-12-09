@@ -2,10 +2,8 @@ import {
   IconBrandGithub,
   IconBrandLinkedin,
   IconBrandX,
-  type Icon,
 } from '@tabler/icons-react';
-
-type SocialLink = { label: string; href: string; icon: Icon };
+import type { SocialLink } from '../types/footer-links.types';
 
 export const socialLinks: SocialLink[] = [
   {

@@ -1,12 +1,11 @@
 import { Howl, Howler } from 'howler';
 import { fetchSoundBlob } from 'react-sounds';
+import type { SoundFile } from '../types/sounds.types';
 
 const sounds = {
   themeChanged: 'notification/popup',
   copied: 'notification/success',
 } as const;
-
-type SoundFile = (typeof sounds)[keyof typeof sounds];
 
 const volume = 0.15;
 const players = new Map<SoundFile, Promise<Howl>>();

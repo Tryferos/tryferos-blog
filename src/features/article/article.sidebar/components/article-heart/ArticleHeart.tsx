@@ -3,12 +3,9 @@
 import { useAnimate } from 'motion/react';
 import { useState } from 'react';
 
-import { type Burst, createBurst } from '../../lib/article-heart/heart-burst';
+import { createBurst } from '../../lib/article-heart/heart-burst';
 import { fillOf } from '../../lib/article-heart/heart-fill';
-import {
-  createFloater,
-  type Floater,
-} from '../../lib/article-heart/heart-floater';
+import { createFloater } from '../../lib/article-heart/heart-floater';
 import {
   playHeartBurst,
   playHeartTap,
@@ -18,15 +15,15 @@ import { HeartCount } from './HeartCount';
 import { HeartFloaters } from './HeartFloaters';
 import { HeartMascot } from './HeartMascot';
 import { HeartNudge } from './HeartNudge';
-import {
-  type ArticleHearts,
-  useArticleHearts,
-} from '../../hooks/use-article-hearts/useArticleHearts';
+import { useArticleHearts } from '../../hooks/use-article-hearts/useArticleHearts';
 import { useHeartNudge } from '../../hooks/useHeartNudge';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
 import { heartsToFill } from '@/data/article-hearts.config';
 import { heartFillBounce, heartTapBounce } from '@/data/motion.tokens';
+import type { Burst } from '../../types/heart-burst.types';
+import type { Floater } from '../../types/heart-floater.types';
+import type { ArticleHearts } from '../../types/use-article-hearts.types';
 
 const fillBuzz = { first: 12, pause: 40, echo: 24 };
 const vibration = {

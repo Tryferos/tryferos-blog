@@ -13,10 +13,9 @@ import {
 } from '@/data/motion.tokens';
 
 import { SegmentedTrigger } from '../SegmentedTrigger.shared';
+import type { Version } from '../../types/version-switch.types';
 
 const versions = { before: 'before', after: 'after' } as const;
-
-type Version = (typeof versions)[keyof typeof versions];
 
 type Props = { caption: ReactNode; before: ReactNode; after: ReactNode };
 

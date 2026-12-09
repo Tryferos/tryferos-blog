@@ -1,5 +1,6 @@
 import { randomFraction } from './heart-random';
 import { heartsToFill } from '@/data/article-hearts.config';
+import type { Tone } from '../../types/heart-sound.types';
 
 const semitonesPerOctave = 12;
 const scale = { root: 0, second: 2, third: 4, fifth: 7, sixth: 9 };
@@ -59,15 +60,6 @@ const pop = {
 
 const suspendedState: AudioContextState = 'suspended';
 let context: AudioContext | null = null;
-
-type Tone = {
-  frequency: number;
-  start: number;
-  duration: number;
-  volume: number;
-  brightness?: number;
-  glide?: number;
-};
 
 export function playHeartTap(level: number) {
   const ctx = audio();

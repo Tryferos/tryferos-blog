@@ -1,5 +1,10 @@
-const hidden = { opacity: 0 };
-const shown = { opacity: 1, y: 0 };
+const hidden = { opacity: 0, filter: 'blur(2px)' };
+const shown = {
+  opacity: 1,
+  y: 0,
+  filter: 'blur(0px)',
+  transitionEnd: { filter: 'none' },
+};
 
 export const headerReveal = {
   initial: { ...hidden, y: 8 },

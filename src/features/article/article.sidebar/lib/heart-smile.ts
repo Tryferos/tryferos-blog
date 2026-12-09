@@ -1,4 +1,4 @@
-import { heartGeometry } from '../../data/heart.geometry';
+import { heartGeometry } from '../data/heart.geometry';
 
 export function smilePath(eyeX: number) {
   const { smileHalfWidth, smileBaseY, smileTopY } = heartGeometry;

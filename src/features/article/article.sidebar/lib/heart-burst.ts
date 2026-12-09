@@ -4,7 +4,7 @@ import {
   heartParticleScale,
   heartParticleSeconds,
 } from '@/data/motion.tokens';
-import type { Burst, Particle } from '../../types/heart-burst.types';
+import type { Burst, Particle } from '../types/heart-burst.types';
 
 const halfTurns = 2;
 

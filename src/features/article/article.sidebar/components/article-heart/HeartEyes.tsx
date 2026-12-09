@@ -3,7 +3,7 @@
 import { motion } from 'motion/react';
 
 import { heartGeometry } from '../../data/heart.geometry';
-import { smilePath } from '../../lib/article-heart/heart-smile';
+import { smilePath } from '../../lib/heart-smile';
 import {
   heartBlink,
   heartBounceSpring,

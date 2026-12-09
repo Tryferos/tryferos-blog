@@ -1,6 +1,6 @@
 import { randomFraction } from './heart-random';
 import { heartsToFill } from '@/data/article-hearts.config';
-import type { Tone } from '../../types/heart-sound.types';
+import type { Tone } from '../types/heart-sound.types';
 
 const semitonesPerOctave = 12;
 const scale = { root: 0, second: 2, third: 4, fifth: 7, sixth: 9 };

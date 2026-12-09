@@ -3,13 +3,10 @@
 import { useAnimate } from 'motion/react';
 import { useState } from 'react';
 
-import { createBurst } from '../../lib/article-heart/heart-burst';
-import { fillOf } from '../../lib/article-heart/heart-fill';
-import { createFloater } from '../../lib/article-heart/heart-floater';
-import {
-  playHeartBurst,
-  playHeartTap,
-} from '../../lib/article-heart/heart-sound';
+import { createBurst } from '../../lib/heart-burst';
+import { fillOf } from '../../lib/heart-fill';
+import { createFloater } from '../../lib/heart-floater';
+import { playHeartBurst, playHeartTap } from '../../lib/heart-sound';
 import { HeartBurst } from './HeartBurst';
 import { HeartCount } from './HeartCount';
 import { HeartFloaters } from './HeartFloaters';

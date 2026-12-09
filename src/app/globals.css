@@ -7,5 +7,6 @@
 @import './styles/base.css';
 @import './styles/scrollbar.css';
 @import './styles/reading-progress.css';
+@import './styles/shimmer.css';
 @import './styles/code-block.css';
 @import './styles/noise.css';

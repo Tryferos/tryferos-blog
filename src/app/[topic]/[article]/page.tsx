@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 
 import { topics } from '@/data/topics/content.topics';
 import { ArticleScreen } from '@/features/article';
@@ -24,9 +25,18 @@ export async function generateMetadata({
   };
 }
 
-export default async function ArticlePage({
-  params,
-}: PageProps<'/[topic]/[article]'>) {
+type ArticlePageProps = PageProps<'/[topic]/[article]'>;
+type ArticleRouteProps = { params: ArticlePageProps['params'] };
+
+export default function ArticlePage({ params }: ArticlePageProps) {
+  return (
+    <Suspense>
+      <ArticleRoute params={params} />
+    </Suspense>
+  );
+}
+
+async function ArticleRoute({ params }: ArticleRouteProps) {
   const { topic: topicSlug, article: articleSlug } = await params;
   const entry = topicModel.findArticle(topics, topicSlug, articleSlug);
   if (!entry) notFound();

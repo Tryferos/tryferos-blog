@@ -1,21 +1,4 @@
-const hidden = { opacity: 0, filter: 'blur(4px)' };
-const shown = {
-  opacity: 1,
-  y: 0,
-  filter: 'blur(0px)',
-  transitionEnd: { filter: 'none' },
-};
-
-export const headerReveal = {
-  initial: { ...hidden, y: 8 },
-  animate: shown,
-};
-
-export const sectionReveal = {
-  initial: { ...hidden, y: 12 },
-  animate: shown,
-};
-
+export const revealOffsetPixels = { header: 8, section: 12 };
 export const firstSectionDelaySeconds = 0.05;
 export const sectionStaggerSeconds = 0.05;
 

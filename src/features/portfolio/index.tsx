@@ -1,13 +1,12 @@
 import { LazyMotion, domAnimation } from 'motion/react';
-import * as m from 'motion/react-m';
 import Image from 'next/image';
 
 import { Column } from '@/components/shared/Column';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { PageMain } from '@/components/shared/PageMain';
+import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
 import { ThemeToggle } from '@/components/shared/ThemeToggle';
-import { headerReveal, sectionReveal } from '@/data/motion.tokens';
 import { ownerName, ownerRole } from '@/data/site.config';
 import { PreAiLink } from './components/PreAiLink';
 import { ProfileLinks } from './components/ProfileLinks';
@@ -26,7 +25,7 @@ export function PortfolioScreen() {
       </header>
       <PageMain className="max-w-xl pt-6">
         <Column
-          render={<m.header {...headerReveal} />}
+          render={<Reveal part="header" render={<header />} />}
           gap="sm"
           className="items-center text-center"
         >
@@ -43,8 +42,10 @@ export function PortfolioScreen() {
             <ProfileLinks />
           </div>
         </Column>
-        <m.section
-          {...sectionReveal}
+        <Reveal
+          part="section"
+          position={0}
+          render={<section />}
           aria-labelledby="projects"
           className="mt-16"
         >
@@ -58,7 +59,7 @@ export function PortfolioScreen() {
                 <ProjectListItem key={project.name} project={project} />
               ))}
           </Column>
-        </m.section>
+        </Reveal>
       </PageMain>
     </LazyMotion>
   );

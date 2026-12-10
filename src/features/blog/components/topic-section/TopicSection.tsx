@@ -1,13 +1,7 @@
-import * as m from 'motion/react-m';
-
 import { ArticleListItem } from './ArticleListItem';
+import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
 import { Separator } from '@/components/ui/Separator';
-import {
-  firstSectionDelaySeconds,
-  sectionReveal,
-  sectionStaggerSeconds,
-} from '@/data/motion.tokens';
 import * as topicModel from '@/models/topic.model';
 import type { Topic } from '@/types/content.types';
 
@@ -16,13 +10,12 @@ type Props = { topic: Topic; position: number };
 export function TopicSection({ topic, position }: Props) {
   const titleId = `${topic.slug}-title`;
   return (
-    <m.section
+    <Reveal
+      part="section"
+      position={position}
+      render={<section />}
       id={topic.slug}
       aria-labelledby={titleId}
-      {...sectionReveal}
-      transition={{
-        delay: firstSectionDelaySeconds + sectionStaggerSeconds * position,
-      }}
       className="scroll-mt-16"
     >
       <Row gap="md" className="items-center">
@@ -39,6 +32,6 @@ export function TopicSection({ topic, position }: Props) {
           <ArticleListItem key={article.slug} topic={topic} article={article} />
         ))}
       </ol>
-    </m.section>
+    </Reveal>
   );
 }

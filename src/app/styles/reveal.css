@@ -1,0 +1,18 @@
+@keyframes reveal {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 var(--reveal-offset);
+  }
+}
+
+.reveal {
+  animation: reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s)
+    both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}

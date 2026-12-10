@@ -1,5 +1,6 @@
 import { blogHref } from '@/data/blog.config';
 import { featureFlags } from '@/data/feature.flags';
+import { vocabularyHref } from '@/data/vocabulary.config';
 import type { Project } from '../types/project.types';
 
 export const projects: Project[] = [
@@ -19,6 +20,7 @@ export const projects: Project[] = [
   {
     name: 'AI Vocabulary',
     description: 'The tech stack of the future.',
+    href: vocabularyHref,
     isShown: featureFlags.aiVocabulary,
   },
   {

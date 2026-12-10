@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import { ArticleSearch } from './components/ArticleSearch';
-import { ThemeToggle } from './components/ThemeToggle';
+import { ThemeToggle } from '@/components/shared/ThemeToggle';
 import { BrandMark } from '../components/BrandMark.shared';
 import { Row } from '@/components/shared/Row';
 import { Separator } from '@/components/ui/Separator';

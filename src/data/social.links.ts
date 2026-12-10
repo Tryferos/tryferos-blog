@@ -3,7 +3,7 @@ import {
   IconBrandLinkedin,
   IconBrandX,
 } from '@tabler/icons-react';
-import type { SocialLink } from '../types/footer-links.types';
+import type { SocialLink } from '@/types/social-links.types';
 
 export const socialLinks: SocialLink[] = [
   {

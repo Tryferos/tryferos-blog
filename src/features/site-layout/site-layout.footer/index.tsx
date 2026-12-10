@@ -7,7 +7,7 @@ import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
 import { Separator } from '@/components/ui/Separator';
 import { topics } from '@/data/topics/content.topics';
-import { socialLinks } from './data/footer.links';
+import { socialLinks } from '@/data/social.links';
 import {
   siteDescription,
   siteHandle,

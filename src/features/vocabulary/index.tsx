@@ -43,8 +43,8 @@ export function VocabularyScreen() {
             </h1>
             <p className="mt-4 mb-8 text-lg leading-relaxed text-prose">
               The design words that get you a precise UI out of a model. Each
-              term has a printed plate, what it means, and a line to paste into
-              your prompt.
+              term has a printed plate and what it means. Hover a plate to copy
+              a ready-made prompt line.
             </p>
             <TermSearch />
           </div>

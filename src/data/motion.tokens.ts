@@ -226,8 +226,8 @@ export const socialIconHover = {
   linkedinStem: { x: 1 },
   linkedinBar: { rotate: 15, y: 1 },
   linkedinDot: { x: 2, y: -1 },
-  xStroke: { rotate: -10 },
-  xSlash: { x: 1, y: -1 },
+  xStroke: { rotate: 14 },
+  xSlash: { rotate: -14 },
 };
 export const cvIconRest = { rotateZ: 0, rotateX: 0, rotateY: 0 };
 export const cvIconHover = { rotateZ: 8, rotateX: 12, rotateY: 20 };

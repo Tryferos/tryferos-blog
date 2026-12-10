@@ -1,10 +1,7 @@
-import { IconArrowLeft } from '@tabler/icons-react';
-
-import { Link } from '@/components/shared/Link';
+import { BackLink } from '@/components/site-header/BackLink.shared';
+import { SiteHeader } from '@/components/site-header/SiteHeader.shared';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
-import { Row } from '@/components/shared/Row';
-import { ThemeToggle } from '@/components/shared/ThemeToggle';
 import { ownerName } from '@/data/site.config';
 import { vocabularySections } from '@/data/vocabulary.sections';
 import { SectionListItem } from './components/SectionListItem';
@@ -12,16 +9,8 @@ import { SectionListItem } from './components/SectionListItem';
 export function VocabularyScreen() {
   return (
     <>
-      <header className="mx-auto w-full max-w-page px-6">
-        <Row gap="md" className="h-18 items-center justify-between">
-          <Link href="/" variant="ghost">
-            <IconArrowLeft aria-hidden data-icon="inline-start" />
-            {ownerName}
-          </Link>
-          <ThemeToggle />
-        </Row>
-      </header>
-      <PageMain className="pt-6">
+      <SiteHeader backLink={<BackLink href="/" label={ownerName} />} />
+      <PageMain>
         <Reveal part="header" render={<header />} className="mb-14 max-w-2xl">
           <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
             AI Vocabulary

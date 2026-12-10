@@ -1,4 +1,7 @@
 import { Column } from '@/components/shared/Column';
+import { BackLink } from '@/components/site-header/BackLink.shared';
+import { SiteHeader } from '@/components/site-header/SiteHeader.shared';
+import { vocabularyHref } from '@/data/vocabulary.config';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
 import { SectionIllustration } from '@/components/section-illustration/SectionIllustration.shared';
@@ -7,7 +10,6 @@ import { NoMatches } from './components/term-filter/NoMatches';
 import { TermFilter } from './components/term-filter/TermFilter';
 import { TermSearch } from './components/term-filter/TermSearch';
 import { TermGroupSection } from './components/term-group-section/TermGroupSection';
-import { SectionHeader } from './components/SectionHeader';
 import { sectionTermGroups } from './data/vocabulary.groups';
 import * as termModel from './models/term.model';
 
@@ -21,8 +23,10 @@ export function VocabularySectionScreen({ section }: Props) {
 
   return (
     <TermFilter entries={entries}>
-      <SectionHeader />
-      <PageMain className="pt-6">
+      <SiteHeader
+        backLink={<BackLink href={vocabularyHref} label="AI Vocabulary" />}
+      />
+      <PageMain>
         <header className="grid items-center gap-10 lg:grid-cols-2">
           <Reveal part="header" className="min-w-0">
             <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">

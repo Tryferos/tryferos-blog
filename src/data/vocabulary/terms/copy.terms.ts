@@ -1,4 +1,4 @@
-import type { Term } from '../../types/vocabulary.types';
+import type { Term } from '@/types/vocabulary.types';
 
 export const copyTerms: Term[] = [
   {

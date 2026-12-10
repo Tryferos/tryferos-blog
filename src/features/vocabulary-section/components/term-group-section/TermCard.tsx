@@ -1,7 +1,7 @@
 import { CopyButton } from '@/components/shared/CopyButton';
 import { Item } from '@/components/ui/Item';
-import { TermPlate } from './TermPlate';
-import type { Term } from '../../types/vocabulary.types';
+import { TermPlate } from '@/components/shared/TermPlate';
+import type { Term } from '@/types/vocabulary.types';
 
 type Props = { term: Term; plateId: string };
 

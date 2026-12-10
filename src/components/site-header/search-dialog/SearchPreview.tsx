@@ -1,20 +1,26 @@
-import { IconCornerDownLeft } from '@tabler/icons-react';
 import { useCommandState } from 'cmdk';
-import Image from 'next/image';
 
-import { Column } from '@/components/shared/Column';
-import { Link } from '@/components/shared/Link';
-import { Row } from '@/components/shared/Row';
-import { Kbd } from '@/components/ui/Kbd';
 import { ScrollArea } from '@/components/ui/ScrollArea';
 import { Separator } from '@/components/ui/Separator';
-import type { SearchGroup } from '@/types/content.types';
+import type {
+  SearchGroupOf,
+  SearchLink,
+  SearchRenderers,
+} from '@/types/search.types';
 
-import { ArticleAvailability } from './ArticleAvailability.shared';
+type Props<Link extends SearchLink> = Pick<
+  SearchRenderers<Link>,
+  'renderPreview'
+> & {
+  groups: SearchGroupOf<Link>[];
+  onNavigate: () => void;
+};
 
-type Props = { groups: SearchGroup[]; onNavigate: () => void };
-
-export function SearchPreview({ groups, onNavigate }: Props) {
+export function SearchPreview<Link extends SearchLink>({
+  groups,
+  renderPreview,
+  onNavigate,
+}: Props<Link>) {
   const activeHref = useCommandState(state => state.value);
   const hasResults = useCommandState(state => state.filtered.count > 0);
   const group = groups.find(candidate =>
@@ -29,37 +35,7 @@ export function SearchPreview({ groups, onNavigate }: Props) {
       <div className="flex min-w-0 flex-1 bg-muted/50 max-md:hidden">
         <ScrollArea className="min-h-0 flex-1">
           <div className="p-5">
-            <Column gap="md">
-              <Image
-                src={link.illustration.src}
-                alt={link.illustration.alt}
-                sizes="28rem"
-                className="h-auto w-full rounded-xl"
-              />
-              <Column gap="xs">
-                <span className="text-xs font-semibold tracking-widest text-link uppercase">
-                  {group.title}
-                </span>
-                <h2 className="text-xl font-semibold">{link.title}</h2>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {link.description}
-                </p>
-              </Column>
-              <Row gap="md" className="items-center justify-between">
-                <ArticleAvailability publishedAt={link.publishedAt} />
-                <Link
-                  href={link.href}
-                  onNavigate={onNavigate}
-                  variant="default"
-                  size="lg"
-                >
-                  Open article
-                  <Kbd variant="inverted">
-                    <IconCornerDownLeft />
-                  </Kbd>
-                </Link>
-              </Row>
-            </Column>
+            {renderPreview({ group, link, onNavigate })}
           </div>
         </ScrollArea>
       </div>

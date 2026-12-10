@@ -1,8 +1,8 @@
 import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
 import { Separator } from '@/components/ui/Separator';
-import * as termModel from '../../models/term.model';
-import type { TermGroup } from '../../types/vocabulary.types';
+import * as termModel from '@/models/term.model';
+import type { TermGroup } from '@/types/vocabulary.types';
 import { FilterableSection } from '../term-filter/FilterableSection';
 import { FilterableTerm } from '../term-filter/FilterableTerm';
 

@@ -10,8 +10,10 @@ import { copyTerms } from './terms/copy.terms';
 import { responsiveTerms } from './terms/responsive.terms';
 import { accessibilityTerms } from './terms/accessibility.terms';
 import { polishTerms } from './terms/polish.terms';
-import type { VocabularySectionSlug } from '@/types/vocabulary.types';
-import type { TermGroup } from '../types/vocabulary.types';
+import type {
+  TermGroup,
+  VocabularySectionSlug,
+} from '@/types/vocabulary.types';
 
 const designTermGroups: TermGroup[] = [
   {

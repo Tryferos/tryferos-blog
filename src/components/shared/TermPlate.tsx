@@ -1,4 +1,4 @@
-import { platesSpriteHref } from '../../data/plates.config';
+import { platesSpriteHref } from '@/data/vocabulary.config';
 
 type Props = { plateId: string };
 

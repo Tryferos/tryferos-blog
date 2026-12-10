@@ -1,0 +1,65 @@
+'use client';
+
+import { IconSearch } from '@tabler/icons-react';
+import { useRouter } from 'next/navigation';
+import { type ReactNode, useState } from 'react';
+
+import { Button } from '@/components/ui/Button';
+import { Kbd } from '@/components/ui/Kbd';
+import { useModLabel } from '@/hooks/useModLabel';
+import { useModShortcut } from '@/hooks/useModShortcut';
+import type { SearchControls } from '@/types/search.types';
+
+const shortcutKey = 'k';
+
+type Props = {
+  label: string;
+  children: (controls: SearchControls) => ReactNode;
+};
+
+export function SearchLauncher({ label, children }: Props) {
+  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  useModShortcut(shortcutKey, () => {
+    setOpen(isOpen => !isOpen);
+  });
+
+  const goTo = (href: string) => {
+    setOpen(false);
+    router.push(href);
+  };
+
+  return (
+    <>
+      <SearchTrigger
+        label={label}
+        onOpen={() => {
+          setOpen(true);
+        }}
+      />
+      {children({ open, onOpenChange: setOpen, onSelect: goTo })}
+    </>
+  );
+}
+
+type SearchTriggerProps = { label: string; onOpen: () => void };
+
+function SearchTrigger({ label, onOpen }: SearchTriggerProps) {
+  const modLabel = useModLabel();
+  return (
+    <Button
+      variant="field"
+      size="field"
+      onClick={onOpen}
+      className="ml-auto min-w-11 shrink basis-90"
+    >
+      <IconSearch />
+      <span className="flex-1 truncate text-left max-sm:sr-only">{label}</span>
+      {modLabel !== null && (
+        <Kbd className="max-sm:hidden">
+          {modLabel} {shortcutKey.toUpperCase()}
+        </Kbd>
+      )}
+    </Button>
+  );
+}

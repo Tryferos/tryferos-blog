@@ -1,70 +1,33 @@
 'use client';
 
-import { IconSearch } from '@tabler/icons-react';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-
-import { Button } from '@/components/ui/Button';
-import { Kbd } from '@/components/ui/Kbd';
-import { useModLabel } from '@/hooks/useModLabel';
-import { useModShortcut } from '@/hooks/useModShortcut';
 import type { SearchGroup } from '@/types/content.types';
 
-import { SearchDialog } from './search-dialog/SearchDialog';
+import { SearchLauncher } from './SearchLauncher.shared';
+import { ArticlePreview } from './search-dialog/article/ArticlePreview';
+import { ArticleResult } from './search-dialog/article/ArticleResult';
+import { SearchDialog } from './search-dialog/SearchDialog.shared';
 
-const shortcutKey = 'k';
+const articleSearchCopy = {
+  title: 'Search articles',
+  description: 'Find an article by its title, topic or summary.',
+  placeholder: 'Search articles…',
+  noun: { one: 'article', many: 'articles' },
+};
 
 type Props = { groups: SearchGroup[] };
 
 export function ArticleSearch({ groups }: Props) {
-  const [open, setOpen] = useState(false);
-  const router = useRouter();
-  useModShortcut(shortcutKey, () => {
-    setOpen(isOpen => !isOpen);
-  });
-
-  const goTo = (href: string) => {
-    setOpen(false);
-    router.push(href);
-  };
-
   return (
-    <>
-      <SearchTrigger
-        onOpen={() => {
-          setOpen(true);
-        }}
-      />
-      <SearchDialog
-        open={open}
-        onOpenChange={setOpen}
-        groups={groups}
-        onSelect={goTo}
-      />
-    </>
-  );
-}
-
-type SearchTriggerProps = { onOpen: () => void };
-
-function SearchTrigger({ onOpen }: SearchTriggerProps) {
-  const modLabel = useModLabel();
-  return (
-    <Button
-      variant="field"
-      size="field"
-      onClick={onOpen}
-      className="ml-auto min-w-11 shrink basis-90"
-    >
-      <IconSearch />
-      <span className="flex-1 truncate text-left max-sm:sr-only">
-        Search articles…
-      </span>
-      {modLabel !== null && (
-        <Kbd className="max-sm:hidden">
-          {modLabel} {shortcutKey.toUpperCase()}
-        </Kbd>
+    <SearchLauncher label={articleSearchCopy.placeholder}>
+      {controls => (
+        <SearchDialog
+          {...controls}
+          copy={articleSearchCopy}
+          groups={groups}
+          renderResult={props => <ArticleResult {...props} />}
+          renderPreview={props => <ArticlePreview {...props} />}
+        />
       )}
-    </Button>
+    </SearchLauncher>
   );
 }

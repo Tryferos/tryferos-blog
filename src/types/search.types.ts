@@ -1,0 +1,39 @@
+import type { ReactNode } from 'react';
+
+export type SearchLink = { href: string };
+
+export type SearchGroupOf<Link extends SearchLink> = {
+  title: string;
+  links: Link[];
+};
+
+export type SearchCopy = {
+  title: string;
+  description: string;
+  placeholder: string;
+  noun: { one: string; many: string };
+};
+
+export type SearchResultProps<Link extends SearchLink> = {
+  group: SearchGroupOf<Link>;
+  link: Link;
+  search: string;
+  onSelect: (href: string) => void;
+};
+
+export type SearchPreviewProps<Link extends SearchLink> = {
+  group: SearchGroupOf<Link>;
+  link: Link;
+  onNavigate: () => void;
+};
+
+export type SearchRenderers<Link extends SearchLink> = {
+  renderResult: (props: SearchResultProps<Link>) => ReactNode;
+  renderPreview: (props: SearchPreviewProps<Link>) => ReactNode;
+};
+
+export type SearchControls = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSelect: (href: string) => void;
+};

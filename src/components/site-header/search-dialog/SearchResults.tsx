@@ -1,26 +1,37 @@
+import { Fragment } from 'react';
 import { useCommandState } from 'cmdk';
 
 import { Command } from '@/components/ui/Command';
 import { ScrollArea } from '@/components/ui/ScrollArea';
 import { cn } from 'cn';
-import type { SearchGroup } from '@/types/content.types';
+import type {
+  SearchCopy,
+  SearchGroupOf,
+  SearchLink,
+  SearchRenderers,
+} from '@/types/search.types';
 
 import { SearchEmpty } from './SearchEmpty';
-import { SearchResult } from './SearchResult';
 
-type Props = {
-  groups: SearchGroup[];
+type Props<Link extends SearchLink> = Pick<
+  SearchRenderers<Link>,
+  'renderResult'
+> & {
+  groups: SearchGroupOf<Link>[];
   search: string;
+  noun: SearchCopy['noun'];
   onSelect: (href: string) => void;
-  onTopicPick: (topic: string) => void;
+  onGroupPick: (title: string) => void;
 };
 
-export function SearchResults({
+export function SearchResults<Link extends SearchLink>({
   groups,
   search,
+  noun,
   onSelect,
-  onTopicPick,
-}: Props) {
+  onGroupPick,
+  renderResult,
+}: Props<Link>) {
   const hasResults = useCommandState(state => state.filtered.count > 0);
   return (
     <>
@@ -39,13 +50,9 @@ export function SearchResults({
               variant="strong"
             >
               {group.links.map(link => (
-                <SearchResult
-                  key={link.href}
-                  topic={group.title}
-                  link={link}
-                  search={search}
-                  onSelect={onSelect}
-                />
+                <Fragment key={link.href}>
+                  {renderResult({ group, link, search, onSelect })}
+                </Fragment>
               ))}
             </Command.Group>
           ))}
@@ -54,8 +61,9 @@ export function SearchResults({
       <Command.Empty variant="bare" className="flex-1">
         <SearchEmpty
           search={search}
-          topics={groups.map(group => group.title)}
-          onTopicPick={onTopicPick}
+          noun={noun}
+          groupTitles={groups.map(group => group.title)}
+          onGroupPick={onGroupPick}
         />
       </Command.Empty>
     </>

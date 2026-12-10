@@ -3,23 +3,27 @@ import { IconSearchOff } from '@tabler/icons-react';
 import { Row } from '@/components/shared/Row';
 import { Button } from '@/components/ui/Button';
 import { Empty } from '@/components/ui/Empty';
+import type { SearchCopy } from '@/types/search.types';
 
 type Props = {
   search: string;
-  topics: string[];
-  onTopicPick: (topic: string) => void;
+  noun: SearchCopy['noun'];
+  groupTitles: string[];
+  onGroupPick: (title: string) => void;
 };
 
-export function SearchEmpty({ search, topics, onTopicPick }: Props) {
+export function SearchEmpty({ search, noun, groupTitles, onGroupPick }: Props) {
   return (
     <Empty className="h-full">
       <Empty.Header>
         <Empty.Media variant="tile">
           <IconSearchOff />
         </Empty.Media>
-        <Empty.Title>No articles match “{search.trim()}”</Empty.Title>
+        <Empty.Title>
+          No {noun.many} match “{search.trim()}”
+        </Empty.Title>
         <Empty.Description>
-          Try a shorter word, or start from one of the topics below.
+          Try a shorter word, or start from one of the groups below.
         </Empty.Description>
       </Empty.Header>
       <Empty.Content>
@@ -30,16 +34,16 @@ export function SearchEmpty({ search, topics, onTopicPick }: Props) {
           gap="sm"
           className="max-w-xl justify-center"
         >
-          {topics.map(topic => (
-            <li key={topic}>
+          {groupTitles.map(title => (
+            <li key={title}>
               <Button
                 variant="outline"
                 size="chip"
                 onClick={() => {
-                  onTopicPick(topic);
+                  onGroupPick(title);
                 }}
               >
-                {topic}
+                {title}
               </Button>
             </li>
           ))}

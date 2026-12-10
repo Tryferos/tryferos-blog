@@ -1,3 +1,4 @@
+import type { SearchGroupOf } from '@/types/search.types';
 import type { Toc } from '@stefanprobst/rehype-extract-toc';
 import type { MDXContent } from 'mdx/types';
 import type { StaticImageData } from 'next/image';
@@ -41,10 +42,7 @@ export type ArticleLink = {
   publishedAt?: string;
 };
 
-export type SearchGroup = {
-  title: string;
-  links: ArticleLink[];
-};
+export type SearchGroup = SearchGroupOf<ArticleLink>;
 
 export type Section = {
   id: string;

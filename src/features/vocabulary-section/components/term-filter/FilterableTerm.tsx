@@ -8,5 +8,9 @@ type Props = { id: string; children: ReactNode };
 
 export function FilterableTerm({ id, children }: Props) {
   const { visibleIds } = useTermFilter();
-  return <li hidden={!visibleIds.has(id)}>{children}</li>;
+  return (
+    <li id={id} hidden={!visibleIds.has(id)} className="scroll-mt-8">
+      {children}
+    </li>
+  );
 }

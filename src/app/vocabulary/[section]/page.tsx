@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
-import { vocabularySections } from '@/data/vocabulary.sections';
+import { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
 import { VocabularySectionScreen } from '@/features/vocabulary-section';
 import * as vocabularySectionModel from '@/models/vocabulary-section.model';
 

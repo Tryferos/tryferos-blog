@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 
 import { TermFilterContext } from '../../hooks/useTermFilter';
-import * as termModel from '../../models/term.model';
+import * as termIndexModel from '../../models/term-index.model';
 import type { TermIndexEntry } from '../../types/vocabulary.types';
 
 type Props = { entries: TermIndexEntry[]; children: ReactNode };
@@ -12,7 +12,7 @@ export function TermFilter({ entries, children }: Props) {
   const [query, setQuery] = useState('');
   const visibleIds = new Set(
     entries
-      .filter(entry => termModel.isMatch(entry, query))
+      .filter(entry => termIndexModel.isMatch(entry, query))
       .map(entry => entry.id),
   );
 

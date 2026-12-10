@@ -8,10 +8,13 @@ import { useCommandState } from 'cmdk';
 import { Row } from '@/components/shared/Row';
 import { Kbd } from '@/components/ui/Kbd';
 import { Separator } from '@/components/ui/Separator';
+import type { SearchCopy } from '@/types/search.types';
 
 const singleResult = 1;
 
-export function SearchFooter() {
+type Props = { noun: SearchCopy['noun'] };
+
+export function SearchFooter({ noun }: Props) {
   const count = useCommandState(state => state.filtered.count);
   const isSingleResult = count === singleResult;
   return (
@@ -37,7 +40,7 @@ export function SearchFooter() {
             to open
           </Row>
           <span className="ml-auto" aria-live="polite">
-            {count} {isSingleResult ? 'article' : 'articles'}
+            {count} {isSingleResult ? noun.one : noun.many}
           </span>
         </Row>
       </div>

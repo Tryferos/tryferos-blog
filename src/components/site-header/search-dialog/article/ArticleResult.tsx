@@ -1,26 +1,23 @@
-import { IconCornerDownLeft, IconFileText } from '@tabler/icons-react';
+import { IconFileText } from '@tabler/icons-react';
 import Image from 'next/image';
 
 import { Column } from '@/components/shared/Column';
 import { PublishedDate } from '@/components/shared/PublishedDate';
 import { Command } from '@/components/ui/Command';
-import { Kbd } from '@/components/ui/Kbd';
 import type { ArticleLink } from '@/types/content.types';
+import type { SearchResultProps } from '@/types/search.types';
 
+import { HighlightedText } from '../HighlightedText.shared';
+import { SelectedHint } from '../SelectedHint.shared';
 import { ArticleAvailability } from './ArticleAvailability.shared';
 
-type Props = {
-  topic: string;
-  link: ArticleLink;
-  search: string;
-  onSelect: (href: string) => void;
-};
+type Props = SearchResultProps<ArticleLink>;
 
-export function SearchResult({ topic, link, search, onSelect }: Props) {
+export function ArticleResult({ group, link, search, onSelect }: Props) {
   return (
     <Command.Item
       value={link.href}
-      keywords={[topic, link.title, link.description]}
+      keywords={[group.title, link.title, link.description]}
       onSelect={onSelect}
       variant="card"
     >
@@ -49,11 +46,7 @@ export function SearchResult({ topic, link, search, onSelect }: Props) {
             />
           </Column>
         </div>
-        <span className="invisible group-data-selected/command-item:visible max-md:hidden">
-          <Kbd variant="raised">
-            <IconCornerDownLeft />
-          </Kbd>
-        </span>
+        <SelectedHint />
       </div>
     </Command.Item>
   );
@@ -71,24 +64,5 @@ function ResultSubtitle({ part, publishedAt }: ResultSubtitleProps) {
         'Coming soon'
       )}
     </span>
-  );
-}
-
-type HighlightedTextProps = { text: string; search: string };
-
-function HighlightedText({ text, search }: HighlightedTextProps) {
-  const query = search.trim().toLowerCase();
-  const start = text.toLowerCase().indexOf(query);
-  const hasMatch = query !== '' && start >= 0;
-  if (!hasMatch) return text;
-  const end = start + query.length;
-  return (
-    <>
-      {text.slice(0, start)}
-      <mark className="rounded-sm bg-highlight px-px text-inherit">
-        {text.slice(start, end)}
-      </mark>
-      {text.slice(end)}
-    </>
   );
 }

@@ -13,7 +13,7 @@ type Props = { group: TermGroup; position: number };
 export function TermGroupSection({ group, position }: Props) {
   const titleId = `${group.slug}-title`;
   return (
-    <FilterableSection termIds={termModel.mapGroup(group).termIds}>
+    <FilterableSection termIds={termModel.groupTermIds(group)}>
       <Reveal
         part="section"
         position={position}

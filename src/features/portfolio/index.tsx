@@ -47,7 +47,7 @@ export function PortfolioScreen() {
           className="mt-16"
         >
           <Eyebrow id="projects" className="mb-3 px-3">
-            Current projects
+            Post-AI Content
           </Eyebrow>
           <Column render={<ul />} gap="xs">
             {projects

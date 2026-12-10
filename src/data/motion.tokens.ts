@@ -212,3 +212,21 @@ export const tapComboTooltip = {
   bump: { type: 'spring', stiffness: 550, damping: 15 },
   exit: { duration: 0.5, ease: heartEaseOut },
 } as const;
+
+export const socialIconSpring = { type: 'spring', bounce: 0.7 } as const;
+export const socialIconRest = { x: 0, y: 0, rotate: 0 };
+export const socialIconHover = {
+  githubBody: { y: 1 },
+  githubTail: { rotate: 20 },
+  linkedinStem: { x: 1 },
+  linkedinBar: { rotate: 15, y: 1 },
+  linkedinDot: { x: 2, y: -1 },
+  xStroke: { rotate: -10 },
+  xSlash: { x: 1, y: -1 },
+};
+export const cvIconRest = { rotateZ: 0, rotateX: 0, rotateY: 0 };
+export const cvIconHover = { rotateZ: 8, rotateX: 12, rotateY: 20 };
+export const socialIconOrigin = {
+  right: { originX: 1 },
+  bottom: { originY: 1 },
+};

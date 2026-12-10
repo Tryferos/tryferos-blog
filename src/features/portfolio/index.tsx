@@ -19,8 +19,9 @@ export function PortfolioScreen() {
   return (
     <LazyMotion features={domAnimation}>
       <header className="mx-auto w-full max-w-page px-6">
-        <Row className="h-18 items-center justify-end">
+        <Row gap="md" className="h-18 items-center justify-end">
           <ThemeToggle />
+          <PreAiLink />
         </Row>
       </header>
       <PageMain className="max-w-xl pt-6">
@@ -59,7 +60,6 @@ export function PortfolioScreen() {
           </Column>
         </m.section>
       </PageMain>
-      <PreAiLink />
     </LazyMotion>
   );
 }

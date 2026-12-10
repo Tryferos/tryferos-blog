@@ -1,11 +1,7 @@
 import { IconFileCode } from '@tabler/icons-react';
 
-import { Separator } from '@/components/ui/Separator';
 import { changedLines, linesWithout } from '../../lib/changed-lines';
 
-import type { ComparisonChange } from '@/types/content.types';
-
-import { ChangeTable } from './ChangeTable';
 import { CodePane } from './CodePane';
 import { VersionSwitch } from './VersionSwitch';
 
@@ -14,7 +10,6 @@ type Props = {
   language: string;
   before: string;
   after: string;
-  changes: ComparisonChange[];
 };
 
 export async function ComparisonCodeSection({
@@ -22,7 +17,6 @@ export async function ComparisonCodeSection({
   language,
   before,
   after,
-  changes,
 }: Props) {
   const lines = await changedLines(before, after, language);
 
@@ -41,8 +35,6 @@ export async function ComparisonCodeSection({
           after: <CodePane lines={linesWithout(lines, 'removed')} />,
         }}
       />
-      <Separator />
-      <ChangeTable changes={changes} />
     </figure>
   );
 }

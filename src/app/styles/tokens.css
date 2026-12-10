@@ -62,6 +62,10 @@
   --color-before-surface: var(--before-surface);
   --color-after: var(--after);
   --color-after-surface: var(--after-surface);
+  --color-added: var(--added);
+  --color-added-surface: var(--added-surface);
+  --color-removed: var(--removed);
+  --color-removed-surface: var(--removed-surface);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);

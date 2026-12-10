@@ -136,6 +136,7 @@ const itemTitleVariants = cva(
         sm: 'font-header text-sm group-hover/item:underline',
         md: 'font-header text-base group-hover/item:underline',
         lg: 'font-header text-lg group-hover/item:underline',
+        'lg-static': 'font-header text-lg',
       },
     },
     defaultVariants: {

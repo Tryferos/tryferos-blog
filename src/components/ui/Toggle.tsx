@@ -13,13 +13,11 @@ const toggleVariants = cva(
         outline: 'border border-input bg-transparent hover:bg-muted',
         segmented:
           'relative isolate bg-transparent text-muted-foreground hover:bg-transparent hover:text-foreground aria-pressed:bg-transparent aria-pressed:text-foreground',
-        slab: 'bg-transparent font-normal text-plate-paper hover:bg-plate-paper/10 hover:text-plate-paper focus-visible:ring-plate-red aria-pressed:bg-plate-paper/15 aria-pressed:font-semibold',
       },
       size: {
         default:
           'h-8 min-w-8 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
         sm: "h-7 min-w-7 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        row: 'h-auto min-h-9 w-full min-w-0 justify-start rounded-md px-1.5 py-1 text-left',
         lg: 'h-9 min-w-9 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
       },
     },

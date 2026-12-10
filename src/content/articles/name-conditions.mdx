@@ -126,6 +126,11 @@ If you live under a rock and don't utilize linters, add one to `AGENTS.md`:
 
 ## Result
 
+- **Nothing to remember.** The code says what it does, so you no longer have to recall what `800` or `'idle'` meant.
+- **Conditions read as rules.** `isIdle && isDashReady` says what it checks without translating values.
+- **Tuning happens in one place.** Changing `dashCooldownMs` changes every rule that uses it and nothing else.
+- **No more drifting strings.** Shared states replace inline copies, so a typo or rename can't slip through.
+
 ### Example
 
 export const beforeCode = `export function canDash(player: Player, msSinceLastDash: number) {

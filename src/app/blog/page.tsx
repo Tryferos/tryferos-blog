@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
-import { HomeScreen } from '@/features/home';
+import { BlogScreen } from '@/features/blog';
 
 export const metadata: Metadata = { title: 'The perfect TS codebase' };
 
 export default function BlogPage() {
-  return <HomeScreen />;
+  return <BlogScreen />;
 }

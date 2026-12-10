@@ -12,7 +12,7 @@ import { AgentBrands } from './components/AgentBrands';
 import { HeaderActions } from './components/header-actions/HeaderActions';
 import { TopicSection } from './components/topic-section/TopicSection';
 
-export function HomeScreen() {
+export function BlogScreen() {
   return (
     <LazyMotion features={domAnimation}>
       <PageMain className="pt-16">

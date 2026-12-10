@@ -50,9 +50,11 @@ export function PortfolioScreen() {
             Current projects
           </Eyebrow>
           <Column render={<ul />} gap="xs">
-            {projects.map(project => (
-              <ProjectListItem key={project.name} project={project} />
-            ))}
+            {projects
+              .filter(project => project.isShown)
+              .map(project => (
+                <ProjectListItem key={project.name} project={project} />
+              ))}
           </Column>
         </m.section>
       </PageMain>

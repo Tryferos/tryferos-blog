@@ -8,6 +8,7 @@ import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
 import { ThemeToggle } from '@/components/shared/ThemeToggle';
 import { ownerName, ownerRole } from '@/data/site.config';
+import { ConnectBubble } from './components/ConnectBubble';
 import { PreAiLink } from './components/PreAiLink';
 import { ProfileLinks } from './components/ProfileLinks';
 import { ProjectListItem } from './components/ProjectListItem';
@@ -38,8 +39,11 @@ export function PortfolioScreen() {
           />
           <h1 className="text-3xl font-semibold">{ownerName}</h1>
           <p className="text-lg text-muted-foreground">{ownerRole}</p>
-          <div className="mt-3">
+          <div className="relative mt-3">
             <ProfileLinks />
+            <div className="absolute top-1/2 right-full mr-3 hidden -translate-y-1/2 sm:block">
+              <ConnectBubble />
+            </div>
           </div>
         </Column>
         <Reveal

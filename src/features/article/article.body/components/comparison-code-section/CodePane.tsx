@@ -1,20 +1,21 @@
 'use client';
 
-import type { ReactNode } from 'react';
-
 import { CodeBlock } from '@/components/ui/CodeBlock';
-import { cn } from 'cn';
+
+import type { ChangedLine } from '../../types/changed-line.types';
 
 const notFocusable = -1;
 
-type Props = { lines: ReactNode[]; className: string };
+type Props = { lines: ChangedLine[] };
 
-export function CodePane({ lines, className }: Props) {
+export function CodePane({ lines }: Props) {
   return (
-    <div className={cn('text-sm', className)}>
-      <CodeBlock.Content wrap tabIndex={notFocusable}>
+    <div className="text-sm">
+      <CodeBlock.Content wrap tabIndex={notFocusable} flush>
         {Array.from(lines.entries(), ([lineNumber, line]) => (
-          <CodeBlock.Line key={lineNumber}>{line}</CodeBlock.Line>
+          <CodeBlock.Line key={lineNumber} variant={line.variant}>
+            {line.content}
+          </CodeBlock.Line>
         ))}
       </CodeBlock.Content>
     </div>

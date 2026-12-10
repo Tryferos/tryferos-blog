@@ -1,7 +1,8 @@
 import { IconFileCode } from '@tabler/icons-react';
 
 import { Separator } from '@/components/ui/Separator';
-import { highlightedLines } from '../../lib/highlighted-lines';
+import { changedLines, linesWithout } from '../../lib/changed-lines';
+
 import type { ComparisonChange } from '@/types/content.types';
 
 import { ChangeTable } from './ChangeTable';
@@ -23,10 +24,7 @@ export async function ComparisonCodeSection({
   after,
   changes,
 }: Props) {
-  const [beforeLines, afterLines] = await Promise.all([
-    highlightedLines(before, language),
-    highlightedLines(after, language),
-  ]);
+  const lines = await changedLines(before, after, language);
 
   return (
     <figure className="my-6 overflow-hidden rounded-xl border bg-card">
@@ -37,8 +35,11 @@ export async function ComparisonCodeSection({
             <span className="font-mono text-foreground">{file}</span>
           </>
         }
-        before={<CodePane lines={beforeLines} className="bg-before-surface" />}
-        after={<CodePane lines={afterLines} className="bg-after-surface" />}
+        panes={{
+          before: <CodePane lines={linesWithout(lines, 'added')} />,
+          changes: <CodePane lines={lines} />,
+          after: <CodePane lines={linesWithout(lines, 'removed')} />,
+        }}
       />
       <Separator />
       <ChangeTable changes={changes} />

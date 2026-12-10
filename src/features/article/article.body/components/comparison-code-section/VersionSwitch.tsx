@@ -1,5 +1,6 @@
 'use client';
 
+import { IconFileDiff, IconFileMinus, IconFilePlus } from '@tabler/icons-react';
 import { LayoutGroup, LazyMotion, domMax } from 'motion/react';
 import * as m from 'motion/react-m';
 import { type ReactNode, useId, useState } from 'react';
@@ -13,15 +14,18 @@ import {
 } from '@/data/motion.tokens';
 
 import { SegmentedTrigger } from '../SegmentedTrigger.shared';
-import type { Version } from '../../types/version-switch.types';
+import type { Version, VersionPanes } from '../../types/version-switch.types';
 
-const versions = { before: 'before', after: 'after' } as const;
+const versionTabs = [
+  { version: 'before', label: 'Before', Icon: IconFileMinus },
+  { version: 'changes', label: 'Changes', Icon: IconFileDiff },
+  { version: 'after', label: 'After', Icon: IconFilePlus },
+] as const satisfies { version: Version; label: string; Icon: unknown }[];
 
-type Props = { caption: ReactNode; before: ReactNode; after: ReactNode };
+type Props = { caption: ReactNode; panes: VersionPanes };
 
-export function VersionSwitch({ caption, before, after }: Props) {
-  const [shownVersion, setShownVersion] = useState<Version>(versions.before);
-  const isBeforeShown = shownVersion === versions.before;
+export function VersionSwitch({ caption, panes }: Props) {
+  const [shownVersion, setShownVersion] = useState<Version>('changes');
   const switchId = useId();
 
   return (
@@ -36,36 +40,37 @@ export function VersionSwitch({ caption, before, after }: Props) {
           onValueChange={([version]) => {
             if (isVersion(version)) setShownVersion(version);
           }}
-          aria-label="Show the code before or after the change"
+          aria-label="Show the code before, changed or after"
           className="ms-auto"
         >
           <LayoutGroup id={switchId}>
-            <SegmentedTrigger
-              value={versions.before}
-              isSelected={isBeforeShown}
-            >
-              Before
-            </SegmentedTrigger>
-            <SegmentedTrigger
-              value={versions.after}
-              isSelected={!isBeforeShown}
-            >
-              After
-            </SegmentedTrigger>
+            {versionTabs.map(({ version, label, Icon }) => (
+              <SegmentedTrigger
+                key={version}
+                value={version}
+                isSelected={version === shownVersion}
+                tooltip={label}
+              >
+                <Icon aria-hidden className="-mx-px size-4" />
+              </SegmentedTrigger>
+            ))}
           </LayoutGroup>
         </ToggleGroup>
       </figcaption>
       <Separator />
       <div className="grid">
-        <VersionPane isShown={isBeforeShown}>{before}</VersionPane>
-        <VersionPane isShown={!isBeforeShown}>{after}</VersionPane>
+        {versionTabs.map(({ version }) => (
+          <VersionPane key={version} isShown={version === shownVersion}>
+            {panes[version]}
+          </VersionPane>
+        ))}
       </div>
     </LazyMotion>
   );
 }
 
 function isVersion(value: string | undefined): value is Version {
-  return value === versions.before || value === versions.after;
+  return versionTabs.some(({ version }) => version === value);
 }
 
 type VersionPaneProps = { isShown: boolean; children: ReactNode };

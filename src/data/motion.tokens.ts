@@ -217,3 +217,11 @@ export const socialIconOrigin = {
   right: { originX: 1 },
   bottom: { originY: 1 },
 };
+
+const connectLift = 8;
+const connectNudge = 4;
+export const connectBubbleDelayMilliseconds = 5000;
+export const connectBubbleVisibleMilliseconds = 10_000;
+export const connectBubbleHidden = { opacity: 0, x: connectLift, scale: 0.8 };
+export const connectBubbleShown = { opacity: 1, x: 0, scale: 1 };
+export const connectBubbleExit = { opacity: 0, x: connectNudge, scale: 0.9 };

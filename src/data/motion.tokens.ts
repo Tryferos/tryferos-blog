@@ -1,4 +1,4 @@
-const hidden = { opacity: 0, filter: 'blur(2px)' };
+const hidden = { opacity: 0, filter: 'blur(4px)' };
 const shown = {
   opacity: 1,
   y: 0,
@@ -20,7 +20,7 @@ export const firstSectionDelaySeconds = 0.05;
 export const sectionStaggerSeconds = 0.05;
 
 export const codeVersionShown = { opacity: 1, filter: 'blur(0px)' };
-export const codeVersionHidden = { opacity: 0, filter: 'blur(6px)' };
+export const codeVersionHidden = { opacity: 0, filter: 'blur(4px)' };
 export const codeVersionSwitchSeconds = 0.3;
 export const selectedSegmentTransition = {
   type: 'spring',

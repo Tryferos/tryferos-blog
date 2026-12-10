@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<'/[topic]/[article]'>): Promise<Metadata> {
+}: PageProps<'/blog/[topic]/[article]'>): Promise<Metadata> {
   const { topic, article } = await params;
   const entry = topicModel.findArticle(topics, topic, article);
   if (!entry) return {};
@@ -25,7 +25,7 @@ export async function generateMetadata({
   };
 }
 
-type ArticlePageProps = PageProps<'/[topic]/[article]'>;
+type ArticlePageProps = PageProps<'/blog/[topic]/[article]'>;
 type ArticleRouteProps = { params: ArticlePageProps['params'] };
 
 export default function ArticlePage({ params }: ArticlePageProps) {

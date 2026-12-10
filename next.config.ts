@@ -13,7 +13,13 @@ const nextConfig: NextConfig = {
     Promise.resolve([
       {
         source: '/codebase-conventions/comments',
-        destination: '/understand-better/comments',
+        destination: '/blog/understand-better/comments',
+        permanent: true,
+      },
+      {
+        source:
+          '/:topic(understand-better|follow-existing-patterns|spend-fewer-tokens|find-faster|improve-existing-patterns)/:article',
+        destination: '/blog/:topic/:article',
         permanent: true,
       },
     ]),

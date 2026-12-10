@@ -5,7 +5,6 @@ import { ConvexClientProvider } from '@/components/shared/ConvexClientProvider';
 import { Toaster } from '@/components/ui/Toaster';
 import { siteDescription, siteName } from '@/data/site.config';
 import { fontVariables } from '@/data/site.fonts';
-import { SiteLayout } from '@/features/site-layout';
 import { cn } from 'cn';
 
 import './globals.css';
@@ -33,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <Column render={<body id="top" />} className="min-h-full">
         <ConvexClientProvider>
           <AppPreferences>
-            <SiteLayout>{children}</SiteLayout>
+            {children}
             <Toaster />
           </AppPreferences>
         </ConvexClientProvider>

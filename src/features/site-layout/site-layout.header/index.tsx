@@ -6,7 +6,7 @@ import { BrandMark } from '../components/BrandMark.shared';
 import { Row } from '@/components/shared/Row';
 import { Separator } from '@/components/ui/Separator';
 import { topics } from '@/data/topics/content.topics';
-import { siteHandle } from '@/data/site.config';
+import { blogHref, siteHandle } from '@/data/site.config';
 import * as topicModel from '@/models/topic.model';
 
 export function SiteLayoutHeader() {
@@ -15,8 +15,7 @@ export function SiteLayoutHeader() {
       <div className="mx-auto w-full max-w-page px-6">
         <Row gap="lg" className="h-18 items-center">
           <Row
-            render={<Link href="/" />}
-
+            render={<Link href={blogHref} />}
             gap="sm"
             className="shrink-0 items-center"
           >

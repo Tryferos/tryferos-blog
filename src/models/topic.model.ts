@@ -1,3 +1,4 @@
+import { blogHref } from '@/data/site.config';
 import * as articleModel from '@/models/article.model';
 import type {
   Article,
@@ -9,11 +10,11 @@ import type {
 const firstPart = 1;
 
 export function sectionHref(topic: Topic) {
-  return `/#${topic.slug}`;
+  return `${blogHref}#${topic.slug}`;
 }
 
 export function articleHref(topic: Topic, article: Article) {
-  return `/${topic.slug}/${article.slug}`;
+  return `${blogHref}/${topic.slug}/${article.slug}`;
 }
 
 export function partOf(topic: Topic, article: Article) {

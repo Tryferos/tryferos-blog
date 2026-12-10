@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { blogHref } from '@/data/site.config';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import * as topicModel from '@/models/topic.model';
 import type { Topic } from '@/types/content.types';
@@ -11,7 +12,9 @@ export function ArticleBreadcrumb({ topic }: Props) {
     <Breadcrumb>
       <Breadcrumb.List>
         <Breadcrumb.Item>
-          <Breadcrumb.Link render={<Link href="/" />}>Articles</Breadcrumb.Link>
+          <Breadcrumb.Link render={<Link href={blogHref} />}>
+            Articles
+          </Breadcrumb.Link>
         </Breadcrumb.Item>
         <Breadcrumb.Separator />
         <Breadcrumb.Item>

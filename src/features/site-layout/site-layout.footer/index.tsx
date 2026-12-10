@@ -9,6 +9,7 @@ import { Separator } from '@/components/ui/Separator';
 import { topics } from '@/data/topics/content.topics';
 import { socialLinks } from '@/data/social.links';
 import {
+  blogHref,
   siteDescription,
   siteHandle,
   siteName,
@@ -39,7 +40,7 @@ export function SiteLayoutFooter() {
               </li>
             ))}
             <li>
-              <Link href="/" className={footerLinkClass}>
+              <Link href={blogHref} className={footerLinkClass}>
                 All articles
               </Link>
             </li>
@@ -61,7 +62,11 @@ export function SiteLayoutFooter() {
 function FooterBrand() {
   return (
     <Column gap="md" className="flex-2 basis-70">
-      <Row render={<Link href="/" />} gap="sm" className="w-fit items-center">
+      <Row
+        render={<Link href={blogHref} />}
+        gap="sm"
+        className="w-fit items-center"
+      >
         <BrandMark className="size-7" />
         <span className="font-header font-semibold">
           {siteHandle}

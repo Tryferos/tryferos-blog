@@ -3,7 +3,8 @@ import { AppPreferences } from '@/components/shared/AppPreferences';
 import { Column } from '@/components/shared/Column';
 import { ConvexClientProvider } from '@/components/shared/ConvexClientProvider';
 import { Toaster } from '@/components/ui/Toaster';
-import { siteDescription, siteName } from '@/data/site.config';
+import { blogDescription } from '@/data/blog.config';
+import { siteName } from '@/data/site.config';
 import { fontVariables } from '@/data/site.fonts';
 import { cn } from 'cn';
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     default: siteName,
     template: `%s · ${siteName}`,
   },
-  description: siteDescription,
+  description: blogDescription,
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

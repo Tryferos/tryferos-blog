@@ -1,4 +1,4 @@
-import { blogHref } from '@/data/site.config';
+import { blogHref } from '@/data/blog.config';
 import type { Project } from '../types/project.types';
 
 export const projects: Project[] = [

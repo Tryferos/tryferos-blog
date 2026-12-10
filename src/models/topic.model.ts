@@ -1,4 +1,4 @@
-import { blogHref } from '@/data/site.config';
+import { blogHref } from '@/data/blog.config';
 import * as articleModel from '@/models/article.model';
 import type {
   Article,

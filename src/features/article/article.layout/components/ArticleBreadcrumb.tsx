@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { blogHref } from '@/data/site.config';
+import { blogHref } from '@/data/blog.config';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import * as topicModel from '@/models/topic.model';
 import type { Topic } from '@/types/content.types';

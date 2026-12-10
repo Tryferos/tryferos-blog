@@ -1,5 +1,5 @@
-import { SiteLayout } from '@/features/site-layout';
+import { BlogLayout } from '@/features/blog-layout';
 
 export default function BlogLayout({ children }: LayoutProps<'/blog'>) {
-  return <SiteLayout>{children}</SiteLayout>;
+  return <BlogLayout>{children}</BlogLayout>;
 }

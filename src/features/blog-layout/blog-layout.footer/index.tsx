@@ -8,20 +8,14 @@ import { Row } from '@/components/shared/Row';
 import { Separator } from '@/components/ui/Separator';
 import { topics } from '@/data/topics/content.topics';
 import { socialLinks } from '@/data/social.links';
-import {
-  blogHref,
-  siteDescription,
-  siteHandle,
-  siteName,
-  siteSection,
-  siteSourceUrl,
-} from '@/data/site.config';
+import { blogDescription, blogHref, blogSection } from '@/data/blog.config';
+import { siteHandle, siteName, siteSourceUrl } from '@/data/site.config';
 import * as topicModel from '@/models/topic.model';
 
 const footerLinkClass =
   'text-secondary-foreground underline-offset-4 hover:text-foreground hover:underline';
 
-export function SiteLayoutFooter() {
+export function BlogLayoutFooter() {
   return (
     <footer className="bg-background">
       <Separator />
@@ -72,12 +66,12 @@ function FooterBrand() {
           {siteHandle}
           <span className="font-medium text-muted-foreground">
             {' '}
-            / {siteSection}
+            / {blogSection}
           </span>
         </span>
       </Row>
       <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-        {siteDescription}
+        {blogDescription}
       </p>
       <SocialLinks />
     </Column>

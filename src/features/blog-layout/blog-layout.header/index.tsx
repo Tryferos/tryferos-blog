@@ -6,10 +6,11 @@ import { BrandMark } from '../components/BrandMark.shared';
 import { Row } from '@/components/shared/Row';
 import { Separator } from '@/components/ui/Separator';
 import { topics } from '@/data/topics/content.topics';
-import { blogHref, siteHandle } from '@/data/site.config';
+import { blogHref } from '@/data/blog.config';
+import { siteHandle } from '@/data/site.config';
 import * as topicModel from '@/models/topic.model';
 
-export function SiteLayoutHeader() {
+export function BlogLayoutHeader() {
   return (
     <header className="bg-background">
       <div className="mx-auto w-full max-w-page px-6">

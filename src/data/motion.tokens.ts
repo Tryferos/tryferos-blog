@@ -213,7 +213,12 @@ export const tapComboTooltip = {
   exit: { duration: 0.5, ease: heartEaseOut },
 } as const;
 
-export const socialIconSpring = { type: 'spring', bounce: 0.7 } as const;
+export const socialIconSpring = {
+  type: 'spring',
+  stiffness: 600,
+  damping: 7,
+  mass: 0.6,
+} as const;
 export const socialIconRest = { x: 0, y: 0, rotate: 0 };
 export const socialIconHover = {
   githubBody: { y: 1 },

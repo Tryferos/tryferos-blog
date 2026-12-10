@@ -16,6 +16,7 @@ import { useArticleHearts } from '../../hooks/use-article-hearts/useArticleHeart
 import { useHeartNudge } from '../../hooks/useHeartNudge';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
+import { Button } from '@/components/ui/Button';
 import { heartsToFill } from '@/data/article-hearts.config';
 import { heartFillBounce, heartTapBounce } from '@/data/motion.tokens';
 import type { Burst } from '../../types/heart-burst.types';
@@ -68,11 +69,12 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
       </Eyebrow>
       <Row gap="sm" className="relative -ml-1.5 w-fit items-center">
         <div className="relative">
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="icon-round"
             onClick={tap}
             aria-label={label}
-            className="relative flex size-11 cursor-pointer touch-manipulation items-center justify-center rounded-full transition-colors outline-none hover:bg-accent select-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="relative touch-manipulation"
           >
             {bursts.map(burst => (
               <HeartBurst
@@ -92,7 +94,7 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
                 isHappy={isHappy}
               />
             </span>
-          </button>
+          </Button>
           <HeartFloaters
             floaters={floaters}
             onFloaterDone={id => {

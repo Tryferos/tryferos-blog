@@ -15,7 +15,7 @@ export function TermCard({ term, plateId }: Props) {
         </div>
       </Item.Header>
       <Item.Content>
-        <Item.Title size="lg">{term.name}</Item.Title>
+        <Item.Title size="lg-static">{term.name}</Item.Title>
         <Item.Description>{term.meaning}</Item.Description>
       </Item.Content>
     </Item>

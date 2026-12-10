@@ -49,6 +49,12 @@
   --hero-paper: oklch(0.91 0.06 81);
   --ink-red: oklch(0.56 0.19 28);
   --noise-opacity: 0.1;
+  --plate-paper: oklch(0.915 0.068 77);
+  --plate-sheet: oklch(0.955 0.035 80);
+  --plate-ink: oklch(0.2 0.012 50);
+  --plate-red: oklch(0.56 0.19 28);
+  --plate-faint: oklch(0.2 0.012 50 / 35%);
+  --plate-faded: oklch(0.2 0.012 50 / 60%);
 
   color-scheme: light;
 }

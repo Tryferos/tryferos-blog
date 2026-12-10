@@ -9,6 +9,7 @@ import { Row } from '@/components/shared/Row';
 import { ThemeToggle } from '@/components/shared/ThemeToggle';
 import { headerReveal, sectionReveal } from '@/data/motion.tokens';
 import { ownerName, ownerRole } from '@/data/site.config';
+import { EraSwitch } from './components/EraSwitch';
 import { ProfileLinks } from './components/ProfileLinks';
 import { ProjectListItem } from './components/ProjectListItem';
 import { projects } from './data/portfolio.projects';
@@ -57,6 +58,9 @@ export function PortfolioScreen() {
               ))}
           </Column>
         </m.section>
+        <div className="mt-16">
+          <EraSwitch />
+        </div>
       </PageMain>
     </LazyMotion>
   );

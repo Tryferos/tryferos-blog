@@ -221,7 +221,6 @@ export const socialIconSpring = {
 } as const;
 export const socialIconRest = { x: 0, y: 0, rotate: 0 };
 export const socialIconHover = {
-  githubBody: { y: 1 },
   githubTail: { rotate: 20 },
   linkedinStem: { x: 1 },
   linkedinBar: { rotate: 15, y: 1 },

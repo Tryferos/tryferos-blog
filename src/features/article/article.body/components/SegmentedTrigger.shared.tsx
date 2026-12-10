@@ -4,13 +4,24 @@ import * as m from 'motion/react-m';
 import type { ReactNode } from 'react';
 
 import { ToggleGroup } from '@/components/ui/ToggleGroup';
+import { Tooltip } from '@/components/ui/Tooltip';
 import { selectedSegmentTransition } from '@/data/motion.tokens';
 
-type Props = { value: string; isSelected: boolean; children: ReactNode };
+type Props = {
+  value: string;
+  isSelected: boolean;
+  tooltip?: string;
+  children: ReactNode;
+};
 
-export function SegmentedTrigger({ value, isSelected, children }: Props) {
-  return (
-    <ToggleGroup.Item value={value}>
+export function SegmentedTrigger({
+  value,
+  isSelected,
+  tooltip,
+  children,
+}: Props) {
+  const item = (
+    <ToggleGroup.Item value={value} aria-label={tooltip}>
       {isSelected && (
         <m.span
           layoutId="selected-segment"
@@ -20,5 +31,14 @@ export function SegmentedTrigger({ value, isSelected, children }: Props) {
       )}
       {children}
     </ToggleGroup.Item>
+  );
+
+  if (tooltip === undefined) return item;
+
+  return (
+    <Tooltip>
+      <Tooltip.Trigger render={item} />
+      <Tooltip.Content>{tooltip}</Tooltip.Content>
+    </Tooltip>
   );
 }

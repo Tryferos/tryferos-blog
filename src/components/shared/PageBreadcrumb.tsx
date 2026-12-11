@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
-import { ownerName } from '@/data/site.config';
 
 type Props = {
   crumbs?: { href: string; label: string }[];
@@ -10,7 +9,7 @@ type Props = {
 };
 
 export function PageBreadcrumb({ crumbs = [], current }: Props) {
-  const trail = [{ href: '/', label: ownerName }, ...crumbs];
+  const trail = [{ href: '/', label: 'Home' }, ...crumbs];
   const hasCurrent = current !== undefined;
   return (
     <Breadcrumb>

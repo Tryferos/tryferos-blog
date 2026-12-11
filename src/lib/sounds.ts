@@ -5,7 +5,7 @@ import type { SoundFile } from '../types/sounds.types';
 const sounds = {
   themeChanged: 'notification/popup',
   copied: 'notification/success',
-  viewChanged: 'ui/radio_select',
+  viewChanged: 'ui/button_squishy',
 } as const;
 
 const volume = 0.15;

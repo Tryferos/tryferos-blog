@@ -1,2 +1,2 @@
 export type SoundFile =
-  'notification/popup' | 'notification/success' | 'ui/radio_select';
+  'notification/popup' | 'notification/success' | 'ui/button_squishy';

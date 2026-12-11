@@ -29,7 +29,7 @@ export function VocabularySectionScreen({ section }: Props) {
         />
         <header
           id={overviewSection.id}
-          className="mt-6 grid scroll-mt-13 items-start gap-10 lg:grid-cols-2"
+          className="mt-6 grid scroll-mt-24 items-start gap-10 lg:grid-cols-2"
         >
           <Reveal part="header" className="min-w-0">
             <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">

@@ -18,7 +18,7 @@ export function TermGroupSection({ group, position }: Props) {
       render={<section />}
       id={group.slug}
       aria-labelledby={titleId}
-      className="-m-3 scroll-mt-13 p-3 render-when-near"
+      className="-m-3 scroll-mt-21 p-3 render-when-near"
     >
       <Row gap="md" className="items-center">
         <h2 id={titleId} className="shrink-0 text-2xl font-semibold">

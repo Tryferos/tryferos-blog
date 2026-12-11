@@ -1,4 +1,8 @@
 @utility render-when-near {
   content-visibility: auto;
   contain-intrinsic-size: auto 40rem;
+
+  :root[data-render-all] & {
+    content-visibility: visible;
+  }
 }

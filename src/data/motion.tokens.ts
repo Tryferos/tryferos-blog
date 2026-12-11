@@ -230,7 +230,7 @@ export const connectBubbleHidden = { opacity: 0, x: connectLift, scale: 0.8 };
 export const connectBubbleShown = { opacity: 1, x: 0, scale: 1 };
 export const connectBubbleExit = { opacity: 0, x: connectNudge, scale: 0.9 };
 
-const designIllustrationMotion = {
+const sectionIllustrationMotion = {
   sequence: { staggerChildren: 0.09, delayChildren: 0.15 },
   rise: 14,
   fade: { duration: 0.4 },
@@ -243,34 +243,34 @@ const designIllustrationMotion = {
   cursorGlide: { type: 'spring', stiffness: 160, damping: 20 },
 } as const;
 
-export const designIllustrationVariants = {
+export const sectionIllustrationVariants = {
   sequence: {
     hidden: {},
-    shown: { transition: designIllustrationMotion.sequence },
+    shown: { transition: sectionIllustrationMotion.sequence },
   },
   fadeIn: {
     hidden: { opacity: 0 },
-    shown: { opacity: 1, transition: designIllustrationMotion.fade },
+    shown: { opacity: 1, transition: sectionIllustrationMotion.fade },
   },
   riseIn: {
-    hidden: { opacity: 0, y: designIllustrationMotion.rise },
-    shown: { opacity: 1, y: 0, transition: designIllustrationMotion.fade },
+    hidden: { opacity: 0, y: sectionIllustrationMotion.rise },
+    shown: { opacity: 1, y: 0, transition: sectionIllustrationMotion.fade },
   },
   popIn: {
     hidden: { scale: 0 },
-    shown: { scale: 1, transition: designIllustrationMotion.pop },
+    shown: { scale: 1, transition: sectionIllustrationMotion.pop },
   },
   drawIn: {
     hidden: { pathLength: 0 },
-    shown: { pathLength: 1, transition: designIllustrationMotion.draw },
+    shown: { pathLength: 1, transition: sectionIllustrationMotion.draw },
   },
   glideIn: {
-    hidden: { opacity: 0, ...designIllustrationMotion.cursorStart },
+    hidden: { opacity: 0, ...sectionIllustrationMotion.cursorStart },
     shown: {
       opacity: 1,
       x: 0,
       y: 0,
-      transition: designIllustrationMotion.cursorGlide,
+      transition: sectionIllustrationMotion.cursorGlide,
     },
   },
 };

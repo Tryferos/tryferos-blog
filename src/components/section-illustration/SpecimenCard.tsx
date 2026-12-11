@@ -2,7 +2,7 @@
 
 import * as m from 'motion/react-m';
 
-import { designIllustrationVariants as variants } from '@/data/motion.tokens';
+import { sectionIllustrationVariants as variants } from '@/data/motion.tokens';
 
 type Props = { hatch: string };
 

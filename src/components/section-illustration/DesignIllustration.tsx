@@ -4,9 +4,9 @@ import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import * as m from 'motion/react-m';
 import { useId } from 'react';
 
-import { designIllustrationVariants as variants } from '@/data/motion.tokens';
+import { sectionIllustrationVariants as variants } from '@/data/motion.tokens';
 
-import { DesignDefs } from './DesignDefs';
+import { IllustrationDefs } from './IllustrationDefs';
 import { PenTool } from './PenTool';
 import { SpecimenCard } from './SpecimenCard';
 
@@ -29,7 +29,11 @@ export function DesignIllustration({ isAnimated }: Props) {
           initial={isAnimated ? 'hidden' : false}
           animate="shown"
         >
-          <DesignDefs slabEdge={slabEdge} columns={columns} hatch={hatch} />
+          <IllustrationDefs
+            slabEdge={slabEdge}
+            columns={columns}
+            hatch={hatch}
+          />
           <g filter={`url(#${slabEdge})`}>
             <rect
               x="16"

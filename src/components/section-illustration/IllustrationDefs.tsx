@@ -1,6 +1,6 @@
 type Props = { slabEdge: string; columns: string; hatch: string };
 
-export function DesignDefs({ slabEdge, columns, hatch }: Props) {
+export function IllustrationDefs({ slabEdge, columns, hatch }: Props) {
   return (
     <defs>
       <filter id={slabEdge} x="-3%" y="-3%" width="106%" height="106%">

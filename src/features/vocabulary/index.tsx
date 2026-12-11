@@ -13,9 +13,9 @@ export function VocabularyScreen() {
       <SiteHeader homeHref={vocabularyHref} search={<VocabularySearch />} />
       <PageMain>
         <Reveal part="header" render={<header />} className="mb-14 max-w-2xl">
-          <PageBreadcrumb current="AI Vocabulary" />
+          <PageBreadcrumb current="Technical-Agentic Vocabulary" />
           <h1 className="mt-6 text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
-            AI Vocabulary
+            Technical-Agentic Vocabulary
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-prose">
             Knowing what to ask, guides the agent to what you imagine

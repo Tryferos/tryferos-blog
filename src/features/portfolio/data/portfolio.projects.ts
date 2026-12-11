@@ -12,7 +12,7 @@ export const projects: Project[] = [
     isShown: true,
   },
   {
-    name: 'AI Vocabulary',
+    name: 'Technical-Agentic Vocabulary',
     description: 'The tech stack of the future.',
     href: vocabularyHref,
     isShown: true,

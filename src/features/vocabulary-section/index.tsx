@@ -24,7 +24,9 @@ export function VocabularySectionScreen({ section }: Props) {
       <SiteHeader homeHref={vocabularyHref} search={<VocabularySearch />} />
       <PageMain>
         <PageBreadcrumb
-          crumbs={[{ href: vocabularyHref, label: 'AI Vocabulary' }]}
+          crumbs={[
+            { href: vocabularyHref, label: 'Technical-Agentic Vocabulary' },
+          ]}
           current={section.title}
         />
         <header

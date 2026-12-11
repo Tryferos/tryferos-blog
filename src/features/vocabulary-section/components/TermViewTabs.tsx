@@ -5,6 +5,7 @@ import { type ReactNode, useState } from 'react';
 
 import { Tabs } from '@/components/ui/Tabs';
 import { Tooltip } from '@/components/ui/Tooltip';
+import { playSound } from '@/lib/sounds';
 
 import type { TermView } from '../types/term-view.types';
 
@@ -24,7 +25,9 @@ export function TermViewTabs({ children }: Props) {
       orientation="vertical"
       value={shownView}
       onValueChange={view => {
-        if (isTermView(view)) setShownView(view);
+        if (!isTermView(view)) return;
+        setShownView(view);
+        playSound('viewChanged');
       }}
       data-view={shownView}
       className="group/term-view"

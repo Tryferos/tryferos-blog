@@ -26,14 +26,16 @@ export function TermViewTabs({ children }: Props) {
       data-view={shownView}
       className="group/term-view"
     >
-      <Tabs.List aria-label="Show terms with or without images">
-        {termViews.map(({ view, label, Icon }) => (
-          <Tabs.Trigger key={view} value={view}>
-            <Icon aria-hidden />
-            {label}
-          </Tabs.Trigger>
-        ))}
-      </Tabs.List>
+      <div className="z-30 w-fit sticky-below-site-header">
+        <Tabs.List aria-label="Show terms with or without images">
+          {termViews.map(({ view, label, Icon }) => (
+            <Tabs.Trigger key={view} value={view}>
+              <Icon aria-hidden />
+              {label}
+            </Tabs.Trigger>
+          ))}
+        </Tabs.List>
+      </div>
       <div className="mt-8">{children}</div>
     </Tabs>
   );

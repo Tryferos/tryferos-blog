@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
 
 import { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
 import { VocabularySectionScreen } from '@/features/vocabulary-section';
@@ -23,18 +22,9 @@ export async function generateMetadata({
   };
 }
 
-type SectionPageProps = PageProps<'/vocabulary/[section]'>;
-type SectionRouteProps = { params: SectionPageProps['params'] };
-
-export default function SectionPage({ params }: SectionPageProps) {
-  return (
-    <Suspense>
-      <SectionRoute params={params} />
-    </Suspense>
-  );
-}
-
-async function SectionRoute({ params }: SectionRouteProps) {
+export default async function SectionPage({
+  params,
+}: PageProps<'/vocabulary/[section]'>) {
   const { section: slug } = await params;
   const section = vocabularySectionModel.find(vocabularySections, slug);
   if (!section) notFound();

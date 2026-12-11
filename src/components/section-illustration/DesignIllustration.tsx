@@ -6,7 +6,7 @@ import { useId } from 'react';
 
 import { sectionIllustrationVariants as variants } from '@/data/motion.tokens';
 
-import { IllustrationDefs } from './IllustrationDefs';
+import { IllustrationDefs } from './IllustrationDefs.shared';
 import { PenTool } from './PenTool';
 import { SpecimenCard } from './SpecimenCard';
 

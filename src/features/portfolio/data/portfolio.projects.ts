@@ -12,16 +12,16 @@ export const projects: Project[] = [
     isShown: true,
   },
   {
-    name: 'Travel agent',
-    description: 'An agentic chat that researches and plans your trip.',
-    href: 'https://travel-agent-lime-theta.vercel.app',
-    isShown: featureFlags.travelAgent,
-  },
-  {
     name: 'AI Vocabulary',
     description: 'The tech stack of the future.',
     href: vocabularyHref,
     isShown: true,
+  },
+  {
+    name: 'Travel agent',
+    description: 'An agentic chat that researches and plans your trip.',
+    href: 'https://travel-agent-lime-theta.vercel.app',
+    isShown: featureFlags.travelAgent,
   },
   {
     name: '@tstr/linter',

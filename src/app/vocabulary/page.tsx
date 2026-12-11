@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { VocabularyScreen } from '@/features/vocabulary';
 
 export const metadata: Metadata = {
-  title: 'Technical-Agentic Vocabulary',
+  title: 'AI Vocabulary',
   description: 'Knowing what to ask, guides the agent to what you imagine',
 };
 

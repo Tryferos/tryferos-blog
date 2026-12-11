@@ -13,7 +13,7 @@ export function SectionListItem({ section }: Props) {
   return (
     <li>
       <Item
-        render={<Link href={vocabularySectionModel.href(section)} />}
+        render={<Link href={vocabularySectionModel.href(section)} prefetch />}
         variant="plain"
         size="flush"
         className="items-start"

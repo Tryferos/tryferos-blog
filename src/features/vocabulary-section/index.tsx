@@ -1,5 +1,5 @@
 import { Column } from '@/components/shared/Column';
-import { BackLink } from '@/components/site-header/BackLink.shared';
+import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
 import { VocabularySearch } from '@/components/site-header/VocabularySearch.shared';
 import { SiteHeader } from '@/components/site-header/SiteHeader.shared';
 import { vocabularyHref } from '@/data/vocabulary.config';
@@ -17,12 +17,13 @@ export function VocabularySectionScreen({ section }: Props) {
 
   return (
     <>
-      <SiteHeader
-        backLink={<BackLink href={vocabularyHref} label="AI Vocabulary" />}
-        search={<VocabularySearch />}
-      />
+      <SiteHeader homeHref={vocabularyHref} search={<VocabularySearch />} />
       <PageMain>
-        <header className="grid items-center gap-10 lg:grid-cols-2">
+        <PageBreadcrumb
+          crumbs={[{ href: vocabularyHref, label: 'AI Vocabulary' }]}
+          current={section.title}
+        />
+        <header className="mt-6 grid items-center gap-10 lg:grid-cols-2">
           <Reveal part="header" className="min-w-0">
             <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
               {section.title} vocabulary

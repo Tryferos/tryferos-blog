@@ -1,22 +1,20 @@
-import { BackLink } from '@/components/site-header/BackLink.shared';
+import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
 import { VocabularySearch } from '@/components/site-header/VocabularySearch.shared';
 import { SiteHeader } from '@/components/site-header/SiteHeader.shared';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
-import { ownerName } from '@/data/site.config';
+import { vocabularyHref } from '@/data/vocabulary.config';
 import { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
 import { SectionListItem } from './components/SectionListItem';
 
 export function VocabularyScreen() {
   return (
     <>
-      <SiteHeader
-        backLink={<BackLink href="/" label={ownerName} />}
-        search={<VocabularySearch />}
-      />
+      <SiteHeader homeHref={vocabularyHref} search={<VocabularySearch />} />
       <PageMain>
         <Reveal part="header" render={<header />} className="mb-14 max-w-2xl">
-          <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
+          <PageBreadcrumb current="AI Vocabulary" />
+          <h1 className="mt-6 text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
             AI Vocabulary
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-prose">

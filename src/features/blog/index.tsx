@@ -1,6 +1,7 @@
 import { Column } from '@/components/shared/Column';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
+import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
 import { Row } from '@/components/shared/Row';
 import { Separator } from '@/components/ui/Separator';
 import { topics } from '@/data/topics/content.topics';
@@ -11,9 +12,10 @@ import { TopicSection } from './components/topic-section/TopicSection';
 
 export function BlogScreen() {
   return (
-    <PageMain className="pt-16">
+    <PageMain>
       <Reveal part="header" render={<header />} className="mb-18 max-w-2xl">
-        <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
+        <PageBreadcrumb current="Articles" />
+        <h1 className="mt-6 text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
           The perfect TS codebase
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-prose">

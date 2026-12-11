@@ -3,9 +3,9 @@
 import { useEffect, useEffectEvent, useRef } from 'react';
 
 import { TapComboTooltip } from './TapComboTooltip';
-import { useTapCombo } from '../../hooks/useTapCombo';
-import { startMembrane } from '../../lib/membrane';
-import type { MembraneTap } from '../../types/membrane.types';
+import { useTapCombo } from '../hooks/useTapCombo';
+import { startMembrane } from '../lib/membrane';
+import type { MembraneTap } from '../types/membrane.types';
 
 type Props = { image: HTMLImageElement };
 

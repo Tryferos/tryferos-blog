@@ -1,8 +1,10 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
-import { ArticleBreadcrumb } from './components/ArticleBreadcrumb';
-import { ArticleIllustration } from './components/article-illustration/ArticleIllustration';
+import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
+import { blogHref } from '@/data/blog.config';
+import * as topicModel from '@/models/topic.model';
+import { ArticleIllustration } from './components/ArticleIllustration';
 import { headerFade, headerPaper } from './data/article-header.images';
 import * as articleModel from '@/models/article.model';
 import type { Article, Topic } from '@/types/content.types';
@@ -22,7 +24,12 @@ export function ArticleLayout({ topic, article, action, children }: Props) {
 
   return (
     <header>
-      <ArticleBreadcrumb topic={topic} />
+      <PageBreadcrumb
+        crumbs={[
+          { href: blogHref, label: 'Articles' },
+          { href: topicModel.sectionHref(topic), label: topic.title },
+        ]}
+      />
       <div
         data-membrane-area
         className="relative isolate mt-6 overflow-hidden rounded-2xl bg-hero-paper md:-mx-4 xl:-mx-16"

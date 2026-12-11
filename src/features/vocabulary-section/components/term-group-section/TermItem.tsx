@@ -15,7 +15,7 @@ export function TermItem({ id, children }: Props) {
   const targetHash = new URL(entry?.url ?? 'about:blank').hash;
   const isTarget = targetHash === `#${id}`;
   return (
-    <li id={id} className="relative scroll-mt-8">
+    <li id={id} data-scroll-anchor="" className="relative scroll-mt-8">
       {children}
       {isTarget && <TermHighlight key={entry?.key} />}
     </li>

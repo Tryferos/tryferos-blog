@@ -290,3 +290,6 @@ export const termHighlightFlash = {
     ease: 'easeOut',
   },
 } satisfies { animate: TargetAndTransition; transition: Transition };
+
+export const termViewSettleMilliseconds = 600;
+export const scrollAnchorLinePixels = 96;

@@ -8,16 +8,20 @@ type Props = { term: Term; plateId: string };
 export function TermCard({ term, plateId }: Props) {
   return (
     <Item variant="plain" size="flush" className="items-start">
-      <Item.Header className="mb-2.5 group-data-[view=names]/term-view:hidden group-data-[view=text]/term-view:hidden">
-        <TermPlate plateId={plateId} />
+      <Item.Header>
+        <div className="collapsible w-full group-data-[view=names]/term-view:collapsed group-data-[view=text]/term-view:collapsed">
+          <div className="pb-2.5">
+            <TermPlate plateId={plateId} />
+          </div>
+        </div>
       </Item.Header>
       <Item.Content>
         <Item.Title size="lg-static">
           <CopyButton value={term.name}>{term.name}</CopyButton>
         </Item.Title>
-        <Item.Description className="group-data-[view=names]/term-view:hidden">
-          {term.meaning}
-        </Item.Description>
+        <div className="collapsible group-data-[view=names]/term-view:collapsed">
+          <Item.Description>{term.meaning}</Item.Description>
+        </div>
       </Item.Content>
     </Item>
   );

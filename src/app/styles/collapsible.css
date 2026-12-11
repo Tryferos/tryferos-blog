@@ -1,0 +1,25 @@
+@utility collapsible {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.4s var(--ease-out-quint),
+    opacity 0.3s var(--ease-out-quint),
+    filter 0.3s var(--ease-out-quint),
+    visibility 0.4s;
+
+  & > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  filter: blur(4px);
+  visibility: hidden;
+}

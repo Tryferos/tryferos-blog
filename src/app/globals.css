@@ -11,5 +11,6 @@
 @import './styles/code-block.css';
 @import './styles/noise.css';
 @import './styles/reveal.css';
+@import './styles/collapsible.css';
 @import './styles/plate.css';
 @import './styles/view-transitions.css';

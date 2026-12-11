@@ -30,7 +30,7 @@ export function TermGroupSection({ group, position }: Props) {
         </span>
       </Row>
       <p className="mt-2 text-muted-foreground">{group.description}</p>
-      <ol className="mt-8 grid gap-x-9 gap-y-12 transition-all duration-450 ease-out-quint motion-reduce:transition-none group-data-[view=names]/term-view:gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ol className="mt-8 grid gap-x-9 gap-y-12 transition-all duration-450 ease-out-quint motion-reduce:transition-none group-data-[view=names]/term-view:gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
         {group.terms.map(term => {
           const id = termModel.id(group, term);
           return (

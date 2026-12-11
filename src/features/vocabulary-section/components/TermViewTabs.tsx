@@ -30,7 +30,7 @@ export function TermViewTabs({ children }: Props) {
         playSound('viewChanged');
       }}
       data-view={shownView}
-      className="group/term-view"
+      className="group/term-view min-w-0 flex-1"
     >
       <div className="z-30 self-start sticky-below-site-header xl:-mr-2 xl:w-0">
         <div className="xl:absolute xl:right-full xl:mr-6">

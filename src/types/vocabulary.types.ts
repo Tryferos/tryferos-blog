@@ -1,3 +1,5 @@
+import type { Icon } from '@tabler/icons-react';
+
 import type { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
 
 export type VocabularySection = (typeof vocabularySections)[number];
@@ -13,6 +15,7 @@ export type TermGroup = {
   slug: string;
   title: string;
   description: string;
+  Icon: Icon;
   terms: Term[];
 };
 

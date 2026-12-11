@@ -10,6 +10,8 @@ import type { VocabularySection } from '@/types/vocabulary.types';
 import { TermGroupSection } from './components/term-group-section/TermGroupSection';
 import { TermViewTabs } from './components/TermViewTabs';
 import { sectionTermGroups } from '@/data/vocabulary/section.term-groups';
+import { VocabularySectionSidebar } from './vocabulary-section.sidebar';
+import { overviewSection } from './vocabulary-section.sidebar/data/overview.section';
 
 type Props = { section: VocabularySection };
 
@@ -24,7 +26,10 @@ export function VocabularySectionScreen({ section }: Props) {
           crumbs={[{ href: vocabularyHref, label: 'AI Vocabulary' }]}
           current={section.title}
         />
-        <header className="mt-6 grid items-start gap-10 lg:grid-cols-2">
+        <header
+          id={overviewSection.id}
+          className="mt-6 grid scroll-mt-13 items-start gap-10 lg:grid-cols-2"
+        >
           <Reveal part="header" className="min-w-0">
             <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
               {section.title}
@@ -36,7 +41,8 @@ export function VocabularySectionScreen({ section }: Props) {
           </Reveal>
           <SectionIllustration section={section} isAnimated />
         </header>
-        <div className="mt-18">
+        <div className="mt-18 lg:flex lg:items-start lg:gap-16">
+          <VocabularySectionSidebar groups={termGroups} />
           <TermViewTabs>
             <Column gap="2xl">
               {termGroups.map((group, position) => (

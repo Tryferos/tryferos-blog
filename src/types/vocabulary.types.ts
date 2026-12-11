@@ -7,7 +7,6 @@ export type VocabularySectionSlug = VocabularySection['slug'];
 export type Term = {
   name: string;
   meaning: string;
-  prompt: string;
 };
 
 export type TermGroup = {
@@ -22,5 +21,4 @@ export type TermLink = {
   plateId: string;
   name: string;
   meaning: string;
-  prompt: string;
 };

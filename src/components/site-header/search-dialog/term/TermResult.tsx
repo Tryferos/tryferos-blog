@@ -15,7 +15,7 @@ export function TermResult({ group, link, search, onSelect }: Props) {
   return (
     <Command.Item
       value={link.href}
-      keywords={[group.title, link.name, link.meaning, link.prompt]}
+      keywords={[group.title, link.name, link.meaning]}
       onSelect={onSelect}
       variant="card"
     >

@@ -1,5 +1,4 @@
 import { Column } from '@/components/shared/Column';
-import { CopyButton } from '@/components/shared/CopyButton';
 import { Row } from '@/components/shared/Row';
 import { TermPlate } from '@/components/shared/TermPlate';
 import type { SearchPreviewProps } from '@/types/search.types';
@@ -21,8 +20,7 @@ export function TermPreview({ group, link, onNavigate }: Props) {
         title={link.name}
         description={link.meaning}
       />
-      <Row gap="md" className="items-center justify-between">
-        <CopyButton value={link.prompt} />
+      <Row gap="md" className="justify-end">
         <OpenLink href={link.href} label="Open term" onNavigate={onNavigate} />
       </Row>
     </Column>

@@ -30,7 +30,7 @@ export function VocabularySectionScreen({ section }: Props) {
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-prose">
               {section.description} Each term has a printed plate and what it
-              means. Hover a plate to copy a ready-made prompt line.
+              means.
             </p>
           </Reveal>
           <SectionIllustration section={section} isAnimated />

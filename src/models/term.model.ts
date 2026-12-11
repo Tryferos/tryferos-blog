@@ -26,7 +26,6 @@ function link(
     plateId: termId,
     name: term.name,
     meaning: term.meaning,
-    prompt: term.prompt,
   };
 }
 

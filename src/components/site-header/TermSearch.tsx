@@ -10,7 +10,7 @@ import { TermResult } from './search-dialog/term/TermResult';
 
 const termSearchCopy = {
   title: 'Search terms',
-  description: 'Find a vocabulary term by its name, meaning or prompt.',
+  description: 'Find a vocabulary term by its name or meaning.',
   placeholder: 'Search terms…',
   noun: { one: 'term', many: 'terms' },
 };

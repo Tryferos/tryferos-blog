@@ -1,8 +1,7 @@
+import { CopyButton } from '@/components/shared/CopyButton';
 import { Item } from '@/components/ui/Item';
 import { TermPlate } from '@/components/shared/TermPlate';
 import type { Term } from '@/types/vocabulary.types';
-
-import { TermNameCopyButton } from './TermNameCopyButton';
 
 type Props = { term: Term; plateId: string };
 
@@ -14,7 +13,7 @@ export function TermCard({ term, plateId }: Props) {
       </Item.Header>
       <Item.Content>
         <Item.Title size="lg-static">
-          <TermNameCopyButton name={term.name} />
+          <CopyButton value={term.name}>{term.name}</CopyButton>
         </Item.Title>
         <Item.Description className="group-data-[view=names]/term-view:hidden">
           {term.meaning}

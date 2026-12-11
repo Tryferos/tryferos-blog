@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 
 import { termHighlightFlash } from '@/data/motion.tokens';
 
-import { useNavigationEntry } from '../hooks/useNavigationEntry';
+import { useNavigationEntry } from '../../hooks/useNavigationEntry';
 
 type Props = { id: string; children: ReactNode };
 

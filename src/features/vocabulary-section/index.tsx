@@ -7,7 +7,7 @@ import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
 import { SectionIllustration } from '@/components/section-illustration/SectionIllustration.shared';
 import type { VocabularySection } from '@/types/vocabulary.types';
-import { TermGroupSection } from './components/TermGroupSection';
+import { TermGroupSection } from './components/term-group-section/TermGroupSection';
 import { sectionTermGroups } from '@/data/vocabulary/section.term-groups';
 
 type Props = { section: VocabularySection };

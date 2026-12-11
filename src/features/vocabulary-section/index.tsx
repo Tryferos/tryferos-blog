@@ -36,8 +36,7 @@ export function VocabularySectionScreen({ section }: Props) {
               {section.title}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-prose">
-              {section.description} Each term has a printed plate and what it
-              means.
+              {section.description}
             </p>
           </Reveal>
           <SectionIllustration section={section} isAnimated />

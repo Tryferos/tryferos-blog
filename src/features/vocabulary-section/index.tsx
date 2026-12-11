@@ -8,6 +8,7 @@ import { Reveal } from '@/components/shared/Reveal';
 import { SectionIllustration } from '@/components/section-illustration/SectionIllustration.shared';
 import type { VocabularySection } from '@/types/vocabulary.types';
 import { TermGroupSection } from './components/term-group-section/TermGroupSection';
+import { TermViewSwitch } from './components/TermViewSwitch';
 import { TermViewTabs } from './components/TermViewTabs';
 import { sectionTermGroups } from '@/data/vocabulary/section.term-groups';
 import { VocabularySectionSidebar } from './vocabulary-section.sidebar';
@@ -41,20 +42,20 @@ export function VocabularySectionScreen({ section }: Props) {
           </Reveal>
           <SectionIllustration section={section} isAnimated />
         </header>
-        <div className="mt-18 flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-24">
-          <TermViewTabs>
-            <Column gap="2xl">
-              {termGroups.map((group, position) => (
-                <TermGroupSection
-                  key={group.slug}
-                  group={group}
-                  position={position}
-                />
-              ))}
-            </Column>
-          </TermViewTabs>
-          <VocabularySectionSidebar groups={termGroups} />
-        </div>
+        <TermViewTabs className="mt-18 flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-24">
+          <Column gap="2xl" className="min-w-0 flex-1">
+            {termGroups.map((group, position) => (
+              <TermGroupSection
+                key={group.slug}
+                group={group}
+                position={position}
+              />
+            ))}
+          </Column>
+          <VocabularySectionSidebar groups={termGroups}>
+            <TermViewSwitch />
+          </VocabularySectionSidebar>
+        </TermViewTabs>
       </PageMain>
     </>
   );

@@ -1,13 +1,15 @@
 import { IconHome } from '@tabler/icons-react';
+import type { ReactNode } from 'react';
 
+import { Column } from '@/components/shared/Column';
 import type { TermGroup } from '@/types/vocabulary.types';
 
 import { SidebarNav } from './components/SidebarNav';
 import { overviewSection } from './data/overview.section';
 
-type Props = { groups: TermGroup[] };
+type Props = { groups: TermGroup[]; children?: ReactNode };
 
-export function VocabularySectionSidebar({ groups }: Props) {
+export function VocabularySectionSidebar({ groups, children }: Props) {
   const links = [
     { ...overviewSection, icon: <IconHome aria-hidden /> },
     ...groups.map(({ slug, title, Icon, terms }) => ({
@@ -18,5 +20,15 @@ export function VocabularySectionSidebar({ groups }: Props) {
     })),
   ];
 
-  return <SidebarNav links={links} />;
+  return (
+    <aside
+      aria-label="Term group navigation"
+      className="shrink-0 max-lg:order-first lg:sticky-below-site-header lg:w-fit lg:max-w-58"
+    >
+      <Column gap="lg">
+        <SidebarNav links={links} />
+        {children}
+      </Column>
+    </aside>
+  );
 }

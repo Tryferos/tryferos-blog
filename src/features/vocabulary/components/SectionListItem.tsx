@@ -24,7 +24,7 @@ export function SectionListItem({ section }: Props) {
         <Reveal part="section" position={0} render={<Item.Content />}>
           <Item.Title size="lg-static">
             {section.title}
-            <ArrowTrail className="text-muted-foreground transition-colors group-hover/item:text-foreground" />
+            <ArrowTrail className="text-primary" />
           </Item.Title>
           <Item.Description>{section.description}</Item.Description>
         </Reveal>

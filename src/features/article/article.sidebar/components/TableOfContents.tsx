@@ -1,9 +1,8 @@
 'use client';
 
 import { Eyebrow } from '@/components/shared/Eyebrow';
+import { useActiveSection } from '@/hooks/useActiveSection';
 import type { Section } from '@/types/content.types';
-
-import { useActiveSection } from '../hooks/useActiveSection';
 
 type Props = { sections: Section[] };
 

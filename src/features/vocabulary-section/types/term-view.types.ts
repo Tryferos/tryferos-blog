@@ -1,1 +1,1 @@
-export type TermView = 'plates' | 'text';
+export type TermView = 'plates' | 'text' | 'names';

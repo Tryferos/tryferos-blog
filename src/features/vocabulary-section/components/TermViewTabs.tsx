@@ -1,6 +1,6 @@
 'use client';
 
-import { IconAlignLeft, IconPhoto } from '@tabler/icons-react';
+import { IconAlignLeft, IconList, IconPhoto } from '@tabler/icons-react';
 import { type ReactNode, useState } from 'react';
 
 import { Tabs } from '@/components/ui/Tabs';
@@ -11,6 +11,7 @@ import type { TermView } from '../types/term-view.types';
 const termViews = [
   { view: 'plates', label: 'With images', Icon: IconPhoto },
   { view: 'text', label: 'Text only', Icon: IconAlignLeft },
+  { view: 'names', label: 'Terms only', Icon: IconList },
 ] as const satisfies { view: TermView; label: string; Icon: unknown }[];
 
 type Props = { children: ReactNode };

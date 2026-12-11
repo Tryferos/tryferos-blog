@@ -4,6 +4,7 @@ import { IconAlignLeft, IconPhoto } from '@tabler/icons-react';
 import { type ReactNode, useState } from 'react';
 
 import { Tabs } from '@/components/ui/Tabs';
+import { Tooltip } from '@/components/ui/Tooltip';
 
 import type { TermView } from '../types/term-view.types';
 
@@ -19,6 +20,7 @@ export function TermViewTabs({ children }: Props) {
 
   return (
     <Tabs
+      orientation="vertical"
       value={shownView}
       onValueChange={view => {
         if (isTermView(view)) setShownView(view);
@@ -26,17 +28,23 @@ export function TermViewTabs({ children }: Props) {
       data-view={shownView}
       className="group/term-view"
     >
-      <div className="z-30 w-fit sticky-below-site-header">
-        <Tabs.List aria-label="Show terms with or without images">
-          {termViews.map(({ view, label, Icon }) => (
-            <Tabs.Trigger key={view} value={view}>
-              <Icon aria-hidden />
-              {label}
-            </Tabs.Trigger>
-          ))}
-        </Tabs.List>
+      <div className="z-30 self-start sticky-below-site-header xl:-mr-2 xl:w-0">
+        <div className="xl:absolute xl:right-full xl:mr-6">
+          <Tabs.List aria-label="Show terms with or without images">
+            {termViews.map(({ view, label, Icon }) => (
+              <Tooltip key={view}>
+                <Tooltip.Trigger
+                  render={<Tabs.Trigger value={view} aria-label={label} />}
+                >
+                  <Icon aria-hidden />
+                </Tooltip.Trigger>
+                <Tooltip.Content side="left">{label}</Tooltip.Content>
+              </Tooltip>
+            ))}
+          </Tabs.List>
+        </div>
       </div>
-      <div className="mt-8">{children}</div>
+      <div className="min-w-0 flex-1">{children}</div>
     </Tabs>
   );
 }

@@ -22,16 +22,11 @@ export function VocabularyScreen() {
             a time.
           </p>
         </Reveal>
-        <Reveal
-          part="section"
-          position={0}
-          render={<ol />}
-          className="grid gap-x-9 gap-y-12 sm:grid-cols-2"
-        >
+        <ol className="grid gap-x-9 gap-y-12 sm:grid-cols-2">
           {vocabularySections.map(section => (
             <SectionListItem key={section.slug} section={section} />
           ))}
-        </Reveal>
+        </ol>
       </PageMain>
     </>
   );

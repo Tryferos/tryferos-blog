@@ -23,7 +23,7 @@ export function VocabularySectionScreen({ section }: Props) {
           crumbs={[{ href: vocabularyHref, label: 'AI Vocabulary' }]}
           current={section.title}
         />
-        <header className="mt-6 grid items-center gap-10 lg:grid-cols-2">
+        <header className="mt-6 grid items-start gap-10 lg:grid-cols-2">
           <Reveal part="header" className="min-w-0">
             <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
               {section.title} vocabulary

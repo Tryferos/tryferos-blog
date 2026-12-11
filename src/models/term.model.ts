@@ -15,10 +15,6 @@ export function id(group: TermGroup, term: Term) {
   return `${group.slug}-${termSlug}`;
 }
 
-export function groupTermIds(group: TermGroup) {
-  return group.terms.map(term => id(group, term));
-}
-
 function link(
   section: VocabularySection,
   group: TermGroup,

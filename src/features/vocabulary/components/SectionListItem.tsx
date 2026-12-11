@@ -22,9 +22,11 @@ export function SectionListItem({ section }: Props) {
           <SectionIllustration section={section} isAnimated={false} />
         </Item.Header>
         <Reveal part="section" position={0} render={<Item.Content />}>
-          <Item.Title size="lg-static">{section.title}</Item.Title>
+          <Item.Title size="lg-static">
+            {section.title}
+            <ArrowTrail className="text-muted-foreground transition-colors group-hover/item:text-foreground" />
+          </Item.Title>
           <Item.Description>{section.description}</Item.Description>
-          <ArrowTrail className="mt-1 text-muted-foreground transition-colors group-hover/item:text-foreground" />
         </Reveal>
       </Item>
     </li>

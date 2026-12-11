@@ -2,6 +2,7 @@ import type { TargetAndTransition, Transition } from 'motion/react';
 
 export const revealOffsetPixels = { header: 8, section: 12 };
 export const headerToggleScrollPixels = 8;
+export const arrowTrailSlidePixels = 2;
 export const firstSectionDelaySeconds = 0.05;
 export const sectionStaggerSeconds = 0.05;
 

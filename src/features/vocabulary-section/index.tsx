@@ -8,6 +8,7 @@ import { Reveal } from '@/components/shared/Reveal';
 import { SectionIllustration } from '@/components/section-illustration/SectionIllustration.shared';
 import type { VocabularySection } from '@/types/vocabulary.types';
 import { TermGroupSection } from './components/term-group-section/TermGroupSection';
+import { TermViewTabs } from './components/TermViewTabs';
 import { sectionTermGroups } from '@/data/vocabulary/section.term-groups';
 
 type Props = { section: VocabularySection };
@@ -35,15 +36,19 @@ export function VocabularySectionScreen({ section }: Props) {
           </Reveal>
           <SectionIllustration section={section} isAnimated />
         </header>
-        <Column gap="2xl" className="mt-18">
-          {termGroups.map((group, position) => (
-            <TermGroupSection
-              key={group.slug}
-              group={group}
-              position={position}
-            />
-          ))}
-        </Column>
+        <div className="mt-18">
+          <TermViewTabs>
+            <Column gap="2xl">
+              {termGroups.map((group, position) => (
+                <TermGroupSection
+                  key={group.slug}
+                  group={group}
+                  position={position}
+                />
+              ))}
+            </Column>
+          </TermViewTabs>
+        </div>
       </PageMain>
     </>
   );

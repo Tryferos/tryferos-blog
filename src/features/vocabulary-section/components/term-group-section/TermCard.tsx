@@ -7,7 +7,7 @@ type Props = { term: Term; plateId: string };
 export function TermCard({ term, plateId }: Props) {
   return (
     <Item variant="plain" size="flush" className="items-start">
-      <Item.Header className="mb-2.5">
+      <Item.Header className="mb-2.5 group-data-[view=text]/term-view:hidden">
         <TermPlate plateId={plateId} />
       </Item.Header>
       <Item.Content>

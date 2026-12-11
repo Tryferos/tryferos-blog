@@ -13,7 +13,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Technical-Agentic Vocabulary',
-    description: 'The tech stack of the future.',
+    description: 'Some say its the tech stack of the future.',
     href: vocabularyHref,
     isShown: true,
   },

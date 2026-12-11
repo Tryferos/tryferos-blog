@@ -21,7 +21,7 @@ export const projects: Project[] = [
     name: 'AI Vocabulary',
     description: 'The tech stack of the future.',
     href: vocabularyHref,
-    isShown: featureFlags.aiVocabulary,
+    isShown: true,
   },
   {
     name: '@tstr/linter',

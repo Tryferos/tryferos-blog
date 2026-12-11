@@ -26,7 +26,7 @@ export function VocabularySectionScreen({ section }: Props) {
         <header className="mt-6 grid items-start gap-10 lg:grid-cols-2">
           <Reveal part="header" className="min-w-0">
             <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
-              {section.title} vocabulary
+              {section.title}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-prose">
               {section.description} Each term has a printed plate and what it

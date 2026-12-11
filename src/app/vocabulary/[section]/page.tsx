@@ -18,7 +18,7 @@ export async function generateMetadata({
   if (!section) return {};
 
   return {
-    title: `${section.title} vocabulary`,
+    title: section.title,
     description: section.description,
   };
 }

@@ -1,9 +1,18 @@
 import { useSyncExternalStore } from 'react';
 
 function subscribe(onChange: () => void) {
-  window.navigation.addEventListener('currententrychange', onChange);
+  const onChangeAfterRouterSync = () => {
+    queueMicrotask(onChange);
+  };
+  window.navigation.addEventListener(
+    'currententrychange',
+    onChangeAfterRouterSync,
+  );
   return () => {
-    window.navigation.removeEventListener('currententrychange', onChange);
+    window.navigation.removeEventListener(
+      'currententrychange',
+      onChangeAfterRouterSync,
+    );
   };
 }
 

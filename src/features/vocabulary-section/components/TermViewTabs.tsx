@@ -34,7 +34,9 @@ export function TermViewTabs({ children }: Props) {
             {termViews.map(({ view, label, Icon }) => (
               <Tooltip key={view}>
                 <Tooltip.Trigger
-                  render={<Tabs.Trigger value={view} aria-label={label} />}
+                  render={
+                    <Tabs.Trigger value={view} size="icon" aria-label={label} />
+                  }
                 >
                   <Icon aria-hidden />
                 </Tooltip.Trigger>

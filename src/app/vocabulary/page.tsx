@@ -4,8 +4,7 @@ import { VocabularyScreen } from '@/features/vocabulary';
 
 export const metadata: Metadata = {
   title: 'AI Vocabulary',
-  description:
-    'The words that get you a precise result out of an AI model, one field at a time.',
+  description: 'Knowing what to ask, guides the agent to what you imagine',
 };
 
 export default function VocabularyPage() {

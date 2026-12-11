@@ -18,8 +18,7 @@ export function VocabularyScreen() {
             AI Vocabulary
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-prose">
-            The words that get you a precise result out of a model, one field at
-            a time.
+            Knowing what to ask, guides the agent to what you imagine
           </p>
         </Reveal>
         <ol className="grid gap-x-9 gap-y-12 sm:grid-cols-2">

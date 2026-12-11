@@ -12,10 +12,18 @@ export function ScrollAwareHeader({ children }: Props) {
 
   useEffect(() => {
     let directionStartY = window.scrollY;
+    let lastScrollHeight = document.documentElement.scrollHeight;
 
     function onScroll() {
-      const maxScrollY =
-        document.documentElement.scrollHeight - window.innerHeight;
+      const { scrollHeight } = document.documentElement;
+      const hasLayoutShifted = scrollHeight !== lastScrollHeight;
+      lastScrollHeight = scrollHeight;
+      if (hasLayoutShifted) {
+        directionStartY = window.scrollY;
+        return;
+      }
+
+      const maxScrollY = scrollHeight - window.innerHeight;
       const scrollY = Math.min(Math.max(window.scrollY, 0), maxScrollY);
       const headerHeight = headerRef.current?.offsetHeight ?? 0;
       const travelled = scrollY - directionStartY;

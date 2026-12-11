@@ -3,7 +3,7 @@
 import { IconShare3 } from '@tabler/icons-react';
 
 import { IconButton } from '@/components/shared/IconButton';
-import { copyToClipboard } from '../../lib/copy-to-clipboard';
+import { copyToClipboard } from '@/lib/copy-to-clipboard';
 
 const shareAbortError = 'AbortError';
 

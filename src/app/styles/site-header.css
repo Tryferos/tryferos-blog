@@ -1,0 +1,20 @@
+:root {
+  --site-header-offset: 0px;
+}
+
+:root:has(
+  [data-site-header]:not([data-hidden]),
+  [data-site-header]:focus-within
+) {
+  --site-header-offset: calc(var(--spacing) * 18 + 1px);
+}
+
+@utility sticky-below-site-header {
+  position: sticky;
+  top: calc(var(--site-header-offset) + var(--spacing) * 8);
+  transition: top 300ms ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

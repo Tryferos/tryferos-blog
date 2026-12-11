@@ -2,14 +2,18 @@ import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
 import { Separator } from '@/components/ui/Separator';
 import * as termModel from '@/models/term.model';
-import type { TermGroup } from '@/types/vocabulary.types';
+import type { TermGroup, VocabularySection } from '@/types/vocabulary.types';
 
 import { TermCard } from './TermCard';
 import { TermItem } from './TermItem';
 
-type Props = { group: TermGroup; position: number };
+type Props = {
+  section: VocabularySection;
+  group: TermGroup;
+  position: number;
+};
 
-export function TermGroupSection({ group, position }: Props) {
+export function TermGroupSection({ section, group, position }: Props) {
   const titleId = `${group.slug}-title`;
   return (
     <Reveal
@@ -35,7 +39,10 @@ export function TermGroupSection({ group, position }: Props) {
           const id = termModel.id(group, term);
           return (
             <TermItem key={id} id={id}>
-              <TermCard term={term} plateId={id} />
+              <TermCard
+                term={term}
+                plateHref={termModel.plateHref(section, group, term)}
+              />
             </TermItem>
           );
         })}

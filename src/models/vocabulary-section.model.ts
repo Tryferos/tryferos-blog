@@ -1,8 +1,12 @@
-import { vocabularyHref } from '@/data/vocabulary.config';
+import { platesHref, vocabularyHref } from '@/data/vocabulary.config';
 import type { VocabularySection } from '@/types/vocabulary.types';
 
 export function href(section: VocabularySection) {
   return `${vocabularyHref}/${section.slug}`;
+}
+
+export function platesSpriteHref(section: VocabularySection) {
+  return `${platesHref}/${section.slug}.svg`;
 }
 
 export function illustrationTransitionName(section: VocabularySection) {

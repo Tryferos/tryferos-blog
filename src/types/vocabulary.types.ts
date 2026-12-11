@@ -21,7 +21,7 @@ export type TermGroup = {
 
 export type TermLink = {
   href: string;
-  plateId: string;
+  plateHref: string;
   name: string;
   meaning: string;
 };

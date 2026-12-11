@@ -3,15 +3,15 @@ import { Item } from '@/components/ui/Item';
 import { TermPlate } from '@/components/shared/TermPlate';
 import type { Term } from '@/types/vocabulary.types';
 
-type Props = { term: Term; plateId: string };
+type Props = { term: Term; plateHref: string };
 
-export function TermCard({ term, plateId }: Props) {
+export function TermCard({ term, plateHref }: Props) {
   return (
     <Item variant="plain" size="flush" className="items-start">
       <Item.Header>
         <div className="collapsible w-full group-data-[view=names]/term-view:collapsed group-data-[view=text]/term-view:collapsed">
           <div className="pb-2.5">
-            <TermPlate plateId={plateId} />
+            <TermPlate href={plateHref} />
           </div>
         </div>
       </Item.Header>

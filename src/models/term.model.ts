@@ -15,6 +15,14 @@ export function id(group: TermGroup, term: Term) {
   return `${group.slug}-${termSlug}`;
 }
 
+export function plateHref(
+  section: VocabularySection,
+  group: TermGroup,
+  term: Term,
+) {
+  return `${vocabularySectionModel.platesSpriteHref(section)}#${id(group, term)}`;
+}
+
 function link(
   section: VocabularySection,
   group: TermGroup,
@@ -23,7 +31,7 @@ function link(
   const termId = id(group, term);
   return {
     href: `${vocabularySectionModel.href(section)}#${termId}`,
-    plateId: termId,
+    plateHref: plateHref(section, group, term),
     name: term.name,
     meaning: term.meaning,
   };

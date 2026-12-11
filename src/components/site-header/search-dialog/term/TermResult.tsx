@@ -20,7 +20,7 @@ export function TermResult({ group, link, search, onSelect }: Props) {
       variant="card"
     >
       <div className="md:hidden">
-        <TermPlate plateId={link.plateId} />
+        <TermPlate href={link.plateHref} />
       </div>
       <div className="md:flex md:items-center md:gap-3">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-muted-foreground max-md:hidden">

@@ -46,6 +46,7 @@ export function VocabularySectionScreen({ section }: Props) {
             {termGroups.map((group, position) => (
               <TermGroupSection
                 key={group.slug}
+                section={section}
                 group={group}
                 position={position}
               />

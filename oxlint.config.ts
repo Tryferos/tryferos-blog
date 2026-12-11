@@ -17,5 +17,8 @@ export default defineConfig(
       },
     },
     structure: { 'module-boundaries': { allowUnlayered: false } },
+    types: {
+      'no-utility-types': { banned: ['Omit', 'Exclude', 'Extract'] },
+    },
   }),
 );

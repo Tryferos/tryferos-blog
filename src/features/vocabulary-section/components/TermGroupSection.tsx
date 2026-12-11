@@ -5,6 +5,7 @@ import * as termModel from '@/models/term.model';
 import type { TermGroup } from '@/types/vocabulary.types';
 
 import { TermCard } from './TermCard';
+import { TermItem } from './TermItem';
 
 type Props = { group: TermGroup; position: number };
 
@@ -33,9 +34,9 @@ export function TermGroupSection({ group, position }: Props) {
         {group.terms.map(term => {
           const id = termModel.id(group, term);
           return (
-            <li key={id} id={id} className="scroll-mt-8">
+            <TermItem key={id} id={id}>
               <TermCard term={term} plateId={id} />
-            </li>
+            </TermItem>
           );
         })}
       </ol>

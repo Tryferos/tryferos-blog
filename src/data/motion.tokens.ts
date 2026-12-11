@@ -1,3 +1,5 @@
+import type { TargetAndTransition, Transition } from 'motion/react';
+
 export const revealOffsetPixels = { header: 8, section: 12 };
 export const firstSectionDelaySeconds = 0.05;
 export const sectionStaggerSeconds = 0.05;
@@ -270,3 +272,19 @@ export const designIllustrationVariants = {
     },
   },
 };
+
+const termHighlightKeyframeAt = { shown: 0.1, fading: 0.75 };
+
+export const termHighlightFlash = {
+  animate: { opacity: [0, 1, 1, 0] },
+  transition: {
+    duration: 2.4,
+    times: [
+      0,
+      termHighlightKeyframeAt.shown,
+      termHighlightKeyframeAt.fading,
+      1,
+    ],
+    ease: 'easeOut',
+  },
+} satisfies { animate: TargetAndTransition; transition: Transition };

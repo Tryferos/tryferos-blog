@@ -41,8 +41,7 @@ export function VocabularySectionScreen({ section }: Props) {
           </Reveal>
           <SectionIllustration section={section} isAnimated />
         </header>
-        <div className="mt-18 lg:flex lg:items-start lg:gap-16">
-          <VocabularySectionSidebar groups={termGroups} />
+        <div className="mt-18 flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-24">
           <TermViewTabs>
             <Column gap="2xl">
               {termGroups.map((group, position) => (
@@ -54,6 +53,7 @@ export function VocabularySectionScreen({ section }: Props) {
               ))}
             </Column>
           </TermViewTabs>
+          <VocabularySectionSidebar groups={termGroups} />
         </div>
       </PageMain>
     </>

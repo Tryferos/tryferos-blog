@@ -31,15 +31,20 @@ function HoverCardContent({
   align = 'center',
   alignOffset = 4,
   size,
+  keepMounted,
   ...props
 }: PreviewCardPrimitive.Popup.Props &
+  Pick<PreviewCardPrimitive.Portal.Props, 'keepMounted'> &
   VariantProps<typeof hoverCardContentVariants> &
   Pick<
     PreviewCardPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset'
   >) {
   return (
-    <PreviewCardPrimitive.Portal data-slot="hover-card-portal">
+    <PreviewCardPrimitive.Portal
+      data-slot="hover-card-portal"
+      keepMounted={keepMounted}
+    >
       <PreviewCardPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}

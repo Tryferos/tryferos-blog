@@ -11,7 +11,7 @@ export function PreviewLink({ href, ...props }: Props) {
   return (
     <HoverCard>
       <HoverCard.Trigger render={<NextLink href={href} {...props} />} />
-      <HoverCard.Content size="page">
+      <HoverCard.Content size="page" keepMounted>
         <iframe
           src={href}
           title={`Preview of ${href}`}

@@ -23,7 +23,7 @@ export function PreviewLink({ href, ...props }: Props) {
         <iframe
           src={href}
           title={`Preview of ${href}`}
-          sandbox="allow-scripts"
+          sandbox="allow-same-origin"
           aria-hidden
           tabIndex={-1}
           className="pointer-events-none h-200 w-320 origin-top-left scale-25"

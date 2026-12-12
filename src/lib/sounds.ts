@@ -1,5 +1,4 @@
 import { Howl, Howler } from 'howler';
-import { fetchSoundBlob } from 'react-sounds';
 import type { SoundFile } from '../types/sounds.types';
 
 const sounds = {
@@ -11,11 +10,18 @@ const sounds = {
 const volume = 0.15;
 const players = new Map<SoundFile, Promise<Howl>>();
 
+async function createPlayer(file: SoundFile) {
+  const { fetchSoundBlob } = await import('react-sounds');
+  const blob = await fetchSoundBlob(file);
+  return new Howl({
+    src: [URL.createObjectURL(blob)],
+    format: ['mp3'],
+    volume,
+  });
+}
+
 function loadPlayer(file: SoundFile) {
-  const player = fetchSoundBlob(file).then(
-    blob =>
-      new Howl({ src: [URL.createObjectURL(blob)], format: ['mp3'], volume }),
-  );
+  const player = createPlayer(file);
   players.set(file, player);
   player.catch(() => players.delete(file));
   return player;

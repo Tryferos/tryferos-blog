@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: { '*.wgsl': wgslTurbopackRule() },
   },
+  headers: () =>
+    Promise.resolve([
+      {
+        source: '/_next/static/:path*.woff2',
+        headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
+      },
+    ]),
   redirects: () =>
     Promise.resolve([
       {

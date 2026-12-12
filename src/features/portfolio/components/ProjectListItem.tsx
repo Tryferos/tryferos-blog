@@ -1,6 +1,6 @@
 import { IconArrowRight, IconArrowUpRight } from '@tabler/icons-react';
-import Link from 'next/link';
 
+import { PreviewLink } from '@/components/shared/PreviewLink';
 import { Badge } from '@/components/ui/Badge';
 import { Item } from '@/components/ui/Item';
 import type { Project } from '../types/project.types';
@@ -36,7 +36,7 @@ export function ProjectListItem({ project }: Props) {
       <Item
         size="sm"
         render={
-          <Link
+          <PreviewLink
             href={project.href}
             target={isExternal ? '_blank' : undefined}
             rel={isExternal ? 'noreferrer' : undefined}

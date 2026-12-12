@@ -1,7 +1,6 @@
-import Link from 'next/link';
-
 import { SectionIllustration } from '@/components/section-illustration/SectionIllustration.shared';
 import { Reveal } from '@/components/shared/Reveal';
+import { PreviewLink } from '@/components/shared/PreviewLink';
 import { Item } from '@/components/ui/Item';
 import * as vocabularySectionModel from '@/models/vocabulary-section.model';
 import type { VocabularySection } from '@/types/vocabulary.types';
@@ -13,7 +12,9 @@ export function SectionListItem({ section }: Props) {
   return (
     <li>
       <Item
-        render={<Link href={vocabularySectionModel.href(section)} prefetch />}
+        render={
+          <PreviewLink href={vocabularySectionModel.href(section)} prefetch />
+        }
         variant="plain"
         size="flush"
         className="items-start"

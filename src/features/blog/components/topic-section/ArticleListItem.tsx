@@ -1,7 +1,7 @@
 import Image from 'next/image';
-import Link from 'next/link';
 
 import { PublishedDate } from '@/components/shared/PublishedDate';
+import { PreviewLink } from '@/components/shared/PreviewLink';
 import { Badge } from '@/components/ui/Badge';
 import { Item } from '@/components/ui/Item';
 import { thumbnailSizes } from '@/data/article-illustration.sizes';
@@ -17,7 +17,9 @@ export function ArticleListItem({ topic, article }: Props) {
   return (
     <li>
       <Item
-        render={<Link href={topicModel.articleHref(topic, article)} prefetch />}
+        render={
+          <PreviewLink href={topicModel.articleHref(topic, article)} prefetch />
+        }
         variant="plain"
         size="flush"
         className="items-start"

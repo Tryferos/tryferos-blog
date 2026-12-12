@@ -294,3 +294,4 @@ export const termHighlightFlash = {
 export const termViewSettleMilliseconds = 600;
 export const scrollAnchorLinePixels = 96;
 export const pagePreviewOpenDelayMilliseconds = 100;
+export const pagePreviewCloseDelayMilliseconds = 0;

@@ -4,7 +4,10 @@ import NextLink from 'next/link';
 import type { ComponentProps } from 'react';
 
 import { HoverCard } from '@/components/ui/HoverCard';
-import { pagePreviewOpenDelayMilliseconds } from '@/data/motion.tokens';
+import {
+  pagePreviewCloseDelayMilliseconds,
+  pagePreviewOpenDelayMilliseconds,
+} from '@/data/motion.tokens';
 
 type Props = ComponentProps<typeof NextLink> & { href: string };
 
@@ -13,6 +16,7 @@ export function PreviewLink({ href, ...props }: Props) {
     <HoverCard>
       <HoverCard.Trigger
         delay={pagePreviewOpenDelayMilliseconds}
+        closeDelay={pagePreviewCloseDelayMilliseconds}
         render={<NextLink href={href} {...props} />}
       />
       <HoverCard.Content size="page" keepMounted>

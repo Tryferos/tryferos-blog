@@ -12,7 +12,6 @@ import { ConnectBubble } from './components/ConnectBubble';
 import { PreAiLink } from './components/PreAiLink';
 import { ProfileLinks } from './components/ProfileLinks';
 import { ProjectListItem } from './components/ProjectListItem';
-import { SineSeparator } from './components/SineSeparator';
 import { TasteComparison } from './components/taste-comparison/TasteComparison';
 import { projects } from './data/portfolio.projects';
 import avatar from './images/avatar.png';
@@ -66,7 +65,6 @@ export function PortfolioScreen() {
               ))}
           </Column>
         </Reveal>
-        <SineSeparator />
         <TasteComparison />
       </PageMain>
     </LazyMotion>

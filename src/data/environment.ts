@@ -2,7 +2,9 @@ const nodeEnvironments = { development: 'development' } as const;
 
 const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
 
-if (convexUrl === undefined || convexUrl === '') {
+const isConvexUrlMissing = convexUrl === undefined || convexUrl === '';
+
+if (isConvexUrlMissing) {
   throw new Error('NEXT_PUBLIC_CONVEX_URL is not set');
 }
 

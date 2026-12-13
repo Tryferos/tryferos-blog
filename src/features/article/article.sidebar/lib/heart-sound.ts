@@ -94,7 +94,8 @@ export function playHeartBurst() {
 }
 
 function audio() {
-  if (!('AudioContext' in window)) return null;
+  const canPlayAudio = 'AudioContext' in window;
+  if (!canPlayAudio) return null;
   context ??= new AudioContext();
   const isSuspended = context.state === suspendedState;
   if (isSuspended) void context.resume();

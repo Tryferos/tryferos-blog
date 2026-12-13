@@ -156,7 +156,8 @@ const driveMembrane = (
 
   const pluck = ({ x, y }: Point) => {
     plucks.push({ x, y, startedAt: elapsed(), force: membranePluckForce });
-    if (plucks.length > membranePluckSlots) plucks.shift();
+    const hasTooManyPlucks = plucks.length > membranePluckSlots;
+    if (hasTooManyPlucks) plucks.shift();
     animate();
   };
 

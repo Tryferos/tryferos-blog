@@ -119,5 +119,6 @@ function labelOf(hearts: ArticleHearts, articleTitle: string) {
 }
 
 function vibrate(pattern: number | number[]) {
-  if ('vibrate' in navigator) navigator.vibrate(pattern);
+  const canVibrate = 'vibrate' in navigator;
+  if (canVibrate) navigator.vibrate(pattern);
 }

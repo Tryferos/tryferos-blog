@@ -4,7 +4,8 @@ export function useModShortcut(key: string, onTrigger: () => void) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const isModPressed = event.metaKey || event.ctrlKey;
-      if (!isModPressed || event.key.toLowerCase() !== key) return;
+      const isShortcutKey = event.key.toLowerCase() === key;
+      if (!isModPressed || !isShortcutKey) return;
       event.preventDefault();
       onTrigger();
     };

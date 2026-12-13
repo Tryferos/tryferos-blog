@@ -27,7 +27,8 @@ function holdInPlace(anchor: Element) {
 
   function hold() {
     const drift = anchor.getBoundingClientRect().top - anchorTop;
-    if (drift !== 0) window.scrollBy(0, drift);
+    const hasDrifted = drift !== 0;
+    if (hasDrifted) window.scrollBy(0, drift);
     const hasSettled = performance.now() >= settleAt;
     if (hasSettled) stop();
     else frame = requestAnimationFrame(hold);

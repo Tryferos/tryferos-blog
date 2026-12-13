@@ -10,6 +10,7 @@ export default defineConfig(
     designSystem,
     maintaining: {
       'no-literal-duration': { allowedFiles: ['src/data/motion.tokens.ts'] },
+      'no-literal-offset': { allowedFiles: ['src/data/motion.tokens.ts'] },
     },
     meta: {
       'root-config-without-rules': {

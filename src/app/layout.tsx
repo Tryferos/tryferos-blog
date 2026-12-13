@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         'h-full antialiased',
       )}
     >
-      <Column render={<body id="top" />} className="min-h-full">
+      <Column render={<body id="top" />} className="min-h-full overflow-x-clip">
         <ConvexClientProvider>
           <AppPreferences>
             {children}

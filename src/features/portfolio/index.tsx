@@ -13,8 +13,6 @@ import { PreAiLink } from './components/PreAiLink';
 import { ProfileLinks } from './components/ProfileLinks';
 import { ProjectListItem } from './components/ProjectListItem';
 import { SineSeparator } from './components/SineSeparator';
-import { TasteComparison } from './components/taste-comparison/TasteComparison';
-import { TasteConclusion } from './components/taste-comparison/TasteConclusion';
 import { projects } from './data/portfolio.projects';
 import avatar from './images/avatar.png';
 
@@ -29,7 +27,7 @@ export function PortfolioScreen() {
       </header>
       <PageMain className="max-w-xl pt-6">
         <Column gap="lg">
-          <Column gap="2xl" className="min-h-portfolio-fold">
+          <Column gap="2xl">
             <Column
               render={<Reveal part="header" render={<header />} />}
               gap="md"
@@ -71,10 +69,8 @@ export function PortfolioScreen() {
                   ))}
               </Column>
             </Column>
-            <SineSeparator />
-            <TasteComparison />
           </Column>
-          <TasteConclusion />
+          <SineSeparator />
         </Column>
       </PageMain>
     </LazyMotion>

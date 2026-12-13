@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { loadHighlighter } from '@/lib/highlighter';
+import { logger } from '@/lib/logger';
 
 const newline = '\n';
 
@@ -21,7 +22,9 @@ export function useHighlightedCode(value: string, language: string) {
           setLoaded({ language, highlighter: next });
         }
       })
-      .catch(() => {});
+      .catch((error: unknown) => {
+        logger.warn(`Couldn’t load the ${language} highlighter`, error);
+      });
 
     return () => {
       cancelled = true;

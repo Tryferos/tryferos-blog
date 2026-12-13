@@ -1,5 +1,6 @@
 import { Howl, Howler } from 'howler';
 import type { SoundFile } from '../types/sounds.types';
+import { logger } from '@/lib/logger';
 
 const sounds = {
   themeChanged: 'notification/popup',
@@ -39,5 +40,7 @@ export function preloadSounds() {
 export function playSound(sound: keyof typeof sounds) {
   getPlayer(sounds[sound])
     .then(player => player.play())
-    .catch(() => null);
+    .catch((error: unknown) => {
+      logger.warn(`Couldn’t play the ${sound} sound`, error);
+    });
 }

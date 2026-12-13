@@ -16,6 +16,7 @@
   --leading-hero-description: 1.6;
   --spacing-hero-title: 22%;
   --spacing-hero-title-tall: 44%;
+  --spacing-portfolio-fold: calc(100dvh - var(--spacing) * 24);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

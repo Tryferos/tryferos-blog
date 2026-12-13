@@ -19,7 +19,7 @@ export function ProjectListItem({ project }: Props) {
         <ProjectMascot kind={project.mascot} mood={mood} presses={presses} />
       </Item.Media>
       <Item.Content>
-        <Item.Title size="md">{project.name}</Item.Title>
+        <Item.Title size="md-static">{project.name}</Item.Title>
         <Item.Description>{project.description}</Item.Description>
       </Item.Content>
     </>

@@ -3,6 +3,7 @@
 import { IconRipple } from '@tabler/icons-react';
 import { useState } from 'react';
 
+import { Column } from '@/components/shared/Column';
 import { ToggleGroup } from '@/components/ui/ToggleGroup';
 
 import { Tide } from './Tide';
@@ -11,7 +12,7 @@ export function TasteFigure() {
   const [highlight, setHighlight] = useState<string[]>([]);
 
   return (
-    <figure className="mt-4">
+    <Column render={<figure />} gap="md">
       <figcaption className="sr-only">
         Taste is the same large sun in both scenes. High barriers to execution
         once hid most of it. As those barriers fall, the sun comes into view
@@ -22,7 +23,7 @@ export function TasteFigure() {
         size="sm"
         value={highlight}
         onValueChange={setHighlight}
-        className="mx-auto mb-3"
+        className="mx-auto"
       >
         <ToggleGroup.Item value="taste">
           <span aria-hidden className="size-3 rounded-full bg-chart-1/70" />
@@ -37,6 +38,6 @@ export function TasteFigure() {
         <Tide highlight={highlight} />
         <Tide isLow highlight={highlight} />
       </div>
-    </figure>
+    </Column>
   );
 }

@@ -28,50 +28,54 @@ export function PortfolioScreen() {
         </Row>
       </header>
       <PageMain className="max-w-xl pt-6">
-        <Column className="min-h-portfolio-fold">
-          <Column
-            render={<Reveal part="header" render={<header />} />}
-            gap="sm"
-            className="items-center text-center"
-          >
-            <Image
-              src={avatar}
-              alt={ownerName}
-              priority
-              sizes="96px"
-              className="mb-3 size-24 rounded-full ring-4 ring-muted"
-            />
-            <h1 className="text-3xl font-semibold">{ownerName}</h1>
-            <p className="text-lg text-muted-foreground">{ownerRole}</p>
-            <div className="relative mt-3">
-              <ProfileLinks />
-              <div className="absolute top-1/2 right-full mr-3 hidden -translate-y-1/2 sm:block">
-                <ConnectBubble />
+        <Column gap="lg">
+          <Column gap="2xl" className="min-h-portfolio-fold">
+            <Column
+              render={<Reveal part="header" render={<header />} />}
+              gap="md"
+              className="items-center text-center"
+            >
+              <Image
+                src={avatar}
+                alt={ownerName}
+                priority
+                sizes="96px"
+                className="size-24 rounded-full ring-4 ring-muted"
+              />
+              <Column gap="sm">
+                <h1 className="text-3xl font-semibold">{ownerName}</h1>
+                <p className="text-lg text-muted-foreground">{ownerRole}</p>
+              </Column>
+              <div className="relative">
+                <ProfileLinks />
+                <div className="absolute top-1/2 right-full mr-3 hidden -translate-y-1/2 sm:block">
+                  <ConnectBubble />
+                </div>
               </div>
-            </div>
-          </Column>
-          <Reveal
-            part="section"
-            position={0}
-            render={<section />}
-            aria-labelledby="projects"
-            className="mt-16"
-          >
-            <Eyebrow id="projects" className="mb-3 px-3">
-              Post-AI Content
-            </Eyebrow>
-            <Column render={<ul />} gap="xs">
-              {projects
-                .filter(project => project.isShown)
-                .map(project => (
-                  <ProjectListItem key={project.name} project={project} />
-                ))}
             </Column>
-          </Reveal>
-          <SineSeparator />
-          <TasteComparison />
+            <Column
+              render={
+                <Reveal part="section" position={0} render={<section />} />
+              }
+              gap="sm"
+              aria-labelledby="projects"
+            >
+              <Eyebrow id="projects" className="px-3">
+                Post-AI Content
+              </Eyebrow>
+              <Column render={<ul />} gap="xs">
+                {projects
+                  .filter(project => project.isShown)
+                  .map(project => (
+                    <ProjectListItem key={project.name} project={project} />
+                  ))}
+              </Column>
+            </Column>
+            <SineSeparator />
+            <TasteComparison />
+          </Column>
+          <TasteConclusion />
         </Column>
-        <TasteConclusion />
       </PageMain>
     </LazyMotion>
   );

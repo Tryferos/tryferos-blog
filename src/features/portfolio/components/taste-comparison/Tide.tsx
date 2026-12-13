@@ -1,5 +1,6 @@
 import { useId } from 'react';
 
+import { Column } from '@/components/shared/Column';
 import { cn } from 'cn';
 
 import { WaveLines } from './WaveLines';
@@ -21,7 +22,7 @@ export function Tide({ isLow = false, highlight }: Props) {
   );
 
   return (
-    <div>
+    <Column gap="sm">
       <svg viewBox="0 0 240 180" className="w-full">
         <defs>
           <clipPath id={sun}>
@@ -78,9 +79,9 @@ export function Tide({ isLow = false, highlight }: Props) {
           <WaveLines isLow={isLow} />
         </g>
       </svg>
-      <p className="mt-3 font-mono text-xs tracking-widest text-muted-foreground uppercase">
+      <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
         {isLow ? 'Now' : 'Then'}
       </p>
-    </div>
+    </Column>
   );
 }

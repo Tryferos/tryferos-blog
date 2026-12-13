@@ -295,3 +295,23 @@ export const termViewSettleMilliseconds = 600;
 export const scrollAnchorLinePixels = 96;
 export const pagePreviewOpenDelayMilliseconds = 100;
 export const pagePreviewCloseDelayMilliseconds = 0;
+
+export const mascotMotion = {
+  excitedMilliseconds: 1600,
+  spring: { type: 'spring', stiffness: 520, damping: 24 },
+  emotePop: { type: 'spring', stiffness: 520, damping: 16 },
+  swap: { duration: 0.2, ease: heartEaseOut },
+  emoteFade: { duration: 1.5, ease: 'easeOut' },
+  emoteOpacity: [0, 1, 1, 1, 1, 0],
+  caretBlink: { duration: 1, ease: 'linear', repeat: Infinity },
+  caretOpacity: [1, 1, 1, 0, 0, 0],
+  blinkStaggerSeconds: 1.3,
+  drawIn: { duration: 0.35, delay: 0.12, ease: heartEaseOut },
+  hop: { duration: 0.45, ease: heartEaseOut },
+  flight: { duration: 0.7, ease: heartEaseOut },
+  squiggleFix: { duration: 0.4, delay: 0.2, ease: heartEaseOut },
+  glance: { x: 2, y: -1 },
+  ribbonSwayDegrees: 14,
+  pinLift: { interested: -3, hop: -6 },
+  planeStart: { x: -8, y: 14 },
+} as const;

@@ -53,6 +53,12 @@
   --color-paper: oklch(0.915 0.068 77);
   --color-ink-red: var(--ink-red);
   --color-hero-paper: var(--hero-paper);
+  --color-mascot-codebase: var(--mascot-codebase);
+  --color-mascot-vocabulary: var(--mascot-vocabulary);
+  --color-mascot-travel: var(--mascot-travel);
+  --color-mascot-linter: var(--mascot-linter);
+  --color-mascot-ink: var(--mascot-ink);
+  --color-mascot-pin: var(--mascot-pin);
   --color-prose: var(--prose);
   --color-link: var(--link);
   --color-highlight: var(--highlight);

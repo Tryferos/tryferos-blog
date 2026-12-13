@@ -1,0 +1,46 @@
+export const mascotGeometry = {
+  viewBox: '0 0 40 40',
+  head: 'M13 6H27A9 9 0 0 1 36 15V29A9 9 0 0 1 27 38H13A9 9 0 0 1 4 29V15A9 9 0 0 1 13 6Z',
+  foldedHead:
+    'M13 6H28L36 14V29A9 9 0 0 1 27 38H13A9 9 0 0 1 4 29V15A9 9 0 0 1 13 6Z',
+  fold: 'M28 6V11.5A2.5 2.5 0 0 0 30.5 14H36Z',
+  shadeY: 31,
+  shine: 'M8.5 16Q8.5 10.5 14 10',
+  leftEyeX: 15,
+  rightEyeX: 25,
+  eyeY: 22,
+  eyeRadiusX: 2,
+  eyeRadiusY: 3.4,
+  happyEyeHalfWidth: 3,
+  happyEyeControlLift: 9,
+  happyEyeBaseOffset: 1.5,
+  strokeWidth: 2.2,
+  rulerTicks: [
+    { x: 13, length: 4.5 },
+    { x: 16.5, length: 3 },
+    { x: 20, length: 4.5 },
+    { x: 23.5, length: 3 },
+    { x: 27, length: 4.5 },
+  ],
+  rulerTop: 6,
+  ribbon: 'M24 35H30V44.5L27 41.8L24 44.5Z',
+  pin: 'M20 8.5C20 8.5 15.5 4 15.5 0.5A4.5 4.5 0 0 1 24.5 0.5C24.5 4 20 8.5 20 8.5Z',
+  pinHole: { cx: 20, cy: 0.5, r: 1.6 },
+  caret: { x: 39, y: 11, width: 1.6, height: 9, rx: 0.8 },
+  checkBadge: { cx: 37, cy: 2, r: 5.5 },
+  check: 'M34.4 2.2L36.3 4.1L39.6 0.4',
+  bubble:
+    'M29 -10H44A4 4 0 0 1 48 -6V-1A4 4 0 0 1 44 3H34L30.5 6V3A4 4 0 0 1 25 -1V-6A4 4 0 0 1 29 -10Z',
+  bubbleText: { x: 36.5, y: -1.4, fontSize: 8 },
+  planeTrail: 'M34 15Q40 12 40.5 2',
+  plane: 'M37.5 -0.5L45.5 -4.5L42.5 4L41 1Z',
+  squiggleWavy: 'M25 1.5Q27 -1.5 29 1.5T33 1.5T37 1.5T41 1.5',
+  squiggleStraight: 'M25 1.5Q27 1.5 29 1.5T33 1.5T37 1.5T41 1.5',
+};
+
+export const mascotPoses = {
+  eyeOpen: { rest: 1, interested: 1.2, squint: 0.4 },
+  pressSquash: { scaleX: 1.1, scaleY: 0.86 },
+  emotePopScale: 0.4,
+  blinkOrder: { codebase: 0, vocabulary: 1, travel: 2, linter: 0.5 },
+};

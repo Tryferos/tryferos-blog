@@ -6,6 +6,7 @@ import { PreviewLink } from '@/components/shared/PreviewLink';
 import { Badge } from '@/components/ui/Badge';
 import { Item } from '@/components/ui/Item';
 import { ProjectMascot } from './project-mascot/ProjectMascot';
+import { useDelayedNavigation } from '../hooks/useDelayedNavigation';
 import { useProjectMascotMood } from '../hooks/useProjectMascotMood';
 import type { Project } from '../types/project.types';
 
@@ -13,6 +14,7 @@ type Props = { project: Project };
 
 export function ProjectListItem({ project }: Props) {
   const { mood, presses, handlers } = useProjectMascotMood();
+  const navigateAfterDelay = useDelayedNavigation();
   const content = (
     <>
       <Item.Media className="size-10">
@@ -51,6 +53,7 @@ export function ProjectListItem({ project }: Props) {
             href={project.href}
             target={isExternal ? '_blank' : undefined}
             rel={isExternal ? 'noreferrer' : undefined}
+            onClick={navigateAfterDelay}
           />
         }
       >

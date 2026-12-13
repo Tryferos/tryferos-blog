@@ -298,6 +298,7 @@ export const pagePreviewCloseDelayMilliseconds = 0;
 
 export const mascotMotion = {
   excitedMilliseconds: 1600,
+  navigateDelayMilliseconds: 500,
   spring: { type: 'spring', stiffness: 520, damping: 24 },
   emotePop: { type: 'spring', stiffness: 520, damping: 16 },
   swap: { duration: 0.2, ease: heartEaseOut },

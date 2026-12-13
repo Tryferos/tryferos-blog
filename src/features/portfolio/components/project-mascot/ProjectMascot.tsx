@@ -7,12 +7,12 @@ import { CodebaseCaret } from './CodebaseCaret';
 import { CodebaseCheck } from './CodebaseCheck';
 import { CodebaseFold } from './CodebaseFold';
 import { LinterRuler } from './LinterRuler';
-import { LinterSquiggle } from './LinterSquiggle';
+import { LinterShield } from './LinterShield';
 import { MascotEyes } from './MascotEyes';
 import { TravelPin } from './TravelPin';
 import { TravelPlane } from './TravelPlane';
 import { VocabularyBubble } from './VocabularyBubble';
-import { VocabularyRibbon } from './VocabularyRibbon';
+import { VocabularyTail } from './VocabularyTail';
 import {
   mascotBodyClassNames,
   mascotMoods,
@@ -29,11 +29,18 @@ import type {
   ProjectMascot as ProjectMascotKind,
 } from '../../types/project-mascot.types';
 
-const traits: Record<ProjectMascotKind, ComponentType<MascotPartProps>> = {
-  codebase: CodebaseFold,
-  vocabulary: VocabularyRibbon,
-  travel: TravelPin,
+const backTraits: Partial<
+  Record<ProjectMascotKind, ComponentType<MascotPartProps>>
+> = {
+  vocabulary: VocabularyTail,
   linter: LinterRuler,
+};
+
+const frontTraits: Partial<
+  Record<ProjectMascotKind, ComponentType<MascotPartProps>>
+> = {
+  codebase: CodebaseFold,
+  travel: TravelPin,
 };
 
 const interestedEmotes: Partial<Record<ProjectMascotKind, ComponentType>> = {
@@ -44,7 +51,7 @@ const excitedEmotes: Record<ProjectMascotKind, ComponentType> = {
   codebase: CodebaseCheck,
   vocabulary: VocabularyBubble,
   travel: TravelPlane,
-  linter: LinterSquiggle,
+  linter: LinterShield,
 };
 
 type Props = { kind: ProjectMascotKind; mood: MascotMood; presses: number };
@@ -57,7 +64,8 @@ export function ProjectMascot({ kind, mood, presses }: Props) {
   const isSquinting = kind === projectMascots.linter;
   const hasBeenPressed = presses > 0;
   const head = isFolded ? mascotGeometry.foldedHead : mascotGeometry.head;
-  const Trait = traits[kind];
+  const BackTrait = backTraits[kind];
+  const FrontTrait = frontTraits[kind];
   const InterestedEmote = interestedEmotes[kind];
   const ExcitedEmote = excitedEmotes[kind];
 
@@ -80,6 +88,7 @@ export function ProjectMascot({ kind, mood, presses }: Props) {
           transition={mascotMotion.spring}
           className="origin-bottom transform-fill"
         >
+          {BackTrait && <BackTrait mood={mood} />}
           <path d={head} className={mascotBodyClassNames[kind]} />
           <g clipPath={`url(#${clipId})`}>
             <MascotEyes
@@ -103,7 +112,7 @@ export function ProjectMascot({ kind, mood, presses }: Props) {
             strokeLinecap="round"
             className="stroke-white/45"
           />
-          <Trait mood={mood} />
+          {FrontTrait && <FrontTrait mood={mood} />}
         </m.g>
         {isInterested && InterestedEmote && <InterestedEmote />}
         {isExcited && <ExcitedEmote key={presses} />}

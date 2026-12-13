@@ -7,8 +7,7 @@ import type { Project } from '../types/project.types';
 export const projects: Project[] = [
   {
     name: 'The perfect TS codebase',
-    description:
-      'What I’ve learned getting AI agents to write code that fits my codebase.',
+    description: 'Getting AI agents to write code that fits my codebase.',
     href: blogHref,
     mascot: projectMascots.codebase,
     isShown: true,

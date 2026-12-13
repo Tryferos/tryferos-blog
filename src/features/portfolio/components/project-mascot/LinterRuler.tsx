@@ -1,15 +1,35 @@
-import { mascotGeometry } from '../../data/project-mascot.geometry';
+import * as m from 'motion/react-m';
 
-export function LinterRuler() {
+import { mascotMoods } from '../../data/project-mascot.config';
+import {
+  mascotGeometry,
+  mascotPoses,
+} from '../../data/project-mascot.geometry';
+import { mascotMotion } from '@/data/motion.tokens';
+import type { MascotPartProps } from '../../types/project-mascot.types';
+
+type Props = MascotPartProps;
+
+export function LinterRuler({ mood }: Props) {
+  const isActive = mood !== mascotMoods.idle;
+
   return (
-    <g strokeWidth={1.6} strokeLinecap="round" className="stroke-mascot-ink/50">
-      {mascotGeometry.rulerTicks.map(tick => (
-        <line
+    <g className="fill-mascot-linter">
+      {mascotGeometry.rulerTicks.map((tick, index) => (
+        <m.rect
           key={tick.x}
-          x1={tick.x}
-          x2={tick.x}
-          y1={mascotGeometry.rulerTop}
-          y2={mascotGeometry.rulerTop + tick.length}
+          x={tick.x}
+          y={mascotGeometry.rulerBaseY - tick.height}
+          width={mascotGeometry.rulerTickWidth}
+          height={tick.height}
+          rx={mascotGeometry.rulerTickRadius}
+          initial={false}
+          animate={{ scaleY: isActive ? mascotPoses.tickStretch : 1 }}
+          transition={{
+            ...mascotMotion.spring,
+            delay: isActive ? index * mascotMotion.tickStaggerSeconds : 0,
+          }}
+          className="origin-bottom transform-fill"
         />
       ))}
     </g>

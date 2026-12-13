@@ -310,9 +310,9 @@ export const mascotMotion = {
   drawIn: { duration: 0.35, delay: 0.12, ease: heartEaseOut },
   hop: { duration: 0.45, ease: heartEaseOut },
   flight: { duration: 0.7, ease: heartEaseOut },
-  squiggleFix: { duration: 0.4, delay: 0.2, ease: heartEaseOut },
+  tickStaggerSeconds: 0.035,
   glance: { x: 2, y: -1 },
-  ribbonSwayDegrees: 14,
+  tailWagDegrees: -14,
   pinLift: { interested: -3, hop: -6 },
   planeStart: { x: -8, y: 14 },
 } as const;

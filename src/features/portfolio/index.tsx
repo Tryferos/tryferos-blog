@@ -26,7 +26,7 @@ export function PortfolioScreen() {
         </Row>
       </header>
       <PageMain className="max-w-xl pt-6">
-        <Column gap="lg">
+        <Column gap="3xl">
           <Column gap="2xl">
             <Column
               render={<Reveal part="header" render={<header />} />}

@@ -1,27 +1,51 @@
-import { mascotEvents, mascotMoods } from '../data/project-mascot.config';
+import {
+  mascotEvents,
+  mascotMoods,
+  mascotPhases,
+} from '../data/project-mascot.config';
 import { mascotMotion } from '@/data/motion.tokens';
-import type { MascotEvent, MascotMood } from '../types/project-mascot.types';
+import type { Transitions } from '@/types/state-machine.types';
+import type {
+  MascotEvent,
+  MascotMood,
+  MascotPhase,
+} from '../types/project-mascot.types';
 
-const { idle, interested, excited } = mascotMoods;
+const { idle, interested, excited, excitedWhileHovered } = mascotPhases;
 const { hover, unhover, press, settle } = mascotEvents;
 
-const transitions: Record<
-  MascotMood,
-  Partial<Record<MascotEvent, MascotMood>>
-> = {
+const transitions: Transitions<MascotPhase, MascotEvent> = {
   idle: { [hover]: interested, [press]: excited },
-  interested: { [unhover]: idle, [press]: excited },
-  excited: { [press]: excited, [settle]: idle },
+  interested: { [unhover]: idle, [press]: excitedWhileHovered },
+  excited: { [hover]: excitedWhileHovered, [press]: excited, [settle]: idle },
+  excitedWhileHovered: {
+    [unhover]: excited,
+    [press]: excitedWhileHovered,
+    [settle]: interested,
+  },
 };
 
-export function nextMood(mood: MascotMood, event: MascotEvent) {
-  return transitions[mood][event] ?? mood;
-}
+const settleAfterExcitement = {
+  milliseconds: mascotMotion.excitedMilliseconds,
+  event: settle,
+};
 
-export function settledMood(mood: MascotMood, isHovered: boolean) {
-  return nextMood(nextMood(mood, settle), isHovered ? hover : unhover);
-}
+export const mascotMachine = {
+  initial: idle,
+  transitions,
+  timeouts: {
+    excited: settleAfterExcitement,
+    excitedWhileHovered: settleAfterExcitement,
+  },
+};
 
-export function moodTimeout(mood: MascotMood) {
-  return mood === excited ? mascotMotion.excitedMilliseconds : undefined;
+const moods: Record<MascotPhase, MascotMood> = {
+  idle: mascotMoods.idle,
+  interested: mascotMoods.interested,
+  excited: mascotMoods.excited,
+  excitedWhileHovered: mascotMoods.excited,
+};
+
+export function moodOf(phase: MascotPhase) {
+  return moods[phase];
 }

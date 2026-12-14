@@ -1,53 +1,28 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { FocusEvent, MouseEvent } from 'react';
 
-import { mascotEvents, mascotMoods } from '../data/project-mascot.config';
-import { moodTimeout, nextMood, settledMood } from '../lib/project-mascot-mood';
-import type { MascotEvent, MascotState } from '../types/project-mascot.types';
+import { mascotEvents } from '../data/project-mascot.config';
+import { mascotMachine, moodOf } from '../lib/project-mascot-mood';
+import { useStateMachine } from '@/hooks/useStateMachine';
 
 export function useProjectMascotMood() {
-  const [state, setState] = useState<MascotState>({
-    mood: mascotMoods.idle,
-    presses: 0,
-  });
-  const isHovered = useRef(false);
+  const { state, send } = useStateMachine(mascotMachine);
+  const [presses, setPresses] = useState(0);
 
-  useEffect(() => {
-    const timeout = moodTimeout(state.mood);
-    const isSettling = timeout !== undefined;
-    const timer = isSettling
-      ? window.setTimeout(() => {
-          setState(current => ({
-            ...current,
-            mood: settledMood(current.mood, isHovered.current),
-          }));
-        }, timeout)
-      : undefined;
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [state]);
-
-  const send = (event: MascotEvent) => {
-    setState(current => ({ ...current, mood: nextMood(current.mood, event) }));
-  };
   const engage = () => {
-    isHovered.current = true;
     send(mascotEvents.hover);
   };
   const disengage = () => {
-    isHovered.current = false;
     send(mascotEvents.unhover);
   };
   const press = () => {
-    setState(current => ({
-      mood: nextMood(current.mood, mascotEvents.press),
-      presses: current.presses + 1,
-    }));
+    send(mascotEvents.press);
+    setPresses(current => current + 1);
   };
 
   return {
-    ...state,
+    mood: moodOf(state),
+    presses,
     handlers: {
       onPointerEnter: engage,
       onPointerLeave: disengage,

@@ -11,6 +11,13 @@ export const mascotMoods = {
   excited: 'excited',
 } as const;
 
+export const mascotPhases = {
+  idle: 'idle',
+  interested: 'interested',
+  excited: 'excited',
+  excitedWhileHovered: 'excitedWhileHovered',
+} as const;
+
 export const mascotEvents = {
   hover: 'hover',
   unhover: 'unhover',

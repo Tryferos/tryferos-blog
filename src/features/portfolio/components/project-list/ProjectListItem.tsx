@@ -1,21 +1,23 @@
 'use client';
 
 import { IconArrowRight, IconArrowUpRight } from '@tabler/icons-react';
+import type { MouseEvent } from 'react';
 
 import { PreviewLink } from '@/components/shared/PreviewLink';
 import { Badge } from '@/components/ui/Badge';
 import { Item } from '@/components/ui/Item';
-import { ProjectMascot } from './project-mascot/ProjectMascot';
-import { useDelayedNavigation } from '../hooks/useDelayedNavigation';
-import { useProjectMascotMood } from '../hooks/useProjectMascotMood';
-import type { Project } from '../types/project.types';
-import type { MascotState } from '../types/project-mascot.types';
+import { ProjectMascot } from '../project-mascot/ProjectMascot';
+import { useProjectMascotMood } from '../../hooks/useProjectMascotMood';
+import type { Project } from '../../types/project.types';
+import type { MascotState } from '../../types/project-mascot.types';
 
-type Props = { project: Project };
+type Props = {
+  project: Project;
+  onNavigate: (event: MouseEvent<HTMLAnchorElement>) => void;
+};
 
-export function ProjectListItem({ project }: Props) {
+export function ProjectListItem({ project, onNavigate }: Props) {
   const { mood, presses, handlers } = useProjectMascotMood();
-  const navigateAfterDelay = useDelayedNavigation();
   if (project.href === undefined) {
     return (
       <li>
@@ -45,7 +47,7 @@ export function ProjectListItem({ project }: Props) {
           href={project.href}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noreferrer' : undefined}
-          onClick={navigateAfterDelay}
+          onClick={onNavigate}
         />
       }
     >

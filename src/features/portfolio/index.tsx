@@ -11,8 +11,7 @@ import { ownerName, ownerRole } from '@/data/site.config';
 import { ConnectBubble } from './components/ConnectBubble';
 import { PreAiLink } from './components/PreAiLink';
 import { ProfileLinks } from './components/ProfileLinks';
-import { ProjectListItem } from './components/ProjectListItem';
-import { projects } from './data/portfolio.projects';
+import { ProjectList } from './components/project-list/ProjectList';
 import avatar from './images/avatar.png';
 
 export function PortfolioScreen() {
@@ -57,13 +56,7 @@ export function PortfolioScreen() {
             <Eyebrow id="projects" className="px-3">
               Post-AI Content
             </Eyebrow>
-            <Column render={<ul />} gap="xs">
-              {projects
-                .filter(project => project.isShown)
-                .map(project => (
-                  <ProjectListItem key={project.name} project={project} />
-                ))}
-            </Column>
+            <ProjectList />
           </Column>
         </Column>
       </PageMain>

@@ -10,8 +10,12 @@ import type {
 export function useStateMachine<State extends string, Event extends string>(
   machine: StateMachine<State, Event>,
 ) {
-  const [entry, signal] = useReducer(
-    (current: StateEntry<State>, { event, entries }: StateSignal<Event>) => {
+  const [entry, send] = useReducer(
+    (current: StateEntry<State>, action: Event | StateSignal<Event>) => {
+      const { event, entries } =
+        typeof action === 'string'
+          ? { event: action, entries: undefined }
+          : action;
       const isStale = entries !== undefined && entries !== current.entries;
       return isStale
         ? current
@@ -29,16 +33,12 @@ export function useStateMachine<State extends string, Event extends string>(
       timeoutMilliseconds !== undefined && timeoutEvent !== undefined;
     if (!hasTimeout) return undefined;
     const timer = window.setTimeout(() => {
-      signal({ event: timeoutEvent, entries });
+      send({ event: timeoutEvent, entries });
     }, timeoutMilliseconds);
     return () => {
       window.clearTimeout(timer);
     };
   }, [entries, timeoutMilliseconds, timeoutEvent]);
-
-  const send = (event: Event) => {
-    signal({ event });
-  };
 
   return { state: entry.state, send };
 }

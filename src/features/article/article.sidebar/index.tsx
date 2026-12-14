@@ -1,3 +1,4 @@
+import { SectionNav } from '@/components/section-nav/SectionNav.shared';
 import { Column } from '@/components/shared/Column';
 import * as articleModel from '@/models/article.model';
 import type {
@@ -8,7 +9,6 @@ import type {
 
 import { ArticleHeart } from './components/article-heart/ArticleHeart';
 import { KeepReading } from './components/KeepReading';
-import { TableOfContents } from './components/TableOfContents';
 
 type Props = {
   topic: Topic;
@@ -23,7 +23,7 @@ export function ArticleSidebar({ topic, article, tableOfContents }: Props) {
       className="shrink-0 lg:sticky-below-site-header lg:w-fit lg:max-w-58"
     >
       <Column gap="lg">
-        <TableOfContents sections={articleModel.sectionsOf(tableOfContents)} />
+        <SectionNav links={articleModel.sectionsOf(tableOfContents)} />
         <KeepReading topic={topic} article={article} />
         <ArticleHeart articleSlug={article.slug} articleTitle={article.title} />
       </Column>

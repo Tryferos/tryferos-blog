@@ -1,3 +1,3 @@
-import type { useArticleHearts } from '../hooks/use-article-hearts/useArticleHearts';
+import type { useArticleHearts } from '../hooks/useArticleHearts';
 
 export type ArticleHearts = ReturnType<typeof useArticleHearts>;

@@ -5,15 +5,20 @@ import * as m from 'motion/react-m';
 
 import { Bubble } from '@/components/ui/Bubble';
 import {
+  connectBubbleDelayMilliseconds,
   connectBubbleExit,
   connectBubbleHidden,
   connectBubbleShown,
+  connectBubbleVisibleMilliseconds,
   heartPopSpring,
 } from '@/data/motion.tokens';
-import { useConnectNudge } from '../hooks/useConnectNudge';
+import { useNudge } from '@/hooks/useNudge';
 
 export function ConnectBubble() {
-  const isShown = useConnectNudge();
+  const isShown = useNudge({
+    delayMilliseconds: connectBubbleDelayMilliseconds,
+    visibleMilliseconds: connectBubbleVisibleMilliseconds,
+  });
 
   return (
     <AnimatePresence>

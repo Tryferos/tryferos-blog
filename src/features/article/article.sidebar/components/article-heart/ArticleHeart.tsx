@@ -13,13 +13,18 @@ import { HeartCount } from './HeartCount';
 import { HeartFloaters } from './HeartFloaters';
 import { HeartMascot } from './HeartMascot';
 import { HeartNudge } from './HeartNudge';
-import { useArticleHearts } from '../../hooks/use-article-hearts/useArticleHearts';
-import { useHeartNudge } from '../../hooks/useHeartNudge';
+import { useArticleHearts } from '../../hooks/useArticleHearts';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
 import { Button } from '@/components/ui/Button';
 import { heartsToFill } from '@/data/article-hearts.config';
-import { heartFillBounce, heartTapBounce } from '@/data/motion.tokens';
+import {
+  heartFillBounce,
+  heartNudgeDelayMilliseconds,
+  heartNudgeVisibleMilliseconds,
+  heartTapBounce,
+} from '@/data/motion.tokens';
+import { useNudge } from '@/hooks/useNudge';
 import type { Burst } from '../../types/heart-burst.types';
 import type { Floater } from '../../types/heart-floater.types';
 import type { ArticleHearts } from '../../types/use-article-hearts.types';
@@ -39,7 +44,11 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
   const [bursts, setBursts] = useState<Burst[]>([]);
   const [floaters, setFloaters] = useState<Floater[]>([]);
   const isUntouched = hearts.status === heartStatuses.untouched;
-  const isNudging = useHeartNudge(isUntouched);
+  const isNudging = useNudge({
+    delayMilliseconds: heartNudgeDelayMilliseconds,
+    visibleMilliseconds: heartNudgeVisibleMilliseconds,
+    isEnabled: isUntouched,
+  });
 
   const isFull = hearts.status === heartStatuses.full;
   const isBursting = bursts.length > 0;

@@ -3,6 +3,7 @@ import type { SoundFile } from '../types/sounds.types';
 import { logger } from '@/lib/logger';
 
 const sounds = {
+  mascotExcited: 'notification/popup',
   themeChanged: 'notification/popup',
   copied: 'notification/success',
   viewChanged: 'ui/button_squishy',

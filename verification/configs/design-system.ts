@@ -34,11 +34,5 @@ export const designSystem: DesignSystemOptions = {
       'components/shared/Spacer.tsx',
       'data/layout.tokens.ts',
     ],
-    presetComponents: [
-      'ScrollArea',
-      'Separator',
-      'Row/Column',
-      { name: 'Spacer', importPath: '@/components/shared/Spacer' },
-    ],
   },
 };

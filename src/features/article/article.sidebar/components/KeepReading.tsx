@@ -14,15 +14,17 @@ type Props = { topic: Topic; article: PublishedArticle };
 
 export function KeepReading({ topic, article }: Props) {
   const { upNext, more } = topicModel.keepReading(topic, article);
+  const hasUpNext = upNext !== undefined;
   const hasMore = more.length > 0;
-  if (!upNext && !hasMore) return null;
+  if (!hasUpNext && !hasMore) return null;
 
   return (
     <section aria-labelledby="keep-reading-title">
       <Eyebrow id="keep-reading-title">Keep reading</Eyebrow>
       <Spacer size="md" />
-      {upNext && <UpNext topic={topic} article={upNext} />}
-      {hasMore && <MoreInSeries topic={topic} articles={more} />}
+      {hasUpNext && <UpNext topic={topic} article={upNext} />}
+      {hasUpNext && hasMore && <MoreInSeriesHeading />}
+      {hasMore && <SeriesArticles topic={topic} articles={more} />}
       <WholeSeriesLink topic={topic} />
     </section>
   );
@@ -47,25 +49,30 @@ function UpNext({ topic, article }: UpNextProps) {
   );
 }
 
-type MoreInSeriesProps = { topic: Topic; articles: PublishedArticle[] };
-
-function MoreInSeries({ topic, articles }: MoreInSeriesProps) {
+function MoreInSeriesHeading() {
   return (
     <>
       <Spacer size="lg" />
       <p className="text-sm font-medium text-prose">More in this series</p>
       <Spacer size="xs" />
-      <Column render={<ul />}>
-        {articles.map(article => (
-          <li key={article.slug}>
-            <div className="py-3">
-              <SeriesArticleLink topic={topic} article={article} />
-            </div>
-            <Separator />
-          </li>
-        ))}
-      </Column>
     </>
+  );
+}
+
+type SeriesArticlesProps = { topic: Topic; articles: PublishedArticle[] };
+
+function SeriesArticles({ topic, articles }: SeriesArticlesProps) {
+  return (
+    <Column render={<ul />}>
+      {articles.map(article => (
+        <li key={article.slug}>
+          <div className="py-3">
+            <SeriesArticleLink topic={topic} article={article} />
+          </div>
+          <Separator />
+        </li>
+      ))}
+    </Column>
   );
 }
 

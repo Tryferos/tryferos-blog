@@ -26,6 +26,8 @@ export const mascotGeometry = {
     { x: 23.2, height: 4.2 },
     { x: 27.6, height: 6 },
   ],
+  puzzleTab: 'M15 11V8Q18 7 16 4A4.6 4.6 0 1 1 24 4Q22 7 25 8V11Z',
+  plus: 'M37 -4V7M31.5 1.5H42.5',
   checkBadge: { cx: 37, cy: 2, r: 5.5 },
   check: 'M34.4 2.2L36.3 4.1L39.6 0.4',
   bubble:
@@ -97,6 +99,16 @@ export const mascotPoses = {
       },
       excited: eyesExcited,
     },
+    skills: {
+      idle: eyesRest,
+      interested: {
+        x: gaze.ahead,
+        y: gaze.up,
+        left: eyeScale.open,
+        right: eyeScale.wide,
+      },
+      excited: eyesExcited,
+    },
     linter: {
       idle: eyesRest,
       interested: {
@@ -114,5 +126,11 @@ export const mascotPoses = {
   tail: { lean: -10, wag: 14, back: -8 },
   handle: { lift: -2, yank: -3.5, drop: -1 },
   squash: { scaleX: [pressSquash.wide, 1], scaleY: [pressSquash.flat, 1] },
-  blinkOrder: { codebase: 0, vocabulary: 1, travel: 2, linter: 0.5 },
+  blinkOrder: {
+    codebase: 0,
+    vocabulary: 1,
+    travel: 2,
+    linter: 0.5,
+    skills: 1.5,
+  },
 };

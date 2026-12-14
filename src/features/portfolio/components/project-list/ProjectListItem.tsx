@@ -1,6 +1,7 @@
 'use client';
 
 import { IconArrowRight, IconArrowUpRight } from '@tabler/icons-react';
+import NextLink from 'next/link';
 import type { MouseEvent } from 'react';
 
 import { PreviewLink } from '@/components/shared/PreviewLink';
@@ -36,6 +37,7 @@ export function ProjectListItem({ project, onNavigate }: Props) {
   }
 
   const isExternal = project.href.startsWith('http');
+  const Link = project.preview === false ? NextLink : PreviewLink;
   const ArrowIcon = isExternal ? IconArrowUpRight : IconArrowRight;
 
   return (
@@ -43,7 +45,7 @@ export function ProjectListItem({ project, onNavigate }: Props) {
       size="sm"
       {...handlers}
       render={
-        <PreviewLink
+        <Link
           href={project.href}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noreferrer' : undefined}

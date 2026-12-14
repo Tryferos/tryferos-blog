@@ -3,6 +3,7 @@ export const projectMascots = {
   vocabulary: 'vocabulary',
   travel: 'travel',
   linter: 'linter',
+  skills: 'skills',
 } as const;
 
 export const mascotMoods = {
@@ -30,4 +31,5 @@ export const mascotBodyClassNames = {
   vocabulary: 'fill-mascot-vocabulary',
   travel: 'fill-mascot-travel',
   linter: 'fill-mascot-linter',
+  skills: 'fill-mascot-skills',
 };

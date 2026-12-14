@@ -7,6 +7,8 @@ import { CodebaseKnob } from './CodebaseKnob';
 import { LinterRuler } from './LinterRuler';
 import { LinterShield } from './LinterShield';
 import { MascotEyes } from './MascotEyes';
+import { SkillsPlus } from './SkillsPlus';
+import { SkillsPuzzleTab } from './SkillsPuzzleTab';
 import { TravelHandle } from './TravelHandle';
 import { TravelPlane } from './TravelPlane';
 import { VocabularyBubble } from './VocabularyBubble';
@@ -31,6 +33,7 @@ const traits: Record<ProjectMascotKind, ComponentType<MascotPartProps>> = {
   vocabulary: VocabularyTail,
   travel: TravelHandle,
   linter: LinterRuler,
+  skills: SkillsPuzzleTab,
 };
 
 const excitedEmotes: Record<ProjectMascotKind, ComponentType> = {
@@ -38,6 +41,7 @@ const excitedEmotes: Record<ProjectMascotKind, ComponentType> = {
   vocabulary: VocabularyBubble,
   travel: TravelPlane,
   linter: LinterShield,
+  skills: SkillsPlus,
 };
 
 type Props = { kind: ProjectMascotKind; mood: MascotMood; presses: number };

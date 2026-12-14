@@ -20,6 +20,14 @@ export const projects: Project[] = [
     isShown: true,
   },
   {
+    name: 'Skills',
+    description: 'A collection of skills for AI agents.',
+    href: 'https://github.com/Tryferos/skills',
+    preview: false,
+    mascot: projectMascots.skills,
+    isShown: true,
+  },
+  {
     name: 'Travel agent',
     description: 'An agentic chat that researches and plans your trip.',
     href: 'https://travel-agent-lime-theta.vercel.app',

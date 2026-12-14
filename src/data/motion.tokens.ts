@@ -309,5 +309,6 @@ export const mascotMotion = {
   drawIn: { duration: 0.35, delay: 0.12, ease: heartEaseOut },
   flight: { duration: 0.7, ease: heartEaseOut },
   tickStaggerSeconds: 0.035,
+  puzzleLift: -2,
   planeStart: { x: -8, y: 14 },
 } as const;

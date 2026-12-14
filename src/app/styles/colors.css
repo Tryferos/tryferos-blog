@@ -52,6 +52,7 @@
   --mascot-vocabulary: oklch(0.8 0.14 82);
   --mascot-travel: oklch(0.72 0.11 172);
   --mascot-linter: oklch(0.66 0.14 300);
+  --mascot-skills: oklch(0.72 0.15 28);
   --mascot-ink: oklch(0.22 0.02 50);
   --noise-opacity: 0.1;
   --plate-paper: oklch(0.915 0.068 77);
@@ -120,5 +121,6 @@
     --mascot-vocabulary: oklch(0.82 0.13 82);
     --mascot-travel: oklch(0.75 0.1 172);
     --mascot-linter: oklch(0.7 0.13 300);
+    --mascot-skills: oklch(0.76 0.13 28);
   }
 }

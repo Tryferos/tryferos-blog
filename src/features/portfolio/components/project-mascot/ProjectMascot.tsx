@@ -115,7 +115,7 @@ export function ProjectMascot({ kind, mood, presses }: Props) {
           {FrontTrait && <FrontTrait mood={mood} />}
         </m.g>
         {isInterested && InterestedEmote && <InterestedEmote />}
-        {isExcited && <ExcitedEmote key={presses} />}
+        {isExcited && <ExcitedEmote key={'excited' + String(presses)} />}
       </svg>
     </MotionConfig>
   );

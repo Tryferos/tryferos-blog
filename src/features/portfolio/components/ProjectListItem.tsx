@@ -37,32 +37,26 @@ export function ProjectListItem({ project }: Props) {
   const ArrowIcon = isExternal ? IconArrowUpRight : IconArrowRight;
 
   return (
-    <li>
-      <Item
-        size="sm"
-        {...handlers}
-        render={
-          <PreviewLink
-            href={project.href}
-            target={isExternal ? '_blank' : undefined}
-            rel={isExternal ? 'noreferrer' : undefined}
-            onClick={navigateAfterDelay}
-          />
-        }
-      >
-        <ProjectListItemContent
-          project={project}
-          mood={mood}
-          presses={presses}
+    <Item
+      size="sm"
+      {...handlers}
+      render={
+        <PreviewLink
+          href={project.href}
+          target={isExternal ? '_blank' : undefined}
+          rel={isExternal ? 'noreferrer' : undefined}
+          onClick={navigateAfterDelay}
         />
-        <Item.Actions>
-          <ArrowIcon
-            aria-hidden
-            className="size-4 text-muted-foreground group-hover/item:text-foreground"
-          />
-        </Item.Actions>
-      </Item>
-    </li>
+      }
+    >
+      <ProjectListItemContent project={project} mood={mood} presses={presses} />
+      <Item.Actions>
+        <ArrowIcon
+          aria-hidden
+          className="size-4 text-muted-foreground group-hover/item:text-foreground"
+        />
+      </Item.Actions>
+    </Item>
   );
 }
 

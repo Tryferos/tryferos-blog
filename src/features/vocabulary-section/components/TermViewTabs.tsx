@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { Tabs } from '@/components/ui/Tabs';
 import { playSound } from '@/lib/sounds';
@@ -14,13 +14,24 @@ type Props = { className?: string; children: ReactNode };
 export function TermViewTabs({ className, children }: Props) {
   const [shownView, setShownView] = useState<TermView>('plates');
   const contentRef = useRef<HTMLDivElement>(null);
+  const stopHold = useRef<() => void>(undefined);
+
+  useEffect(
+    () => () => {
+      stopHold.current?.();
+    },
+    [],
+  );
 
   return (
     <Tabs
       value={shownView}
       onValueChange={view => {
         if (!isTermView(view)) return;
-        if (contentRef.current) holdScrollAnchor(contentRef.current);
+        stopHold.current?.();
+        stopHold.current = contentRef.current
+          ? holdScrollAnchor(contentRef.current)
+          : undefined;
         setShownView(view);
         playSound('viewChanged');
       }}

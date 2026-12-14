@@ -4,13 +4,14 @@ import {
 } from '@/data/motion.tokens';
 
 const userScrollEvents = ['wheel', 'touchmove'] as const;
+const keepScrolling = () => undefined;
 
 export function holdScrollAnchor(container: HTMLElement) {
   const anchors = container.querySelectorAll('[data-scroll-anchor]');
   const anchor = [...anchors].find(
     element => element.getBoundingClientRect().bottom > scrollAnchorLinePixels,
   );
-  if (anchor) holdInPlace(anchor);
+  return anchor ? holdInPlace(anchor) : keepScrolling;
 }
 
 function holdInPlace(anchor: Element) {
@@ -38,4 +39,5 @@ function holdInPlace(anchor: Element) {
     window.addEventListener(type, stop, { passive: true });
   }
   frame = requestAnimationFrame(hold);
+  return stop;
 }

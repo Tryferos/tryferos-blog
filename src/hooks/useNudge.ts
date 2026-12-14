@@ -28,7 +28,7 @@ const transitions: Transitions<NudgeState, NudgeEvent> = {
   idle: { [enable]: waiting },
   waiting: { [show]: shown, [disable]: done },
   shown: { [hide]: done, [disable]: done },
-  done: {},
+  done: { [enable]: waiting },
 };
 
 export function useNudge({

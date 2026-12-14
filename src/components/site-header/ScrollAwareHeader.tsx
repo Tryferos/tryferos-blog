@@ -1,14 +1,37 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 import { headerToggleScrollPixels } from '@/data/motion.tokens';
+import { useStateMachine } from '@/hooks/useStateMachine';
+import type { Transitions } from '@/types/state-machine.types';
+
+const headerStates = { shown: 'shown', hidden: 'hidden' } as const;
+const headerEvents = {
+  scrolledDown: 'scrolledDown',
+  scrolledUp: 'scrolledUp',
+  reachedTop: 'reachedTop',
+} as const;
+
+type HeaderState = (typeof headerStates)[keyof typeof headerStates];
+type HeaderEvent = (typeof headerEvents)[keyof typeof headerEvents];
+
+const transitions: Transitions<HeaderState, HeaderEvent> = {
+  shown: { [headerEvents.scrolledDown]: headerStates.hidden },
+  hidden: {
+    [headerEvents.scrolledUp]: headerStates.shown,
+    [headerEvents.reachedTop]: headerStates.shown,
+  },
+};
+
+const headerMachine = { initial: headerStates.shown, transitions };
 
 type Props = { children: ReactNode };
 
 export function ScrollAwareHeader({ children }: Props) {
   const headerRef = useRef<HTMLElement>(null);
-  const [isHidden, setIsHidden] = useState(false);
+  const { state, send } = useStateMachine(headerMachine);
+  const isHidden = state === headerStates.hidden;
 
   useEffect(() => {
     let directionStartY = window.scrollY;
@@ -31,8 +54,9 @@ export function ScrollAwareHeader({ children }: Props) {
       const hasScrolledDown = travelled > headerToggleScrollPixels;
       const hasScrolledUp = travelled < -headerToggleScrollPixels;
 
-      if (isWithinHeader || hasScrolledUp) setIsHidden(false);
-      else if (hasScrolledDown) setIsHidden(true);
+      if (isWithinHeader) send(headerEvents.reachedTop);
+      else if (hasScrolledUp) send(headerEvents.scrolledUp);
+      else if (hasScrolledDown) send(headerEvents.scrolledDown);
       else return;
       directionStartY = scrollY;
     }
@@ -41,7 +65,7 @@ export function ScrollAwareHeader({ children }: Props) {
     return () => {
       window.removeEventListener('scroll', onScroll);
     };
-  }, []);
+  }, [send]);
 
   return (
     <header

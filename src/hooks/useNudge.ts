@@ -49,5 +49,6 @@ export function useNudge({
     send(isEnabled ? enable : disable);
   }, [isEnabled, send]);
 
-  return state === shown;
+  const isShown = state === shown;
+  return isEnabled && isShown;
 }

@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 
 import { headerToggleScrollPixels } from '@/data/motion.tokens';
 import { useStateMachine } from '@/hooks/useStateMachine';
-import type { Transitions } from '@/types/state-machine.types';
+import type { StateMachine, Transitions } from '@/types/state-machine.types';
 
 const headerStates = { shown: 'shown', hidden: 'hidden' } as const;
 const headerEvents = {
@@ -24,7 +24,10 @@ const transitions: Transitions<HeaderState, HeaderEvent> = {
   },
 };
 
-const headerMachine = { initial: headerStates.shown, transitions };
+const headerMachine = {
+  initial: headerStates.shown,
+  transitions,
+} satisfies StateMachine<HeaderState, HeaderEvent>;
 
 type Props = { children: ReactNode };
 

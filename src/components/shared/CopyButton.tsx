@@ -16,7 +16,7 @@ import {
 } from '@/data/motion.tokens';
 import { useStateMachine } from '@/hooks/useStateMachine';
 import { playSound } from '@/lib/sounds';
-import type { Transitions } from '@/types/state-machine.types';
+import type { StateMachine, Transitions } from '@/types/state-machine.types';
 import { cn } from 'cn';
 
 const copyStates = { idle: 'idle', copied: 'copied' } as const;
@@ -42,7 +42,7 @@ const copyMachine = {
       event: copyEvents.reset,
     },
   },
-};
+} satisfies StateMachine<CopyState, CopyEvent>;
 
 type Props = { value: string; children?: ReactNode };
 

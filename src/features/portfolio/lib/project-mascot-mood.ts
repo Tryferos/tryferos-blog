@@ -4,7 +4,7 @@ import {
   mascotPhases,
 } from '../data/project-mascot.config';
 import { mascotMotion } from '@/data/motion.tokens';
-import type { Transitions } from '@/types/state-machine.types';
+import type { StateMachine, Transitions } from '@/types/state-machine.types';
 import type {
   MascotEvent,
   MascotMood,
@@ -37,7 +37,7 @@ export const mascotMachine = {
     excited: settleAfterExcitement,
     excitedWhileHovered: settleAfterExcitement,
   },
-};
+} satisfies StateMachine<MascotPhase, MascotEvent>;
 
 const moods: Record<MascotPhase, MascotMood> = {
   idle: mascotMoods.idle,

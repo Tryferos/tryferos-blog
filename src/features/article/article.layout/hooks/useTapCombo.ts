@@ -4,7 +4,7 @@ import { tapComboWindowMilliseconds } from '../data/illustration-membrane.config
 import { useStateMachine } from '@/hooks/useStateMachine';
 import type { TapCombo } from '../types/use-tap-combo.types';
 import type { MembraneTap } from '../types/membrane.types';
-import type { Transitions } from '@/types/state-machine.types';
+import type { StateMachine, Transitions } from '@/types/state-machine.types';
 
 const comboStates = { idle: 'idle', active: 'active' } as const;
 const comboEvents = { tap: 'tap', end: 'end' } as const;
@@ -29,7 +29,7 @@ const comboMachine = {
       event: comboEvents.end,
     },
   },
-};
+} satisfies StateMachine<ComboState, ComboEvent>;
 
 export function useTapCombo() {
   const { state, send } = useStateMachine(comboMachine);

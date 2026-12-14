@@ -21,7 +21,8 @@ export function useStateMachine<State extends string, Event extends string>(
         ? current
         : enterState(machine.transitions, current, event);
     },
-    { state: machine.initial, entries: 0 },
+    machine.initial,
+    initial => ({ state: initial, entries: 0 }),
   );
   const timeout = machine.timeouts?.[entry.state];
   const timeoutMilliseconds = timeout?.milliseconds;

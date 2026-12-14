@@ -1,3 +1,7 @@
+import type {
+  membraneEvents,
+  membranePhases,
+} from '../data/illustration-membrane.config';
 import type { Gpu, Surface, Texture, Effect } from 'vgpu';
 
 export type Point = { x: number; y: number };
@@ -12,3 +16,8 @@ export type Scene = {
 };
 
 export type MembraneTap = { pageX: number; pageY: number };
+
+export type MembranePhase =
+  (typeof membranePhases)[keyof typeof membranePhases];
+export type MembraneEvent =
+  (typeof membraneEvents)[keyof typeof membraneEvents];

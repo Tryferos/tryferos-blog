@@ -11,12 +11,32 @@ import type { Frame, FrameLoopHandle, Gpu } from 'vgpu';
 
 import membraneShader from '../shaders/membrane.wgsl';
 import {
+  membraneEvents,
   membraneFoldShading,
   membraneMaxDpr,
+  membranePhases,
   membranePluckSlots,
 } from '../data/illustration-membrane.config';
 import { membranePluckForce, membraneWave } from '@/data/motion.tokens';
-import type { MembraneTap, Pluck, Point, Scene } from '../types/membrane.types';
+import { nextState } from '@/lib/state-machine';
+import type {
+  MembraneEvent,
+  MembranePhase,
+  MembraneTap,
+  Pluck,
+  Point,
+  Scene,
+} from '../types/membrane.types';
+import type { Transitions } from '@/types/state-machine.types';
+
+const { starting, running, disposed } = membranePhases;
+const { ready, dispose } = membraneEvents;
+
+const lifecycle: Transitions<MembranePhase, MembraneEvent> = {
+  starting: { [ready]: running, [dispose]: disposed },
+  running: { [dispose]: disposed },
+  disposed: {},
+};
 
 const silentPluckSlot = [0, 0, 0, 0];
 const millisecondsPerSecond = 1000;
@@ -195,12 +215,14 @@ export function startMembrane(
   const prefersReducedMotion = matchMedia(reducedMotionQuery).matches;
   if (prefersReducedMotion) return undefined;
 
+  let phase: MembranePhase = starting;
   let stop: (() => void) | undefined;
-  let isDisposed = false;
 
   void createScene(canvas, image).then(
     scene => {
-      if (isDisposed) {
+      phase = nextState(lifecycle, phase, ready);
+      const isRunning = phase === running;
+      if (!isRunning) {
         scene.gpu.dispose();
         return;
       }
@@ -210,7 +232,7 @@ export function startMembrane(
   );
 
   return () => {
-    isDisposed = true;
+    phase = nextState(lifecycle, phase, dispose);
     stop?.();
   };
 }

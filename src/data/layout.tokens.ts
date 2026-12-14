@@ -8,3 +8,12 @@ export const gaps = {
   '2xl': 'gap-16',
   '3xl': 'gap-96',
 } as const;
+
+export const spacings = {
+  xs: 'h-1',
+  sm: 'h-2',
+  md: 'h-4',
+  lg: 'h-8',
+  xl: 'h-12',
+  '2xl': 'h-16',
+} as const;

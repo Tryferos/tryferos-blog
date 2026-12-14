@@ -37,17 +37,11 @@ function UpNext({ topic, article }: UpNextProps) {
       variant="plain"
       size="flush"
     >
-      <Item.Header className="justify-start">
-        <span className="text-xs font-semibold text-link">
-          <Row render={<span />} gap="sm" className="items-center">
-            Up next in this series
-            <IconArrowRight className="size-3.5" />
-          </Row>
-        </span>
-      </Item.Header>
       <Item.Content>
+        <span className="text-xs text-muted-foreground">
+          Up next · Part {topicModel.partOf(topic, article)}
+        </span>
         <Item.Title size="md">{article.title}</Item.Title>
-        <PartLabel topic={topic} article={article} />
       </Item.Content>
     </Item>
   );
@@ -110,7 +104,7 @@ function WholeSeriesLink({ topic }: WholeSeriesLinkProps) {
       <Spacer size="md" />
       <Link
         href={topicModel.sectionHref(topic)}
-        className="block w-fit text-sm font-medium text-link hover:text-foreground"
+        className="block w-fit text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <Row render={<span />} gap="sm" className="items-center">
           View the whole series

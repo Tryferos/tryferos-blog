@@ -1,10 +1,7 @@
 export const mascotGeometry = {
   viewBox: '0 0 40 40',
   head: 'M13 6H27A9 9 0 0 1 36 15V29A9 9 0 0 1 27 38H13A9 9 0 0 1 4 29V15A9 9 0 0 1 13 6Z',
-  foldedHead:
-    'M13 6H28L36 14V29A9 9 0 0 1 27 38H13A9 9 0 0 1 4 29V15A9 9 0 0 1 13 6Z',
-  fold: 'M28 6V11.5A2.5 2.5 0 0 0 30.5 14H36Z',
-  shadeY: 31,
+  shadeY: 33.8,
   shine: 'M8.5 16Q8.5 10.5 14 10',
   leftEyeX: 15,
   rightEyeX: 25,
@@ -15,6 +12,10 @@ export const mascotGeometry = {
   happyEyeControlLift: 9,
   happyEyeBaseOffset: 1.5,
   strokeWidth: 2.2,
+  knob: 'M35.5 17.5 A4.5 4.5 0 1 1 35.5 26.5 A4.5 4.5 0 1 1 35.5 17.5 Z',
+  speechTail: 'M7.5 30 L3 40 L19 35 Z',
+  handle: 'M14.5 9 V4.5 A2.5 2.5 0 0 1 17 2 H23 A2.5 2.5 0 0 1 25.5 4.5 V9',
+  handleWidth: 3.2,
   rulerTickWidth: 2.4,
   rulerTickRadius: 1.2,
   rulerBaseY: 8,
@@ -25,10 +26,6 @@ export const mascotGeometry = {
     { x: 23.2, height: 4.2 },
     { x: 27.6, height: 6 },
   ],
-  speechTail: 'M7 28Q7 36.5 2.5 40.5Q11.5 40.5 17.5 35.5Z',
-  pin: 'M20 8.5C20 8.5 15.5 4 15.5 0.5A4.5 4.5 0 0 1 24.5 0.5C24.5 4 20 8.5 20 8.5Z',
-  pinHole: { cx: 20, cy: 0.5, r: 1.6 },
-  caret: { x: 39, y: 11, width: 1.6, height: 9, rx: 0.8 },
   checkBadge: { cx: 37, cy: 2, r: 5.5 },
   check: 'M34.4 2.2L36.3 4.1L39.6 0.4',
   bubble:
@@ -43,10 +40,79 @@ export const mascotGeometry = {
   shieldCheckWidth: 1.7,
 };
 
+const eyesRest = { x: 0, y: 0, left: 1, right: 1 };
+const eyesExcited = { x: 0, y: -0.5, left: 1, right: 1 };
+const eyeScale = {
+  wide: 1.1,
+  open: 1.05,
+  sleepy: 0.85,
+  linterWide: 1.2,
+  squint: 0.5,
+};
+const gaze = {
+  ahead: 1.5,
+  far: 2,
+  up: -1.5,
+  slightUp: -0.5,
+  linterUp: -1,
+  down: 0.5,
+};
+
+const pressSquash = { wide: 1.1, flat: 0.86 };
+
 export const mascotPoses = {
-  eyeOpen: { rest: 1, interested: 1.2, squint: 0.5 },
+  eyes: {
+    codebase: {
+      idle: eyesRest,
+      interested: {
+        x: gaze.ahead,
+        y: gaze.slightUp,
+        left: eyeScale.wide,
+        right: eyeScale.wide,
+      },
+      excited: eyesExcited,
+    },
+    vocabulary: {
+      idle: eyesRest,
+      interested: {
+        x: 1,
+        y: gaze.up,
+        left: eyeScale.wide,
+        right: eyeScale.wide,
+      },
+      excited: eyesExcited,
+    },
+    travel: {
+      idle: {
+        x: 0,
+        y: gaze.down,
+        left: eyeScale.sleepy,
+        right: eyeScale.sleepy,
+      },
+      interested: {
+        x: gaze.far,
+        y: gaze.slightUp,
+        left: eyeScale.open,
+        right: eyeScale.open,
+      },
+      excited: eyesExcited,
+    },
+    linter: {
+      idle: eyesRest,
+      interested: {
+        x: gaze.far,
+        y: gaze.linterUp,
+        left: eyeScale.linterWide,
+        right: eyeScale.squint,
+      },
+      excited: eyesExcited,
+    },
+  },
   tickStretch: 1.4,
-  pressSquash: { scaleX: 1.1, scaleY: 0.86 },
   emotePopScale: 0.4,
+  knob: { reach: 1.5, click: -1, settle: 0.5 },
+  tail: { lean: -10, wag: 14, back: -8 },
+  handle: { lift: -2, yank: -3.5, drop: -1 },
+  squash: { scaleX: [pressSquash.wide, 1], scaleY: [pressSquash.flat, 1] },
   blinkOrder: { codebase: 0, vocabulary: 1, travel: 2, linter: 0.5 },
 };

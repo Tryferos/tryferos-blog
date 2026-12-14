@@ -3,6 +3,7 @@
 import { useAnimate } from 'motion/react';
 import { useState } from 'react';
 
+import { heartStatuses } from '../../data/heart.statuses';
 import { createBurst } from '../../lib/heart-burst';
 import { fillOf } from '../../lib/heart-fill';
 import { createFloater } from '../../lib/heart-floater';
@@ -37,15 +38,17 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
   const [scope, animate] = useAnimate<HTMLSpanElement>();
   const [bursts, setBursts] = useState<Burst[]>([]);
   const [floaters, setFloaters] = useState<Floater[]>([]);
-  const isNudging = useHeartNudge(hearts.isUntouched);
+  const isUntouched = hearts.status === heartStatuses.untouched;
+  const isNudging = useHeartNudge(isUntouched);
 
-  const { isFull } = hearts;
-  const isHappy = bursts.length > 0 || isFull || isNudging;
+  const isFull = hearts.status === heartStatuses.full;
+  const isBursting = bursts.length > 0;
+  const isHappy = isBursting || isFull || isNudging;
+  const isLoaded = hearts.status !== heartStatuses.loading;
   const label = labelOf(hearts, articleTitle);
 
   function tap() {
-    const canTap = hearts.isLoaded && !isFull;
-    if (!canTap) return;
+    if (!hearts.canTap) return;
     const nextTaps = hearts.taps + 1;
     const isFilled = nextTaps === heartsToFill;
     hearts.tap();
@@ -104,7 +107,7 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
             }}
           />
         </div>
-        {hearts.isLoaded && <HeartCount total={hearts.total} />}
+        {isLoaded && <HeartCount total={hearts.total} />}
         <HeartNudge isShown={isNudging} />
       </Row>
     </section>
@@ -112,9 +115,11 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
 }
 
 function labelOf(hearts: ArticleHearts, articleTitle: string) {
-  if (!hearts.isLoaded) return `Give ${articleTitle} a heart`;
   const total = String(hearts.total);
-  if (hearts.isFull) return `You loved ${articleTitle}, ${total} hearts`;
+  const isLoading = hearts.status === heartStatuses.loading;
+  const isFull = hearts.status === heartStatuses.full;
+  if (isLoading) return `Give ${articleTitle} a heart`;
+  if (isFull) return `You loved ${articleTitle}, ${total} hearts`;
   return `Give ${articleTitle} a heart, ${total} so far`;
 }
 

@@ -1,13 +1,12 @@
 import type { MouseEvent } from 'react';
 
-import { jumpToSection } from '../lib/jump-to-section';
-import type { SidebarLinkItem } from '../types/sidebar-link.types';
-
 import { Row } from '@/components/shared/Row';
+import { jumpToSection } from '@/lib/jump-to-section';
+import type { SectionNavItem } from '@/types/section-nav.types';
 
-type Props = { link: SidebarLinkItem; isActive: boolean };
+type Props = { link: SectionNavItem; isActive: boolean };
 
-export function SidebarLink({ link, isActive }: Props) {
+export function SectionNavLink({ link, isActive }: Props) {
   const hasCount = link.count !== undefined;
 
   function onClick(event: MouseEvent<HTMLAnchorElement>) {

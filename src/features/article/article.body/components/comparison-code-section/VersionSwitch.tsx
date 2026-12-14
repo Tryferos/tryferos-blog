@@ -5,6 +5,7 @@ import { LayoutGroup, LazyMotion, domMax } from 'motion/react';
 import * as m from 'motion/react-m';
 import { type ReactNode, useId, useState } from 'react';
 
+import { Row } from '@/components/shared/Row';
 import { Separator } from '@/components/ui/Separator';
 import { ToggleGroup } from '@/components/ui/ToggleGroup';
 import {
@@ -30,32 +31,34 @@ export function VersionSwitch({ caption, panes }: Props) {
 
   return (
     <LazyMotion features={domMax} strict>
-      <figcaption className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground">
-        {caption}
-        <ToggleGroup
-          variant="segmented"
-          size="sm"
-          spacing={0.5}
-          value={[shownVersion]}
-          onValueChange={([version]) => {
-            if (isVersion(version)) setShownVersion(version);
-          }}
-          aria-label="Show the code before, changed or after"
-          className="ms-auto"
-        >
-          <LayoutGroup id={switchId}>
-            {versionTabs.map(({ version, label, Icon }) => (
-              <SegmentedTrigger
-                key={version}
-                value={version}
-                isSelected={version === shownVersion}
-                tooltip={label}
-              >
-                <Icon aria-hidden className="-mx-px size-4" />
-              </SegmentedTrigger>
-            ))}
-          </LayoutGroup>
-        </ToggleGroup>
+      <figcaption className="px-4 py-2 text-sm text-muted-foreground">
+        <Row gap="sm" className="items-center">
+          {caption}
+          <ToggleGroup
+            variant="segmented"
+            size="sm"
+            spacing={0.5}
+            value={[shownVersion]}
+            onValueChange={([version]) => {
+              if (isVersion(version)) setShownVersion(version);
+            }}
+            aria-label="Show the code before, changed or after"
+            className="ms-auto"
+          >
+            <LayoutGroup id={switchId}>
+              {versionTabs.map(({ version, label, Icon }) => (
+                <SegmentedTrigger
+                  key={version}
+                  value={version}
+                  isSelected={version === shownVersion}
+                  tooltip={label}
+                >
+                  <Icon aria-hidden className="-mx-px size-4" />
+                </SegmentedTrigger>
+              ))}
+            </LayoutGroup>
+          </ToggleGroup>
+        </Row>
       </figcaption>
       <Separator />
       <div className="grid">

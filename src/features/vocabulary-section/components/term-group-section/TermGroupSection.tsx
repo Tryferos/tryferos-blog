@@ -1,5 +1,7 @@
+import { Grid } from '@/components/shared/Grid';
 import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
+import { Spacer } from '@/components/shared/Spacer';
 import { Separator } from '@/components/ui/Separator';
 import * as termModel from '@/models/term.model';
 import type { TermGroup, VocabularySection } from '@/types/vocabulary.types';
@@ -33,8 +35,10 @@ export function TermGroupSection({ section, group, position }: Props) {
           {group.terms.length} terms
         </span>
       </Row>
-      <p className="mt-2 text-muted-foreground">{group.description}</p>
-      <ol className="mt-8 grid gap-x-9 gap-y-12 transition-all duration-450 ease-out-quint motion-reduce:transition-none group-data-[view=names]/term-view:gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
+      <Spacer size="sm" />
+      <p className="text-muted-foreground">{group.description}</p>
+      <Spacer size="lg" />
+      <Grid render={<ol />} gap="xl" className="sm:grid-cols-2 xl:grid-cols-3">
         {group.terms.map(term => {
           const id = termModel.id(group, term);
           return (
@@ -46,7 +50,7 @@ export function TermGroupSection({ section, group, position }: Props) {
             </TermItem>
           );
         })}
-      </ol>
+      </Grid>
     </Reveal>
   );
 }

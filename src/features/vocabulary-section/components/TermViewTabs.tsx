@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
+import { Column } from '@/components/shared/Column';
 import { Tabs } from '@/components/ui/Tabs';
 import { playSound } from '@/lib/sounds';
 
@@ -38,9 +39,9 @@ export function TermViewTabs({ className, children }: Props) {
       data-view={shownView}
       className="group/term-view"
     >
-      <div ref={contentRef} className={className}>
+      <Column ref={contentRef} gap="xl" className={className}>
         {children}
-      </div>
+      </Column>
     </Tabs>
   );
 }

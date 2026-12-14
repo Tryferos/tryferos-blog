@@ -1,4 +1,5 @@
 import { CopyButton } from '@/components/shared/CopyButton';
+import { Spacer } from '@/components/shared/Spacer';
 import { Item } from '@/components/ui/Item';
 import { TermPlate } from '@/components/shared/TermPlate';
 import type { Term } from '@/types/vocabulary.types';
@@ -10,9 +11,8 @@ export function TermCard({ term, plateHref }: Props) {
     <Item variant="plain" size="flush" className="items-start">
       <Item.Header>
         <div className="collapsible w-full group-data-[view=names]/term-view:collapsed group-data-[view=text]/term-view:collapsed">
-          <div className="pb-2.5">
-            <TermPlate href={plateHref} />
-          </div>
+          <TermPlate href={plateHref} />
+          <Spacer size="sm" />
         </div>
       </Item.Header>
       <Item.Content>

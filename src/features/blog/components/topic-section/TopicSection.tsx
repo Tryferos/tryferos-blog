@@ -1,6 +1,8 @@
 import { ArticleListItem } from './ArticleListItem';
+import { Grid } from '@/components/shared/Grid';
 import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
+import { Spacer } from '@/components/shared/Spacer';
 import { Separator } from '@/components/ui/Separator';
 import * as topicModel from '@/models/topic.model';
 import type { Topic } from '@/types/content.types';
@@ -27,11 +29,12 @@ export function TopicSection({ topic, position }: Props) {
           {topic.articles.length} articles
         </span>
       </Row>
-      <ol className="mt-8 grid gap-x-9 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <Spacer size="lg" />
+      <Grid render={<ol />} gap="xl" className="sm:grid-cols-2 lg:grid-cols-3">
         {topicModel.articlesByReleaseStatus(topic).map(article => (
           <ArticleListItem key={article.slug} topic={topic} article={article} />
         ))}
-      </ol>
+      </Grid>
     </Reveal>
   );
 }

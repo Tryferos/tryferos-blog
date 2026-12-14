@@ -1,6 +1,7 @@
 'use client';
 
 import { Eyebrow } from '@/components/shared/Eyebrow';
+import { Spacer } from '@/components/shared/Spacer';
 import { Tabs } from '@/components/ui/Tabs';
 import { Tooltip } from '@/components/ui/Tooltip';
 
@@ -9,9 +10,8 @@ import { termViews } from '../data/term.views';
 export function TermViewSwitch() {
   return (
     <div>
-      <Eyebrow id="term-view-title" className="mb-3.5">
-        View
-      </Eyebrow>
+      <Eyebrow id="term-view-title">View</Eyebrow>
+      <Spacer size="md" />
       <Tabs.List aria-labelledby="term-view-title">
         {termViews.map(({ view, label, Icon }) => (
           <Tooltip key={view}>

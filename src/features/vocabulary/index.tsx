@@ -1,4 +1,6 @@
+import { Grid } from '@/components/shared/Grid';
 import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
+import { Spacer } from '@/components/shared/Spacer';
 import { VocabularySearch } from '@/components/site-header/VocabularySearch.shared';
 import { SiteHeader } from '@/components/site-header/SiteHeader.shared';
 import { PageMain } from '@/components/shared/PageMain';
@@ -12,20 +14,23 @@ export function VocabularyScreen() {
     <>
       <SiteHeader homeHref={vocabularyHref} search={<VocabularySearch />} />
       <PageMain>
-        <Reveal part="header" render={<header />} className="mb-14 max-w-2xl">
+        <Reveal part="header" render={<header />} className="max-w-2xl">
           <PageBreadcrumb current="AI Vocabulary" />
-          <h1 className="mt-6 text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
+          <Spacer size="lg" />
+          <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
             AI Vocabulary
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-prose">
+          <Spacer size="md" />
+          <p className="text-lg leading-relaxed text-prose">
             Knowing what to ask, guides the agent to what you imagine
           </p>
         </Reveal>
-        <ol className="grid gap-x-9 gap-y-12 sm:grid-cols-2">
+        <Spacer size="xl" />
+        <Grid render={<ol />} gap="xl" className="sm:grid-cols-2">
           {vocabularySections.map(section => (
             <SectionListItem key={section.slug} section={section} />
           ))}
-        </ol>
+        </Grid>
       </PageMain>
     </>
   );

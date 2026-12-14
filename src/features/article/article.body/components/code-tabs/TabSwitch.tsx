@@ -4,6 +4,7 @@ import { LayoutGroup, LazyMotion, domMax } from 'motion/react';
 import Image from 'next/image';
 import { useId, useState } from 'react';
 
+import { Spacer } from '@/components/shared/Spacer';
 import { ToggleGroup } from '@/components/ui/ToggleGroup';
 
 import { SegmentedTrigger } from '../SegmentedTrigger.shared';
@@ -31,7 +32,6 @@ export function TabSwitch({ tabs }: Props) {
             if (label !== undefined) setShownLabel(label);
           }}
           aria-label="Choose the linter"
-          className="mb-3"
         >
           <LayoutGroup id={switchId}>
             {tabs.map(({ label, logo }) => (
@@ -54,7 +54,8 @@ export function TabSwitch({ tabs }: Props) {
             ))}
           </LayoutGroup>
         </ToggleGroup>
-        <div className="*:first:mt-0 *:last:mb-0">{shownTab?.content}</div>
+        <Spacer size="sm" />
+        <div className="*:first:my-0 *:last:my-0">{shownTab?.content}</div>
       </div>
     </LazyMotion>
   );

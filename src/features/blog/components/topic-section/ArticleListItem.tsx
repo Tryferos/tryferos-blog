@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { PublishedDate } from '@/components/shared/PublishedDate';
+import { Spacer } from '@/components/shared/Spacer';
 import { Badge } from '@/components/ui/Badge';
 import { Item } from '@/components/ui/Item';
 import { thumbnailSizes } from '@/data/article-illustration.sizes';
@@ -22,7 +23,7 @@ export function ArticleListItem({ topic, article }: Props) {
         size="flush"
         className="items-start"
       >
-        <Item.Header className="mb-2.5">
+        <Item.Header>
           <div className="relative w-full">
             <Image
               src={article.illustration.src}
@@ -35,6 +36,7 @@ export function ArticleListItem({ topic, article }: Props) {
             )}
           </div>
         </Item.Header>
+        <Spacer size="xs" />
         <Item.Content>
           <span className="text-xs font-semibold tracking-widest text-link uppercase">
             {topic.title}

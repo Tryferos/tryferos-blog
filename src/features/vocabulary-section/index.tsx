@@ -1,5 +1,7 @@
 import { Column } from '@/components/shared/Column';
+import { Grid } from '@/components/shared/Grid';
 import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
+import { Spacer } from '@/components/shared/Spacer';
 import { VocabularySearch } from '@/components/site-header/VocabularySearch.shared';
 import { SiteHeader } from '@/components/site-header/SiteHeader.shared';
 import { vocabularyHref } from '@/data/vocabulary.config';
@@ -27,21 +29,25 @@ export function VocabularySectionScreen({ section }: Props) {
           crumbs={[{ href: vocabularyHref, label: 'AI Vocabulary' }]}
           current={section.title}
         />
-        <header
-          id={overviewSection.id}
-          className="mt-6 grid scroll-mt-24 items-start gap-10 lg:grid-cols-2"
+        <Spacer size="lg" />
+        <Grid
+          render={<header id={overviewSection.id} />}
+          gap="lg"
+          className="scroll-mt-24 items-start lg:grid-cols-2"
         >
           <Reveal part="header" className="min-w-0">
             <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
               {section.title}
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-prose">
+            <Spacer size="md" />
+            <p className="text-lg leading-relaxed text-prose">
               {section.description}
             </p>
           </Reveal>
           <SectionIllustration section={section} isAnimated />
-        </header>
-        <TermViewTabs className="mt-18 flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-24">
+        </Grid>
+        <Spacer size="2xl" />
+        <TermViewTabs className="lg:flex-row lg:items-start lg:justify-between">
           <Column gap="2xl" className="min-w-0 flex-1">
             {termGroups.map((group, position) => (
               <TermGroupSection

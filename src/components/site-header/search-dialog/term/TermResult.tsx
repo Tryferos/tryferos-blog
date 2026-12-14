@@ -1,6 +1,7 @@
 import { IconLetterCase } from '@tabler/icons-react';
 
 import { Column } from '@/components/shared/Column';
+import { Row } from '@/components/shared/Row';
 import { TermPlate } from '@/components/shared/TermPlate';
 import { Command } from '@/components/ui/Command';
 import type { SearchResultProps } from '@/types/search.types';
@@ -22,7 +23,7 @@ export function TermResult({ group, link, search, onSelect }: Props) {
       <div className="md:hidden">
         <TermPlate href={link.plateHref} />
       </div>
-      <div className="md:flex md:items-center md:gap-3">
+      <Row gap="sm" className="items-center">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-muted-foreground max-md:hidden">
           <IconLetterCase />
         </span>
@@ -40,7 +41,7 @@ export function TermResult({ group, link, search, onSelect }: Props) {
           </Column>
         </div>
         <SelectedHint />
-      </div>
+      </Row>
     </Command.Item>
   );
 }

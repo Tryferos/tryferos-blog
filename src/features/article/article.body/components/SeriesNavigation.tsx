@@ -1,7 +1,9 @@
 import { IconArrowLeft, IconArrowRight } from '@tabler/icons-react';
 import Link from 'next/link';
 
+import { Column } from '@/components/shared/Column';
 import { Row } from '@/components/shared/Row';
+import { Spacer } from '@/components/shared/Spacer';
 import { Item } from '@/components/ui/Item';
 import { Separator } from '@/components/ui/Separator';
 import * as topicModel from '@/models/topic.model';
@@ -15,34 +17,37 @@ export function SeriesNavigation({ topic, article }: Props) {
   const { previous, next } = topicModel.neighboursOf(topic, article);
 
   return (
-    <nav aria-label="More articles" className="mt-18 flex flex-col gap-7">
-      <Separator />
-      <Row wrap gap="lg" className="justify-between">
-        {previous ? (
-          <PagerLink
-            href={topicModel.articleHref(topic, previous)}
-            label="Previous article"
-            title={previous.title}
-            direction="previous"
-          />
-        ) : (
-          <PagerLink
-            href={topicModel.sectionHref(topic)}
-            label="All articles"
-            title={topic.title}
-            direction="previous"
-          />
-        )}
-        {next && (
-          <PagerLink
-            href={topicModel.articleHref(topic, next)}
-            label="Next article"
-            title={next.title}
-            direction="next"
-          />
-        )}
-      </Row>
-    </nav>
+    <>
+      <Spacer size="2xl" />
+      <Column render={<nav aria-label="More articles" />} gap="lg">
+        <Separator />
+        <Row wrap gap="lg" className="justify-between">
+          {previous ? (
+            <PagerLink
+              href={topicModel.articleHref(topic, previous)}
+              label="Previous article"
+              title={previous.title}
+              direction="previous"
+            />
+          ) : (
+            <PagerLink
+              href={topicModel.sectionHref(topic)}
+              label="All articles"
+              title={topic.title}
+              direction="previous"
+            />
+          )}
+          {next && (
+            <PagerLink
+              href={topicModel.articleHref(topic, next)}
+              label="Next article"
+              title={next.title}
+              direction="next"
+            />
+          )}
+        </Row>
+      </Column>
+    </>
   );
 }
 

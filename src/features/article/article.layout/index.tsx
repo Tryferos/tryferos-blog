@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 
 import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
+import { Spacer } from '@/components/shared/Spacer';
 import { blogHref } from '@/data/blog.config';
 import * as topicModel from '@/models/topic.model';
 import { ArticleIllustration } from './components/ArticleIllustration';
@@ -30,9 +31,10 @@ export function ArticleLayout({ topic, article, action, children }: Props) {
           { href: topicModel.sectionHref(topic), label: topic.title },
         ]}
       />
+      <Spacer size="lg" />
       <div
         data-membrane-area
-        className="relative isolate mt-6 overflow-hidden rounded-2xl bg-hero-paper md:-mx-4 xl:-mx-16"
+        className="relative isolate overflow-hidden rounded-2xl bg-hero-paper md:-mx-4 xl:-mx-16"
       >
         <Image
           src={headerPaper.light}
@@ -73,7 +75,8 @@ export function ArticleLayout({ topic, article, action, children }: Props) {
             {action}
           </div>
         )}
-        <div className="flex flex-col px-6 pt-hero-title-tall pb-6 md:px-10 md:pb-8 lg:pt-hero-title">
+        <div aria-hidden className="aspect-100/44 w-full lg:aspect-100/22" />
+        <div className="flex flex-col px-6 md:px-10">
           <div className="relative">
             <div
               aria-hidden
@@ -83,11 +86,14 @@ export function ArticleLayout({ topic, article, action, children }: Props) {
               {headline.lead}{' '}
               <span className="text-ink-red">{headline.emphasis}</span>
             </h1>
-            <p className="mt-3 max-w-xl pl-5 text-lg leading-hero-description text-foreground/80">
+            <Spacer size="sm" />
+            <p className="max-w-xl pl-5 text-lg leading-hero-description text-foreground/80">
               {article.description}
             </p>
           </div>
-          <div className="mt-8">{children}</div>
+          <Spacer size="lg" />
+          {children}
+          <Spacer size="lg" />
         </div>
       </div>
     </header>

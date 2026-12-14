@@ -1,6 +1,8 @@
 'use client';
 
+import { Column } from '@/components/shared/Column';
 import { Eyebrow } from '@/components/shared/Eyebrow';
+import { Spacer } from '@/components/shared/Spacer';
 import { useActiveSection } from '@/hooks/useActiveSection';
 
 import type { SidebarLinkItem } from '../types/sidebar-link.types';
@@ -13,16 +15,15 @@ export function SidebarNav({ links }: Props) {
 
   return (
     <nav aria-labelledby="term-groups-title" className="max-lg:hidden">
-      <Eyebrow id="term-groups-title" className="mb-3.5">
-        On this page
-      </Eyebrow>
-      <ol className="flex flex-col gap-0.5">
+      <Eyebrow id="term-groups-title">On this page</Eyebrow>
+      <Spacer size="md" />
+      <Column render={<ol />} gap="xs">
         {links.map(link => (
           <li key={link.id}>
             <SidebarLink link={link} isActive={link.id === activeId} />
           </li>
         ))}
-      </ol>
+      </Column>
     </nav>
   );
 }

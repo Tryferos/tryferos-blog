@@ -5,6 +5,7 @@ import { BrandMark } from '@/components/shared/BrandMark';
 import { Column } from '@/components/shared/Column';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
+import { Spacer } from '@/components/shared/Spacer';
 import { Separator } from '@/components/ui/Separator';
 import { topics } from '@/data/topics/content.topics';
 import { socialLinks } from '@/data/social.links';
@@ -19,7 +20,8 @@ export function BlogLayoutFooter() {
   return (
     <footer className="bg-background">
       <Separator />
-      <div className="mx-auto w-full max-w-page px-6 pt-14 pb-8">
+      <div className="mx-auto w-full max-w-page px-6">
+        <Spacer size="xl" />
         <Row wrap gap="xl">
           <FooterBrand />
           <FooterNav id="footer-series" title="Series">
@@ -47,7 +49,9 @@ export function BlogLayoutFooter() {
             </li>
           </FooterNav>
         </Row>
+        <Spacer size="xl" />
         <FooterBottomBar />
+        <Spacer size="lg" />
       </div>
     </footer>
   );
@@ -102,9 +106,8 @@ type FooterNavProps = { id: string; title: string; children: ReactNode };
 function FooterNav({ id, title, children }: FooterNavProps) {
   return (
     <nav aria-labelledby={id} className="flex-1 basis-50">
-      <Eyebrow id={id} className="mb-3.5">
-        {title}
-      </Eyebrow>
+      <Eyebrow id={id}>{title}</Eyebrow>
+      <Spacer size="md" />
       <div className="text-sm">
         <Column render={<ul />} gap="sm">
           {children}
@@ -116,17 +119,19 @@ function FooterNav({ id, title, children }: FooterNavProps) {
 
 function FooterBottomBar() {
   return (
-    <div className="mt-12 flex flex-col gap-5 text-sm text-muted-foreground">
-      <Separator />
-      <Row wrap gap="md" className="justify-between">
-        <span>© {siteName}</span>
-        <a
-          href="#top"
-          className="underline-offset-4 hover:text-foreground hover:underline"
-        >
-          Back to top
-        </a>
-      </Row>
+    <div className="text-sm text-muted-foreground">
+      <Column gap="md">
+        <Separator />
+        <Row wrap gap="md" className="justify-between">
+          <span>© {siteName}</span>
+          <a
+            href="#top"
+            className="underline-offset-4 hover:text-foreground hover:underline"
+          >
+            Back to top
+          </a>
+        </Row>
+      </Column>
     </div>
   );
 }

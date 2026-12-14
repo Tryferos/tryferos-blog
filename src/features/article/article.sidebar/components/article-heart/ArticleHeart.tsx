@@ -16,6 +16,7 @@ import { HeartNudge } from './HeartNudge';
 import { useArticleHearts } from '../../hooks/useArticleHearts';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
+import { Spacer } from '@/components/shared/Spacer';
 import { Button } from '@/components/ui/Button';
 import { heartsToFill } from '@/data/article-hearts.config';
 import {
@@ -76,9 +77,8 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
 
   return (
     <section aria-labelledby="article-heart-title">
-      <Eyebrow id="article-heart-title" className="mb-2">
-        Enjoyed it?
-      </Eyebrow>
+      <Eyebrow id="article-heart-title">Enjoyed it?</Eyebrow>
+      <Spacer size="sm" />
       <Row gap="sm" className="relative -ml-1.5 w-fit items-center">
         <div className="relative">
           <Button

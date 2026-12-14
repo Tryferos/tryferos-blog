@@ -1,6 +1,7 @@
 'use client';
 
 import { Eyebrow } from '@/components/shared/Eyebrow';
+import { Spacer } from '@/components/shared/Spacer';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import type { Section } from '@/types/content.types';
 
@@ -12,9 +13,8 @@ export function TableOfContents({ sections }: Props) {
 
   return (
     <nav aria-labelledby="toc-title" className="max-lg:hidden">
-      <Eyebrow id="toc-title" className="mb-3.5">
-        On this page
-      </Eyebrow>
+      <Eyebrow id="toc-title">On this page</Eyebrow>
+      <Spacer size="md" />
       <ol className="border-l">
         {sections.map(section => (
           <li key={section.id} className="-ml-px">

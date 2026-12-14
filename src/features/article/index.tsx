@@ -32,27 +32,29 @@ async function PublishedArticleScreen({
 
   return (
     <LazyMotion features={domAnimation}>
-      <Column render={<PageMain />} gap="xl">
-        <ReadingProgress />
-        <Reveal part="header">
-          <ArticleHeader topic={topic} article={article} />
-        </Reveal>
-        <Reveal part="section" position={0}>
-          <Separator />
-        </Reveal>
-        <Reveal
-          part="section"
-          position={1}
-          className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-24"
-        >
-          <ArticleBody topic={topic} article={article} Content={Content} />
-          <ArticleSidebar
-            topic={topic}
-            article={article}
-            tableOfContents={tableOfContents}
-          />
-        </Reveal>
-      </Column>
+      <PageMain>
+        <Column gap="xl">
+          <ReadingProgress />
+          <Reveal part="header">
+            <ArticleHeader topic={topic} article={article} />
+          </Reveal>
+          <Reveal part="section" position={0}>
+            <Separator />
+          </Reveal>
+          <Column
+            render={<Reveal part="section" position={1} />}
+            gap="xl"
+            className="lg:flex-row lg:items-start lg:justify-between"
+          >
+            <ArticleBody topic={topic} article={article} Content={Content} />
+            <ArticleSidebar
+              topic={topic}
+              article={article}
+              tableOfContents={tableOfContents}
+            />
+          </Column>
+        </Column>
+      </PageMain>
     </LazyMotion>
   );
 }

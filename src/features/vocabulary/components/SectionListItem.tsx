@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { SectionIllustration } from '@/components/section-illustration/SectionIllustration.shared';
 import { Reveal } from '@/components/shared/Reveal';
+import { Spacer } from '@/components/shared/Spacer';
 import { Item } from '@/components/ui/Item';
 import * as vocabularySectionModel from '@/models/vocabulary-section.model';
 import type { VocabularySection } from '@/types/vocabulary.types';
@@ -18,9 +19,10 @@ export function SectionListItem({ section }: Props) {
         size="flush"
         className="items-start"
       >
-        <Item.Header className="mb-2.5">
+        <Item.Header>
           <SectionIllustration section={section} isAnimated={false} />
         </Item.Header>
+        <Spacer size="xs" />
         <Reveal part="section" position={0} render={<Item.Content />}>
           <Item.Title size="lg-static">
             {section.title}

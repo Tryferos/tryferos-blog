@@ -2,7 +2,9 @@ import type { Icon } from '@tabler/icons-react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type ReactNode, useId } from 'react';
 
+import { Column } from '@/components/shared/Column';
 import { Row } from '@/components/shared/Row';
+import { Spacer } from '@/components/shared/Spacer';
 
 const calloutVariants = cva('my-8 rounded-r-xl border-l-3 px-5 py-4', {
   variants: {
@@ -41,8 +43,9 @@ export function Callout({ icon: LabelIcon, label, tone, children }: Props) {
           {label}
         </Row>
       </h2>
-      <div className="mt-1.5 flex flex-col gap-3 text-base/relaxed *:my-0">
-        {children}
+      <Spacer size="xs" />
+      <div className="text-base/relaxed *:my-0">
+        <Column gap="sm">{children}</Column>
       </div>
     </section>
   );

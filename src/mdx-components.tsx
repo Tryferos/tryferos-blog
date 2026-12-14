@@ -5,6 +5,8 @@ import type { ComponentProps } from 'react';
 
 import { Column } from '@/components/shared/Column';
 import { InlineCode } from '@/components/shared/InlineCode';
+import { Row } from '@/components/shared/Row';
+import { Spacer } from '@/components/shared/Spacer';
 import { Separator } from '@/components/ui/Separator';
 import { Table } from '@/components/ui/Table';
 
@@ -13,12 +15,16 @@ const linkClasses =
 
 const components: MDXComponents = {
   h3: ({ children, ...props }: ComponentProps<'h3'>) => (
-    <h3
-      className="mt-8 mb-3 scroll-mt-24 text-xl font-semibold text-foreground"
-      {...props}
-    >
-      {children}
-    </h3>
+    <>
+      <Spacer size="lg" />
+      <h3
+        className="scroll-mt-24 text-xl font-semibold text-foreground"
+        {...props}
+      >
+        {children}
+      </h3>
+      <Spacer size="xs" />
+    </>
   ),
   p: (props: ComponentProps<'p'>) => <p className="my-5" {...props} />,
   a: ({ href = '', children, ...props }: ComponentProps<'a'>) =>
@@ -38,18 +44,22 @@ const components: MDXComponents = {
     <Column render={<ul {...props} />} gap="sm" className="my-5" />
   ),
   ol: (props: ComponentProps<'ol'>) => (
-    <ol
-      className="my-5 flex list-decimal flex-col gap-2 pl-6 marker:text-primary"
-      {...props}
-    />
+    <Column render={<ol {...props} />} gap="sm" className="my-5" />
   ),
   li: ({ children, ...props }: ComponentProps<'li'>) => (
-    <li className="pl-1 [ul>&]:flex [ul>&]:gap-2 [ul>&]:pl-0" {...props}>
-      <IconChevronsRight
-        aria-hidden
-        className="mt-1.5 hidden size-4.5 shrink-0 text-primary [ul>li>&]:block"
-      />
-      <div className="min-w-0">{children}</div>
+    <li
+      className="pl-1 [ol>&]:ml-6 [ol>&]:list-decimal [ol>&]:marker:text-primary [ul>&]:pl-0"
+      {...props}
+    >
+      <Row gap="sm" className="items-start">
+        <span
+          aria-hidden
+          className="hidden h-lh shrink-0 items-center [ul>li_&]:flex"
+        >
+          <IconChevronsRight className="size-4.5 text-primary" />
+        </span>
+        <div className="min-w-0 flex-1">{children}</div>
+      </Row>
     </li>
   ),
   blockquote: (props: ComponentProps<'blockquote'>) => (

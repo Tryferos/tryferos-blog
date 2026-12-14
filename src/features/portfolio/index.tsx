@@ -23,7 +23,7 @@ export function PortfolioScreen() {
           <PreAiLink />
         </Row>
       </header>
-      <PageMain className="max-w-xl pt-6">
+      <PageMain topSpace="lg" className="max-w-xl">
         <Column gap="2xl">
           <Column
             render={<Reveal part="header" render={<header />} />}

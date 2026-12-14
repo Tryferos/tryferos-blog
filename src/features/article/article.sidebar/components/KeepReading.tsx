@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Column } from '@/components/shared/Column';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
+import { Spacer } from '@/components/shared/Spacer';
 import { Item } from '@/components/ui/Item';
 import { Separator } from '@/components/ui/Separator';
 import * as topicModel from '@/models/topic.model';
@@ -18,9 +19,8 @@ export function KeepReading({ topic, article }: Props) {
 
   return (
     <section aria-labelledby="keep-reading-title">
-      <Eyebrow id="keep-reading-title" className="mb-3.5">
-        Keep reading
-      </Eyebrow>
+      <Eyebrow id="keep-reading-title">Keep reading</Eyebrow>
+      <Spacer size="md" />
       {upNext && <UpNext topic={topic} article={upNext} />}
       {hasMore && <MoreInSeries topic={topic} articles={more} />}
       <WholeSeriesLink topic={topic} />
@@ -58,9 +58,9 @@ type MoreInSeriesProps = { topic: Topic; articles: PublishedArticle[] };
 function MoreInSeries({ topic, articles }: MoreInSeriesProps) {
   return (
     <>
-      <p className="mt-6 mb-1 text-sm font-medium text-prose">
-        More in this series
-      </p>
+      <Spacer size="lg" />
+      <p className="text-sm font-medium text-prose">More in this series</p>
+      <Spacer size="xs" />
       <Column render={<ul />}>
         {articles.map(article => (
           <li key={article.slug}>
@@ -106,14 +106,17 @@ type WholeSeriesLinkProps = { topic: Topic };
 
 function WholeSeriesLink({ topic }: WholeSeriesLinkProps) {
   return (
-    <Link
-      href={topicModel.sectionHref(topic)}
-      className="mt-3.5 block w-fit text-sm font-medium text-link hover:text-foreground"
-    >
-      <Row render={<span />} gap="sm" className="items-center">
-        View the whole series
-        <IconArrowRight className="size-3.5" />
-      </Row>
-    </Link>
+    <>
+      <Spacer size="md" />
+      <Link
+        href={topicModel.sectionHref(topic)}
+        className="block w-fit text-sm font-medium text-link hover:text-foreground"
+      >
+        <Row render={<span />} gap="sm" className="items-center">
+          View the whole series
+          <IconArrowRight className="size-3.5" />
+        </Row>
+      </Link>
+    </>
   );
 }

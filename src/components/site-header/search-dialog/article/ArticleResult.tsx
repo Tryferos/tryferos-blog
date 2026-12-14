@@ -3,6 +3,7 @@ import Image from 'next/image';
 
 import { Column } from '@/components/shared/Column';
 import { PublishedDate } from '@/components/shared/PublishedDate';
+import { Row } from '@/components/shared/Row';
 import { Command } from '@/components/ui/Command';
 import type { ArticleLink } from '@/types/content.types';
 import type { SearchResultProps } from '@/types/search.types';
@@ -27,7 +28,7 @@ export function ArticleResult({ group, link, search, onSelect }: Props) {
         sizes="calc(100vw - 2rem)"
         className="h-auto w-full md:hidden"
       />
-      <div className="md:flex md:items-center md:gap-3">
+      <Row gap="sm" className="items-center">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-muted-foreground max-md:hidden">
           <IconFileText />
         </span>
@@ -42,12 +43,12 @@ export function ArticleResult({ group, link, search, onSelect }: Props) {
             </span>
             <ArticleAvailability
               publishedAt={link.publishedAt}
-              className="mt-1 md:hidden"
+              className="md:hidden"
             />
           </Column>
         </div>
         <SelectedHint />
-      </div>
+      </Row>
     </Command.Item>
   );
 }

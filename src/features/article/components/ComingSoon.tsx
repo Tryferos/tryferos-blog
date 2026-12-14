@@ -2,6 +2,7 @@ import { IconArrowLeft } from '@tabler/icons-react';
 import { LazyMotion, domAnimation } from 'motion/react';
 
 import { ArticleLayout } from '../article.layout';
+import { Spacer } from '@/components/shared/Spacer';
 import { Badge } from '@/components/ui/Badge';
 import { Link } from '@/components/shared/Link';
 import { PageMain } from '@/components/shared/PageMain';
@@ -31,11 +32,12 @@ export function ComingSoon({ topic, article }: Props) {
             </Row>
           </ArticleLayout>
         </Reveal>
+        <Spacer size="lg" />
         <Reveal
           part="section"
           position={0}
           render={<p />}
-          className="mt-8 text-body text-prose"
+          className="text-body text-prose"
         >
           This article is still being written. Check back soon, or read one that
           is already out.

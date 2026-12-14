@@ -3,7 +3,7 @@
 import { IconCheck, IconCopy } from '@tabler/icons-react';
 import { AnimatePresence, LazyMotion, domAnimation } from 'motion/react';
 import * as m from 'motion/react-m';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { toast } from 'sonner';
 
 import { IconButton } from '@/components/shared/IconButton';
@@ -14,33 +14,49 @@ import {
   copyIconShown,
   copyIconTransition,
 } from '@/data/motion.tokens';
+import { useStateMachine } from '@/hooks/useStateMachine';
 import { playSound } from '@/lib/sounds';
+import type { Transitions } from '@/types/state-machine.types';
 import { cn } from 'cn';
+
+const copyStates = { idle: 'idle', copied: 'copied' } as const;
+const copyEvents = { copy: 'copy', reset: 'reset' } as const;
+
+type CopyState = (typeof copyStates)[keyof typeof copyStates];
+type CopyEvent = (typeof copyEvents)[keyof typeof copyEvents];
+
+const transitions: Transitions<CopyState, CopyEvent> = {
+  idle: { [copyEvents.copy]: copyStates.copied },
+  copied: {
+    [copyEvents.copy]: copyStates.copied,
+    [copyEvents.reset]: copyStates.idle,
+  },
+};
+
+const copyMachine = {
+  initial: copyStates.idle,
+  transitions,
+  timeouts: {
+    copied: {
+      milliseconds: copiedConfirmationMilliseconds,
+      event: copyEvents.reset,
+    },
+  },
+};
 
 type Props = { value: string; children?: ReactNode };
 
 export function CopyButton({ value, children }: Props) {
-  const [isCopied, setIsCopied] = useState(false);
-  const resetTimeout = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const { state, send } = useStateMachine(copyMachine);
+  const isCopied = state === copyStates.copied;
   const hasLabel = children !== undefined;
-
-  useEffect(
-    () => () => {
-      clearTimeout(resetTimeout.current);
-    },
-    [],
-  );
 
   const copy = () => {
     navigator.clipboard
       .writeText(value)
       .then(() => {
-        setIsCopied(true);
+        send(copyEvents.copy);
         playSound('copied');
-        clearTimeout(resetTimeout.current);
-        resetTimeout.current = setTimeout(() => {
-          setIsCopied(false);
-        }, copiedConfirmationMilliseconds);
       })
       .catch(() => toast.error('Couldn’t copy to the clipboard'));
   };

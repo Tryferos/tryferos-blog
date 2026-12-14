@@ -100,6 +100,7 @@ Start from a neutral base and map states to what the user actually needs to unde
   - `celebrate` / action: crisp trait-matched emote or particle burst (sparks, confetti, rising `+1` score) instead of spinning or violent jumping
 
 ### Emote & particle craft
+- **Scale detail *down* as emote size shrinks — and don't silently shrink emotes with a bigger `viewBox`.** On a 40px mascot, a floating emote is only ~10–14px wide (smaller than a favicon). Keep each emote to **1–2 bold strokes or 1 clean silhouette** (`strokeWidth ≥ 1.8–2.2px` in rendered screen pixels) rather than cramming multi-part icons, inner folds, rings, or sub-7px text into a tiny badge. When adding protruding head traits (knobs, handles, crowns), let them extend with `overflow-visible` instead of inflating the `viewBox` (e.g., `40 → 48`), which shrinks every stroke, badge, and glyph across the whole mascot.
 - **Animate individual copies, never grouped blocks.** Render each drifting `Z` or `?` as its own staggered element (`copies = [0, 1]`, half-cycle offset). Animating two `Z`s as one `<g>` overlaps into a cluttered stack of four.
 - **Clear the silhouette.** Spawn emote trajectories outside the mascot's head/edge so symbols never clip the body on entry.
 - **Pace by mood:**

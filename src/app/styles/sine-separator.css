@@ -1,5 +1,0 @@
-.sine-separator {
-  height: 16px;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16'%3E%3Cpath d='M0 8Q16-2 32 8T64 8' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E")
-    0 0 / 64px 16px repeat-x;
-}

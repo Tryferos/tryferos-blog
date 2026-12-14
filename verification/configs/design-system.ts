@@ -2,6 +2,8 @@
 // SOLVES: Lets components/ui own the look of its components, so app code may only place them, and points icon-only buttons to this app's IconButton, scrolling content to its ScrollArea and dividers to its Separator.
 import type { DesignSystemOptions } from '@tstr/linter/oxlint/design-system';
 
+import { layout } from '../layout.ts';
+
 export const designSystem: DesignSystemOptions = {
   'no-restyle': {
     allow: ['layout'],
@@ -24,16 +26,20 @@ export const designSystem: DesignSystemOptions = {
     hint: 'Use IconButton from @/components/shared/IconButton.',
   },
   'classes-to-component': {
+    ignoredFolders: [
+      ...(layout.vendored ?? []),
+      'components/shared/Row.tsx',
+      'components/shared/Column.tsx',
+      'components/shared/Grid.tsx',
+      'components/shared/Spacer.tsx',
+      'data/layout.tokens.ts',
+    ],
+    presetComponents: ['ScrollArea', 'Separator', 'Row/Column'],
     replacements: [
       {
-        classes: ['overflow-{x-,y-,}{auto,scroll}'],
-        component: 'ScrollArea',
-        importPath: '@/components/ui/ScrollArea',
-      },
-      {
-        classes: ['border-{t,b}', 'border-{t,b}-*'],
-        component: 'Separator',
-        importPath: '@/components/ui/Separator',
+        classes: ['{-,}{m,p}{t,b}-*'],
+        component: 'Spacer',
+        importPath: '@/components/shared/Spacer',
       },
     ],
   },

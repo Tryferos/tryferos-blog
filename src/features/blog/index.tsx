@@ -36,7 +36,10 @@ export function BlogScreen() {
             <AgentBrands />
           </Row>
         </Reveal>
-        <HeaderBlueprint sheet={blogSheet} />
+        <HeaderBlueprint
+          sheet={blogSheet}
+          className="-right-4 mask-l-from-55% mask-l-to-82%"
+        />
       </div>
       <Spacer size="2xl" />
       <Column gap="2xl" className="max-w-3xl">

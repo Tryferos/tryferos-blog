@@ -20,7 +20,7 @@ export function PortfolioIllustrations() {
       <div
         className={cn(
           distantSceneClassName,
-          'top-96 left-1/3 w-sm rotate-6 text-muted-foreground/10',
+          '-bottom-40 -left-24 w-lg -rotate-12 text-muted-foreground/10',
         )}
       >
         <BlueprintDrawing sheet={hubSheet} />
@@ -28,7 +28,7 @@ export function PortfolioIllustrations() {
       <div
         className={cn(
           distantSceneClassName,
-          'top-0 left-full ml-60 w-24 -rotate-1 2xl:ml-80 2xl:w-28',
+          'bottom-8 left-full ml-4 w-20 rotate-2 text-muted-foreground/35 2xl:w-24',
         )}
       >
         <BlueprintDrawing sheet={pipelineSheet} />
@@ -36,7 +36,7 @@ export function PortfolioIllustrations() {
       <div
         className={cn(
           distantSceneClassName,
-          'top-10 right-full mr-56 w-32 -rotate-2 2xl:mr-72 2xl:w-36',
+          '-top-6 right-full mr-10 w-24 rotate-3 text-muted-foreground/30 2xl:mr-16 2xl:w-28',
         )}
       >
         <IndexingEngine />
@@ -44,7 +44,7 @@ export function PortfolioIllustrations() {
       <div
         className={cn(
           distantSceneClassName,
-          'bottom-4 left-full ml-48 w-28 rotate-3 2xl:ml-64 2xl:w-32',
+          'top-1/3 left-full ml-44 w-32 -rotate-6 2xl:ml-64 2xl:w-36',
         )}
       >
         <LexiconWheel />
@@ -52,13 +52,16 @@ export function PortfolioIllustrations() {
       <div
         className={cn(
           sceneClassName,
-          'right-full -bottom-12 -mr-14 w-80 tall:bottom-1/12 2xl:w-96',
+          'top-1/2 right-full mr-14 w-sm text-muted-foreground/20 2xl:mr-28 2xl:w-md',
         )}
       >
         <WritingStack />
       </div>
       <div
-        className={cn(sceneClassName, 'top-1/5 left-full ml-2 w-64 2xl:w-72')}
+        className={cn(
+          sceneClassName,
+          'top-0 left-full ml-20 w-44 2xl:ml-32 2xl:w-52',
+        )}
       >
         <VocabularyCatalog />
       </div>

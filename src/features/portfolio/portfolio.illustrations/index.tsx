@@ -9,7 +9,7 @@ const sceneClassName =
   'pointer-events-none absolute -z-10 fill-none stroke-current text-muted-foreground/25 select-none';
 
 const distantSceneClassName =
-  'pointer-events-none absolute -z-20 text-muted-foreground/15 select-none';
+  'pointer-events-none absolute -z-20 text-muted-foreground/45 select-none';
 
 export function PortfolioIllustrations() {
   return (
@@ -17,7 +17,7 @@ export function PortfolioIllustrations() {
       <div
         className={cn(
           distantSceneClassName,
-          'top-6 right-full mr-28 w-40 2xl:mr-40 2xl:w-44',
+          'top-6 right-full mr-44 w-36 2xl:mr-60 2xl:w-40',
         )}
       >
         <IndexingEngine />
@@ -25,7 +25,7 @@ export function PortfolioIllustrations() {
       <div
         className={cn(
           distantSceneClassName,
-          'top-16 left-full ml-32 w-32 2xl:ml-44 2xl:w-36',
+          'top-16 left-full ml-48 w-28 2xl:ml-64 2xl:w-32',
         )}
       >
         <LexiconWheel />

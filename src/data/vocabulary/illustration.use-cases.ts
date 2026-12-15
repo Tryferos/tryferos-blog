@@ -16,3 +16,21 @@ export const threeDUseCases = [
   { slug: 'avatar-selection', label: 'Avatar selection' },
   { slug: 'category-icons', label: 'Category icons' },
 ];
+
+export const shapeAndColourUseCases = [
+  { slug: 'hero', label: 'Landing page hero' },
+  { slug: 'onboarding', label: 'Onboarding screen' },
+  { slug: 'feature', label: 'Feature illustration' },
+  { slug: 'category-icons', label: 'Category icons' },
+  { slug: 'paywall', label: 'Subscription paywall' },
+  { slug: 'success', label: 'Success screen' },
+];
+
+export const textureAndPrintUseCases = [
+  { slug: 'festival-poster', label: 'Music festival poster' },
+  { slug: 'album-art', label: 'Album artwork' },
+  { slug: 'coffee-packaging', label: 'Coffee packaging' },
+  { slug: 'book-cover', label: 'Book cover' },
+  { slug: 'postcard', label: 'Postcard' },
+  { slug: 'art-print', label: 'Art print' },
+];

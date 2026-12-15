@@ -34,7 +34,7 @@ export function BlogScreen() {
         </Row>
       </Reveal>
       <Spacer size="2xl" />
-      <Column gap="2xl">
+      <Column gap="2xl" className="max-w-3xl">
         {topics.map((topic, position) => (
           <TopicSection key={topic.slug} topic={topic} position={position} />
         ))}

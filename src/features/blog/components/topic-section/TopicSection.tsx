@@ -1,5 +1,5 @@
 import { ArticleListItem } from './ArticleListItem';
-import { Grid } from '@/components/shared/Grid';
+import { Column } from '@/components/shared/Column';
 import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
 import { Spacer } from '@/components/shared/Spacer';
@@ -30,11 +30,11 @@ export function TopicSection({ topic, position }: Props) {
         </span>
       </Row>
       <Spacer size="lg" />
-      <Grid render={<ol />} gap="xl" className="sm:grid-cols-2 lg:grid-cols-3">
+      <Column render={<ol />} divided>
         {topicModel.articlesByReleaseStatus(topic).map(article => (
           <ArticleListItem key={article.slug} topic={topic} article={article} />
         ))}
-      </Grid>
+      </Column>
     </Reveal>
   );
 }

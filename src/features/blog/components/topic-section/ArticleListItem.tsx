@@ -1,11 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { MetaLine } from '@/components/shared/MetaLine';
 import { PublishedDate } from '@/components/shared/PublishedDate';
 import { Spacer } from '@/components/shared/Spacer';
 import { Badge } from '@/components/ui/Badge';
 import { Item } from '@/components/ui/Item';
-import { thumbnailSizes } from '@/data/article-illustration.sizes';
+import { listThumbnailSizes } from '@/data/article-illustration.sizes';
+import { ownerName } from '@/data/site.config';
 import * as articleModel from '@/models/article.model';
 import * as topicModel from '@/models/topic.model';
 import type { Article, Topic } from '@/types/content.types';
@@ -20,33 +22,30 @@ export function ArticleListItem({ topic, article }: Props) {
       <Item
         render={<Link href={topicModel.articleHref(topic, article)} prefetch />}
         variant="plain"
-        size="flush"
-        className="items-start"
+        size="thumbnail"
       >
-        <Item.Header>
-          <div className="relative w-full">
-            <Image
-              src={article.illustration.src}
-              alt={article.illustration.alt}
-              sizes={thumbnailSizes}
-              className="h-auto w-full rounded-lg"
-            />
-            {!isPublished && (
-              <Badge className="absolute -top-2 -right-4">Coming soon</Badge>
+        <Item.Media variant="thumbnail">
+          <Image
+            src={article.illustration.src}
+            alt={article.illustration.alt}
+            sizes={listThumbnailSizes}
+          />
+        </Item.Media>
+        <Item.Content className="max-sm:basis-full">
+          <Badge variant="soft">{topic.title}</Badge>
+          <Item.Title size="xl">{article.title}</Item.Title>
+          <Item.Description variant="lead">
+            {article.description}
+          </Item.Description>
+          <Spacer size="xs" />
+          <MetaLine>
+            <span>{ownerName}</span>
+            {isPublished ? (
+              <PublishedDate date={article.publishedAt} />
+            ) : (
+              <span>Coming soon</span>
             )}
-          </div>
-        </Item.Header>
-        <Spacer size="xs" />
-        <Item.Content>
-          <span className="text-xs font-semibold tracking-widest text-link uppercase">
-            {topic.title}
-          </span>
-          <Item.Title size="lg">{article.title}</Item.Title>
-          {isPublished ? (
-            <PublishedDate date={article.publishedAt} />
-          ) : (
-            <span className="text-sm text-muted-foreground">[Coming Soon]</span>
-          )}
+          </MetaLine>
         </Item.Content>
       </Item>
     </li>

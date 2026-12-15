@@ -49,6 +49,7 @@ const itemVariants = cva(
         sm: 'gap-2.5 px-3 py-2.5',
         xs: 'gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0',
         flush: 'gap-x-4 gap-y-1.5 p-0',
+        thumbnail: 'gap-x-6 gap-y-4 p-0',
       },
     },
     defaultVariants: {
@@ -91,6 +92,8 @@ const itemMediaVariants = cva(
         icon: "[&_svg:not([class*='size-'])]:size-4",
         image:
           'size-10 overflow-hidden rounded-sm group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover',
+        thumbnail:
+          'w-full overflow-hidden rounded-lg sm:w-60 [&_img]:aspect-3/2 [&_img]:w-full [&_img]:object-cover',
       },
     },
     defaultVariants: {
@@ -138,6 +141,8 @@ const itemTitleVariants = cva(
         'md-static': 'font-header text-base',
         lg: 'font-header text-lg group-hover/item:underline',
         'lg-static': 'font-header text-lg',
+        xl: 'font-header text-xl font-semibold group-hover/item:underline',
+        'xl-static': 'font-header text-xl font-semibold',
       },
     },
     defaultVariants: {
@@ -168,6 +173,7 @@ const itemDescriptionVariants = cva(
         default:
           'line-clamp-2 text-sm leading-normal text-muted-foreground group-data-[size=xs]/item:text-xs',
         prose: 'text-base leading-relaxed text-prose',
+        lead: 'line-clamp-2 text-base leading-normal text-muted-foreground',
       },
     },
     defaultVariants: {

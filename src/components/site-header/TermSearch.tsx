@@ -1,6 +1,6 @@
 'use client';
 
-import type { SearchGroupOf } from '@/types/search.types';
+import type { SearchGroupOf, SearchScope } from '@/types/search.types';
 import type { TermLink } from '@/types/vocabulary.types';
 
 import { SearchLauncher } from './SearchLauncher.shared';
@@ -15,16 +15,24 @@ const termSearchCopy = {
   noun: { one: 'term', many: 'terms' },
 };
 
-type Props = { groups: SearchGroupOf<TermLink>[] };
+type Props = {
+  groups: SearchGroupOf<TermLink>[];
+  scope?: SearchScope<TermLink>;
+};
 
-export function TermSearch({ groups }: Props) {
+export function TermSearch({ groups, scope }: Props) {
+  const label =
+    scope === undefined
+      ? termSearchCopy.placeholder
+      : `Search ${scope.title.toLowerCase()}…`;
   return (
-    <SearchLauncher label={termSearchCopy.placeholder}>
+    <SearchLauncher label={label}>
       {controls => (
         <SearchDialog
           {...controls}
           copy={termSearchCopy}
           groups={groups}
+          scope={scope}
           renderResult={props => <TermResult {...props} />}
           renderPreview={props => <TermPreview {...props} />}
         />

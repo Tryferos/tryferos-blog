@@ -7,6 +7,11 @@ export type SearchGroupOf<Link extends SearchLink> = {
   links: Link[];
 };
 
+export type SearchScope<Link extends SearchLink> = {
+  title: string;
+  groups: SearchGroupOf<Link>[];
+};
+
 export type SearchCopy = {
   title: string;
   description: string;

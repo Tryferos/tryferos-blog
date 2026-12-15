@@ -32,7 +32,10 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
   const sectionHref = vocabularySectionModel.href(section);
   return (
     <>
-      <SiteHeader homeHref={vocabularyHref} search={<VocabularySearch />} />
+      <SiteHeader
+        homeHref={vocabularyHref}
+        search={<VocabularySearch section={section} />}
+      />
       <PageMain>
         <PageBreadcrumb
           crumbs={[

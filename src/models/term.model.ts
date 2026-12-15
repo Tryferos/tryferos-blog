@@ -38,7 +38,7 @@ function link(
   };
 }
 
-export function searchGroup(
+function searchGroup(
   section: VocabularySection,
   group: TermGroup,
 ): SearchGroupOf<TermLink> {
@@ -70,4 +70,8 @@ export function exampleParams(groups: TermGroup[]) {
       .filter(term => term.example !== undefined)
       .map(term => ({ term: id(group, term) })),
   );
+}
+
+export function searchGroups(section: VocabularySection, groups: TermGroup[]) {
+  return groups.map(group => searchGroup(section, group));
 }

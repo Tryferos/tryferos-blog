@@ -1,8 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { IconX } from '@tabler/icons-react';
+import { type KeyboardEvent, useRef, useState } from 'react';
 
 import { Row } from '@/components/shared/Row';
+import { Button } from '@/components/ui/Button';
 import { Command } from '@/components/ui/Command';
 import { Separator } from '@/components/ui/Separator';
 import type {
@@ -11,6 +13,7 @@ import type {
   SearchGroupOf,
   SearchLink,
   SearchRenderers,
+  SearchScope,
 } from '@/types/search.types';
 
 import { SearchClose } from './SearchClose';
@@ -18,10 +21,13 @@ import { SearchFooter } from './SearchFooter';
 import { SearchPreview } from './SearchPreview';
 import { SearchResults } from './SearchResults';
 
+const keys = { backspace: 'Backspace' } as const;
+
 type Props<Link extends SearchLink> = SearchControls &
   SearchRenderers<Link> & {
     copy: SearchCopy;
     groups: SearchGroupOf<Link>[];
+    scope?: SearchScope<Link>;
   };
 
 export function SearchDialog<Link extends SearchLink>({
@@ -30,14 +36,45 @@ export function SearchDialog<Link extends SearchLink>({
   onSelect,
   copy,
   groups,
+  scope,
   renderResult,
   renderPreview,
 }: Props<Link>) {
   const [search, setSearch] = useState('');
+  const [isScoped, setIsScoped] = useState(true);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const activeScope = isScoped ? scope : undefined;
+  const visibleGroups = activeScope?.groups ?? groups;
+  const placeholder =
+    activeScope === undefined
+      ? copy.placeholder
+      : `Search ${activeScope.title.toLowerCase()}…`;
+
+  const searchAll = () => {
+    setIsScoped(false);
+    inputRef.current?.focus();
+  };
+
+  const close = (isOpen: boolean) => {
+    if (!isOpen) setIsScoped(true);
+    onOpenChange(isOpen);
+  };
+
+  const select = (href: string) => {
+    setIsScoped(true);
+    onSelect(href);
+  };
+
+  const leaveScopeOnBackspace = (event: KeyboardEvent<HTMLInputElement>) => {
+    const isBackspace = event.key === keys.backspace;
+    const isEmpty = search.length === 0;
+    if (isBackspace && isEmpty) setIsScoped(false);
+  };
+
   return (
     <Command.Dialog
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={close}
       title={copy.title}
       description={copy.description}
       variant="search"
@@ -46,10 +83,29 @@ export function SearchDialog<Link extends SearchLink>({
         <div className="shrink-0 pr-3">
           <Row className="items-center">
             <Command.Input
+              ref={inputRef}
               variant="bare"
               value={search}
               onValueChange={setSearch}
-              placeholder={copy.placeholder}
+              onKeyDown={leaveScopeOnBackspace}
+              placeholder={placeholder}
+              startContent={
+                activeScope && (
+                  <Button
+                    variant="secondary"
+                    size="xs"
+                    tabIndex={-1}
+                    onMouseDown={event => {
+                      event.preventDefault();
+                    }}
+                    onClick={searchAll}
+                    aria-label={`Search all ${copy.noun.many}, not only ${activeScope.title.toLowerCase()}`}
+                  >
+                    {activeScope.title}
+                    <IconX data-icon="inline-end" />
+                  </Button>
+                )
+              }
             />
             <SearchClose />
           </Row>
@@ -57,18 +113,19 @@ export function SearchDialog<Link extends SearchLink>({
         <Separator />
         <div className="flex min-h-0 flex-1">
           <SearchResults
-            groups={groups}
+            groups={visibleGroups}
             search={search}
             noun={copy.noun}
-            onSelect={onSelect}
+            onSelect={select}
             onGroupPick={setSearch}
+            onSearchAll={activeScope && searchAll}
             renderResult={renderResult}
           />
           <SearchPreview
-            groups={groups}
+            groups={visibleGroups}
             renderPreview={renderPreview}
             onNavigate={() => {
-              onOpenChange(false);
+              close(false);
             }}
           />
         </div>

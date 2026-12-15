@@ -69,9 +69,11 @@ function CommandDialog({
 function CommandInput({
   className,
   variant = 'default',
+  startContent,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input> & {
   variant?: 'default' | 'bare';
+  startContent?: React.ReactNode;
 }) {
   if (variant === 'bare') {
     return (
@@ -80,6 +82,7 @@ function CommandInput({
         className="flex h-14 min-w-0 flex-1 items-center gap-3 px-4"
       >
         <IconSearch className="size-5 shrink-0 text-muted-foreground" />
+        {startContent}
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(

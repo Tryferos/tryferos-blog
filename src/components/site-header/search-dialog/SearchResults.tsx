@@ -22,6 +22,7 @@ type Props<Link extends SearchLink> = Pick<
   noun: SearchCopy['noun'];
   onSelect: (href: string) => void;
   onGroupPick: (title: string) => void;
+  onSearchAll?: () => void;
 };
 
 export function SearchResults<Link extends SearchLink>({
@@ -30,6 +31,7 @@ export function SearchResults<Link extends SearchLink>({
   noun,
   onSelect,
   onGroupPick,
+  onSearchAll,
   renderResult,
 }: Props<Link>) {
   const hasResults = useCommandState(state => state.filtered.count > 0);
@@ -64,6 +66,7 @@ export function SearchResults<Link extends SearchLink>({
           noun={noun}
           groupTitles={groups.map(group => group.title)}
           onGroupPick={onGroupPick}
+          onSearchAll={onSearchAll}
         />
       </Command.Empty>
     </>

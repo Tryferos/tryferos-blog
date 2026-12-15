@@ -10,9 +10,16 @@ type Props = {
   noun: SearchCopy['noun'];
   groupTitles: string[];
   onGroupPick: (title: string) => void;
+  onSearchAll?: () => void;
 };
 
-export function SearchEmpty({ search, noun, groupTitles, onGroupPick }: Props) {
+export function SearchEmpty({
+  search,
+  noun,
+  groupTitles,
+  onGroupPick,
+  onSearchAll,
+}: Props) {
   return (
     <Empty className="h-full">
       <Empty.Header>
@@ -27,6 +34,11 @@ export function SearchEmpty({ search, noun, groupTitles, onGroupPick }: Props) {
         </Empty.Description>
       </Empty.Header>
       <Empty.Content>
+        {onSearchAll && (
+          <Button variant="default" size="pill" onClick={onSearchAll}>
+            Search all {noun.many}
+          </Button>
+        )}
         <Row
           render={<ul />}
           wrap

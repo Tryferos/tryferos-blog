@@ -2,7 +2,6 @@ import { LazyMotion, domAnimation } from 'motion/react';
 import Image from 'next/image';
 
 import { Column } from '@/components/shared/Column';
-import { Eyebrow } from '@/components/shared/Eyebrow';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
@@ -12,6 +11,7 @@ import { ConnectBubble } from './components/ConnectBubble';
 import { PreAiLink } from './components/PreAiLink';
 import { ProfileLinks } from './components/ProfileLinks';
 import { ProjectList } from './components/project-list/ProjectList';
+import { ProjectListLabel } from './components/project-list/ProjectListLabel';
 import avatar from './images/avatar.png';
 
 export function PortfolioScreen() {
@@ -24,7 +24,7 @@ export function PortfolioScreen() {
         </Row>
       </header>
       <PageMain topSpace="lg" className="max-w-xl">
-        <Column gap="2xl">
+        <Column gap="2xl-aside">
           <Column
             render={<Reveal part="header" render={<header />} />}
             gap="md"
@@ -52,10 +52,9 @@ export function PortfolioScreen() {
             render={<Reveal part="section" position={0} render={<section />} />}
             gap="sm"
             aria-labelledby="projects"
+            className="relative"
           >
-            <Eyebrow id="projects" className="px-3">
-              Post-AI Content
-            </Eyebrow>
+            <ProjectListLabel id="projects">Post-AI Content</ProjectListLabel>
             <ProjectList />
           </Column>
         </Column>

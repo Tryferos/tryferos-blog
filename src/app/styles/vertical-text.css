@@ -1,0 +1,4 @@
+@utility vertical-text {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}

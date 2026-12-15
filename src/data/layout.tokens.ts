@@ -6,6 +6,7 @@ export const gaps = {
   lg: 'gap-8',
   xl: 'gap-12',
   '2xl': 'gap-16',
+  '2xl-aside': 'gap-16 md:gap-22',
   '3xl': 'gap-96',
 } as const;
 

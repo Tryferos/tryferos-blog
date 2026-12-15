@@ -24,7 +24,7 @@ export function TermCard({ term, plateHref, exampleHref }: Props) {
                 className="absolute top-2 right-2 opacity-0 transition-opacity group-hover/term:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
               >
                 <IconPhoto />
-                Example
+                View examples
               </Link>
             )}
           </div>

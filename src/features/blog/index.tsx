@@ -6,7 +6,7 @@ import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
 import { Row } from '@/components/shared/Row';
 import { Spacer } from '@/components/shared/Spacer';
 import { Separator } from '@/components/ui/Separator';
-import { pipelineSheet } from '@/data/blueprint-sheets/pipeline.sheet';
+import { blogSheet } from '@/data/blueprint-sheets/blog.sheet';
 import { topics } from '@/data/topics/content.topics';
 
 import { AgentBrands } from './components/AgentBrands';
@@ -36,7 +36,7 @@ export function BlogScreen() {
             <AgentBrands />
           </Row>
         </Reveal>
-        <HeaderBlueprint sheet={pipelineSheet} className="w-xs" />
+        <HeaderBlueprint sheet={blogSheet} />
       </div>
       <Spacer size="2xl" />
       <Column gap="2xl" className="max-w-3xl">

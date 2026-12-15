@@ -20,6 +20,7 @@ import type {
 } from '@/types/vocabulary.types';
 
 import { ThemedShot } from './components/ThemedShot';
+import { priorityShotCount } from './data/example.config';
 
 type Props = {
   section: VocabularySection;
@@ -54,22 +55,19 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
         </Reveal>
         <Spacer size="xl" />
         <Grid gap="xl" className="sm:grid-cols-2">
-          {example.images.map((image, index) => {
-            const label = `Example ${String(index + 1)}`;
-            return (
-              <figure key={image.light}>
-                <Eyebrow>{label}</Eyebrow>
-                <Spacer size="sm" />
-                <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border bg-background">
-                  <ThemedShot
-                    image={image}
-                    alt={`${label} of ${term.name.toLowerCase()}`}
-                    isPriority
-                  />
-                </div>
-              </figure>
-            );
-          })}
+          {example.shots.map(({ label, image }, index) => (
+            <figure key={image.light}>
+              <Eyebrow>{label}</Eyebrow>
+              <Spacer size="sm" />
+              <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border bg-background">
+                <ThemedShot
+                  image={image}
+                  alt={`${label} in ${term.name.toLowerCase()}`}
+                  isPriority={index < priorityShotCount}
+                />
+              </div>
+            </figure>
+          ))}
         </Grid>
         <Spacer size="xl" />
         <Link

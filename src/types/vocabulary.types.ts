@@ -8,8 +8,10 @@ export type VocabularySectionSlug = VocabularySection['slug'];
 
 export type ThemedImage = { light: string; dark: string };
 
+type TermExampleShot = { label: string; image: ThemedImage };
+
 export type TermExample = {
-  images: ThemedImage[];
+  shots: TermExampleShot[];
 };
 
 export type Term = {

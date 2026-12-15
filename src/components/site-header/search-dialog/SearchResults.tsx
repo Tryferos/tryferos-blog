@@ -61,7 +61,7 @@ export function SearchResults<Link extends SearchLink>({
           ))}
         </Command.List>
       </ScrollArea>
-      <Command.Empty variant="bare" className="flex-1">
+      <Command.Empty variant="bare" className="min-w-0 flex-1">
         <SearchEmpty
           search={search}
           noun={noun}

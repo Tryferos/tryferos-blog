@@ -16,11 +16,17 @@ export function SearchEmpty({ search, noun, onClear, wider }: Props) {
   const query = search.trim();
   return (
     <Empty className="h-full">
-      <Empty.Header>
+      <Empty.Header className="w-full">
         <Empty.Media>
           <SearchEmptySketch />
         </Empty.Media>
-        <Empty.Title>Nothing found for “{query}”</Empty.Title>
+        <Empty.Title className="max-w-full min-w-0">
+          <span className="flex max-w-full min-w-0">
+            <span className="shrink-0 whitespace-pre">Nothing found for “</span>
+            <span className="truncate">{query}</span>
+            <span className="shrink-0">”</span>
+          </span>
+        </Empty.Title>
         <Empty.Description>
           {wider === undefined
             ? 'Check the spelling, or try a shorter or simpler word.'

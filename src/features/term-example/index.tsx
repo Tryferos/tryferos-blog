@@ -1,6 +1,5 @@
 import { IconArrowLeft } from '@tabler/icons-react';
 
-import { CopySnippet } from '@/components/shared/CopySnippet';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Grid } from '@/components/shared/Grid';
 import { Link } from '@/components/shared/Link';
@@ -69,10 +68,6 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
             );
           })}
         </Grid>
-        <Spacer size="xl" />
-        <div className="max-w-2xl">
-          <CopySnippet title="The words in the prompt" text={example.prompt} />
-        </div>
         <Spacer size="xl" />
         <Link
           href={`${sectionHref}#${termModel.id(group, term)}`}

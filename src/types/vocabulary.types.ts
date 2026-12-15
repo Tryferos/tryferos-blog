@@ -9,7 +9,6 @@ export type VocabularySectionSlug = VocabularySection['slug'];
 export type ThemedImage = { light: string; dark: string };
 
 export type TermExample = {
-  prompt: string;
   images: ThemedImage[];
 };
 

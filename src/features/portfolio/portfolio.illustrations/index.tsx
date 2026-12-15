@@ -17,7 +17,7 @@ export function PortfolioIllustrations() {
       <div
         className={cn(
           distantSceneClassName,
-          'top-6 right-full mr-44 w-36 2xl:mr-60 2xl:w-40',
+          'top-24 right-full mr-44 w-36 2xl:mr-60 2xl:w-40',
         )}
       >
         <IndexingEngine />
@@ -25,7 +25,7 @@ export function PortfolioIllustrations() {
       <div
         className={cn(
           distantSceneClassName,
-          'top-16 left-full ml-48 w-28 2xl:ml-64 2xl:w-32',
+          'top-32 left-full ml-48 w-28 2xl:ml-64 2xl:w-32',
         )}
       >
         <LexiconWheel />

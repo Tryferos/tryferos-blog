@@ -48,7 +48,7 @@ export function searchGroup(
   };
 }
 
-export function beforeAfterHref(
+export function exampleHref(
   section: VocabularySection,
   group: TermGroup,
   term: Term,
@@ -64,10 +64,10 @@ export function find(groups: TermGroup[], termId: string) {
   return undefined;
 }
 
-export function beforeAfterParams(groups: TermGroup[]) {
+export function exampleParams(groups: TermGroup[]) {
   return groups.flatMap(group =>
     group.terms
-      .filter(term => term.beforeAfter !== undefined)
+      .filter(term => term.example !== undefined)
       .map(term => ({ term: id(group, term) })),
   );
 }

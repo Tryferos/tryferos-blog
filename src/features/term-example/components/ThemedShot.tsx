@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 import type { ThemedImage } from '@/types/vocabulary.types';
 
-import { shotSizes } from '../data/compare.config';
+import { exampleImageSizes } from '../data/example.config';
 
 type Props = { image: ThemedImage; alt: string; isPriority?: boolean };
 
@@ -13,7 +13,7 @@ export function ThemedShot({ image, alt, isPriority = false }: Props) {
         src={image.light}
         alt={alt}
         fill
-        sizes={shotSizes}
+        sizes={exampleImageSizes}
         priority={isPriority}
         className="object-cover object-top dark:hidden"
       />
@@ -21,7 +21,7 @@ export function ThemedShot({ image, alt, isPriority = false }: Props) {
         src={image.dark}
         alt={alt}
         fill
-        sizes={shotSizes}
+        sizes={exampleImageSizes}
         priority={isPriority}
         className="hidden object-cover object-top dark:block"
       />

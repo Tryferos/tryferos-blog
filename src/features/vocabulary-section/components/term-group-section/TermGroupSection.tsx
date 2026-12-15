@@ -46,9 +46,9 @@ export function TermGroupSection({ section, group, position }: Props) {
               <TermCard
                 term={term}
                 plateHref={termModel.plateHref(section, group, term)}
-                beforeAfterHref={
-                  term.beforeAfter
-                    ? termModel.beforeAfterHref(section, group, term)
+                exampleHref={
+                  term.example
+                    ? termModel.exampleHref(section, group, term)
                     : undefined
                 }
               />

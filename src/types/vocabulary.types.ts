@@ -8,17 +8,16 @@ export type VocabularySectionSlug = VocabularySection['slug'];
 
 export type ThemedImage = { light: string; dark: string };
 
-export type BeforeAfter = {
+export type TermExample = {
   prompt: string;
   caption: string;
-  before: ThemedImage;
-  after: ThemedImage;
+  image: ThemedImage;
 };
 
 export type Term = {
   name: string;
   meaning: string;
-  beforeAfter?: BeforeAfter;
+  example?: TermExample;
 };
 
 export type TermMatch = { group: TermGroup; term: Term };

@@ -1,3 +1,0 @@
-.before-after-clip {
-  clip-path: inset(0 calc(100% - var(--before-after-split)) 0 0);
-}

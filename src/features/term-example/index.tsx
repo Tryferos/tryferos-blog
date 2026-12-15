@@ -12,27 +12,22 @@ import { vocabularyHref } from '@/data/vocabulary.config';
 import * as termModel from '@/models/term.model';
 import * as vocabularySectionModel from '@/models/vocabulary-section.model';
 import type {
-  BeforeAfter,
   Term,
+  TermExample,
   TermGroup,
   VocabularySection,
 } from '@/types/vocabulary.types';
 
-import { BeforeAfterCompare } from './components/BeforeAfterCompare';
+import { ThemedShot } from './components/ThemedShot';
 
 type Props = {
   section: VocabularySection;
   group: TermGroup;
   term: Term;
-  beforeAfter: BeforeAfter;
+  example: TermExample;
 };
 
-export function TermBeforeAfterScreen({
-  section,
-  group,
-  term,
-  beforeAfter,
-}: Props) {
+export function TermExampleScreen({ section, group, term, example }: Props) {
   const sectionHref = vocabularySectionModel.href(section);
   return (
     <>
@@ -48,7 +43,7 @@ export function TermBeforeAfterScreen({
         <Spacer size="lg" />
         <Reveal part="header" className="max-w-2xl">
           <p className="text-sm text-muted-foreground">
-            {group.title} · Before and after
+            {group.title} · Example output
           </p>
           <Spacer size="xs" />
           <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
@@ -58,15 +53,18 @@ export function TermBeforeAfterScreen({
           <p className="text-lg leading-relaxed text-prose">{term.meaning}</p>
         </Reveal>
         <Spacer size="xl" />
-        <BeforeAfterCompare beforeAfter={beforeAfter} termName={term.name} />
+        <figure className="relative aspect-16/10 w-full overflow-hidden rounded-xl border bg-muted">
+          <ThemedShot
+            image={example.image}
+            alt={`The landing page drawn in ${term.name.toLowerCase()}`}
+            isPriority
+          />
+        </figure>
         <Spacer size="sm" />
-        <p className="text-sm text-muted-foreground">{beforeAfter.caption}</p>
+        <p className="text-sm text-muted-foreground">{example.caption}</p>
         <Spacer size="xl" />
         <div className="max-w-2xl">
-          <CopySnippet
-            title="The words in the prompt"
-            text={beforeAfter.prompt}
-          />
+          <CopySnippet title="The words in the prompt" text={example.prompt} />
         </div>
         <Spacer size="xl" />
         <Link

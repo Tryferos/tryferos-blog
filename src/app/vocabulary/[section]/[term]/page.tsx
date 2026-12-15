@@ -4,14 +4,14 @@ import { Suspense } from 'react';
 
 import { sectionTermGroups } from '@/data/vocabulary/section.term-groups';
 import { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
-import { TermBeforeAfterScreen } from '@/features/term-before-after';
+import { TermExampleScreen } from '@/features/term-example';
 import * as termModel from '@/models/term.model';
 import * as vocabularySectionModel from '@/models/vocabulary-section.model';
 
 export function generateStaticParams() {
   return vocabularySections.flatMap(section =>
     termModel
-      .beforeAfterParams(sectionTermGroups[section.slug])
+      .exampleParams(sectionTermGroups[section.slug])
       .map(param => ({ section: section.slug, ...param })),
   );
 }
@@ -21,8 +21,8 @@ async function resolve(params: TermPageProps['params']) {
   const section = vocabularySectionModel.find(vocabularySections, sectionSlug);
   if (!section) return undefined;
   const match = termModel.find(sectionTermGroups[section.slug], termId);
-  if (!match?.term.beforeAfter) return undefined;
-  return { section, match, beforeAfter: match.term.beforeAfter };
+  if (!match?.term.example) return undefined;
+  return { section, match, example: match.term.example };
 }
 
 export async function generateMetadata({
@@ -32,7 +32,7 @@ export async function generateMetadata({
   if (!resolved) return {};
 
   return {
-    title: `${resolved.match.term.name}: before and after`,
+    title: `${resolved.match.term.name}: example`,
     description: resolved.match.term.meaning,
   };
 }
@@ -40,24 +40,24 @@ export async function generateMetadata({
 type TermPageProps = PageProps<'/vocabulary/[section]/[term]'>;
 type TermRouteProps = { params: TermPageProps['params'] };
 
-export default function TermBeforeAfterPage({ params }: TermPageProps) {
+export default function TermExamplePage({ params }: TermPageProps) {
   return (
     <Suspense>
-      <TermBeforeAfterRoute params={params} />
+      <TermExampleRoute params={params} />
     </Suspense>
   );
 }
 
-async function TermBeforeAfterRoute({ params }: TermRouteProps) {
+async function TermExampleRoute({ params }: TermRouteProps) {
   const resolved = await resolve(params);
   if (!resolved) notFound();
 
   return (
-    <TermBeforeAfterScreen
+    <TermExampleScreen
       section={resolved.section}
       group={resolved.match.group}
       term={resolved.match.term}
-      beforeAfter={resolved.beforeAfter}
+      example={resolved.example}
     />
   );
 }

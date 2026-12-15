@@ -8,13 +8,13 @@ type Props = { id: string; children: string };
 export function ProjectListLabel({ id, children }: Props) {
   return (
     <Row
-      gap="sm"
-      className="items-center md:absolute md:inset-y-0 md:right-full md:mr-2"
+      gap="md"
+      className="items-center lg:absolute lg:inset-y-0 lg:right-full lg:mr-2"
     >
-      <Eyebrow id={id} className="px-3 md:vertical-text md:px-0">
+      <Eyebrow id={id} className="px-3 whitespace-nowrap lg:px-0">
         {children}
       </Eyebrow>
-      <Column className="hidden self-stretch md:flex">
+      <Column className="hidden self-stretch lg:flex">
         <SineWave />
       </Column>
     </Row>

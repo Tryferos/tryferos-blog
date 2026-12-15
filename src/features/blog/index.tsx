@@ -36,7 +36,7 @@ export function BlogScreen() {
             <AgentBrands />
           </Row>
         </Reveal>
-        <HeaderBlueprint sheet={pipelineSheet} className="w-sm" />
+        <HeaderBlueprint sheet={pipelineSheet} className="w-xs" />
       </div>
       <Spacer size="2xl" />
       <Column gap="2xl" className="max-w-3xl">

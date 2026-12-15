@@ -9,12 +9,11 @@ export function HeaderBlueprint({ sheet, className }: Props) {
   return (
     <div
       aria-hidden
-      className={cn(
-        'pointer-events-none absolute top-0 right-0 -z-10 text-muted-foreground/60 select-none mask-radial-from-45% mask-radial-to-100% mask-radial-closest-side max-lg:hidden',
-        className,
-      )}
+      className="pointer-events-none absolute -top-12 right-0 bottom-0 -z-10 flex w-2/3 items-center justify-center overflow-hidden text-muted-foreground/60 select-none mask-radial-from-40% mask-radial-to-100% mask-radial-closest-side max-lg:hidden"
     >
-      <BlueprintDrawing sheet={sheet} />
+      <div className={cn('shrink-0', className)}>
+        <BlueprintDrawing sheet={sheet} />
+      </div>
     </div>
   );
 }

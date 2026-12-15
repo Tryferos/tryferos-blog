@@ -28,7 +28,7 @@ export function VocabularyScreen() {
               Knowing what to ask, guides the agent to what you imagine
             </p>
           </Reveal>
-          <HeaderBlueprint sheet={vocabularySheet} className="w-lg" />
+          <HeaderBlueprint sheet={vocabularySheet} className="w-md" />
         </div>
         <Spacer size="xl" />
         <Column render={<ol />} divided className="max-w-3xl">

@@ -1,4 +1,4 @@
-import { Grid } from '@/components/shared/Grid';
+import { Column } from '@/components/shared/Column';
 import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
 import { Spacer } from '@/components/shared/Spacer';
 import { VocabularySearch } from '@/components/site-header/VocabularySearch.shared';
@@ -26,11 +26,11 @@ export function VocabularyScreen() {
           </p>
         </Reveal>
         <Spacer size="xl" />
-        <Grid render={<ol />} gap="xl" className="sm:grid-cols-2">
+        <Column render={<ol />} divided className="max-w-3xl">
           {vocabularySections.map(section => (
             <SectionListItem key={section.slug} section={section} />
           ))}
-        </Grid>
+        </Column>
       </PageMain>
     </>
   );

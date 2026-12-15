@@ -75,3 +75,7 @@ export function exampleParams(groups: TermGroup[]) {
 export function searchGroups(section: VocabularySection, groups: TermGroup[]) {
   return groups.map(group => searchGroup(section, group));
 }
+
+export function count(groups: TermGroup[]) {
+  return groups.reduce((total, group) => total + group.terms.length, 0);
+}

@@ -4,6 +4,7 @@ import type {
   Term,
   TermGroup,
   TermLink,
+  TermMatch,
   VocabularySection,
 } from '@/types/vocabulary.types';
 
@@ -45,4 +46,28 @@ export function searchGroup(
     title: group.title,
     links: group.terms.map(term => link(section, group, term)),
   };
+}
+
+export function beforeAfterHref(
+  section: VocabularySection,
+  group: TermGroup,
+  term: Term,
+) {
+  return `${vocabularySectionModel.href(section)}/${id(group, term)}`;
+}
+
+export function find(groups: TermGroup[], termId: string) {
+  for (const group of groups) {
+    const term = group.terms.find(candidate => id(group, candidate) === termId);
+    if (term) return { group, term } satisfies TermMatch;
+  }
+  return undefined;
+}
+
+export function beforeAfterParams(groups: TermGroup[]) {
+  return groups.flatMap(group =>
+    group.terms
+      .filter(term => term.beforeAfter !== undefined)
+      .map(term => ({ term: id(group, term) })),
+  );
 }

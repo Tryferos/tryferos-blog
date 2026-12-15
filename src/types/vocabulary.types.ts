@@ -6,10 +6,22 @@ export type VocabularySection = (typeof vocabularySections)[number];
 
 export type VocabularySectionSlug = VocabularySection['slug'];
 
+export type ThemedImage = { light: string; dark: string };
+
+export type BeforeAfter = {
+  prompt: string;
+  caption: string;
+  before: ThemedImage;
+  after: ThemedImage;
+};
+
 export type Term = {
   name: string;
   meaning: string;
+  beforeAfter?: BeforeAfter;
 };
+
+export type TermMatch = { group: TermGroup; term: Term };
 
 export type TermGroup = {
   slug: string;

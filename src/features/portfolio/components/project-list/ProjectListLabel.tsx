@@ -1,7 +1,7 @@
 import { Column } from '@/components/shared/Column';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
-import { IntegralMark } from './IntegralMark';
+import { BraceMark } from './BraceMark';
 
 type Props = { id: string; children: string };
 
@@ -15,7 +15,7 @@ export function ProjectListLabel({ id, children }: Props) {
         {children}
       </Eyebrow>
       <Column className="hidden self-stretch lg:flex">
-        <IntegralMark />
+        <BraceMark />
       </Column>
     </Row>
   );

@@ -1,3 +1,5 @@
+'use client';
+
 import { CopyButton } from '@/components/shared/CopyButton';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 

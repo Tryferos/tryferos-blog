@@ -26,7 +26,7 @@ export function VocabularyScreen() {
           </p>
         </Reveal>
         <Spacer size="xl" />
-        <Column render={<ol />} divided className="max-w-3xl">
+        <Column render={<ol />} divided className="mx-auto w-full max-w-3xl">
           {vocabularySections.map(section => (
             <SectionListItem key={section.slug} section={section} />
           ))}

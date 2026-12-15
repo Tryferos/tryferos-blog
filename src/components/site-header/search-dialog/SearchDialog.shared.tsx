@@ -1,10 +1,8 @@
 'use client';
 
-import { IconX } from '@tabler/icons-react';
 import { type KeyboardEvent, useRef, useState } from 'react';
 
 import { Row } from '@/components/shared/Row';
-import { Button } from '@/components/ui/Button';
 import { Command } from '@/components/ui/Command';
 import { Separator } from '@/components/ui/Separator';
 import type {
@@ -20,6 +18,7 @@ import { SearchClose } from './SearchClose';
 import { SearchFooter } from './SearchFooter';
 import { SearchPreview } from './SearchPreview';
 import { SearchResults } from './SearchResults';
+import { SearchScopeChip } from './SearchScopeChip';
 
 const keys = { backspace: 'Backspace' } as const;
 
@@ -52,6 +51,11 @@ export function SearchDialog<Link extends SearchLink>({
 
   const searchAll = () => {
     setIsScoped(false);
+    inputRef.current?.focus();
+  };
+
+  const clearSearch = () => {
+    setSearch('');
     inputRef.current?.focus();
   };
 
@@ -91,19 +95,11 @@ export function SearchDialog<Link extends SearchLink>({
               placeholder={placeholder}
               startContent={
                 activeScope && (
-                  <Button
-                    variant="secondary"
-                    size="xs"
-                    tabIndex={-1}
-                    onMouseDown={event => {
-                      event.preventDefault();
-                    }}
-                    onClick={searchAll}
-                    aria-label={`Search all ${copy.noun.many}, not only ${activeScope.title.toLowerCase()}`}
-                  >
-                    {activeScope.title}
-                    <IconX data-icon="inline-end" />
-                  </Button>
+                  <SearchScopeChip
+                    title={activeScope.title}
+                    label={`Search all ${copy.noun.many}, not only ${activeScope.title.toLowerCase()}`}
+                    onLeave={searchAll}
+                  />
                 )
               }
             />
@@ -117,8 +113,13 @@ export function SearchDialog<Link extends SearchLink>({
             search={search}
             noun={copy.noun}
             onSelect={select}
-            onGroupPick={setSearch}
-            onSearchAll={activeScope && searchAll}
+            onClear={clearSearch}
+            wider={
+              activeScope && {
+                scopeTitle: activeScope.title,
+                onSearchAll: searchAll,
+              }
+            }
             renderResult={renderResult}
           />
           <SearchPreview

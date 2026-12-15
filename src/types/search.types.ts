@@ -12,6 +12,8 @@ export type SearchScope<Link extends SearchLink> = {
   groups: SearchGroupOf<Link>[];
 };
 
+export type SearchWider = { scopeTitle: string; onSearchAll: () => void };
+
 export type SearchCopy = {
   title: string;
   description: string;

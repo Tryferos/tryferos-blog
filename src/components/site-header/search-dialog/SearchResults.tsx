@@ -9,6 +9,7 @@ import type {
   SearchGroupOf,
   SearchLink,
   SearchRenderers,
+  SearchWider,
 } from '@/types/search.types';
 
 import { SearchEmpty } from './SearchEmpty';
@@ -21,8 +22,8 @@ type Props<Link extends SearchLink> = Pick<
   search: string;
   noun: SearchCopy['noun'];
   onSelect: (href: string) => void;
-  onGroupPick: (title: string) => void;
-  onSearchAll?: () => void;
+  onClear: () => void;
+  wider?: SearchWider;
 };
 
 export function SearchResults<Link extends SearchLink>({
@@ -30,8 +31,8 @@ export function SearchResults<Link extends SearchLink>({
   search,
   noun,
   onSelect,
-  onGroupPick,
-  onSearchAll,
+  onClear,
+  wider,
   renderResult,
 }: Props<Link>) {
   const hasResults = useCommandState(state => state.filtered.count > 0);
@@ -64,9 +65,8 @@ export function SearchResults<Link extends SearchLink>({
         <SearchEmpty
           search={search}
           noun={noun}
-          groupTitles={groups.map(group => group.title)}
-          onGroupPick={onGroupPick}
-          onSearchAll={onSearchAll}
+          onClear={onClear}
+          wider={wider}
         />
       </Command.Empty>
     </>

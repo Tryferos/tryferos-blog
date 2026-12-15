@@ -1,64 +1,42 @@
-import { IconSearchOff } from '@tabler/icons-react';
-
 import { Row } from '@/components/shared/Row';
 import { Button } from '@/components/ui/Button';
 import { Empty } from '@/components/ui/Empty';
-import type { SearchCopy } from '@/types/search.types';
+import type { SearchCopy, SearchWider } from '@/types/search.types';
+
+import { SearchEmptySketch } from './SearchEmptySketch';
 
 type Props = {
   search: string;
   noun: SearchCopy['noun'];
-  groupTitles: string[];
-  onGroupPick: (title: string) => void;
-  onSearchAll?: () => void;
+  onClear: () => void;
+  wider?: SearchWider;
 };
 
-export function SearchEmpty({
-  search,
-  noun,
-  groupTitles,
-  onGroupPick,
-  onSearchAll,
-}: Props) {
+export function SearchEmpty({ search, noun, onClear, wider }: Props) {
+  const query = search.trim();
   return (
     <Empty className="h-full">
       <Empty.Header>
-        <Empty.Media variant="tile">
-          <IconSearchOff />
+        <Empty.Media>
+          <SearchEmptySketch />
         </Empty.Media>
-        <Empty.Title>
-          No {noun.many} match “{search.trim()}”
-        </Empty.Title>
+        <Empty.Title>Nothing found for “{query}”</Empty.Title>
         <Empty.Description>
-          Try a shorter word, or start from one of the groups below.
+          {wider === undefined
+            ? 'Check the spelling, or try a shorter or simpler word.'
+            : `It isn’t in ${wider.scopeTitle.toLowerCase()}, but it may be in another section.`}
         </Empty.Description>
       </Empty.Header>
       <Empty.Content>
-        {onSearchAll && (
-          <Button variant="default" size="pill" onClick={onSearchAll}>
-            Search all {noun.many}
+        <Row gap="sm" className="justify-center">
+          {wider && (
+            <Button size="pill" onClick={wider.onSearchAll}>
+              Search all {noun.many}
+            </Button>
+          )}
+          <Button variant="outline" size="pill" onClick={onClear}>
+            Clear search
           </Button>
-        )}
-        <Row
-          render={<ul />}
-          wrap
-
-          gap="sm"
-          className="max-w-xl justify-center"
-        >
-          {groupTitles.map(title => (
-            <li key={title}>
-              <Button
-                variant="outline"
-                size="chip"
-                onClick={() => {
-                  onGroupPick(title);
-                }}
-              >
-                {title}
-              </Button>
-            </li>
-          ))}
         </Row>
       </Empty.Content>
     </Empty>

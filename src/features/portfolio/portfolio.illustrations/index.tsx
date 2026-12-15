@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 
-import { BlueprintDrawing } from '@/components/blueprint-drawing/BlueprintDrawing';
+import { BlueprintDrawing } from '@/components/blueprint-drawing/BlueprintDrawing.shared';
 import { IndexingEngine } from './components/IndexingEngine';
 import { LexiconWheel } from './components/LexiconWheel';
 import { VocabularyCatalog } from './components/vocabulary-catalog/VocabularyCatalog';

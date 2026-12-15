@@ -2,7 +2,6 @@ import {
   IconAccessible,
   IconBolt,
   IconBox,
-  IconBoxMultiple,
   IconBulb,
   IconCamera,
   IconChecklist,
@@ -18,7 +17,6 @@ import {
   IconLetterCase,
   IconNetwork,
   IconPalette,
-  IconPencil,
   IconPointer,
   IconPolygon,
   IconShadow,
@@ -32,6 +30,7 @@ import {
   IconVolume,
 } from '@tabler/icons-react';
 
+import { illustrationTermGroups } from './illustration.term-groups';
 import { layoutTerms } from './terms/layout.terms';
 import { typographyTerms } from './terms/typography.terms';
 import { colourTerms } from './terms/colour.terms';
@@ -61,8 +60,6 @@ import { geometryTerms } from './terms/geometry.terms';
 import { natureTerms } from './terms/nature.terms';
 import { audioTerms } from './terms/audio.terms';
 import { productionTerms } from './terms/production.terms';
-import { threeDLookingTerms } from './terms/three-d-looking.terms';
-import { lineArtTerms } from './terms/line-art.terms';
 import type {
   TermGroup,
   VocabularySectionSlug,
@@ -274,25 +271,6 @@ const gameTermGroups: TermGroup[] = [
     description: 'Shipping it well and keeping it that way.',
     Icon: IconChecklist,
     terms: productionTerms,
-  },
-];
-
-const illustrationTermGroups: TermGroup[] = [
-  {
-    slug: 'line-art',
-    title: 'Line art',
-    description:
-      'Drawings made only of lines, from patent plates to notebook sketches.',
-    Icon: IconPencil,
-    terms: lineArtTerms,
-  },
-  {
-    slug: '3d-looking',
-    title: '3D-looking',
-    description:
-      'Ways to show depth, from blocky game sprites to lifelike renders.',
-    Icon: IconBoxMultiple,
-    terms: threeDLookingTerms,
   },
 ];
 

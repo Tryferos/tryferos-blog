@@ -12,6 +12,7 @@ import { ConnectBubble } from './components/ConnectBubble';
 import { PreAiLink } from './components/PreAiLink';
 import { ProfileLinks } from './components/ProfileLinks';
 import { ProjectList } from './components/project-list/ProjectList';
+import { PortfolioIllustrations } from './portfolio.illustrations';
 import avatar from './images/avatar.png';
 
 export function PortfolioScreen() {
@@ -23,7 +24,8 @@ export function PortfolioScreen() {
           <PreAiLink />
         </Row>
       </header>
-      <PageMain topSpace="lg" className="max-w-xl">
+      <PageMain topSpace="lg" className="relative max-w-xl">
+        <PortfolioIllustrations />
         <Column gap="2xl">
           <Column
             render={<Reveal part="header" render={<header />} />}

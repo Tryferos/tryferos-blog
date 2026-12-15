@@ -34,3 +34,48 @@ export const textureAndPrintUseCases = [
   { slug: 'postcard', label: 'Postcard' },
   { slug: 'art-print', label: 'Art print' },
 ];
+
+export const statisticsUseCases = [
+  { slug: 'travel-survey', label: 'Travel survey' },
+  { slug: 'library-report', label: 'Library report' },
+  { slug: 'event-recap', label: 'Event recap' },
+  { slug: 'product-analytics', label: 'Product analytics' },
+  { slug: 'volunteer-report', label: 'Volunteer report' },
+  { slug: 'workplace-survey', label: 'Workplace survey' },
+];
+
+export const handDrawnUseCases = [
+  { slug: 'bird-guide', label: 'Bird guide' },
+  { slug: 'tea-packaging', label: 'Tea packaging' },
+  { slug: 'museum-poster', label: 'Museum poster' },
+  { slug: 'recipe-card', label: 'Recipe card' },
+  { slug: 'nature-journal', label: 'Nature journal' },
+  { slug: 'travel-postcard', label: 'Travel postcard' },
+];
+
+export const flowchartUseCases = [
+  { slug: 'account-setup', label: 'Account setup' },
+  { slug: 'order-fulfilment', label: 'Order fulfilment' },
+  { slug: 'editorial-review', label: 'Editorial review' },
+  { slug: 'support-routing', label: 'Support routing' },
+  { slug: 'file-sync', label: 'File sync' },
+  { slug: 'booking-process', label: 'Booking process' },
+];
+
+export const topographicUseCases = [
+  { slug: 'hiking-route', label: 'Hiking route' },
+  { slug: 'summit-approach', label: 'Summit approach' },
+  { slug: 'park-trail', label: 'Park trail' },
+  { slug: 'cycling-route', label: 'Cycling route' },
+  { slug: 'trail-race', label: 'Trail race' },
+  { slug: 'walking-tour', label: 'Walking tour' },
+];
+
+export const constellationUseCases = [
+  { slug: 'bird-constellation', label: 'Bird constellation' },
+  { slug: 'sailboat-constellation', label: 'Sailboat constellation' },
+  { slug: 'fox-constellation', label: 'Fox constellation' },
+  { slug: 'mountain-constellation', label: 'Mountain constellation' },
+  { slug: 'flower-constellation', label: 'Flower constellation' },
+  { slug: 'whale-constellation', label: 'Whale constellation' },
+];

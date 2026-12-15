@@ -1,5 +1,7 @@
 import {
   IconBoxMultiple,
+  IconBrush,
+  IconChartDots,
   IconPalette,
   IconPencil,
   IconTexture,
@@ -7,6 +9,8 @@ import {
 
 import type { TermGroup } from '@/types/vocabulary.types';
 
+import { diagramStyleTerms } from './terms/diagram-styles.terms';
+import { handDrawnTerms } from './terms/hand-drawn.terms';
 import { shapeAndColourTerms } from './terms/shape-and-colour.terms';
 import { textureAndPrintTerms } from './terms/texture-and-print.terms';
 import { threeDLookingTerms } from './terms/three-d-looking.terms';
@@ -35,6 +39,21 @@ export const illustrationTermGroups: TermGroup[] = [
     description: 'The marks left by ink, carved blocks and layers of paper.',
     Icon: IconTexture,
     terms: textureAndPrintTerms,
+  },
+  {
+    slug: 'hand-drawn',
+    title: 'Hand-drawn',
+    description: 'How pencil, ink and paint give a drawing its character.',
+    Icon: IconBrush,
+    terms: handDrawnTerms,
+  },
+  {
+    slug: 'diagram-styles',
+    title: 'Diagram styles',
+    description:
+      'How symbols, lines and labels explain quantities, processes and places.',
+    Icon: IconChartDots,
+    terms: diagramStyleTerms,
   },
   {
     slug: '3d-looking',

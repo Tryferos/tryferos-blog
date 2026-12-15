@@ -1,6 +1,6 @@
 import { Column } from '@/components/shared/Column';
 
-const hookStroke = {
+const lineStroke = {
   fill: 'none',
   stroke: 'currentColor',
   strokeWidth: 2,
@@ -19,7 +19,7 @@ export function IntegralMark() {
       >
         <path
           d="M19 6 C19 2.5 15.5 1 13.5 2.5 C12 3.8 12 10 12 24"
-          {...hookStroke}
+          {...lineStroke}
         />
         <circle cx="19" cy="6.5" r="2" fill="currentColor" />
       </svg>
@@ -31,7 +31,7 @@ export function IntegralMark() {
         <path
           d={handDrawnWave}
           vectorEffect="non-scaling-stroke"
-          {...hookStroke}
+          {...lineStroke}
         />
       </svg>
       <svg
@@ -40,7 +40,7 @@ export function IntegralMark() {
       >
         <path
           d="M12 0 C12 14 12 20.2 10.5 21.5 C8.5 23 5 21.5 5 18"
-          {...hookStroke}
+          {...lineStroke}
         />
         <circle cx="5" cy="17.5" r="2" fill="currentColor" />
       </svg>

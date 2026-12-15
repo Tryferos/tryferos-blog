@@ -7,11 +7,13 @@ import type {
 } from '@/types/vocabulary.types';
 
 import { DesignIllustration } from './DesignIllustration';
+import { DrawingIllustration } from './DrawingIllustration';
 import { GameIllustration } from './GameIllustration';
 
 const illustrations = {
   design: DesignIllustration,
   game: GameIllustration,
+  illustration: DrawingIllustration,
 } satisfies Record<VocabularySectionSlug, typeof DesignIllustration>;
 
 type Props = { section: VocabularySection; isAnimated: boolean };

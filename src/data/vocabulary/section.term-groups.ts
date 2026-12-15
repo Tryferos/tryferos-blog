@@ -17,6 +17,7 @@ import {
   IconLetterCase,
   IconNetwork,
   IconPalette,
+  IconPencil,
   IconPointer,
   IconPolygon,
   IconShadow,
@@ -59,6 +60,7 @@ import { geometryTerms } from './terms/geometry.terms';
 import { natureTerms } from './terms/nature.terms';
 import { audioTerms } from './terms/audio.terms';
 import { productionTerms } from './terms/production.terms';
+import { lineArtTerms } from './terms/line-art.terms';
 import type {
   TermGroup,
   VocabularySectionSlug,
@@ -273,7 +275,19 @@ const gameTermGroups: TermGroup[] = [
   },
 ];
 
+const illustrationTermGroups: TermGroup[] = [
+  {
+    slug: 'line-art',
+    title: 'Line art',
+    description:
+      'Drawings made only of lines, from patent plates to notebook sketches.',
+    Icon: IconPencil,
+    terms: lineArtTerms,
+  },
+];
+
 export const sectionTermGroups = {
   design: designTermGroups,
   game: gameTermGroups,
+  illustration: illustrationTermGroups,
 } satisfies Record<VocabularySectionSlug, TermGroup[]>;

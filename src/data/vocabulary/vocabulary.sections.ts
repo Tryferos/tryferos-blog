@@ -11,4 +11,10 @@ export const vocabularySections = [
     description:
       'Game feel, rendering, netcode, performance and the rest of the words for describing a game.',
   },
+  {
+    slug: 'illustration',
+    title: 'Illustration terms',
+    description:
+      'Drawing styles, techniques and the rest of the words for describing an illustration.',
+  },
 ] as const;

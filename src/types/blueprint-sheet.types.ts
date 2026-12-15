@@ -1,4 +1,4 @@
-import type { blueprintTextSizes } from '../data/blueprint.lines';
+import type { blueprintTextSizes } from '@/data/blueprint.lines';
 
 type BlueprintLayer =
   | 'hatch'

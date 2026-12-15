@@ -1,5 +1,5 @@
-import { blueprintGrid } from '../../data/blueprint.lines';
-import type { BlueprintSheet } from '../../types/blueprint-sheet.types';
+import { blueprintGrid } from '@/data/blueprint.lines';
+import type { BlueprintSheet } from '@/types/blueprint-sheet.types';
 
 type Props = { sheet: BlueprintSheet };
 

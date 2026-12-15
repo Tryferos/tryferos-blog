@@ -1,4 +1,4 @@
-import type { BlueprintSheet } from '../types/blueprint-sheet.types';
+import type { BlueprintSheet } from '@/types/blueprint-sheet.types';
 
 export const pipelineSheet: BlueprintSheet = {
   id: 'pipeline',

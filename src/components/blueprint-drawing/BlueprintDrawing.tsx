@@ -4,11 +4,11 @@ import {
   blueprintStrokes,
   blueprintTextOpacity,
   blueprintTextSizes,
-} from '../../data/blueprint.lines';
+} from '@/data/blueprint.lines';
 import type {
   BlueprintLabel,
   BlueprintSheet,
-} from '../../types/blueprint-sheet.types';
+} from '@/types/blueprint-sheet.types';
 
 type Props = { sheet: BlueprintSheet };
 

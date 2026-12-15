@@ -1,12 +1,12 @@
 import { cn } from 'cn';
 
-import { BlueprintDrawing } from './components/blueprint-drawing/BlueprintDrawing';
+import { BlueprintDrawing } from '@/components/blueprint-drawing/BlueprintDrawing';
 import { IndexingEngine } from './components/IndexingEngine';
 import { LexiconWheel } from './components/LexiconWheel';
 import { VocabularyCatalog } from './components/vocabulary-catalog/VocabularyCatalog';
 import { WritingStack } from './components/writing-stack/WritingStack';
-import { hubSheet } from './data/hub.sheet';
-import { pipelineSheet } from './data/pipeline.sheet';
+import { hubSheet } from '@/data/blueprint-sheets/hub.sheet';
+import { pipelineSheet } from '@/data/blueprint-sheets/pipeline.sheet';
 
 const sceneClassName =
   'pointer-events-none absolute -z-10 fill-none stroke-current text-muted-foreground/25 select-none';

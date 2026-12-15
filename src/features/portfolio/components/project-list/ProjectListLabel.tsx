@@ -9,7 +9,7 @@ export function ProjectListLabel({ id, children }: Props) {
   return (
     <Row
       gap="md"
-      className="items-center lg:absolute lg:inset-y-0 lg:right-full lg:mr-2"
+      className="items-center lg:absolute lg:inset-y-0 lg:right-full lg:mr-6"
     >
       <Eyebrow id={id} className="px-3 whitespace-nowrap lg:px-0">
         {children}

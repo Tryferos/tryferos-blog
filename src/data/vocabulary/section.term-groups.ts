@@ -2,6 +2,7 @@ import {
   IconAccessible,
   IconBolt,
   IconBox,
+  IconBoxMultiple,
   IconBulb,
   IconCamera,
   IconChecklist,
@@ -60,6 +61,7 @@ import { geometryTerms } from './terms/geometry.terms';
 import { natureTerms } from './terms/nature.terms';
 import { audioTerms } from './terms/audio.terms';
 import { productionTerms } from './terms/production.terms';
+import { threeDLookingTerms } from './terms/three-d-looking.terms';
 import { lineArtTerms } from './terms/line-art.terms';
 import type {
   TermGroup,
@@ -283,6 +285,14 @@ const illustrationTermGroups: TermGroup[] = [
       'Drawings made only of lines, from patent plates to notebook sketches.',
     Icon: IconPencil,
     terms: lineArtTerms,
+  },
+  {
+    slug: '3d-looking',
+    title: '3D-looking',
+    description:
+      'Ways to suggest depth with soft shading, polygon faces, cubes or pixels.',
+    Icon: IconBoxMultiple,
+    terms: threeDLookingTerms,
   },
 ];
 

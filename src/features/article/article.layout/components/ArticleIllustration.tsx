@@ -3,6 +3,7 @@
 import { LazyMotion, domAnimation } from 'motion/react';
 import * as m from 'motion/react-m';
 import Image from 'next/image';
+import { useTheme } from 'next-themes';
 import { useState } from 'react';
 
 import { IllustrationMembrane } from './IllustrationMembrane';
@@ -14,28 +15,39 @@ import {
 } from '@/data/motion.tokens';
 import type { Article } from '@/types/content.types';
 
-type Props = { illustration: Article['illustration']; sizes: string };
+type Props = {
+  illustration: Article['illustration'];
+  sizes: string;
+  isBlueprint?: boolean;
+};
 
-export function ArticleIllustration({ illustration, sizes }: Props) {
+export function ArticleIllustration({
+  illustration,
+  sizes,
+  isBlueprint = false,
+}: Props) {
+  const { resolvedTheme } = useTheme();
   const [loadedImage, setLoadedImage] = useState<HTMLImageElement>();
   const isLoaded = loadedImage !== undefined;
 
   return (
     <LazyMotion features={domAnimation}>
-      <Image
-        src={illustration.src}
-        alt=""
-        sizes={thumbnailSizes}
-        loading="eager"
-        decoding="sync"
-        placeholder="blur"
-        className="absolute inset-0 size-full scale-110 bg-right! object-cover object-right"
-      />
+      {!isBlueprint && (
+        <Image
+          src={illustration.src}
+          alt=""
+          sizes={thumbnailSizes}
+          loading="eager"
+          decoding="sync"
+          placeholder="blur"
+          className="absolute inset-0 size-full scale-110 bg-right! object-cover object-right"
+        />
+      )}
       <m.div
         initial={illustrationHidden}
         animate={isLoaded ? illustrationShown : illustrationHidden}
         transition={illustrationRevealTransition}
-        className="relative"
+        className={isBlueprint ? 'relative [&_canvas]:scale-100' : 'relative'}
       >
         <Image
           src={illustration.src}
@@ -45,9 +57,15 @@ export function ArticleIllustration({ illustration, sizes }: Props) {
           onLoad={event => {
             setLoadedImage(event.currentTarget);
           }}
-          className="aspect-2/1 w-full scale-110 object-cover object-right lg:aspect-3/1"
+          className={
+            isBlueprint
+              ? 'h-auto w-full'
+              : 'aspect-2/1 w-full scale-110 object-cover object-right lg:aspect-3/1'
+          }
         />
-        {loadedImage && <IllustrationMembrane image={loadedImage} />}
+        {loadedImage && (
+          <IllustrationMembrane key={resolvedTheme} image={loadedImage} />
+        )}
       </m.div>
     </LazyMotion>
   );

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 360 240" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg { color: #25211f; --paper: #f4f3f0; --rose: #b13260 }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f2eee9; --paper: #222120; --rose: #ff83ac }
+    }
+    .paper { fill: var(--paper) }
+  </style>
+  <rect width="360" height="240" class="paper" stroke="none"/>
+  <path d="M92 174a98 98 0 1 1 176 0"/>
+  <path d="M108 166a80 80 0 0 1 128-93" opacity=".28"/>
+  <path d="M236 73a80 80 0 0 1 16 93" stroke="var(--rose)" stroke-width="6"/>
+  <path d="M90 134h10m-3-34 10 4m9-32 8 8m21-29 4 10m31-17v11m35-4-4 10m33 11-8 8m27 20-10 4m17 30h-10"/>
+  <path d="M173 127l65-51-51 65z" class="paper"/>
+  <circle cx="180" cy="134" r="11" class="paper"/>
+  <path d="M143 177h74" opacity=".3"/>
+  <text x="180" y="196" text-anchor="middle" fill="currentColor" stroke="none" font-family="monospace" font-size="13" letter-spacing="1">MAX_TEMP</text>
+</svg>

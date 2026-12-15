@@ -7,7 +7,7 @@ import { SiteHeader } from '@/components/site-header/SiteHeader.shared';
 import { vocabularyHref } from '@/data/vocabulary.config';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
-import { SectionIllustration } from '@/components/section-illustration/SectionIllustration.shared';
+import { SectionIllustration } from '@/components/shared/SectionIllustration';
 import type { VocabularySection } from '@/types/vocabulary.types';
 import { TermGroupSection } from './components/term-group-section/TermGroupSection';
 import { TermViewSwitch } from './components/TermViewSwitch';

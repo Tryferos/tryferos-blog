@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 360 240" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg { color: #25211f; --paper: #f4f3f0; --rose: #b13260 }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f2eee9; --paper: #222120; --rose: #ff83ac }
+    }
+    .paper { fill: var(--paper) }
+  </style>
+  <rect width="360" height="240" class="paper" stroke="none"/>
+  <path d="M110 65h140c26 0 38 22 45 63l5 31c6 37-21 45-41 24l-28-30H129l-28 30c-20 21-47 13-41-24l5-31c7-41 19-63 45-63Z"/>
+  <path d="M89 111h36m-18-18v36" stroke-width="5"/>
+  <path d="M164 131h9m14 0h9" opacity=".6"/>
+  <circle cx="239" cy="120" r="9"/>
+  <circle cx="260" cy="99" r="9" stroke="var(--rose)" fill="var(--rose)"/>
+  <path d="M93 57q12-6 28-5m118 0q16-1 28 5" opacity=".45"/>
+</svg>

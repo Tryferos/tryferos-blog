@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 360 240" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg { color: #25211f; --paper: #f4f3f0; --rose: #b13260 }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f2eee9; --paper: #222120; --rose: #ff83ac }
+    }
+    .paper { fill: var(--paper) }
+  </style>
+  <rect width="360" height="240" class="paper" stroke="none"/>
+  <path d="M55 177h110" stroke-width="1.5" opacity=".55"/>
+  <circle cx="165" cy="177" r="4" class="paper"/>
+  <path d="M55 177C165 177 138 88 209 104" stroke="var(--rose)" stroke-width="3"/>
+  <rect x="50" y="172" width="10" height="10" class="paper"/>
+  <g transform="translate(209 104) rotate(63)">
+    <path d="M0 0-33-66-22-91H22L33-66Z" class="paper"/>
+    <path d="M0 0v-48"/>
+    <circle cy="-54" r="6"/>
+    <rect x="-28" y="-104" width="56" height="13" rx="2" class="paper"/>
+  </g>
+</svg>

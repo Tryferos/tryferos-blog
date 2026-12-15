@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { SectionIllustration } from '@/components/section-illustration/SectionIllustration.shared';
+import { SectionIllustration } from '@/components/shared/SectionIllustration';
 import { MetaLine } from '@/components/shared/MetaLine';
 import { Reveal } from '@/components/shared/Reveal';
 import { Spacer } from '@/components/shared/Spacer';

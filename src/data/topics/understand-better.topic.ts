@@ -1,6 +1,5 @@
-import commentsIllustration from '@/content/illustrations/comments.webp';
+import { blueprintImages } from '@/data/blueprint.images';
 import explicitDataFlowIllustration from '@/content/illustrations/explicit-data-flow.webp';
-import nameConditionsIllustration from '@/content/illustrations/name-conditions.webp';
 import smallFilesIllustration from '@/content/illustrations/small-files.webp';
 import typesAsDocumentationIllustration from '@/content/illustrations/types-as-documentation.webp';
 import { articleStatuses } from '@/data/article.statuses';
@@ -30,8 +29,8 @@ export const understandBetter: Topic = {
       description:
         'Use named conditions, status values and thresholds to make rules readable where they run.',
       illustration: {
-        src: nameConditionsIllustration,
-        alt: 'A flame marker gives one tick on a temperature dial a recognizable meaning.',
+        src: blueprintImages.nameConditions,
+        alt: 'A dial points to the start of a rose band marked MAX_TEMP.',
       },
       publishedAt: '2026-11-28',
       prompts: {
@@ -80,8 +79,8 @@ Then apply them to the codebase. Give numbers names that say what they control a
       description:
         'Stop using comments as a justification for bad naming conventions',
       illustration: {
-        src: commentsIllustration,
-        alt: 'A hand plane lifts a curling strip of comments from a block of code.',
+        src: blueprintImages.comments,
+        alt: 'A comment in the margin adds context to one line of code.',
       },
       publishedAt: '2026-11-14',
       prompts: {

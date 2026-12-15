@@ -21,6 +21,7 @@ const cardSizes =
   '(min-width: 80rem) 73rem, (min-width: 48rem) calc(100vw - 1rem), calc(100vw - 3rem)';
 
 export function ArticleLayout({ topic, article, action, children }: Props) {
+  const isPublished = articleModel.isPublished(article);
   const headline = articleModel.headlineParts(article);
 
   return (
@@ -34,57 +35,40 @@ export function ArticleLayout({ topic, article, action, children }: Props) {
       <Spacer size="lg" />
       <div
         data-membrane-area
-        className="relative isolate overflow-hidden rounded-2xl bg-hero-paper md:-mx-4 xl:-mx-16"
+        data-blueprint={isPublished || undefined}
+        className="group/hero relative isolate overflow-hidden rounded-2xl bg-hero-paper data-blueprint:bg-plate-paper lg:data-blueprint:flex lg:data-blueprint:flex-row-reverse lg:data-blueprint:items-center md:-mx-4 xl:-mx-16"
       >
-        <Image
-          src={headerPaper.light}
-          alt=""
-          fill
-          sizes={cardSizes}
-          className="-z-10 object-cover object-bottom dark:hidden"
-        />
-        <Image
-          src={headerPaper.dark}
-          alt=""
-          fill
-          sizes={cardSizes}
-          className="-z-10 hidden object-cover object-bottom dark:block"
-        />
-        <div className="absolute inset-x-0 top-0 -z-10 overflow-hidden mask-b-from-45% mask-b-to-100% lg:mask-b-from-85%">
-          <ArticleIllustration
-            illustration={article.illustration}
-            sizes={cardSizes}
-          />
-        </div>
-        <Image
-          src={headerFade.light}
-          alt=""
-          fill
-          sizes={cardSizes}
-          className="-z-10 hidden object-cover object-left-bottom lg:block dark:lg:hidden"
-        />
-        <Image
-          src={headerFade.dark}
-          alt=""
-          fill
-          sizes={cardSizes}
-          className="-z-10 hidden object-cover object-left-bottom dark:lg:block"
-        />
+        {isPublished ? (
+          <div className="mx-auto w-full max-w-lg overflow-hidden lg:w-2/5 lg:mask-x-from-85%">
+            <ArticleIllustration
+              illustration={article.illustration}
+              sizes={cardSizes}
+              isBlueprint
+            />
+          </div>
+        ) : (
+          <UpcomingArtwork article={article} />
+        )}
         {action !== undefined && (
-          <div className="absolute top-4 right-4 md:top-6 md:right-6">
+          <div className="absolute top-2 right-2 md:top-4 md:right-4">
             {action}
           </div>
         )}
-        <div aria-hidden className="aspect-100/44 w-full lg:aspect-100/22" />
-        <div className="flex flex-col px-6 md:px-10">
+        {!isPublished && (
+          <div aria-hidden className="aspect-100/44 w-full lg:aspect-100/22" />
+        )}
+        <div className="flex flex-col px-6 md:px-10 lg:group-data-blueprint/hero:w-3/5">
+          {isPublished && <Spacer size="xl" />}
           <div className="relative">
             <div
               aria-hidden
-              className="absolute -inset-x-10 -inset-y-8 -z-10 max-w-3xl rounded-full bg-hero-paper/80 blur-2xl lg:hidden"
+              className="absolute -inset-x-10 -inset-y-8 -z-10 max-w-3xl rounded-full bg-hero-paper/80 blur-2xl group-data-blueprint/hero:hidden lg:hidden"
             />
-            <h1 className="relative max-w-2xl pl-5 before:absolute before:inset-y-4 before:left-0 before:w-1 before:rounded-full before:bg-ink-red font-sans text-3xl leading-hero-title font-bold tracking-hero-title text-balance text-foreground sm:text-4xl lg:text-5xl">
+            <h1 className="relative max-w-2xl pl-5 before:absolute before:inset-y-4 before:left-0 before:w-1 before:rounded-full before:bg-ink-red group-data-blueprint/hero:before:bg-link font-sans text-3xl leading-hero-title font-bold tracking-hero-title text-balance text-foreground sm:text-4xl lg:text-5xl">
               {headline.lead}{' '}
-              <span className="text-ink-red">{headline.emphasis}</span>
+              <span className="text-ink-red group-data-blueprint/hero:text-link">
+                {headline.emphasis}
+              </span>
             </h1>
             <Spacer size="sm" />
             <p className="max-w-xl pl-5 text-lg leading-hero-description text-foreground/80">
@@ -97,5 +81,46 @@ export function ArticleLayout({ topic, article, action, children }: Props) {
         </div>
       </div>
     </header>
+  );
+}
+
+function UpcomingArtwork({ article }: { article: Article }) {
+  return (
+    <>
+      <Image
+        src={headerPaper.light}
+        alt=""
+        fill
+        sizes={cardSizes}
+        className="-z-10 object-cover object-bottom dark:hidden"
+      />
+      <Image
+        src={headerPaper.dark}
+        alt=""
+        fill
+        sizes={cardSizes}
+        className="-z-10 hidden object-cover object-bottom dark:block"
+      />
+      <div className="absolute inset-x-0 top-0 -z-10 overflow-hidden mask-b-from-45% mask-b-to-100% lg:mask-b-from-85%">
+        <ArticleIllustration
+          illustration={article.illustration}
+          sizes={cardSizes}
+        />
+      </div>
+      <Image
+        src={headerFade.light}
+        alt=""
+        fill
+        sizes={cardSizes}
+        className="-z-10 hidden object-cover object-left-bottom lg:block dark:lg:hidden"
+      />
+      <Image
+        src={headerFade.dark}
+        alt=""
+        fill
+        sizes={cardSizes}
+        className="-z-10 hidden object-cover object-left-bottom dark:lg:block"
+      />
+    </>
   );
 }

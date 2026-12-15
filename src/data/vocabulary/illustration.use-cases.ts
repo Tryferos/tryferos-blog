@@ -6,3 +6,13 @@ export const illustrationUseCases = [
   { slug: 'pricing', label: 'Pricing tier icons' },
   { slug: 'success', label: 'Success' },
 ];
+
+export const threeDUseCases = [
+  { slug: 'achievements', label: 'Achievement badges' },
+  { slug: 'custom-avatar', label: 'Custom user avatars' },
+  { slug: 'paywall', label: 'Subscription paywall' },
+  { slug: 'daily-reward', label: 'Daily reward' },
+  { slug: 'hero', label: 'Landing page hero' },
+  { slug: 'avatar-selection', label: 'Avatar selection' },
+  { slug: 'category-icons', label: 'Category icons' },
+];

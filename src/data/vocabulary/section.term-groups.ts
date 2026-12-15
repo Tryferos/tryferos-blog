@@ -290,7 +290,7 @@ const illustrationTermGroups: TermGroup[] = [
     slug: '3d-looking',
     title: '3D-looking',
     description:
-      'Ways to suggest depth with soft shading, polygon faces, cubes or pixels.',
+      'Ways to show depth, from blocky game sprites to lifelike renders.',
     Icon: IconBoxMultiple,
     terms: threeDLookingTerms,
   },

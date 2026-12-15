@@ -10,8 +10,7 @@ export type ThemedImage = { light: string; dark: string };
 
 export type TermExample = {
   prompt: string;
-  caption: string;
-  image: ThemedImage;
+  images: ThemedImage[];
 };
 
 export type Term = {

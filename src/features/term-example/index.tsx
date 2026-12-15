@@ -1,6 +1,8 @@
 import { IconArrowLeft } from '@tabler/icons-react';
 
 import { CopySnippet } from '@/components/shared/CopySnippet';
+import { Eyebrow } from '@/components/shared/Eyebrow';
+import { Grid } from '@/components/shared/Grid';
 import { Link } from '@/components/shared/Link';
 import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
 import { PageMain } from '@/components/shared/PageMain';
@@ -42,10 +44,6 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
         />
         <Spacer size="lg" />
         <Reveal part="header" className="max-w-2xl">
-          <p className="text-sm text-muted-foreground">
-            {group.title} · Example output
-          </p>
-          <Spacer size="xs" />
           <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
             {term.name}
           </h1>
@@ -53,15 +51,24 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
           <p className="text-lg leading-relaxed text-prose">{term.meaning}</p>
         </Reveal>
         <Spacer size="xl" />
-        <figure className="relative aspect-16/10 w-full overflow-hidden rounded-xl border bg-muted">
-          <ThemedShot
-            image={example.image}
-            alt={`The landing page drawn in ${term.name.toLowerCase()}`}
-            isPriority
-          />
-        </figure>
-        <Spacer size="sm" />
-        <p className="text-sm text-muted-foreground">{example.caption}</p>
+        <Grid gap="xl" className="sm:grid-cols-2">
+          {example.images.map((image, index) => {
+            const label = `Example ${String(index + 1)}`;
+            return (
+              <figure key={image.light}>
+                <Eyebrow>{label}</Eyebrow>
+                <Spacer size="sm" />
+                <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border bg-background">
+                  <ThemedShot
+                    image={image}
+                    alt={`${label} of ${term.name.toLowerCase()}`}
+                    isPriority
+                  />
+                </div>
+              </figure>
+            );
+          })}
+        </Grid>
         <Spacer size="xl" />
         <div className="max-w-2xl">
           <CopySnippet title="The words in the prompt" text={example.prompt} />

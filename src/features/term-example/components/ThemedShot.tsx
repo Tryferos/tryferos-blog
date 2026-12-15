@@ -15,7 +15,7 @@ export function ThemedShot({ image, alt, isPriority = false }: Props) {
         fill
         sizes={exampleImageSizes}
         priority={isPriority}
-        className="object-cover object-top dark:hidden"
+        className="object-contain dark:hidden"
       />
       <Image
         src={image.dark}
@@ -23,7 +23,7 @@ export function ThemedShot({ image, alt, isPriority = false }: Props) {
         fill
         sizes={exampleImageSizes}
         priority={isPriority}
-        className="hidden object-cover object-top dark:block"
+        className="hidden object-contain dark:block"
       />
     </>
   );

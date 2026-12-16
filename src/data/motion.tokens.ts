@@ -215,8 +215,6 @@ export const socialIconHover = {
   xStroke: { rotate: 14 },
   xSlash: { rotate: -14 },
 };
-export const cvIconRest = { rotateZ: 0, rotateX: 0, rotateY: 0 };
-export const cvIconHover = { rotateZ: 8, rotateX: 12, rotateY: 20 };
 export const socialIconOrigin = {
   right: { originX: 1 },
   bottom: { originY: 1 },

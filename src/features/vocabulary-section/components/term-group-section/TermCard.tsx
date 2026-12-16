@@ -38,6 +38,7 @@ export function TermCard({ term, plateHref, exampleHref }: Props) {
               variant="outline"
               size="sm"
               className="self-start"
+              prefetch
             >
               <IconSparkles />
               View breakdown
@@ -53,6 +54,7 @@ export function TermCard({ term, plateHref, exampleHref }: Props) {
               variant="outline"
               size="sm"
               className="self-start"
+              prefetch
             >
               <IconPhoto />
               {term.example.shots.length} examples

@@ -67,6 +67,7 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
         href={`${sectionHref}#${termModel.id(group, term)}`}
         variant="ghost"
         className="-ml-2.5"
+        prefetch
       >
         <IconArrowLeft />
         Back to {section.title.toLowerCase()}

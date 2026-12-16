@@ -14,6 +14,7 @@ export function TermMedia({ term, plateHref, exampleHref }: Props) {
       href={exampleHref}
       tabIndex={-1}
       aria-hidden
+      prefetch
       className="block rounded-lg transition-opacity hover:opacity-85"
     >
       <TermVisual term={term} plateHref={plateHref} />

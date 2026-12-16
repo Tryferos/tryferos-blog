@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { ArrowTrail } from '@/components/shared/ArrowTrail';
 import { MetaLine } from '@/components/shared/MetaLine';
 import { PublishedDate } from '@/components/shared/PublishedDate';
 import { Spacer } from '@/components/shared/Spacer';
@@ -33,7 +34,10 @@ export function ArticleListItem({ topic, article }: Props) {
         </Item.Media>
         <Item.Content className="max-sm:basis-full">
           <Badge variant="soft">{topic.title}</Badge>
-          <Item.Title size="xl">{article.title}</Item.Title>
+          <Item.Title size="xl-static">
+            {article.title}
+            <ArrowTrail />
+          </Item.Title>
           <Item.Description variant="lead">
             {article.description}
           </Item.Description>

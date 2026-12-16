@@ -1,9 +1,11 @@
 'use client';
 
-import type { SearchGroupOf, SearchScope } from '@/types/search.types';
-import type { TermLink } from '@/types/vocabulary.types';
+import { useSelectedLayoutSegment } from 'next/navigation';
+import { Suspense } from 'react';
 
-import { SearchLauncher } from './SearchLauncher.shared';
+import type { TermSearchSection } from '@/types/vocabulary.types';
+
+import { SearchLauncher, SearchLauncherTrigger } from './SearchLauncher.shared';
 import { SearchDialog } from './search-dialog/SearchDialog.shared';
 import { TermPreview } from './search-dialog/term/TermPreview';
 import { TermResult } from './search-dialog/term/TermResult';
@@ -16,11 +18,27 @@ const termSearchCopy = {
 };
 
 type Props = {
-  groups: SearchGroupOf<TermLink>[];
-  scope?: SearchScope<TermLink>;
+  sections: TermSearchSection[];
 };
 
-export function TermSearch({ groups, scope }: Props) {
+export function TermSearch({ sections }: Props) {
+  return (
+    <Suspense
+      fallback={<SearchLauncherTrigger label={termSearchCopy.placeholder} />}
+    >
+      <ScopedTermSearch sections={sections} />
+    </Suspense>
+  );
+}
+
+type ScopedTermSearchProps = {
+  sections: TermSearchSection[];
+};
+
+function ScopedTermSearch({ sections }: ScopedTermSearchProps) {
+  const activeSlug = useSelectedLayoutSegment();
+  const groups = sections.flatMap(section => section.groups);
+  const scope = sections.find(section => section.slug === activeSlug);
   const label =
     scope === undefined
       ? termSearchCopy.placeholder

@@ -1,6 +1,7 @@
 import type { Icon } from '@tabler/icons-react';
 
 import type { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
+import type { SearchScope } from '@/types/search.types';
 
 export type VocabularySection = (typeof vocabularySections)[number];
 
@@ -41,4 +42,8 @@ export type TermLink = {
   scene?: RewardScene;
   name: string;
   meaning: string;
+};
+
+export type TermSearchSection = SearchScope<TermLink> & {
+  slug: VocabularySectionSlug;
 };

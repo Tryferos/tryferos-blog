@@ -31,7 +31,7 @@ export function SearchLauncher({ label, children }: Props) {
 
   return (
     <>
-      <SearchTrigger
+      <SearchLauncherTrigger
         label={label}
         onOpen={() => {
           setOpen(true);
@@ -42,9 +42,12 @@ export function SearchLauncher({ label, children }: Props) {
   );
 }
 
-type SearchTriggerProps = { label: string; onOpen: () => void };
+type SearchLauncherTriggerProps = { label: string; onOpen?: () => void };
 
-function SearchTrigger({ label, onOpen }: SearchTriggerProps) {
+export function SearchLauncherTrigger({
+  label,
+  onOpen,
+}: SearchLauncherTriggerProps) {
   const modLabel = useModLabel();
   return (
     <Button

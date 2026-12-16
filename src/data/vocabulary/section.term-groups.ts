@@ -30,6 +30,7 @@ import {
   IconVolume,
 } from '@tabler/icons-react';
 
+import { gamificationTermGroups } from './gamification.term-groups';
 import { illustrationTermGroups } from './illustration.term-groups';
 import { layoutTerms } from './terms/layout.terms';
 import { typographyTerms } from './terms/typography.terms';
@@ -278,4 +279,5 @@ export const sectionTermGroups = {
   design: designTermGroups,
   game: gameTermGroups,
   illustration: illustrationTermGroups,
+  gamification: gamificationTermGroups,
 } satisfies Record<VocabularySectionSlug, TermGroup[]>;

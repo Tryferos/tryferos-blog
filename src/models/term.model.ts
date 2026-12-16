@@ -33,6 +33,7 @@ function link(
   return {
     href: `${vocabularySectionModel.href(section)}#${termId}`,
     plateHref: plateHref(section, group, term),
+    scene: term.breakdown?.scene,
     name: term.name,
     meaning: term.meaning,
   };
@@ -46,6 +47,10 @@ function searchGroup(
     title: group.title,
     links: group.terms.map(term => link(section, group, term)),
   };
+}
+
+export function hasPage(term: Term) {
+  return term.example !== undefined || term.breakdown !== undefined;
 }
 
 export function exampleHref(
@@ -67,7 +72,7 @@ export function find(groups: TermGroup[], termId: string) {
 export function exampleParams(groups: TermGroup[]) {
   return groups.flatMap(group =>
     group.terms
-      .filter(term => term.example !== undefined)
+      .filter(term => hasPage(term))
       .map(term => ({ term: id(group, term) })),
   );
 }

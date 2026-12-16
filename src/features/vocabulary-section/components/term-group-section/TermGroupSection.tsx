@@ -47,7 +47,7 @@ export function TermGroupSection({ section, group, position }: Props) {
                 term={term}
                 plateHref={termModel.plateHref(section, group, term)}
                 exampleHref={
-                  term.example
+                  termModel.hasPage(term)
                     ? termModel.exampleHref(section, group, term)
                     : undefined
                 }

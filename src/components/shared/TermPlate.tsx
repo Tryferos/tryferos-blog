@@ -1,6 +1,10 @@
-type Props = { href: string };
+import { RewardScene } from '@/components/reward-scene/RewardScene.shared';
+import type { RewardScene as RewardSceneSlug } from '@/types/vocabulary.types';
 
-export function TermPlate({ href }: Props) {
+type Props = { href: string; scene?: RewardSceneSlug };
+
+export function TermPlate({ href, scene }: Props) {
+  if (scene !== undefined) return <RewardScene scene={scene} device="web" />;
   return (
     <div className="relative aspect-5/3 w-full overflow-hidden rounded-lg bg-plate-paper">
       <svg

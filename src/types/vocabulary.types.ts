@@ -14,10 +14,15 @@ export type TermExample = {
   shots: TermExampleShot[];
 };
 
+export type RewardScene = 'order-completed';
+
+export type TermBreakdown = { scene: RewardScene };
+
 export type Term = {
   name: string;
   meaning: string;
   example?: TermExample;
+  breakdown?: TermBreakdown;
 };
 
 export type TermMatch = { group: TermGroup; term: Term };
@@ -33,6 +38,7 @@ export type TermGroup = {
 export type TermLink = {
   href: string;
   plateHref: string;
+  scene?: RewardScene;
   name: string;
   meaning: string;
 };

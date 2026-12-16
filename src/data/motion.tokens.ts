@@ -267,3 +267,52 @@ export const mascotMotion = {
   puzzleLift: -2,
   planeStart: { x: -8, y: 14 },
 } as const;
+
+export const sceneMotion = {
+  ease: heartEaseOut,
+  step: 0.3,
+  quick: 0.15,
+  spinDegrees: 720,
+  stagger: 0.06,
+  rise: 6,
+  press: 0.96,
+  hidden: { sheet: '100%', banner: '-140%' },
+  pulse: { scale: 2.6, opacity: 0.6, duration: 0.7 },
+};
+export const confettiMotion = {
+  pieces: 22,
+  widthCqw: { web: 90, mobile: 23 },
+  fallCqw: { web: 42, mobile: 46 },
+  swayCqw: 1.5,
+  spinDegrees: 360,
+  flips: 3,
+  duration: 1.8,
+  durationSpread: 0.7,
+  delaySpread: 0.7,
+  fadeInSeconds: 0.15,
+  goldenRatio: 0.618034,
+  shimmerLag: 0.08,
+};
+export const confettiPopMotion = {
+  pieces: 28,
+  spreadCqw: { web: 34, mobile: 14 },
+  riseCqw: { web: 18, mobile: 14 },
+  fallCqw: { web: 36, mobile: 40 },
+  drift: 1.3,
+  jitterSteps: 3,
+  spinDegrees: 540,
+  duration: 1.6,
+  fadeFrom: 0.7,
+};
+export const orderCompletedBeats = {
+  web: { press: 0.5, check: 1.5, swap: 2.1, confetti: 2.25 },
+  mobile: {
+    sheet: 0.3,
+    press: 1.1,
+    check: 2.1,
+    dismiss: 2.6,
+    confetti: 2.75,
+    pulse: 3,
+    banner: 3.2,
+  },
+};

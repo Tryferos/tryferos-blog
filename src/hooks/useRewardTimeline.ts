@@ -1,0 +1,70 @@
+import { useAnimate, useReducedMotion } from 'motion/react';
+import type { Timeline } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+
+import { playbackStatuses } from '@/data/playback.statuses';
+import { scenePassSlugs } from '@/data/scene.devices';
+import { rewardCues, rewardTimelines } from '@/lib/reward-timelines';
+import { playSceneSound } from '@/lib/scene-sounds';
+import { primeSparkle } from '@/lib/sparkle-sound';
+import type {
+  PlaybackStatus,
+  RewardTimelineOptions,
+  SceneDevice,
+} from '@/types/reward-scene.types';
+import type { RewardScene } from '@/types/vocabulary.types';
+
+export function useRewardTimeline(
+  scene: RewardScene,
+  device: SceneDevice,
+  { isMuted = true, pass = scenePassSlugs.after }: RewardTimelineOptions = {},
+) {
+  const [scope, animate] = useAnimate<HTMLDivElement>();
+  const timeline = useRef<Timeline>(null);
+  const isMutedRef = useRef(isMuted);
+  const [status, setStatus] = useState<PlaybackStatus>(playbackStatuses.ended);
+  const isReducedMotion = useReducedMotion() ?? false;
+  const isPaused = status === playbackStatuses.paused;
+
+  useEffect(() => {
+    isMutedRef.current = isMuted;
+  }, [isMuted]);
+
+  useEffect(() => () => timeline.current?.stop(), []);
+
+  const replay = () => {
+    if (isReducedMotion) return;
+    if (!isMutedRef.current) primeSparkle();
+    timeline.current?.stop();
+    const created = animate(rewardTimelines[scene][device](pass), {
+      onComplete: () => {
+        setStatus(playbackStatuses.ended);
+      },
+    });
+    for (const cue of rewardCues[scene][device](pass)) {
+      created.call(direction => {
+        const isForward = direction === 1;
+        if (isForward && !isMutedRef.current) playSceneSound(cue.sound);
+      }, cue.at);
+    }
+    timeline.current = created;
+    setStatus(playbackStatuses.playing);
+  };
+
+  const play = () => {
+    if (!isPaused) {
+      replay();
+      return;
+    }
+    if (!isMutedRef.current) primeSparkle();
+    timeline.current?.play();
+    setStatus(playbackStatuses.playing);
+  };
+
+  const pause = () => {
+    timeline.current?.pause();
+    setStatus(playbackStatuses.paused);
+  };
+
+  return { scope, status, isReducedMotion, play, pause, replay };
+}

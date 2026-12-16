@@ -7,6 +7,8 @@ const sounds = {
   themeChanged: 'notification/popup',
   copied: 'notification/success',
   viewChanged: 'ui/button_squishy',
+  orderSuccess: 'ui/success_chime',
+  confettiPop: 'ui/pop_open',
 } as const;
 
 const volume = 0.15;

@@ -54,6 +54,7 @@
   --mascot-linter: oklch(0.66 0.14 300);
   --mascot-skills: oklch(0.72 0.15 28);
   --mascot-ink: oklch(0.22 0.02 50);
+  --reward-success: oklch(0.6 0.15 150);
   --noise-opacity: 0.1;
   --plate-paper: #f4f3f0;
   --plate-sheet: var(--background);

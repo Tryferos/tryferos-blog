@@ -13,7 +13,7 @@ export function TermPreview({ group, link, onNavigate }: Props) {
   return (
     <Column gap="md">
       <div className="overflow-hidden rounded-xl">
-        <TermPlate href={link.plateHref} />
+        <TermPlate href={link.plateHref} scene={link.scene} />
       </div>
       <PreviewHeading
         eyebrow={group.title}

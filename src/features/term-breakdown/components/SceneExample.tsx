@@ -46,7 +46,7 @@ export function SceneExample({
     <Column gap="sm">
       <div className="relative rounded-2xl border bg-card p-2">
         <RewardScene ref={scope} scene={scene} device={device} pass={pass} />
-        <Badge className="absolute top-4 left-4">{label}</Badge>
+        <Badge className="absolute top-3 left-3">{label}</Badge>
       </div>
       <Row gap="sm" className="items-center">
         <IconButton

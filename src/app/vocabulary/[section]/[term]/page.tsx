@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
 
 import { sectionTermGroups } from '@/data/vocabulary/section.term-groups';
 import { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
@@ -17,7 +16,9 @@ export function generateStaticParams() {
   );
 }
 
-async function resolve(params: TermPageProps['params']) {
+async function resolve(
+  params: PageProps<'/vocabulary/[section]/[term]'>['params'],
+) {
   const { section: sectionSlug, term: termId } = await params;
   const section = vocabularySectionModel.find(vocabularySections, sectionSlug);
   if (!section) return undefined;
@@ -40,18 +41,9 @@ export async function generateMetadata({
   };
 }
 
-type TermPageProps = PageProps<'/vocabulary/[section]/[term]'>;
-type TermRouteProps = { params: TermPageProps['params'] };
-
-export default function TermExamplePage({ params }: TermPageProps) {
-  return (
-    <Suspense>
-      <TermExampleRoute params={params} />
-    </Suspense>
-  );
-}
-
-async function TermExampleRoute({ params }: TermRouteProps) {
+export default async function TermExamplePage({
+  params,
+}: PageProps<'/vocabulary/[section]/[term]'>) {
   const resolved = await resolve(params);
   if (!resolved) notFound();
 

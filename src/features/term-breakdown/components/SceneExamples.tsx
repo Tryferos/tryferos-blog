@@ -5,12 +5,16 @@ import { useState } from 'react';
 import { Column } from '@/components/shared/Column';
 import { CopySnippet } from '@/components/shared/CopySnippet';
 import { Grid } from '@/components/shared/Grid';
+import { Reveal } from '@/components/shared/Reveal';
 import { rewardPrompts } from '@/data/reward.prompts';
 import { sceneDevices, scenePasses } from '@/data/scene.devices';
 import type { RewardScene } from '@/types/vocabulary.types';
 
 import { PromptKeywords } from './PromptKeywords';
 import { SceneExample } from './SceneExample';
+
+const promptsPosition = sceneDevices.length;
+const keywordsPosition = promptsPosition + 1;
 
 type Props = { scene: RewardScene };
 
@@ -22,8 +26,14 @@ export function SceneExamples({ scene }: Props) {
 
   return (
     <Column gap="2xl">
-      {sceneDevices.map(device => (
-        <Column key={device.slug} gap="md" render={<section />}>
+      {sceneDevices.map((device, index) => (
+        <Column
+          key={device.slug}
+          gap="md"
+          render={
+            <Reveal part="section" position={index} render={<section />} />
+          }
+        >
           <h2 className="text-2xl font-semibold">{device.label}</h2>
           <Grid gap="lg" className="items-start lg:grid-cols-2">
             {scenePasses.map(pass => (
@@ -40,7 +50,16 @@ export function SceneExamples({ scene }: Props) {
           </Grid>
         </Column>
       ))}
-      <Column gap="md" render={<section />}>
+      <Column
+        gap="md"
+        render={
+          <Reveal
+            part="section"
+            position={promptsPosition}
+            render={<section />}
+          />
+        }
+      >
         <h2 className="text-2xl font-semibold">Prompts</h2>
         <Grid gap="lg" className="items-start lg:grid-cols-2">
           {scenePasses.map(pass => (
@@ -52,7 +71,7 @@ export function SceneExamples({ scene }: Props) {
           ))}
         </Grid>
       </Column>
-      <PromptKeywords scene={scene} />
+      <PromptKeywords scene={scene} position={keywordsPosition} />
     </Column>
   );
 }

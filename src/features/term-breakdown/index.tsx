@@ -5,6 +5,7 @@ import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
 import { Spacer } from '@/components/shared/Spacer';
+import { sceneDevices } from '@/data/scene.devices';
 import { vocabularyHref } from '@/data/vocabulary.config';
 import * as termModel from '@/models/term.model';
 import * as vocabularySectionModel from '@/models/vocabulary-section.model';
@@ -16,6 +17,9 @@ import type {
 } from '@/types/vocabulary.types';
 
 import { SceneExamples } from './components/SceneExamples';
+
+const trailingBreakdownSections = 2;
+const backLinkPosition = sceneDevices.length + trailingBreakdownSections;
 
 type Props = {
   section: VocabularySection;
@@ -51,15 +55,17 @@ export function TermBreakdownScreen({
       <Spacer size="xl" />
       <SceneExamples scene={breakdown.scene} />
       <Spacer size="xl" />
-      <Link
-        href={`${sectionHref}#${termModel.id(group, term)}`}
-        variant="ghost"
-        className="-ml-2.5"
-        prefetch
-      >
-        <IconArrowLeft />
-        Back to {section.title.toLowerCase()}
-      </Link>
+      <Reveal part="section" position={backLinkPosition}>
+        <Link
+          href={`${sectionHref}#${termModel.id(group, term)}`}
+          variant="ghost"
+          className="-ml-2.5"
+          prefetch
+        >
+          <IconArrowLeft />
+          Back to {section.title.toLowerCase()}
+        </Link>
+      </Reveal>
     </PageMain>
   );
 }

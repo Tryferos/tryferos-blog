@@ -49,7 +49,12 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
       <Spacer size="xl" />
       <Grid gap="xl" className="sm:grid-cols-2">
         {example.shots.map(({ label, image }, index) => (
-          <figure key={image.light}>
+          <Reveal
+            key={image.light}
+            part="section"
+            position={index}
+            render={<figure />}
+          >
             <Eyebrow>{label}</Eyebrow>
             <Spacer size="sm" />
             <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border bg-background">
@@ -59,19 +64,21 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
                 isPriority={index < priorityShotCount}
               />
             </div>
-          </figure>
+          </Reveal>
         ))}
       </Grid>
       <Spacer size="xl" />
-      <Link
-        href={`${sectionHref}#${termModel.id(group, term)}`}
-        variant="ghost"
-        className="-ml-2.5"
-        prefetch
-      >
-        <IconArrowLeft />
-        Back to {section.title.toLowerCase()}
-      </Link>
+      <Reveal part="section" position={example.shots.length}>
+        <Link
+          href={`${sectionHref}#${termModel.id(group, term)}`}
+          variant="ghost"
+          className="-ml-2.5"
+          prefetch
+        >
+          <IconArrowLeft />
+          Back to {section.title.toLowerCase()}
+        </Link>
+      </Reveal>
     </PageMain>
   );
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { SectionIllustration } from '@/components/shared/SectionIllustration';
+import { ArrowTrail } from '@/components/shared/ArrowTrail';
 import { MetaLine } from '@/components/shared/MetaLine';
 import { Reveal } from '@/components/shared/Reveal';
 import { Spacer } from '@/components/shared/Spacer';
@@ -12,7 +13,6 @@ import { formatCount } from '@/lib/format-count';
 import * as termModel from '@/models/term.model';
 import * as vocabularySectionModel from '@/models/vocabulary-section.model';
 import type { VocabularySection } from '@/types/vocabulary.types';
-import { ArrowTrail } from './ArrowTrail';
 
 type Props = { section: VocabularySection };
 
@@ -39,7 +39,7 @@ export function SectionListItem({ section }: Props) {
           </Badge>
           <Item.Title size="xl-static">
             {section.title}
-            <ArrowTrail className="text-muted-foreground transition-colors group-hover/item:text-primary" />
+            <ArrowTrail />
           </Item.Title>
           <Item.Description variant="lead">
             {section.description}

@@ -7,7 +7,10 @@ import { SiteHeader } from '@/components/site-header/SiteHeader.shared';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
 import { vocabularySheet } from '@/data/blueprint-sheets/vocabulary.sheet';
-import { vocabularyHref } from '@/data/vocabulary.config';
+import {
+  vocabularyDescription,
+  vocabularyHref,
+} from '@/data/vocabulary.config';
 import { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
 import { SectionListItem } from './components/SectionListItem';
 
@@ -25,7 +28,7 @@ export function VocabularyScreen() {
             </h1>
             <Spacer size="md" />
             <p className="text-lg leading-relaxed text-prose">
-              Knowing what to ask, guides the agent to what you imagine
+              {vocabularyDescription}
             </p>
           </Reveal>
           <HeaderBlueprint sheet={vocabularySheet} />

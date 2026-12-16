@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 
+import { vocabularyDescription } from '@/data/vocabulary.config';
 import { VocabularyScreen } from '@/features/vocabulary';
 
 export const metadata: Metadata = {
   title: 'AI Vocabulary',
-  description: 'Knowing what to ask, guides the agent to what you imagine',
+  description: vocabularyDescription,
 };
 
 export default function VocabularyPage() {

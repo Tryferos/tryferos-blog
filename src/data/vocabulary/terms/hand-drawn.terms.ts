@@ -30,15 +30,6 @@ export const handDrawnTerms: Term[] = [
     ]),
   },
   {
-    name: 'Marker rendering',
-    meaning:
-      'Broad strokes of colour overlap in visible bands, often alongside precise pen outlines.',
-    example: showcaseExample('marker-rendering', [
-      { slug: 'travel-postcard', label: 'Broad strokes across the cliffs' },
-      { slug: 'museum-poster', label: 'Striped butterfly wings' },
-    ]),
-  },
-  {
     name: 'Field notes / naturalist plate',
     meaning:
       'An observational drawing with labels that point out the features of a specimen.',

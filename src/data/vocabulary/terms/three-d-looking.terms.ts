@@ -33,12 +33,6 @@ export const threeDLookingTerms: Term[] = [
     example: showcaseExample('isometric-3d', threeDUseCases),
   },
   {
-    name: 'Diorama',
-    meaning:
-      'A miniature scene where the subject, scenery and props share a small base.',
-    example: showcaseExample('diorama', threeDUseCases),
-  },
-  {
     name: 'Toy-like 3D',
     meaning:
       'Chunky proportions, simple details and a smooth finish that make objects look like collectible toys.',
@@ -51,27 +45,9 @@ export const threeDLookingTerms: Term[] = [
     example: showcaseExample('inflated-3d', threeDUseCases),
   },
   {
-    name: 'Abstract 3D',
-    meaning:
-      'An arrangement of shapes, colours and materials that suggests an idea without depicting it literally.',
-    example: showcaseExample('abstract-3d', threeDUseCases),
-  },
-  {
-    name: 'Extruded 3D',
-    meaning:
-      'A flat shape extended in one direction to give it depth and visible side faces.',
-    example: showcaseExample('extruded-3d', threeDUseCases),
-  },
-  {
     name: 'Cel shading',
     meaning:
       'Hard-edged bands of light and shadow give a solid form a cartoon look.',
     example: showcaseExample('cel-shading', threeDUseCases),
-  },
-  {
-    name: 'Photorealistic 3D',
-    meaning:
-      'Lighting, reflections and surface detail that make a render look like a photograph.',
-    example: showcaseExample('photorealistic-3d', threeDUseCases),
   },
 ];

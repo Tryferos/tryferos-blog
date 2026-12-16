@@ -44,21 +44,28 @@ export function ScrollAwareHeader({ children }: Props) {
       const { scrollHeight } = document.documentElement;
       const hasLayoutShifted = scrollHeight !== lastScrollHeight;
       lastScrollHeight = scrollHeight;
-      if (hasLayoutShifted) {
-        directionStartY = window.scrollY;
+
+      const maxScrollY = Math.max(scrollHeight - window.innerHeight, 0);
+      const scrollY = Math.min(Math.max(window.scrollY, 0), maxScrollY);
+      const headerHeight = headerRef.current?.offsetHeight ?? 0;
+      const isWithinHeader = scrollY <= headerHeight;
+
+      if (isWithinHeader) {
+        send(headerEvents.reachedTop);
+        directionStartY = scrollY;
         return;
       }
 
-      const maxScrollY = scrollHeight - window.innerHeight;
-      const scrollY = Math.min(Math.max(window.scrollY, 0), maxScrollY);
-      const headerHeight = headerRef.current?.offsetHeight ?? 0;
+      if (hasLayoutShifted) {
+        directionStartY = scrollY;
+        return;
+      }
+
       const travelled = scrollY - directionStartY;
-      const isWithinHeader = scrollY <= headerHeight;
       const hasScrolledDown = travelled > headerToggleScrollPixels;
       const hasScrolledUp = travelled < -headerToggleScrollPixels;
 
-      if (isWithinHeader) send(headerEvents.reachedTop);
-      else if (hasScrolledUp) send(headerEvents.scrolledUp);
+      if (hasScrolledUp) send(headerEvents.scrolledUp);
       else if (hasScrolledDown) send(headerEvents.scrolledDown);
       else return;
       directionStartY = scrollY;

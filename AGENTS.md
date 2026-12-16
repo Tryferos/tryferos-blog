@@ -30,6 +30,7 @@ Run `bun check`, then `bun run build`. Fix findings in the code, never by disabl
 - A part of a screen with its own components can be a sub-feature in `src/features/<name>/<name>.<part>/`, like `article.sidebar/`. Routes in `src/app/` handle params and metadata, then render the screen.
 - Name conditions: `const isDraft = article.status === statuses.draft`, not inline in the `if`.
 - Animation offsets come from `src/data/motion.tokens.ts`. Add a token there rather than an inline offset.
+- Example UIs never use a name that could be a real brand. Name the business `Examply` and use `example.com` for every URL and email.
 
 ### Model Convention
 

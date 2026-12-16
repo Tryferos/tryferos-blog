@@ -23,5 +23,3 @@ export type SceneCue = { sound: SceneSound; at: number };
 export type RewardTimelineOptions = { isMuted?: boolean; pass?: ScenePass };
 
 export type CelebrationBeats = { check: number; confetti: number };
-
-export type PromptKeyword = { word: string; instead?: string; effect: string };

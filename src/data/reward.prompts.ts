@@ -1,4 +1,4 @@
-import type { PromptKeyword, ScenePass } from '@/types/reward-scene.types';
+import type { ScenePass } from '@/types/reward-scene.types';
 import type { RewardScene } from '@/types/vocabulary.types';
 
 export const rewardPrompts: Record<RewardScene, Record<ScenePass, string>> = {
@@ -11,21 +11,10 @@ Confetti rain from above: sparse and small, fading over their lifetime. Play a s
   },
 };
 
-export const rewardKeywords: Record<RewardScene, PromptKeyword[]> = {
+export const rewardKeywords: Record<RewardScene, string[]> = {
   'order-completed': [
-    {
-      word: 'Confetti rain',
-      instead: 'Pop confetti',
-      effect: 'Pieces fall from above instead of bursting from one point.',
-    },
-    {
-      word: 'Sparse and small',
-      effect:
-        'Fewer, tiny pieces that decorate the screen instead of covering it.',
-    },
-    {
-      word: 'Fading over their lifetime',
-      effect: 'Pieces disappear while they fall instead of all at the end.',
-    },
+    'Confetti rain',
+    'Sparse and small',
+    'Fading over their lifetime',
   ],
 };

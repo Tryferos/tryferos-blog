@@ -7,8 +7,8 @@ export const handDrawnTerms: Term[] = [
     meaning:
       'Quick outlines and a few strokes of shading suggest the shape of a subject.',
     example: showcaseExample('sketch-doodle', [
-      { slug: 'nature-journal', label: 'Hatching under mushroom caps' },
-      { slug: 'travel-postcard', label: 'Loose lines in the waves' },
+      { slug: 'task-list-empty-state', label: 'Task list empty state' },
+      { slug: 'drawing-tutorial', label: 'Drawing tutorial' },
     ]),
   },
   {
@@ -16,8 +16,8 @@ export const handDrawnTerms: Term[] = [
     meaning:
       'Diluted ink creates soft greys that deepen where brushstrokes overlap.',
     example: showcaseExample('ink-wash', [
-      { slug: 'museum-poster', label: 'Dark washes on butterfly wings' },
-      { slug: 'tea-packaging', label: 'Pale washes on leaves' },
+      { slug: 'meditation-session', label: 'Meditation session' },
+      { slug: 'mindfulness-onboarding', label: 'Mindfulness onboarding' },
     ]),
   },
   {
@@ -25,8 +25,8 @@ export const handDrawnTerms: Term[] = [
     meaning:
       'Transparent washes let the paper show through, with soft edges where wet colours meet.',
     example: showcaseExample('watercolour', [
-      { slug: 'recipe-card', label: 'Translucent lemon slices' },
-      { slug: 'bird-guide', label: 'Blended colours on a robin' },
+      { slug: 'recipe-detail', label: 'Recipe detail' },
+      { slug: 'digital-exhibition', label: 'Digital exhibition' },
     ]),
   },
   {
@@ -34,8 +34,8 @@ export const handDrawnTerms: Term[] = [
     meaning:
       'An observational drawing with labels that point out the features of a specimen.',
     example: showcaseExample('field-notes-naturalist-plate', [
-      { slug: 'bird-guide', label: 'Robin plumage' },
-      { slug: 'nature-journal', label: 'Mushroom anatomy' },
+      { slug: 'species-identification', label: 'Species identification' },
+      { slug: 'nature-journal', label: 'Nature journal' },
     ]),
   },
 ];

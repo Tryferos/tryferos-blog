@@ -7,8 +7,8 @@ export const textureAndPrintTerms: Term[] = [
     meaning:
       'Fine, irregular speckles give a smooth surface the texture of paper or film.',
     example: showcaseExample('grain-noise-texture', [
-      { slug: 'art-print', label: 'Speckled mountain sky' },
-      { slug: 'book-cover', label: 'Grain across the night sea' },
+      { slug: 'travel-editorial', label: 'Travel editorial' },
+      { slug: 'playlist-artwork', label: 'Playlist artwork' },
     ]),
   },
   {
@@ -16,8 +16,8 @@ export const textureAndPrintTerms: Term[] = [
     meaning:
       'A few grainy ink colours print in separate passes, often leaving slightly misaligned edges.',
     example: showcaseExample('risograph', [
-      { slug: 'festival-poster', label: 'Overlapping pink and blue inks' },
-      { slug: 'postcard', label: 'Layered inks on a coastal village' },
+      { slug: 'concert-ticketing', label: 'Concert ticketing' },
+      { slug: 'independent-record-shop', label: 'Independent record shop' },
     ]),
   },
   {
@@ -25,8 +25,8 @@ export const textureAndPrintTerms: Term[] = [
     meaning:
       'A regular pattern of dots creates tones. Larger or more closely spaced dots make an area look darker.',
     example: showcaseExample('halftone', [
-      { slug: 'album-art', label: 'Dots across a wing' },
-      { slug: 'coffee-packaging', label: 'Dotted sunrise' },
+      { slug: 'music-player', label: 'Music player' },
+      { slug: 'comic-book-reader', label: 'Comic book reader' },
     ]),
   },
   {
@@ -34,8 +34,8 @@ export const textureAndPrintTerms: Term[] = [
     meaning:
       'Ink passes through a mesh stencil one colour at a time, leaving bold shapes that can overlap.',
     example: showcaseExample('screen-print', [
-      { slug: 'coffee-packaging', label: 'Bands of farmland' },
-      { slug: 'festival-poster', label: 'Bold saxophone silhouette' },
+      { slug: 'print-shop-product-page', label: 'Print shop product page' },
+      { slug: 'festival-programme', label: 'Festival programme' },
     ]),
   },
   {
@@ -43,8 +43,8 @@ export const textureAndPrintTerms: Term[] = [
     meaning:
       'Carved lines stay the colour of the paper while the raised parts of the block print in ink.',
     example: showcaseExample('linocut-woodcut', [
-      { slug: 'postcard', label: 'Carved hillside shadows' },
-      { slug: 'art-print', label: 'Hatched mountain ridges' },
+      { slug: 'outdoor-magazine', label: 'Outdoor magazine' },
+      { slug: 'album-release-page', label: 'Album release page' },
     ]),
   },
   {
@@ -52,8 +52,8 @@ export const textureAndPrintTerms: Term[] = [
     meaning:
       'Cut paper shapes overlap, with small shadows showing which pieces sit on top.',
     example: showcaseExample('paper-cut-collage', [
-      { slug: 'book-cover', label: 'Sails over layered waves' },
-      { slug: 'album-art', label: 'Overlapping paper wings' },
+      { slug: 'story-collection', label: 'Story collection' },
+      { slug: 'creative-workshop', label: 'Creative workshop' },
     ]),
   },
 ];

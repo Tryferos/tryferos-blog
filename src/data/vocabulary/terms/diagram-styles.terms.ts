@@ -7,8 +7,8 @@ export const diagramStyleTerms: Term[] = [
     meaning:
       'Labels and illustrations work together to explain a comparison or process at a glance.',
     example: showcaseExample('infographic', [
-      { slug: 'commute', label: 'Commuter comparison' },
-      { slug: 'water-cycle', label: 'Water cycle' },
+      { slug: 'commuter-data-dashboard', label: 'Commuter data dashboard' },
+      { slug: 'science-lesson', label: 'Science lesson' },
     ]),
   },
   {
@@ -16,8 +16,8 @@ export const diagramStyleTerms: Term[] = [
     meaning:
       'Repeated symbols show quantities. Each symbol stands for the same number of people or things.',
     example: showcaseExample('isotype-pictogram', [
-      { slug: 'visitors', label: 'Share of first-time visitors' },
-      { slug: 'parks', label: 'Tree counts by park' },
+      { slug: 'attendance-analytics', label: 'Attendance analytics' },
+      { slug: 'tree-planting-report', label: 'Tree planting report' },
     ]),
   },
   {
@@ -25,8 +25,8 @@ export const diagramStyleTerms: Term[] = [
     meaning:
       'Arrows connect steps in a process. A decision splits the path into different outcomes.',
     example: showcaseExample('flowchart-schematic', [
-      { slug: 'draft', label: 'Revision loop' },
-      { slug: 'triage', label: 'Three-way decision' },
+      { slug: 'product-documentation', label: 'Product documentation' },
+      { slug: 'support-automation', label: 'Support automation' },
     ]),
   },
   {
@@ -34,8 +34,8 @@ export const diagramStyleTerms: Term[] = [
     meaning:
       'Each line connects points at the same elevation. Closely spaced lines show a steeper slope.',
     example: showcaseExample('topographic-contour-map', [
-      { slug: 'island', label: 'Steep and gentle slopes' },
-      { slug: 'saddle', label: 'Saddle between peaks' },
+      { slug: 'hiking-route-planner', label: 'Hiking route planner' },
+      { slug: 'geography-lesson', label: 'Geography lesson' },
     ]),
   },
   {
@@ -43,8 +43,8 @@ export const diagramStyleTerms: Term[] = [
     meaning:
       'Dots mark the positions of stars, and fine lines connect them into recognizable figures.',
     example: showcaseExample('constellation-star-chart', [
-      { slug: 'voyager', label: 'Sailboat in profile' },
-      { slug: 'fox', label: 'Fox seen head-on' },
+      { slug: 'interactive-sky-guide', label: 'Interactive sky guide' },
+      { slug: 'stargazing-challenge', label: 'Stargazing challenge' },
     ]),
   },
 ];

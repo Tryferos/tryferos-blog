@@ -5,7 +5,6 @@ import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
 import { Spacer } from '@/components/shared/Spacer';
-import { sceneDevices } from '@/data/scene.devices';
 import { vocabularyHref } from '@/data/vocabulary.config';
 import * as termModel from '@/models/term.model';
 import * as vocabularySectionModel from '@/models/vocabulary-section.model';
@@ -19,7 +18,8 @@ import type {
 import { SceneExamples } from './components/SceneExamples';
 
 const trailingBreakdownSections = 2;
-const backLinkPosition = sceneDevices.length + trailingBreakdownSections;
+const sceneExamplesSections = 1;
+const backLinkPosition = sceneExamplesSections + trailingBreakdownSections;
 
 type Props = {
   section: VocabularySection;

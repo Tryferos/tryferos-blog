@@ -32,6 +32,10 @@ Run `bun check`, then `bun run build`. Fix findings in the code, never by disabl
 - Animation offsets come from `src/data/motion.tokens.ts`. Add a token there rather than an inline offset.
 - Example UIs never use a name that could be a real brand. Name the business `Examply` and use `example.com` for every URL and email.
 
+### Analytics
+
+When adding a user action or changing one that already sends an event, ask the user whether to track it. Before adding an event, name the question it answers. Properties hold slugs, enums, counts and booleans, never text the reader typed or copied. Never rename an event that already has data; add a `_v2` instead. Check changes in `bun run build && bun start` with `?__posthog_debug=true`: each action logs its event once, with the right properties.
+
 ### Model Convention
 
 In TypeScript, compute any result derived from two or more fields in a model, with the data as the first argument: `topicModel.articleHref(topic, article)`, not `` `/${topic.slug}/${article.slug}` ``.

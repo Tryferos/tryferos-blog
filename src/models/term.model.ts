@@ -63,13 +63,13 @@ export function isBreakdown(termId: string) {
   return termBreakdowns[termId] !== undefined;
 }
 
-export function hasPage(group: TermGroup, term: Term) {
+export function hasDetail(group: TermGroup, term: Term) {
   return (
     example(group, term) !== undefined || breakdown(group, term) !== undefined
   );
 }
 
-export function exampleHref(
+export function detailHref(
   section: VocabularySection,
   group: TermGroup,
   term: Term,
@@ -85,10 +85,10 @@ export function find(groups: TermGroup[], termId: string) {
   return undefined;
 }
 
-export function exampleParams(groups: TermGroup[]) {
+export function detailParams(groups: TermGroup[]) {
   return groups.flatMap(group =>
     group.terms
-      .filter(term => hasPage(group, term))
+      .filter(term => hasDetail(group, term))
       .map(term => ({ term: id(group, term) })),
   );
 }

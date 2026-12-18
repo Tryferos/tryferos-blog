@@ -16,7 +16,7 @@ type Props = {
   example?: TermExample;
   breakdown?: TermBreakdown;
   plateHref: string;
-  exampleHref?: string;
+  detailHref?: string;
 };
 
 export function TermCard({
@@ -24,7 +24,7 @@ export function TermCard({
   example,
   breakdown,
   plateHref,
-  exampleHref,
+  detailHref,
 }: Props) {
   return (
     <Item variant="plain" size="flush" className="items-start">
@@ -33,7 +33,7 @@ export function TermCard({
           <TermMedia
             scene={breakdown?.scene}
             plateHref={plateHref}
-            exampleHref={exampleHref}
+            detailHref={detailHref}
           />
           <Spacer size="sm" />
         </div>
@@ -45,11 +45,11 @@ export function TermCard({
         <div className="collapsible group-data-[view=names]/term-view:collapsed">
           <Item.Description>{term.meaning}</Item.Description>
         </div>
-        {breakdown && exampleHref !== undefined && (
+        {breakdown && detailHref !== undefined && (
           <>
             <Spacer size="xs" />
             <Link
-              href={exampleHref}
+              href={detailHref}
               variant="outline"
               size="sm"
               className="self-start"
@@ -61,11 +61,11 @@ export function TermCard({
             </Link>
           </>
         )}
-        {example && exampleHref !== undefined && (
+        {example && detailHref !== undefined && (
           <>
             <Spacer size="xs" />
             <Link
-              href={exampleHref}
+              href={detailHref}
               variant="outline"
               size="sm"
               className="self-start"

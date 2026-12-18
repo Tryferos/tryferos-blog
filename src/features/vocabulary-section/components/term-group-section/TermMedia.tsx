@@ -4,14 +4,14 @@ import { HoverReplayScene } from '@/components/reward-scene/HoverReplayScene';
 import { TermPlate } from '@/components/shared/TermPlate';
 import type { RewardScene } from '@/types/vocabulary.types';
 
-type Props = { scene?: RewardScene; plateHref: string; exampleHref?: string };
+type Props = { scene?: RewardScene; plateHref: string; detailHref?: string };
 
-export function TermMedia({ scene, plateHref, exampleHref }: Props) {
-  if (exampleHref === undefined)
+export function TermMedia({ scene, plateHref, detailHref }: Props) {
+  if (detailHref === undefined)
     return <TermVisual scene={scene} plateHref={plateHref} />;
   return (
     <NextLink
-      href={exampleHref}
+      href={detailHref}
       tabIndex={-1}
       aria-hidden
       prefetch

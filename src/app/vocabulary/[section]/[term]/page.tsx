@@ -11,7 +11,7 @@ import * as vocabularySectionModel from '@/models/vocabulary-section.model';
 export function generateStaticParams() {
   return vocabularySections.flatMap(section =>
     termModel
-      .exampleParams(sectionTermGroups[section.slug])
+      .detailParams(sectionTermGroups[section.slug])
       .map(param => ({ section: section.slug, ...param })),
   );
 }
@@ -26,8 +26,8 @@ async function resolve(
   if (!match) return undefined;
   const breakdown = termModel.breakdown(match.group, match.term);
   const example = termModel.example(match.group, match.term);
-  const hasPage = breakdown !== undefined || example !== undefined;
-  if (!hasPage) return undefined;
+  const hasDetail = breakdown !== undefined || example !== undefined;
+  if (!hasDetail) return undefined;
   return { section, match, breakdown, example };
 }
 
@@ -45,7 +45,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function TermExamplePage({
+export default async function TermDetailPage({
   params,
 }: PageProps<'/vocabulary/[section]/[term]'>) {
   const resolved = await resolve(params);

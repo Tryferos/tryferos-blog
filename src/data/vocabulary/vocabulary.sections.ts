@@ -9,7 +9,7 @@ export const vocabularySections = [
     slug: 'game',
     title: 'Game terms',
     description:
-      'Game feel, rendering, netcode, performance and the rest of the words for describing a game.',
+      'From the rules of a first playable level to game feel, art direction, multiplayer and rendering.',
   },
   {
     slug: 'illustration',

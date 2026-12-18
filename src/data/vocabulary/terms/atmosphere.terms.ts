@@ -2,6 +2,11 @@ import type { Term } from '@/types/vocabulary.types';
 
 export const atmosphereTerms: Term[] = [
   {
+    name: 'Skybox',
+    meaning:
+      'A distant background around the scene that rotates with the view but stays far away as the camera moves.',
+  },
+  {
     name: 'Physically based sky / atmospheric scattering',
     meaning: 'Simulating how air scatters sunlight to colour the sky.',
   },
@@ -10,8 +15,14 @@ export const atmosphereTerms: Term[] = [
     meaning: 'Distant objects fading toward the sky colour through haze.',
   },
   {
+    name: 'Distance fog / linear vs exponential',
+    meaning:
+      'Fade distant surfaces into fog. A linear ramp changes between two distances. Exponential fog builds with optical depth.',
+  },
+  {
     name: 'Volumetric fog / froxels',
-    meaning: 'Fog stored in a 3D grid aligned with the view frustum.',
+    meaning:
+      'Fog with varying density and lighting throughout space. Froxels are cells in a view-aligned grid used by some renderers.',
   },
   {
     name: 'God rays / light shafts',
@@ -19,40 +30,36 @@ export const atmosphereTerms: Term[] = [
   },
   {
     name: 'Volumetric clouds',
-    meaning: 'Clouds rendered as 3D density lit by marching rays through them.',
-  },
-  {
-    name: 'Participating media',
     meaning:
-      'Smoke, fog or dust that absorbs and scatters light along its path.',
+      'Clouds have volume, density and changing light within them. Ray marching is one way to sample that volume.',
   },
   {
     name: 'Height fog',
-    meaning: 'Fog that thickens toward the ground.',
+    meaning:
+      'Vary fog density with elevation, for example thick mist in a valley with clear air above.',
   },
   {
     name: 'Rain / rain streaks / splashes',
     meaning: 'Falling streaks and small splashes that sell rain.',
   },
   {
-    name: 'FFT ocean',
+    id: 'atmosphere-foam-whitecaps',
+    name: 'Foam and whitecaps',
     meaning:
-      'Ocean waves built from a frequency spectrum using a fast Fourier transform.',
-  },
-  {
-    name: 'Foam / whitecaps',
-    meaning: 'White foam on wave crests and around obstacles.',
-  },
-  {
-    name: 'Shoreline wetness',
-    meaning: 'Darkened sand where waves have just washed up.',
+      'Whitecaps form on breaking crests. Add separate foam where waves meet rocks or shorelines.',
   },
   {
     name: 'Underwater scattering / absorption',
-    meaning: 'Water absorbing red first and scattering light into a blue haze.',
+    meaning:
+      'Water filters wavelengths and scatters light into haze. The colour changes with water type, depth, particles and illumination.',
   },
   {
     name: 'Refraction',
     meaning: 'Light bending as it passes between air, water or glass.',
+  },
+  {
+    name: 'FFT ocean',
+    meaning:
+      'An FFT ocean converts a frequency spectrum into a wave field with a fast Fourier transform. Shore interaction needs separate treatment.',
   },
 ];

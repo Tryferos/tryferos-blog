@@ -2,41 +2,47 @@ import type { Term } from '@/types/vocabulary.types';
 
 export const responsivenessTerms: Term[] = [
   {
+    id: 'multiplayer-input-to-photon-latency',
+    name: 'Input-to-photon latency',
+    meaning:
+      'Time from physical input to a visible response. Input sampling, simulation, rendering and display queues contribute even offline.',
+  },
+  {
     name: 'Perceived latency',
     meaning: 'How slow something feels, which can differ from how slow it is.',
   },
   {
-    name: 'Optimistic UI',
-    meaning: 'Showing the result of an action before the server confirms it.',
-  },
-  {
-    name: 'Graceful degradation',
-    meaning: 'Falling back to a simpler experience when something fails.',
-  },
-  {
-    name: 'Progressive enhancement',
-    meaning:
-      'Starting from a basic version that works everywhere and adding extras where supported.',
-  },
-  {
-    name: 'Skeleton screens / placeholders',
-    meaning: 'Grey shapes that stand in for content while it loads.',
-  },
-  {
     name: 'Instant feedback',
-    meaning: 'Acknowledging every input within a frame or two.',
-  },
-  {
-    name: 'Debounce / throttle',
     meaning:
-      'Waiting for input to settle, or capping how often an action runs.',
+      'Acknowledge accepted input promptly, such as a pressed button or recoil. Measure the full delay on target devices.',
+    related: { section: 'game', id: 'multiplayer-input-to-photon-latency' },
   },
   {
-    name: 'Prefetching',
-    meaning: 'Loading what’s likely needed next before it’s asked for.',
+    related: { section: 'design', id: 'motion-optimistic-ui' },
+    name: 'Optimistic UI',
+    meaning:
+      'Show a backpack item moving immediately. If the server rejects the move, restore the item and explain what happened.',
   },
   {
-    name: 'Loading masking (corridors, elevators, fades)',
-    meaning: 'Hiding load times behind slow corridors, lifts or fades.',
+    aliases: ['responsiveness-skeleton-screens-placeholders'],
+    related: {
+      section: 'design',
+      id: 'components-loading-states-skeleton-screens',
+    },
+    name: 'Loading feedback / skeleton screens',
+    meaning:
+      'Use placeholders to preview an inventory layout, a spinner for an unknown wait or a progress bar when the amount of work is measurable.',
+  },
+  {
+    id: 'responsiveness-loading-masking-corridors-elevators-fades',
+    name: 'Loading masking',
+    meaning:
+      'Hide asset loading behind a lift ride, corridor or fade. Check that slower storage does not leave players trapped without feedback.',
+  },
+  {
+    id: 'responsiveness-debounce-throttle',
+    name: 'Debounce vs throttle',
+    meaning:
+      'Debounce waits for a pause in input. Throttle limits how often a preview updates. Suppressing combat presses can change play.',
   },
 ];

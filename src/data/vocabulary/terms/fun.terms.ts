@@ -3,42 +3,48 @@ import type { Term } from '@/types/vocabulary.types';
 export const funTerms: Term[] = [
   {
     name: 'Core loop',
-    meaning: 'The repeated moment-to-moment cycle of play.',
+    meaning:
+      'The repeated cycle of player actions, such as scout, gather and return. A game loop is the code that updates the simulation.',
+    related: { section: 'game', id: 'systems-game-loop-delta-time' },
   },
   {
     name: 'Meta loop',
-    meaning: 'The longer cycle of progression that wraps many core loops.',
+    meaning:
+      'The longer cycle around individual runs, like earning upgrades after a match and trying a new build next time.',
+  },
+  {
+    name: 'Mechanics, dynamics and aesthetics (MDA)',
+    meaning:
+      'Rules shape behaviour in play, which creates feelings. A shared oxygen supply can make two players coordinate and feel tension.',
   },
   {
     name: 'Flow',
-    meaning: 'Total absorption when challenge matches skill.',
+    meaning:
+      'Sustained absorption in play. Matching challenge to skill can help, alongside clear goals and feedback.',
   },
   {
     name: 'Emergence',
     meaning:
-      'Complex, unplanned situations arising from simple interacting rules.',
+      'Interacting rules produce unexpected situations. Wind spreading fire might open a route through a wooden barrier.',
   },
   {
     name: 'Systemic design',
     meaning:
-      'Building games from general rules that interact, not one-off scripts.',
+      'Use rules that work across many objects, like fire spreading to every type of dry wood.',
   },
   {
-    name: 'Affordance',
-    meaning: 'What an object lets you do, given its shape and context.',
-  },
-  {
-    name: 'Signifiers',
-    meaning: 'Visual cues that tell players an action is possible.',
-  },
-  {
-    name: 'Discoverability / secrets',
-    meaning: 'Hidden content players find through curiosity.',
-  },
-  {
-    name: 'Variable reward',
+    id: 'fun-affordance',
+    aliases: ['fun-signifiers'],
+    related: { section: 'design', id: 'ux-principles-affordances-signifiers' },
+    name: 'Affordances and signifiers',
     meaning:
-      'Rewards that differ in size or timing, which keeps players curious.',
+      'A ledge affords climbing. A worn edge, sound or vibration can signal that the action is available.',
+  },
+  {
+    id: 'fun-discoverability-secrets',
+    name: 'Discoverability vs secrets',
+    meaning:
+      'Discoverability is how readily players find a possibility. Make the exit easy to spot while hinting at a hidden room.',
   },
   {
     name: 'Intrinsic vs extrinsic motivation',
@@ -46,15 +52,36 @@ export const funTerms: Term[] = [
   },
   {
     name: 'Mastery curve',
-    meaning: 'How player skill grows with practice, plateau by plateau.',
+    meaning:
+      'The progression from learning a move to applying it under pressure. Show which challenge demonstrates each new skill.',
   },
   {
-    name: 'Difficulty curve / pacing',
-    meaning: 'How challenge rises and relaxes across a game.',
+    name: 'Skill floor and skill ceiling',
+    meaning:
+      'The floor is the skill needed to participate effectively. The ceiling is how far practice can improve performance.',
   },
   {
-    name: 'Rubber-banding (difficulty)',
-    meaning: 'Quietly helping trailing players and slowing leaders.',
+    id: 'fun-difficulty-curve-pacing',
+    name: 'Difficulty curve vs pacing',
+    meaning:
+      'Difficulty tracks the challenge. Pacing sets the rhythm of action and rest. A quiet room can separate two equally hard fights.',
+  },
+  {
+    name: 'Dynamic difficulty adjustment',
+    meaning:
+      'Adapt challenge to recent performance, such as easing enemy accuracy after repeated failures. Make automatic help optional.',
+  },
+  {
+    name: 'Positive and negative feedback loops',
+    meaning:
+      'Positive feedback amplifies a change, like extra income for the leader. Negative feedback counteracts it by giving trailing players more options.',
+  },
+  {
+    id: 'fun-rubber-banding-difficulty',
+    name: 'Catch-up mechanics / rubber-banding',
+    meaning:
+      'Help trailing competitors close a gap or limit a leader’s advantage. Network rubber-banding is a separate position correction.',
+    related: { section: 'game', id: 'multiplayer-rubber-banding-network' },
   },
   {
     name: 'Risk vs reward',
@@ -73,65 +100,24 @@ export const funTerms: Term[] = [
     meaning: 'Room for players to show style and personality in how they play.',
   },
   {
-    name: 'Sandbox / toybox',
-    meaning: 'Open spaces with tools to play without set goals.',
-  },
-  {
-    name: 'Environmental storytelling',
-    meaning: 'Telling stories through the space and objects left in it.',
-  },
-  {
-    name: 'Ambient life',
+    name: 'Power fantasy',
     meaning:
-      'Background creatures and characters that make a world feel alive.',
+      'Give players a sense of exceptional ability, like a late upgrade that lets them sweep through earlier threats.',
   },
   {
-    name: 'Points of interest density',
-    meaning: 'How often something worth investigating appears.',
-  },
-  {
-    name: 'Weenies / landmarks (navigation magnets)',
-    meaning: 'Tall, visible landmarks that pull players toward them.',
-  },
-  {
-    name: 'Golden path',
-    meaning: 'The main route through a level that most players will take.',
-  },
-  {
-    name: 'Breadcrumbing',
-    meaning: 'Trails of small cues that lead players forward.',
-  },
-  {
-    name: 'Onboarding / first-time user experience (FTUE)',
-    meaning: 'The first minutes that teach and hook new players.',
+    id: 'fun-onboarding-first-time-user-experience-ftue',
+    name: 'Onboarding / first-time experience (FTUE)',
+    meaning:
+      'Introduce goals, controls and feedback over the first sessions. Let returning players skip familiar steps.',
   },
   {
     name: 'Teach by doing',
-    meaning: 'Teaching mechanics through safe play instead of text.',
-  },
-  {
-    name: 'Diegetic UI',
-    meaning: 'Interface that exists inside the game world itself.',
-  },
-  {
-    name: 'Social presence',
-    meaning: 'The feeling of sharing a world with other people.',
-  },
-  {
-    name: 'Collections / completionism',
-    meaning: 'Sets to fill and checklists to finish.',
-  },
-  {
-    name: 'Daily rhythm / day-night routines',
     meaning:
-      'Worlds that change with the time of day and characters on schedules.',
-  },
-  {
-    name: 'Photo mode',
-    meaning: 'A paused free camera with filters for taking screenshots.',
+      'Offer a safe first attempt, then ask players to use the same move under pressure. Let them retry immediately.',
   },
   {
     name: 'Replayability',
-    meaning: 'Reasons to play again: new routes, choices and randomness.',
+    meaning:
+      'Alternate routes, strategies, objectives and starting conditions give people a reason to return.',
   },
 ];

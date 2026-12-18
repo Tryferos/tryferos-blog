@@ -2,48 +2,36 @@ import type { Term } from '@/types/vocabulary.types';
 
 export const geometryTerms: Term[] = [
   {
-    name: 'Virtualized geometry / meshlets',
-    meaning:
-      'Splitting meshes into small clusters streamed and culled at the right detail.',
-  },
-  {
-    name: 'Mesh shaders',
-    meaning:
-      'A GPU stage that builds and culls small batches of triangles directly.',
-  },
-  {
-    name: 'Alpha to coverage',
-    meaning:
-      'Turning transparency into MSAA coverage for smoother cut-out edges.',
-  },
-  {
     name: 'Alpha testing vs alpha blending',
-    meaning: 'Cutting pixels on or off versus mixing them by transparency.',
+    meaning:
+      'Cut out pixels above or below a threshold for leaves. Blend partially transparent pixels for glass and account for drawing order.',
   },
   {
-    name: 'Order-independent transparency',
-    meaning: 'Correct transparency without sorting objects back to front.',
-  },
-  {
-    name: 'Hair and fur strands',
-    meaning: 'Rendering hair as many individual curves instead of cards.',
+    id: 'geometry-hair-and-fur-strands',
+    name: 'Hair strands vs cards',
+    meaning:
+      'Render individual curves for fine detail or textured strips for larger locks. Compare the cost at gameplay distance.',
   },
   {
     name: 'Cloth simulation',
-    meaning: 'Simulating fabric as a mesh of connected points.',
+    meaning:
+      'Model flexible fabric responding to constraints, wind and collisions. A mesh of linked points is one approach.',
   },
   {
-    name: 'Skinning / blend shapes',
+    id: 'geometry-skinning-blend-shapes',
+    name: 'Skinning vs blend shapes',
     meaning:
-      'Deforming meshes by bones, or by morphing between sculpted shapes.',
+      'Skinning moves vertices with joints. Blend shapes interpolate sculpted forms. Both can contribute to one expression.',
   },
   {
     name: 'Silhouette detail',
-    meaning: 'Keeping outlines rich, since the silhouette is what reads first.',
+    meaning:
+      'Check whether a character’s outline reads at gameplay scale against a busy background. Clarify the pose before adding detail.',
   },
   {
-    name: 'Bevelled edges / edge wear',
+    id: 'geometry-bevelled-edges-edge-wear',
+    name: 'Bevelled edges vs edge wear',
     meaning:
-      'Rounding hard edges to catch light, and wearing them where they’d get worn.',
+      'A bevel changes shape or shading to catch light. A wear mask changes the surface condition along an edge.',
   },
 ];

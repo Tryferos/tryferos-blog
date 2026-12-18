@@ -1,6 +1,11 @@
 import type { Term } from '@/types/vocabulary.types';
 
-export const shadowTerms: Term[] = [
+export const shadowsTerms: Term[] = [
+  {
+    name: 'Blob shadow',
+    meaning:
+      'A simple dark shape beneath a character suggests where a jump will land without rendering a detailed shadow.',
+  },
   {
     name: 'Shadow maps',
     meaning: 'Rendering depth from the light’s view to test what’s in shadow.',
@@ -8,49 +13,38 @@ export const shadowTerms: Term[] = [
   {
     name: 'Cascaded shadow maps',
     meaning:
-      'Several shadow maps covering near-to-far ranges at decreasing detail.',
-  },
-  {
-    name: 'Virtual shadow maps',
-    meaning:
-      'One huge sparse shadow map where only visible pages are rendered.',
+      'Divide camera depth into ranges for a directional light. Usually give nearby objects more shadow detail.',
   },
   {
     name: 'Ray-traced shadows',
     meaning:
-      'Shadows found by casting rays toward lights, giving accurate contact and softness.',
+      'Trace visibility towards a light. Shadow softness depends on emitter size, sampling and filtering.',
   },
   {
-    name: 'PCF / PCSS soft shadows',
+    id: 'shadows-pcf-pcss-soft-shadows',
+    name: 'PCF vs PCSS soft shadows',
     meaning:
-      'Blurring shadow edges by sampling, wider the farther from the caster.',
+      'Percentage-closer filtering averages shadow comparisons over an area. PCSS estimates blocker distance to vary that area and soften shadows away from contact.',
   },
   {
     name: 'Contact shadows',
-    meaning: 'Small, sharp shadows right where objects touch surfaces.',
+    meaning:
+      'Small shadows ground objects where they meet. Screen-space contact shadows can add fine detail missed by a shadow map.',
   },
   {
-    name: 'Shadow bias / acne / peter-panning',
+    id: 'shadows-shadow-bias-acne-peter-panning',
+    name: 'Shadow bias, acne and peter-panning',
     meaning:
-      'Offsetting depth to avoid striped self-shadowing without detaching shadows from objects.',
+      'Too little depth offset can stripe a surface with self-shadowing. Too much detaches the shadow from its caster.',
   },
   {
     name: 'Ambient occlusion (SSAO / GTAO / RTAO)',
-    meaning: 'Darkening creases and corners where ambient light can’t reach.',
+    meaning:
+      'Estimate how much nearby geometry blocks ambient light. SSAO and GTAO commonly use screen data, while RTAO traces rays into the scene.',
   },
   {
     name: 'Specular occlusion',
     meaning:
       'Dimming reflections in crevices where the environment would be blocked.',
-  },
-  {
-    name: 'Bent normals',
-    meaning:
-      'Normals pointing toward the most open direction, for better ambient lighting.',
-  },
-  {
-    name: 'Capsule shadows (characters)',
-    meaning:
-      'Approximating a character with capsules to cast soft shadows cheaply.',
   },
 ];

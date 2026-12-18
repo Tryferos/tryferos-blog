@@ -3,137 +3,127 @@ import type { Term } from '@/types/vocabulary.types';
 export const performanceTerms: Term[] = [
   {
     name: 'Frame budget',
-    meaning: 'The time each frame has to finish: 16.6 ms at 60 fps.',
+    meaning:
+      'At 60 fps a frame interval is about 16.67 ms. Set the target for a specific device and account for overlapping CPU and GPU work.',
   },
   {
     name: 'Frame pacing',
-    meaning: 'Delivering frames at even intervals, not just a high average.',
+    meaning:
+      'Deliver frames at regular intervals. Two runs can average the same frame rate while one feels much smoother.',
   },
   {
-    name: 'Percentile frame times (p99 / 1 % lows)',
-    meaning: 'Measuring the worst frames, not just the average.',
+    id: 'performance-percentile-frame-times-p99-1-lows',
+    name: 'p99 frame time vs 1% lows',
+    meaning:
+      'p99 is the frame duration at the 99th percentile. A 1% low summarises slow frames in FPS. Its exact calculation varies by tool.',
   },
   {
     name: 'Hitches / stutter',
-    meaning: 'Sudden long frames that break smooth motion.',
+    meaning:
+      'A hitch is a noticeably late frame. Repeated uneven delivery can feel like stutter.',
   },
   {
     name: 'CPU-bound vs GPU-bound',
-    meaning: 'Whether the processor or the graphics card is the bottleneck.',
+    meaning:
+      'Identify whether CPU work or graphics processing limits frame delivery. Confirm it with a performance capture.',
   },
   {
-    name: 'Bandwidth-bound / fill-rate-bound',
-    meaning: 'Limited by memory traffic or by how many pixels can be written.',
+    name: 'Profiling / GPU timers',
+    meaning:
+      'Measure a repeatable scene before and after a change. GPU timers help isolate expensive rendering passes.',
   },
   {
     name: 'Draw calls',
     meaning:
-      'Individual requests from the CPU telling the GPU to draw something.',
+      'Commands that submit geometry for drawing. A single submission can include many objects.',
   },
   {
-    name: 'State changes',
+    id: 'performance-instancing-batching',
+    name: 'Instancing vs batching',
     meaning:
-      'Switching shaders, textures or blend modes between draws, which costs time.',
-  },
-  {
-    name: 'Instancing / batching',
-    meaning: 'Drawing many copies or similar objects in one call.',
-  },
-  {
-    name: 'GPU-driven rendering',
-    meaning:
-      'The GPU decides what to draw itself, with little CPU involvement.',
-  },
-  {
-    name: 'Indirect draws',
-    meaning: 'Draw commands whose counts and arguments are written by the GPU.',
+      'Instancing reuses geometry for many copies. Batching groups compatible work into fewer submissions and can use instancing.',
   },
   {
     name: 'LOD (level of detail)',
-    meaning: 'Simpler versions of a model used as it gets farther away.',
+    meaning:
+      'Use simpler geometry when an object takes up less screen space. Blend levels to limit visible popping.',
   },
   {
     name: 'HLOD',
-    meaning: 'Merging many distant objects into one simplified proxy.',
+    meaning:
+      'Hierarchical level of detail combines distant objects into a shared proxy, like a simplified city block.',
   },
   {
     name: 'Impostors',
-    meaning: 'Flat images standing in for distant 3D objects.',
-  },
-  {
-    name: 'Culling (frustum, occlusion, distance, small-object)',
     meaning:
-      'Skipping objects that can’t be seen: off-screen, hidden, too far or too small.',
+      'Replace distant geometry with an image or simple mesh. Check where a moving camera exposes the illusion.',
   },
   {
-    name: 'Hierarchical Z-buffer (HZB)',
-    meaning: 'A depth pyramid used to test quickly whether objects are hidden.',
+    id: 'performance-culling-frustum-occlusion-distance-small-object',
+    name: 'Frustum, occlusion and distance culling',
+    meaning:
+      'Skip objects outside the view or hidden behind others. Distance and small-object thresholds can also remove visible detail.',
   },
   {
     name: 'Streaming',
     meaning:
-      'Loading parts of the world and assets in the background as needed.',
+      'Load parts of the world as players approach and release assets after they leave.',
   },
   {
-    name: 'Asset compression (texture, mesh)',
+    id: 'responsiveness-prefetching',
+    name: 'Prefetching',
     meaning:
-      'Shrinking textures and meshes on disk and in memory, often in GPU-ready formats.',
+      'Request likely future assets before they are needed, like the next room near a doorway.',
   },
   {
-    name: 'Shader precompilation / pipeline cache',
+    id: 'performance-asset-compression-texture-mesh',
+    name: 'Asset compression',
     meaning:
-      'Compiling shaders ahead of time so they don’t stutter on first use.',
+      'Texture and mesh compression can target download size, decoded memory or GPU storage. Check each budget independently.',
   },
   {
-    name: 'Shader permutations',
-    meaning: 'The many variants generated from one shader by feature switches.',
-  },
-  {
-    name: 'Register pressure / occupancy',
+    id: 'performance-shader-precompilation-pipeline-cache',
+    name: 'Shader precompilation vs pipeline cache',
     meaning:
-      'Shaders using many registers leave room for fewer threads at once.',
-  },
-  {
-    name: 'Async compute',
-    meaning: 'Running compute work alongside graphics to fill idle GPU time.',
+      'Prepare shaders ahead of use or reuse pipeline work from a cache. Test the first encounter with a cold cache for hitches.',
   },
   {
     name: 'Time slicing / amortization',
-    meaning: 'Spreading expensive work across several frames.',
-  },
-  {
-    name: 'Job system / multithreading',
-    meaning: 'Splitting work into small jobs that run across all CPU cores.',
-  },
-  {
-    name: 'Data-oriented design / cache locality',
     meaning:
-      'Laying data out the way it’s processed so the CPU cache stays warm.',
+      'Spread a costly task over several frames. Set how long the result can stay out of date.',
+    related: { section: 'game', id: 'performance-frame-budget' },
   },
   {
-    name: 'Memory pools / allocation-free frames',
-    meaning: 'Reusing pre-allocated memory so frames never call the allocator.',
-  },
-  {
-    name: 'Dynamic resolution / upscaling',
+    id: 'performance-dynamic-resolution-upscaling',
+    name: 'Dynamic resolution vs upscaling',
     meaning:
-      'Lowering render resolution under load and scaling the image back up.',
-  },
-  {
-    name: 'Variable rate shading (VRS)',
-    meaning:
-      'Shading some screen areas at lower rates where detail won’t be missed.',
-  },
-  {
-    name: 'Profiling / GPU timers',
-    meaning: 'Measuring where frame time actually goes.',
+      'Dynamic resolution changes the internal render size under load. Upscaling reconstructs a larger image, even from a fixed input size.',
   },
   {
     name: 'Overdraw',
-    meaning: 'Shading the same pixel many times in one frame.',
+    meaning:
+      'Several overlapping fragments can process the same pixel in one frame. Dense transparent particles can cause heavy overdraw.',
   },
   {
     name: 'Thermal throttling',
-    meaning: 'Hardware slowing itself down when it gets too hot.',
+    meaning:
+      'A hot device can slow itself down. Check frame delivery after sustained play as well as at startup.',
+  },
+  {
+    name: 'Quality presets / scalability',
+    meaning:
+      'Bundle settings such as shadow distance, particle count and resolution into tiers. Keep gameplay cues readable on every tier.',
+  },
+  {
+    id: 'responsiveness-graceful-degradation',
+    name: 'Graceful degradation',
+    meaning:
+      'Fall back to simpler effects during overload or failure. Reduce particles while keeping hazard boundaries clear.',
+  },
+  {
+    id: 'responsiveness-progressive-enhancement',
+    name: 'Progressive enhancement',
+    meaning:
+      'Start with a working baseline on target platforms. Add optional haptics where supported and preserve visual cues everywhere.',
   },
 ];

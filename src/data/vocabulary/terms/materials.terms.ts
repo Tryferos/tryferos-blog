@@ -1,29 +1,28 @@
 import type { Term } from '@/types/vocabulary.types';
 
-export const materialTerms: Term[] = [
+export const materialsTerms: Term[] = [
   {
-    name: 'BRDF',
+    name: 'UV mapping / unwrapping',
     meaning:
-      'A function describing how a surface reflects light from each direction.',
+      'Lay a mesh out in two dimensions so each surface point can sample a texture. Place seams where they are hard to see.',
   },
   {
-    name: 'GGX / microfacet model',
+    name: 'Flat vs smooth shading',
     meaning:
-      'Treating a surface as tiny mirrors whose spread sets its roughness.',
+      'Use one normal per face for crisp planes or interpolate normals across vertices to make a surface look curved.',
   },
   {
-    name: 'Multi-scatter / energy compensation',
+    id: 'materials-roughness-metalness-workflow',
+    name: 'Base colour, roughness and metalness',
     meaning:
-      'Adding back light lost between microfacets so rough surfaces don’t look too dark.',
+      'Base colour supplies pigment or metallic reflection colour. Roughness controls highlight spread. Metalness selects between metal and non-metal responses.',
+    related: { section: 'game', id: 'light-pbr-physically-based-rendering' },
   },
   {
     name: 'Clear coat',
     meaning: 'A thin glossy layer on top of a base material, like car paint.',
   },
-  {
-    name: 'Sheen',
-    meaning: 'Soft rim highlights on fabrics like velvet.',
-  },
+  { name: 'Sheen', meaning: 'Soft rim highlights on fabrics like velvet.' },
   {
     name: 'Anisotropy',
     meaning:
@@ -35,8 +34,10 @@ export const materialTerms: Term[] = [
       'Light entering a surface, scattering inside and exiting nearby, as in skin or wax.',
   },
   {
-    name: 'Translucency / transmission',
-    meaning: 'Light passing through thin or clear materials.',
+    id: 'materials-translucency-transmission',
+    name: 'Transmission vs translucency',
+    meaning:
+      'Transmission is light passing through a material. Translucency scatters transmitted light and softens the view through it.',
   },
   {
     name: 'Thin-film interference',
@@ -45,26 +46,19 @@ export const materialTerms: Term[] = [
   },
   {
     name: 'Fresnel',
-    meaning: 'Surfaces reflect more at grazing angles.',
-  },
-  {
-    name: 'Roughness / metalness workflow',
     meaning:
-      'Describing materials with base colour plus roughness and metalness maps.',
+      'Reflectance varies with viewing angle and material. A pool often looks more reflective at a grazing angle.',
   },
   {
     name: 'Normal mapping',
-    meaning: 'Faking surface detail by bending normals with a texture.',
+    meaning:
+      'Bend shading normals with a texture to suggest bumps while leaving the mesh silhouette unchanged.',
   },
   {
-    name: 'Parallax occlusion mapping (POM)',
+    id: 'materials-displacement-tessellation',
+    name: 'Tessellation vs displacement',
     meaning:
-      'Ray-marching a height map so surface detail appears to have real depth.',
-  },
-  {
-    name: 'Displacement / tessellation',
-    meaning:
-      'Subdividing geometry and moving vertices for real surface relief.',
+      'Tessellation adds geometry. Displacement moves surface points to create relief. They can be used separately.',
   },
   {
     name: 'Detail maps',
@@ -73,17 +67,17 @@ export const materialTerms: Term[] = [
   {
     name: 'Triplanar mapping',
     meaning:
-      'Projecting textures from three axes so they wrap without UV seams.',
+      'Project textures along three axes and blend them by surface orientation. This can avoid UV seams but may introduce smearing.',
   },
   {
     name: 'Texture bombing / anti-tiling',
     meaning:
-      'Breaking up obvious texture repetition with random offsets and rotations.',
+      'Vary the placement, rotation or selection of patches to break up repeats. Texture bombing is one anti-tiling technique.',
   },
   {
     name: 'Decals',
     meaning:
-      'Projected images like dirt, cracks or signs placed onto surfaces.',
+      'Add a local marking such as a crack, sign or footprint by projecting it or placing it on surface geometry.',
   },
   {
     name: 'Weathering / wear masks',
@@ -91,12 +85,11 @@ export const materialTerms: Term[] = [
       'Masks that add rust, chips and grime where objects would really wear.',
   },
   {
-    name: 'Wetness / puddles',
-    meaning: 'Darker, glossier surfaces and pooled water when it rains.',
-  },
-  {
-    name: 'Snow / dust accumulation',
-    meaning: 'Snow or dust settling on upward-facing surfaces.',
+    id: 'materials-wetness-puddles',
+    aliases: ['atmosphere-shoreline-wetness'],
+    name: 'Wetness, puddles and shoreline wetness',
+    meaning:
+      'Change a damp surface’s colour and gloss, leave a wet band as waves recede and give pooled water a separate reflective surface.',
   },
   {
     name: 'Texel density',
@@ -104,15 +97,16 @@ export const materialTerms: Term[] = [
       'Texture pixels per metre, kept consistent so nothing looks blurrier than its neighbours.',
   },
   {
-    name: 'Virtual texturing',
-    meaning: 'Streaming only the texture pages actually visible on screen.',
+    id: 'materials-scanned-photogrammetry-materials',
+    name: 'Scanned materials / photogrammetry',
+    meaning:
+      'Use photographs to reconstruct shape or extract surface maps. Remove captured lighting when the material needs to work under new lights.',
   },
   {
-    name: 'Scanned / photogrammetry materials',
-    meaning: 'Materials captured from real-world photos.',
-  },
-  {
-    name: 'Material layering / blending',
-    meaning: 'Combining several materials by masks, like moss on stone.',
+    id: 'materials-material-layering-blending',
+    aliases: ['materials-snow-dust-accumulation'],
+    name: 'Material layering / accumulation masks',
+    meaning:
+      'Use masks to blend moss onto stone or collect snow and dust on exposed upward-facing surfaces.',
   },
 ];

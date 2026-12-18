@@ -2,73 +2,34 @@ import type { Term } from '@/types/vocabulary.types';
 
 export const multiplayerTerms: Term[] = [
   {
-    name: 'Client-side prediction',
+    name: 'Local co-op / split screen',
     meaning:
-      'The client moves the player immediately, before the server confirms.',
+      'People play on one device. Use a shared camera when they stay together or split the view when they move apart.',
   },
   {
-    name: 'Server reconciliation',
+    id: 'fun-social-presence',
+    name: 'Social presence',
     meaning:
-      'Correcting predicted state with the server’s answer and replaying newer inputs.',
+      'The sense that others share your world. Nearby footsteps, teammate pings and emotes can convey it without voice chat.',
   },
   {
-    name: 'Rubber-banding (network)',
-    meaning: 'A player snapping back after a late server correction.',
-  },
-  {
-    name: 'Entity interpolation',
+    name: 'Matchmaking and lobbies',
     meaning:
-      'Showing other players slightly in the past, blending between known positions.',
+      'Matchmaking finds compatible players. A lobby lets the group choose teams, set rules and ready up before a round.',
   },
   {
-    name: 'Extrapolation / dead reckoning',
+    name: 'Peer-to-peer, host and dedicated server',
     meaning:
-      'Guessing where something is now from its last known speed and heading.',
+      'Peers can communicate directly. A player can host a match, or a separate server can run it without relying on a player staying connected.',
   },
   {
-    name: 'Lag compensation / rewind',
-    meaning: 'The server rewinds hitboxes to where the shooter saw them.',
-  },
-  {
-    name: 'Rollback netcode',
+    name: 'Late join, reconnect and host migration',
     meaning:
-      'Simulating ahead with predicted inputs, then rewinding and resimulating when real ones arrive.',
+      'Send the current match state to newcomers. Restore a returning player’s slot and decide who takes over if the host leaves.',
   },
   {
-    name: 'Authoritative server',
-    meaning: 'The server owns the true game state; clients only send inputs.',
-  },
-  {
-    name: 'Tick rate',
-    meaning: 'How many times per second the server updates the simulation.',
-  },
-  {
-    name: 'Snapshot compression / delta encoding',
-    meaning: 'Sending only what changed since the last acknowledged state.',
-  },
-  {
-    name: 'Interest management / relevancy',
-    meaning: 'Sending each client only the entities that matter to them.',
-  },
-  {
-    name: 'Jitter buffer',
-    meaning: 'A small queue that smooths uneven packet arrival.',
-  },
-  {
-    name: 'Clock synchronization',
-    meaning: 'Agreeing on a shared time between client and server.',
-  },
-  {
-    name: 'Input-to-photon latency',
+    name: 'Spectator mode and shared pause',
     meaning:
-      'Total time from pressing a button to seeing the result on screen.',
-  },
-  {
-    name: 'Bandwidth budget',
-    meaning: 'The data per second each player can be sent.',
-  },
-  {
-    name: 'Cheat resistance',
-    meaning: 'Designing so the server never trusts what clients claim.',
+      'Let observers follow a player without controlling them. Decide whether opening a menu pauses everyone or only blocks local input.',
   },
 ];

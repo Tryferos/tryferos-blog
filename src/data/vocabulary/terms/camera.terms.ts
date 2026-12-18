@@ -2,39 +2,50 @@ import type { Term } from '@/types/vocabulary.types';
 
 export const cameraTerms: Term[] = [
   {
-    name: 'Tone mapping (ACES / AgX)',
-    meaning: 'Compressing HDR brightness into the range a display can show.',
-  },
-  {
-    name: 'Exposure / eye adaptation',
+    id: 'camera-tone-mapping-aces-agx',
+    name: 'Tone mapping, ACES and AgX',
     meaning:
-      'Adjusting brightness over time as the camera moves between dark and bright areas.',
+      'Fit a scene’s brightness range to a display. ACES and AgX also shape how colours appear as highlights get brighter.',
   },
   {
-    name: 'Colour grading / LUT',
-    meaning: 'Restyling an image’s colours, often through a lookup table.',
+    id: 'camera-exposure-eye-adaptation',
+    name: 'Exposure vs eye adaptation',
+    meaning:
+      'Exposure controls image brightness. Automatic adaptation changes exposure over time as the view moves between sunlight and shade.',
+  },
+  {
+    id: 'camera-colour-grading-lut',
+    name: 'Colour grading and LUTs',
+    meaning:
+      'Grade colours to set a mood, such as cool shadows and warm highlights. A lookup table stores a colour transformation.',
   },
   {
     name: 'White balance',
-    meaning: 'Correcting colour casts from the light source’s temperature.',
+    meaning:
+      'Adjust colour temperature and tint to neutralise a cast or keep a deliberate mood.',
   },
   {
-    name: 'Physical camera (aperture, shutter, ISO)',
+    id: 'camera-physical-camera-aperture-shutter-iso',
+    name: 'Physical camera / aperture, shutter and ISO',
     meaning:
-      'Camera settings modelled on a real camera to control exposure, blur and noise.',
+      'Aperture affects light and focus depth, shutter duration affects exposure and motion blur, and ISO affects brightness. Virtual cameras can simulate these independently.',
   },
   {
-    name: 'Depth of field / bokeh',
+    id: 'camera-depth-of-field-bokeh',
+    name: 'Depth of field and bokeh',
     meaning:
-      'Blurring things outside the focus distance, with soft light discs.',
+      'Depth of field is the range that appears sharp. Bokeh is the character of out-of-focus detail, especially bright highlights.',
   },
   {
     name: 'Motion blur',
-    meaning: 'Smearing moving things across the shutter time.',
+    meaning:
+      'Smear motion over a simulated shutter interval. Let players adjust camera blur separately from moving-object blur.',
   },
   {
-    name: 'Bloom / glare',
-    meaning: 'Bright areas bleeding light into their surroundings.',
+    id: 'camera-bloom-glare',
+    name: 'Bloom and glare',
+    meaning:
+      'Bloom spreads brightness around intense highlights. Glare also includes effects such as streaks from bright sources.',
   },
   {
     name: 'Lens flare',
@@ -42,15 +53,15 @@ export const cameraTerms: Term[] = [
   },
   {
     name: 'Chromatic aberration',
-    meaning: 'Colour fringes at edges where a lens splits wavelengths.',
+    meaning:
+      'Colour fringes near high-contrast edges mimic a lens splitting wavelengths. Allow the effect to be turned off.',
   },
+  { name: 'Vignetting', meaning: 'Darkening toward the edges of the frame.' },
   {
-    name: 'Vignetting',
-    meaning: 'Darkening toward the edges of the frame.',
-  },
-  {
-    name: 'Film grain / sensor noise',
-    meaning: 'Fine random speckle that adds texture or mimics a camera.',
+    id: 'camera-film-grain-sensor-noise',
+    name: 'Film grain vs sensor noise',
+    meaning:
+      'Film grain mimics the texture of photographic film. Sensor noise imitates electronic variation, often more noticeable in dark areas.',
   },
   {
     name: 'Lens distortion',
@@ -58,64 +69,7 @@ export const cameraTerms: Term[] = [
   },
   {
     name: 'Halation',
-    meaning: 'A warm glow around bright edges, from light scattering in film.',
-  },
-  {
-    name: 'Image stability',
     meaning:
-      'Keeping the image free of shimmer, crawl and flicker when the camera moves.',
-  },
-  {
-    name: 'TAA (temporal anti-aliasing)',
-    meaning:
-      'Smoothing edges by blending jittered samples from previous frames.',
-  },
-  {
-    name: 'TAAU / temporal upscaling',
-    meaning:
-      'Using past frames to reconstruct a higher resolution than was rendered.',
-  },
-  {
-    name: 'MSAA / FXAA / SMAA',
-    meaning:
-      'Anti-aliasing by extra samples per pixel, or by smoothing edges after rendering.',
-  },
-  {
-    name: 'Ghosting',
-    meaning: 'Trails left behind moving objects by temporal techniques.',
-  },
-  {
-    name: 'Disocclusion',
-    meaning:
-      'Newly revealed pixels with no history, which temporal effects must handle.',
-  },
-  {
-    name: 'Motion vectors',
-    meaning:
-      'Per-pixel screen motion since the last frame, used by temporal effects.',
-  },
-  {
-    name: 'Denoising (SVGF / a-trous)',
-    meaning: 'Filtering noisy ray-traced results into a clean image.',
-  },
-  {
-    name: 'Specular aliasing',
-    meaning: 'Sparkling, flickering highlights on small shiny details.',
-  },
-  {
-    name: 'Mip mapping',
-    meaning: 'Pre-shrunk texture levels used for distant surfaces.',
-  },
-  {
-    name: 'Anisotropic filtering',
-    meaning: 'Sharper textures on surfaces seen at steep angles.',
-  },
-  {
-    name: 'Temporal stability / flicker',
-    meaning: 'Pixels holding steady across frames instead of popping.',
-  },
-  {
-    name: 'Blue noise / dithering',
-    meaning: 'Evenly spread noise that hides banding without visible clumps.',
+      'A warm halo around bright edges mimics light reflected back through layers of film.',
   },
 ];

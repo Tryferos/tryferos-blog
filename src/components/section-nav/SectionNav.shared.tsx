@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, useId } from 'react';
+import { type ReactNode, useEffect, useId, useRef } from 'react';
 
 import { Column } from '@/components/shared/Column';
 import { Eyebrow } from '@/components/shared/Eyebrow';
@@ -16,7 +16,16 @@ type Props = { links: SectionNavItem[]; action?: ReactNode };
 
 export function SectionNav({ links, action }: Props) {
   const titleId = useId();
+  const listRef = useRef<HTMLOListElement>(null);
   const activeId = useActiveSection(links);
+
+  useEffect(() => {
+    if (activeId === undefined) return;
+    listRef.current
+      ?.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [activeId]);
+
   if (links.length === 0) return null;
 
   return (
@@ -30,7 +39,7 @@ export function SectionNav({ links, action }: Props) {
       </Row>
       <Spacer size="md" />
       <ScrollArea className="min-h-0">
-        <Column render={<ol />} gap="xs">
+        <Column render={<ol ref={listRef} />} gap="xs">
           {links.map(link => (
             <li key={link.id}>
               {link.heading !== undefined && (

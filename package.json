@@ -76,12 +76,5 @@
     "typescript": "^7.0.2"
   },
   "packageManager": "bun@1.4.5",
-  "lint-staged": {
-    "*.{js,jsx,mjs,cjs,ts,tsx}": [
-      "bun fmt",
-      "oxlint --fix --deny-warnings --no-error-on-unmatched-pattern"
-    ],
-    "*.{json,jsonc,md,mdx,yaml,yml,css}": "bun fmt"
-  },
   "trustedDependencies": []
 }

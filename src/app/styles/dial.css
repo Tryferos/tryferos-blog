@@ -7,8 +7,9 @@
     --dial-major-length: 0.7rem;
     --dial-minor-length: 0.35rem;
     --dial-minors: 6;
-    --dial-mark: color-mix(in oklab, var(--foreground), transparent 25%);
-    --dial-minor-mark: color-mix(in oklab, var(--foreground), transparent 70%);
+    --dial-label: color-mix(in oklab, var(--foreground), transparent 35%);
+    --dial-mark: color-mix(in oklab, var(--foreground), transparent 55%);
+    --dial-minor-mark: color-mix(in oklab, var(--foreground), transparent 82%);
     --dial-light: rgb(255 255 255 / 0.95);
     --dial-shade: rgb(110 90 70 / 0.28);
     --dial-rib-light: color-mix(in oklab, var(--background), white 60%);
@@ -89,7 +90,7 @@
     }
 
     [data-slot='dial-label'] {
-      color: var(--dial-mark);
+      color: var(--dial-label);
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;

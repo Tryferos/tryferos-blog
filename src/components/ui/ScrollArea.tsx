@@ -7,8 +7,10 @@ import { cn } from 'cn';
 function ScrollAreaRoot({
   className,
   children,
+  orientation = 'vertical',
   ...props
-}: ScrollAreaPrimitive.Root.Props) {
+}: ScrollAreaPrimitive.Root.Props &
+  Pick<ScrollAreaPrimitive.Scrollbar.Props, 'orientation'>) {
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
@@ -26,7 +28,7 @@ function ScrollAreaRoot({
           {children}
         </ScrollAreaPrimitive.Content>
       </ScrollAreaPrimitive.Viewport>
-      <ScrollBar />
+      <ScrollBar orientation={orientation} />
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>
   );

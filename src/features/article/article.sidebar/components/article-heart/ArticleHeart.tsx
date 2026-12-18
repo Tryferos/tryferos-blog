@@ -18,7 +18,9 @@ import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
 import { Spacer } from '@/components/shared/Spacer';
 import { Button } from '@/components/ui/Button';
+import { analyticsEvents } from '@/data/analytics.events';
 import { heartsToFill } from '@/data/article-hearts.config';
+import { track } from '@/lib/analytics';
 import {
   heartFillBounce,
   heartNudgeDelayMilliseconds,
@@ -66,6 +68,7 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
     playHeartTap(nextTaps);
     vibrate(isFilled ? vibration.fill : vibration.tap);
     if (isFilled) {
+      track(analyticsEvents.articleHeartFilled, { article_slug: articleSlug });
       playHeartBurst();
       setBursts(current => [...current, createBurst()]);
     }

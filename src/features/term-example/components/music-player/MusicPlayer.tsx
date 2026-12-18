@@ -39,11 +39,11 @@ export function MusicPlayer({ uiStyle }: Props) {
             <IconBattery3 className="size-4" />
           </Row>
         </Row>
-        <Row data-part="bar" className="items-center justify-between">
+        <Row data-part="bar">
           <span data-part="bar-button">
             <IconChevronDown className="size-5" />
           </span>
-          <Column className="items-center">
+          <Column data-part="bar-label">
             <span data-part="bar-caption">Playing from</span>
             <span data-part="bar-title">{nowPlaying.playlist}</span>
           </Column>

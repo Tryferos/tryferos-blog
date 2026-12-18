@@ -9,7 +9,7 @@ import { termViews } from '../data/term.views';
 
 export function TermViewSwitch() {
   return (
-    <div>
+    <div className="shrink-0">
       <Eyebrow id="term-view-title">View</Eyebrow>
       <Spacer size="md" />
       <Tabs.List aria-labelledby="term-view-title">

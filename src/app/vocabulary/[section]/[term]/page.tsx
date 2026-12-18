@@ -23,8 +23,12 @@ async function resolve(
   const section = vocabularySectionModel.find(vocabularySections, sectionSlug);
   if (!section) return undefined;
   const match = termModel.find(sectionTermGroups[section.slug], termId);
-  if (!match || !termModel.hasPage(match.term)) return undefined;
-  return { section, match };
+  if (!match) return undefined;
+  const breakdown = termModel.breakdown(match.group, match.term);
+  const example = termModel.example(match.group, match.term);
+  const hasPage = breakdown !== undefined || example !== undefined;
+  if (!hasPage) return undefined;
+  return { section, match, breakdown, example };
 }
 
 export async function generateMetadata({
@@ -34,7 +38,7 @@ export async function generateMetadata({
   if (!resolved) return {};
 
   return {
-    title: resolved.match.term.breakdown
+    title: resolved.breakdown
       ? `${resolved.match.term.name}: breakdown`
       : `${resolved.match.term.name}: example`,
     description: resolved.match.term.meaning,
@@ -47,8 +51,7 @@ export default async function TermExamplePage({
   const resolved = await resolve(params);
   if (!resolved) notFound();
 
-  const { section, match } = resolved;
-  const { breakdown, example } = match.term;
+  const { section, match, breakdown, example } = resolved;
   if (breakdown)
     return (
       <TermBreakdownScreen

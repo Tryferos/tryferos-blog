@@ -1,3 +1,5 @@
+import { termBreakdowns } from '@/data/vocabulary/term.breakdowns';
+import { termExamples } from '@/data/vocabulary/term.examples';
 import * as vocabularySectionModel from '@/models/vocabulary-section.model';
 import type { SearchGroupOf } from '@/types/search.types';
 import type {
@@ -33,7 +35,7 @@ function link(
   return {
     href: `${vocabularySectionModel.href(section)}#${termId}`,
     plateHref: plateHref(section, group, term),
-    scene: term.breakdown?.scene,
+    scene: termBreakdowns[termId]?.scene,
     name: term.name,
     meaning: term.meaning,
   };
@@ -49,8 +51,22 @@ function searchGroup(
   };
 }
 
-export function hasPage(term: Term) {
-  return term.example !== undefined || term.breakdown !== undefined;
+export function example(group: TermGroup, term: Term) {
+  return termExamples[id(group, term)];
+}
+
+export function breakdown(group: TermGroup, term: Term) {
+  return termBreakdowns[id(group, term)];
+}
+
+export function isBreakdown(termId: string) {
+  return termBreakdowns[termId] !== undefined;
+}
+
+export function hasPage(group: TermGroup, term: Term) {
+  return (
+    example(group, term) !== undefined || breakdown(group, term) !== undefined
+  );
 }
 
 export function exampleHref(
@@ -72,7 +88,7 @@ export function find(groups: TermGroup[], termId: string) {
 export function exampleParams(groups: TermGroup[]) {
   return groups.flatMap(group =>
     group.terms
-      .filter(term => hasPage(term))
+      .filter(term => hasPage(group, term))
       .map(term => ({ term: id(group, term) })),
   );
 }

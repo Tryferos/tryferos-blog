@@ -2,13 +2,13 @@ import NextLink from 'next/link';
 
 import { HoverReplayScene } from '@/components/reward-scene/HoverReplayScene';
 import { TermPlate } from '@/components/shared/TermPlate';
-import type { Term } from '@/types/vocabulary.types';
+import type { RewardScene } from '@/types/vocabulary.types';
 
-type Props = { term: Term; plateHref: string; exampleHref?: string };
+type Props = { scene?: RewardScene; plateHref: string; exampleHref?: string };
 
-export function TermMedia({ term, plateHref, exampleHref }: Props) {
+export function TermMedia({ scene, plateHref, exampleHref }: Props) {
   if (exampleHref === undefined)
-    return <TermVisual term={term} plateHref={plateHref} />;
+    return <TermVisual scene={scene} plateHref={plateHref} />;
   return (
     <NextLink
       href={exampleHref}
@@ -17,14 +17,14 @@ export function TermMedia({ term, plateHref, exampleHref }: Props) {
       prefetch
       className="block rounded-lg transition-opacity hover:opacity-85"
     >
-      <TermVisual term={term} plateHref={plateHref} />
+      <TermVisual scene={scene} plateHref={plateHref} />
     </NextLink>
   );
 }
 
-type TermVisualProps = { term: Term; plateHref: string };
+type TermVisualProps = { scene?: RewardScene; plateHref: string };
 
-function TermVisual({ term, plateHref }: TermVisualProps) {
-  if (term.breakdown) return <HoverReplayScene scene={term.breakdown.scene} />;
+function TermVisual({ scene, plateHref }: TermVisualProps) {
+  if (scene !== undefined) return <HoverReplayScene scene={scene} />;
   return <TermPlate href={plateHref} />;
 }

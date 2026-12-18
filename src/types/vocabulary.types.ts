@@ -22,8 +22,6 @@ export type TermBreakdown = { scene: RewardScene };
 export type Term = {
   name: string;
   meaning: string;
-  example?: TermExample;
-  breakdown?: TermBreakdown;
 };
 
 export type TermMatch = { group: TermGroup; term: Term };

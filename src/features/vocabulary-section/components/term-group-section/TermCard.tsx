@@ -5,18 +5,33 @@ import { Link } from '@/components/shared/Link';
 import { Spacer } from '@/components/shared/Spacer';
 import { Item } from '@/components/ui/Item';
 import { TermMedia } from './TermMedia';
-import type { Term } from '@/types/vocabulary.types';
+import type {
+  Term,
+  TermBreakdown,
+  TermExample,
+} from '@/types/vocabulary.types';
 
-type Props = { term: Term; plateHref: string; exampleHref?: string };
+type Props = {
+  term: Term;
+  example?: TermExample;
+  breakdown?: TermBreakdown;
+  plateHref: string;
+  exampleHref?: string;
+};
 
-export function TermCard({ term, plateHref, exampleHref }: Props) {
-  const { breakdown } = term;
+export function TermCard({
+  term,
+  example,
+  breakdown,
+  plateHref,
+  exampleHref,
+}: Props) {
   return (
     <Item variant="plain" size="flush" className="items-start">
       <Item.Header>
         <div className="collapsible w-full group-data-[view=names]/term-view:collapsed group-data-[view=text]/term-view:collapsed">
           <TermMedia
-            term={term}
+            scene={breakdown?.scene}
             plateHref={plateHref}
             exampleHref={exampleHref}
           />
@@ -46,7 +61,7 @@ export function TermCard({ term, plateHref, exampleHref }: Props) {
             </Link>
           </>
         )}
-        {term.example && exampleHref !== undefined && (
+        {example && exampleHref !== undefined && (
           <>
             <Spacer size="xs" />
             <Link
@@ -57,7 +72,7 @@ export function TermCard({ term, plateHref, exampleHref }: Props) {
               prefetch
             >
               <IconPhoto />
-              {term.example.shots.length} examples
+              {example.shots.length} examples
               <IconArrowRight />
             </Link>
           </>

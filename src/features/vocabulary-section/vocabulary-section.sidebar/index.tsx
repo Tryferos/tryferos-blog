@@ -26,7 +26,7 @@ export function VocabularySectionSidebar({ groups, children }: Props) {
   return (
     <aside
       aria-label="Term group navigation"
-      className="shrink-0 max-lg:order-first lg:sticky-below-site-header lg:w-fit lg:max-w-58"
+      className="shrink-0 max-lg:order-first lg:sticky-below-site-header lg:w-fit lg:max-w-80"
     >
       <Column gap="lg" className="lg:max-h-below-header">
         <SectionNav links={links} action={<SearchTermsButton />} />

@@ -246,6 +246,7 @@ export const termHighlightFlash = {
 
 export const termViewSettleMilliseconds = 600;
 export const dialTickStaggerMilliseconds = 45;
+export const dialInertia = { power: 0.25, timeConstant: 320 };
 export const scrollAnchorLinePixels = 96;
 export const pagePreviewOpenDelayMilliseconds = 100;
 export const pagePreviewCloseDelayMilliseconds = 0;

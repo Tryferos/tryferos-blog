@@ -10,7 +10,7 @@ export function UiStyleExample({ uiStyle }: Props) {
     <div className="grid place-items-center rounded-xl bg-muted px-5 py-10 md:px-8 lg:py-14">
       <div
         inert
-        className="w-full max-w-80 overflow-hidden rounded-4xl border-8 border-foreground shadow-xl"
+        className="w-full max-w-80 overflow-hidden rounded-4xl border-6 border-foreground shadow-xl"
       >
         <span className="sr-only">
           {nowPlaying.title} by {nowPlaying.artist}, now playing in a music app.

@@ -21,6 +21,10 @@
       cursor: grabbing;
     }
 
+    &[data-dragging] [data-part='dial-knob'] {
+      transition: none;
+    }
+
     &:has(input:focus-visible) [data-part='dial-knob'] {
       outline: 2px solid var(--ring);
       outline-offset: 6px;

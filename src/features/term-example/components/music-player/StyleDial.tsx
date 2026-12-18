@@ -1,19 +1,15 @@
 'use client';
 
-import type { CSSProperties, PointerEvent } from 'react';
+import { useState } from 'react';
+import type { CSSProperties } from 'react';
 
 import { Input } from '@/components/ui/Input';
-import { dialTickStaggerMilliseconds } from '@/data/motion.tokens';
-import { playSound } from '@/lib/sounds';
 import type { UiStyle } from '@/types/vocabulary.types';
 
-import {
-  centerRatio,
-  degreesPerRadian,
-  dialLabels,
-  dialStartDegrees,
-  dialSweepDegrees,
-} from '../../data/style-dial';
+import { dialLabels, fullTurnDegrees } from '../../data/style-dial';
+import { useDialDrag } from '../../hooks/useDialDrag';
+import { playDialTicks, shortestTurn } from '../../lib/dial';
+import { DialMarks } from './DialMarks';
 
 type Props = {
   styles: UiStyle[];
@@ -22,74 +18,55 @@ type Props = {
 };
 
 export function StyleDial({ styles, activeIndex, onSelect }: Props) {
-  const lastIndex = styles.length - 1;
-  const stepDegrees = dialSweepDegrees / lastIndex;
-  const angleOf = (index: number) => dialStartDegrees + index * stepDegrees;
+  const count = styles.length;
+  const stepDegrees = fullTurnDegrees / count;
+  const angleOf = (index: number) => index * stepDegrees;
+  const detentAt = (rotation: number) => Math.round(rotation / stepDegrees);
+  const indexAt = (rotation: number) =>
+    ((detentAt(rotation) % count) + count) % count;
+  const [lastRotation, setLastRotation] = useState(angleOf(activeIndex));
+  const restRotation =
+    lastRotation +
+    shortestTurn(angleOf(activeIndex) - (lastRotation % fullTurnDegrees));
   const activeStyle = styles[activeIndex];
   const activeLabel =
     activeStyle === undefined ? undefined : dialLabels[activeStyle];
 
   const turnTo = (index: number) => {
-    const target = Math.min(lastIndex, Math.max(0, index));
-    const steps = Math.abs(target - activeIndex);
-    const isAlreadyThere = steps === 0;
+    const turn = shortestTurn(angleOf(index) - angleOf(activeIndex));
+    const isAlreadyThere = turn === 0;
     if (isAlreadyThere) return;
-    for (let step = 0; step < steps; step++)
-      setTimeout(() => {
-        playSound('dialTick');
-      }, step * dialTickStaggerMilliseconds);
-    onSelect(target);
+    playDialTicks(Math.round(Math.abs(turn) / stepDegrees));
+    setLastRotation(restRotation + turn);
+    onSelect(index);
   };
 
-  const turnToPointer = (event: PointerEvent<HTMLDivElement>) => {
-    const dial = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - (dial.left + dial.width * centerRatio);
-    const y = event.clientY - (dial.top + dial.height * centerRatio);
-    const pointerDegrees = Math.atan2(x, -y) * degreesPerRadian;
-    turnTo(Math.round((pointerDegrees - dialStartDegrees) / stepDegrees));
-  };
-
+  const { dragRotation, handlers } = useDialDrag({
+    restRotation,
+    detentAt,
+    snap: rotation => detentAt(rotation) * stepDegrees,
+    onStep: (steps, rotation) => {
+      playDialTicks(steps);
+      onSelect(indexAt(rotation));
+    },
+    onRelease: rotation => {
+      setLastRotation(detentAt(rotation) * stepDegrees);
+    },
+    onLabelClick: turnTo,
+  });
+  const isDragging = dragRotation !== undefined;
   const dialStyle: CSSProperties & Record<'--dial-rotation', string> = {
-    '--dial-rotation': `${String(angleOf(activeIndex))}deg`,
+    '--dial-rotation': `${String(dragRotation ?? restRotation)}deg`,
   };
 
   return (
     <div
       className="style-dial"
+      data-dragging={isDragging || undefined}
       style={dialStyle}
-      onPointerDown={event => {
-        event.currentTarget.setPointerCapture(event.pointerId);
-        turnToPointer(event);
-      }}
-      onPointerMove={event => {
-        const isTurning = event.currentTarget.hasPointerCapture(
-          event.pointerId,
-        );
-        if (isTurning) turnToPointer(event);
-      }}
+      {...handlers}
     >
-      {styles.map((style, index) => {
-        const isActive = index === activeIndex;
-        const markStyle: CSSProperties & Record<'--dial-angle', string> = {
-          '--dial-angle': `${String(angleOf(index))}deg`,
-        };
-        return (
-          <span key={style}>
-            <span
-              data-part="dial-tick"
-              data-active={isActive || undefined}
-              style={markStyle}
-            />
-            <span
-              data-part="dial-label"
-              data-active={isActive || undefined}
-              style={markStyle}
-            >
-              {dialLabels[style]}
-            </span>
-          </span>
-        );
-      })}
+      <DialMarks styles={styles} activeIndex={activeIndex} angleOf={angleOf} />
       <div data-part="dial-well">
         <div data-part="dial-knob">
           <span data-part="dial-indicator" />
@@ -101,7 +78,7 @@ export function StyleDial({ styles, activeIndex, onSelect }: Props) {
         aria-label="UI style"
         aria-valuetext={activeLabel}
         min={0}
-        max={lastIndex}
+        max={count - 1}
         step={1}
         value={activeIndex}
         onChange={event => {

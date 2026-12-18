@@ -11,8 +11,15 @@ export const dialLabels: Record<UiStyle, string> = {
   flat: 'Flat',
 };
 
-export const dialSweepDegrees = 240;
-export const dialStartDegrees = -120;
-const halfTurnDegrees = 180;
+export const halfTurnDegrees = 180;
+export const fullTurnDegrees = 360;
 export const degreesPerRadian = halfTurnDegrees / Math.PI;
 export const centerRatio = 0.5;
+export const dialDeadZonePixels = 12;
+export const dialClickTravelDegrees = 4;
+export const dialFlick = {
+  smoothing: 0.6,
+  heldMilliseconds: 80,
+  minDegreesPerMillisecond: 0.25,
+  millisecondsPerSecond: 1000,
+};

@@ -1,13 +1,18 @@
 @layer components {
   [data-slot='dial'] {
-    --dial-size: 20.5rem;
+    --dial-size: 21rem;
     --dial-knob: 9rem;
-    --dial-label-radius: 8.75rem;
-    --dial-tick-radius: 6.5rem;
+    --dial-ring-radius: 6.6rem;
+    --dial-label-radius: 8.4rem;
+    --dial-major-length: 0.7rem;
+    --dial-minor-length: 0.35rem;
+    --dial-minors: 6;
+    --dial-mark: color-mix(in oklab, var(--foreground), transparent 25%);
+    --dial-minor-mark: color-mix(in oklab, var(--foreground), transparent 70%);
     --dial-light: rgb(255 255 255 / 0.95);
     --dial-shade: rgb(110 90 70 / 0.28);
     --dial-rib-light: color-mix(in oklab, var(--background), white 60%);
-    --dial-rib-dark: color-mix(in oklab, var(--background), black 14%);
+    --dial-rib-dark: color-mix(in oklab, var(--background), black 10%);
     position: relative;
     display: grid;
     place-items: center;
@@ -19,6 +24,24 @@
 
     &:active {
       cursor: grabbing;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc(50% - var(--dial-ring-radius));
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from -0.3deg,
+        var(--dial-minor-mark) 0 0.6deg,
+        transparent 0.6deg calc(var(--dial-step) / var(--dial-minors))
+      );
+      mask: radial-gradient(
+        circle closest-side,
+        transparent calc(100% - var(--dial-minor-length)),
+        black calc(100% - var(--dial-minor-length) + 0.5px)
+      );
+      pointer-events: none;
     }
 
     &[data-dragging] [data-slot='dial-indicator'] {
@@ -35,10 +58,10 @@
     }
 
     @variant dark {
-      --dial-light: rgb(255 255 255 / 0.07);
+      --dial-light: rgb(255 255 255 / 0.06);
       --dial-shade: rgb(0 0 0 / 0.6);
-      --dial-rib-light: color-mix(in oklab, var(--background), white 12%);
-      --dial-rib-dark: color-mix(in oklab, var(--background), black 40%);
+      --dial-rib-light: color-mix(in oklab, var(--background), white 8%);
+      --dial-rib-dark: color-mix(in oklab, var(--background), black 30%);
     }
 
     [data-slot='dial-tick'],
@@ -47,42 +70,43 @@
       top: 50%;
       left: 50%;
       translate: -50% -50%;
-      transform: rotate(var(--dial-angle)) translateY(var(--dial-offset))
-        rotate(calc(var(--dial-angle) * -1));
     }
 
     [data-slot='dial-tick'] {
-      --dial-offset: calc(var(--dial-tick-radius) * -1);
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--muted-foreground);
-      opacity: 0.35;
-      transition:
-        background 0.2s,
-        opacity 0.2s,
-        box-shadow 0.2s;
+      width: 2px;
+      height: var(--dial-major-length);
+      border-radius: 1px;
+      background: var(--dial-mark);
+      transform: rotate(var(--dial-angle))
+        translateY(
+          calc((var(--dial-ring-radius) - var(--dial-major-length) / 2) * -1)
+        );
+      transition: background 0.2s;
 
       &[data-active] {
         background: var(--primary);
-        opacity: 1;
-        box-shadow: 0 0 8px color-mix(in oklab, var(--primary), transparent 30%);
       }
     }
 
     [data-slot='dial-label'] {
-      --dial-offset: calc(var(--dial-label-radius) * -1);
-      color: var(--muted-foreground);
-      font-size: 11px;
+      color: var(--dial-mark);
+      font-family: var(--font-mono);
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       white-space: nowrap;
+      transform: rotate(var(--dial-angle))
+        translateY(calc(var(--dial-label-radius) * -1))
+        rotate(calc(var(--dial-angle) * -1));
       transition: color 0.2s;
 
-      &:hover,
-      &[data-active] {
+      &:hover {
         color: var(--foreground);
+      }
+
+      &[data-active] {
+        color: var(--primary);
       }
     }
 

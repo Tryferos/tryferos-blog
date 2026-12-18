@@ -286,6 +286,7 @@ const dial = definePrimitive({
         'aria-valuetext': state.labels[state.value],
         style: css({
           '--dial-rotation': `${String(restRotationOf(state))}deg`,
+          '--dial-step': `${String(stepDegreesOf(state))}deg`,
         }),
       }),
       live: live(state => ({

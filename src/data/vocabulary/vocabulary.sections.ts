@@ -3,7 +3,7 @@ export const vocabularySections = [
     slug: 'design',
     title: 'Design terms',
     description:
-      'Layout, type, colour, motion and the rest of the words for describing a UI.',
+      'UI styles, page structure, layout, type, colour and the words for describing how an interface works.',
   },
   {
     slug: 'game',

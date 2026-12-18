@@ -2,24 +2,28 @@ import type { Term } from '@/types/vocabulary.types';
 
 export const typographyTerms: Term[] = [
   {
+    name: 'Serif, sans-serif and monospace',
+    meaning:
+      'Serifs add small finishing strokes. Sans-serif faces omit them. Monospace gives every character the same width, useful for code.',
+  },
+  {
     name: 'Type scale',
-    meaning: 'A fixed set of sizes in a steady ratio.',
+    meaning: 'A set of text sizes chosen individually or built from a ratio.',
   },
   {
     name: 'Line height / leading',
-    meaning: 'Vertical space between lines of text.',
+    meaning:
+      'Line height sets the height of a line box. Leading traditionally means extra space between lines of type.',
   },
   {
     name: 'Tracking / letter-spacing',
     meaning: 'Even space added between all letters.',
   },
-  {
-    name: 'Kerning',
-    meaning: 'Space between one specific pair of letters.',
-  },
+  { name: 'Kerning', meaning: 'Space between one specific pair of letters.' },
   {
     name: 'Measure / line length',
-    meaning: 'Characters per line; 45–75 reads best.',
+    meaning:
+      'The width of a line of text. Try 45–75 characters for body text in Latin script, then check the font and language.',
   },
   {
     name: 'Font pairing',
@@ -39,26 +43,29 @@ export const typographyTerms: Term[] = [
   },
   {
     name: 'Variable fonts',
-    meaning: 'One file, any weight or width along an axis.',
+    meaning:
+      'One font file with adjustable axes such as weight or width. Each font defines its own ranges.',
   },
   {
-    name: 'Text wrap balance / pretty',
-    meaning: 'Even line lengths in headings, no lone words.',
+    id: 'typography-text-wrap-balance-pretty',
+    name: 'Balanced vs pretty wrapping',
+    meaning:
+      'Balance evens out heading lines. Pretty lets the browser improve awkward breaks in prose, including very short last lines.',
   },
   {
     name: 'Widows / orphans',
-    meaning: 'A lone word stranded on a line or a page.',
+    meaning:
+      'A widow is a paragraph’s last line stranded at the top of a page. An orphan is its first line left at the bottom.',
   },
   {
     name: 'Truncation / line clamp',
-    meaning: 'Cutting long text with an ellipsis after N lines.',
+    meaning:
+      'Use an ellipsis for one long title or clamp a summary to several lines. Let readers open the full text.',
   },
   {
-    name: 'Overline labels / small caps',
-    meaning: 'Small text above a heading that names its section.',
-  },
-  {
-    name: 'Vertical rhythm',
-    meaning: 'Everything sits on a shared baseline grid.',
+    id: 'typography-overline-labels-small-caps',
+    name: 'Overline / eyebrow vs small caps',
+    meaning:
+      'An eyebrow sits above a heading to introduce it. Small caps replace lowercase letters with smaller capital forms anywhere in the text.',
   },
 ];

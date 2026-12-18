@@ -7,19 +7,26 @@ export const navigationTerms: Term[] = [
   },
   {
     name: 'Wayfinding',
-    meaning: 'Telling people where they are and where they can go.',
+    meaning:
+      'Show a current-page marker and a local heading so people can tell where they are and where to go next.',
   },
   {
-    name: 'Tab bar / sidebar / top nav',
-    meaning: 'The main navigation pattern and where it lives.',
+    id: 'navigation-tab-bar-sidebar-top-nav',
+    name: 'Tab bar / sidebar / navbar',
+    meaning:
+      'A tab bar switches destinations. A sidebar can hold tools or links. A top navigation bar keeps primary destinations above the content.',
+  },
+  { name: 'Breadcrumbs', meaning: 'A trail back up the hierarchy.' },
+  {
+    name: 'In-page navigation',
+    meaning:
+      'Link to headings within a long page and highlight the section currently in view.',
   },
   {
-    name: 'Breadcrumbs',
-    meaning: 'A trail back up the hierarchy.',
-  },
-  {
-    name: 'Master–detail',
-    meaning: 'A list on one side, the selected item on the other.',
+    id: 'navigation-master-detail',
+    name: 'List–detail',
+    meaning:
+      'Show a list beside the selected item on wide screens. On small screens, open the detail with a way back to the same list position.',
   },
   {
     name: 'Deep linking',
@@ -30,19 +37,20 @@ export const navigationTerms: Term[] = [
     meaning: 'Where Back goes, and what state it restores.',
   },
   {
-    name: 'Search / filters / facets',
-    meaning: 'Finding by query, narrowing by attributes.',
+    id: 'navigation-search-filters-facets',
+    name: 'Search vs filters vs facets',
+    meaning:
+      'Search matches a query. Filters narrow results. Facets group available filter values by attribute, often with counts.',
   },
   {
-    name: 'Onboarding (FTUE)',
-    meaning: 'The first-time experience that gets people going.',
+    id: 'navigation-onboarding-ftue',
+    name: 'Onboarding / first-time experience',
+    meaning:
+      'Guide new users to a first useful action. Let returning users resume their work.',
   },
   {
     name: 'Contextual help',
     meaning: 'Help placed right where the question comes up.',
   },
-  {
-    name: 'Keyboard shortcuts',
-    meaning: 'Keys that do common actions fast.',
-  },
+  { name: 'Keyboard shortcuts', meaning: 'Keys that do common actions fast.' },
 ];

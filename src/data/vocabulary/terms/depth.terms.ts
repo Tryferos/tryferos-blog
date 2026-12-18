@@ -2,8 +2,19 @@ import type { Term } from '@/types/vocabulary.types';
 
 export const depthTerms: Term[] = [
   {
+    id: 'layout-layering-z-index-scale',
+    name: 'Layering / z-index scale',
+    meaning: 'Named levels for what sits on top of what.',
+  },
+  {
+    name: 'Stacking context',
+    meaning:
+      'A group of layers that stacks as one unit. A menu can stay behind a neighbouring panel even with a huge local z-index.',
+  },
+  {
     name: 'Elevation scale',
-    meaning: 'Named shadow levels for raised surfaces.',
+    meaning:
+      'A set of perceived heights for surfaces, expressed through shadows, surface tones or both.',
   },
   {
     name: 'Layered shadows',
@@ -11,7 +22,8 @@ export const depthTerms: Term[] = [
   },
   {
     name: 'Inset highlights',
-    meaning: 'A 1px light line on a top edge, like a bevel.',
+    meaning:
+      'A bright inner edge that catches the light. Vary its width and position with the material and light source.',
   },
   {
     name: 'Border vs shadow separation',
@@ -19,7 +31,8 @@ export const depthTerms: Term[] = [
   },
   {
     name: 'Hairline borders',
-    meaning: 'The thinnest visible line, often 0.5–1px at low contrast.',
+    meaning:
+      'A fine stroke for subtle separation. Keep essential outlines strong enough to identify the control.',
   },
   {
     name: 'Corner radius scale',
@@ -27,15 +40,21 @@ export const depthTerms: Term[] = [
   },
   {
     name: 'Concentric radii',
-    meaning: 'Inner radius = outer radius minus padding.',
+    meaning:
+      'For nested circular corners with an even inset, subtract the inset from the outer radius. Stop at zero.',
   },
   {
-    name: 'Corner smoothing / squircles',
-    meaning: 'Corners that ease into the curve, like iOS icons.',
+    id: 'depth-corner-smoothing-squircles',
+    name: 'Corner smoothing vs squircles',
+    meaning:
+      'Smoothing eases the transition from a straight edge into a curve. A squircle is a specific shape between a square and a circle.',
   },
   {
-    name: 'Background blur / glass',
-    meaning: 'A frosted panel that blurs what is behind it.',
+    id: 'depth-background-blur-glass',
+    name: 'Background blur / backdrop blur',
+    related: { section: 'design', id: 'ui-styles-glassmorphism' },
+    meaning:
+      'A frosted panel softens the scene behind it. Use an opaque fallback when transparency hurts readability.',
   },
   {
     name: 'Noise / grain',

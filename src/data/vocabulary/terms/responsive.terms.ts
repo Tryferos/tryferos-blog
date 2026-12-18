@@ -1,13 +1,11 @@
 import type { Term } from '@/types/vocabulary.types';
 
 export const responsiveTerms: Term[] = [
-  {
-    name: 'Mobile-first',
-    meaning: 'Design the small screen first, then add.',
-  },
+  { name: 'Mobile-first', meaning: 'Design the small screen first, then add.' },
   {
     name: 'Breakpoints',
-    meaning: 'Widths where the layout changes.',
+    meaning:
+      'Widths or heights where the layout changes. Set a breakpoint where the content starts to crowd or stretch.',
   },
   {
     name: 'Container queries',
@@ -15,15 +13,19 @@ export const responsiveTerms: Term[] = [
   },
   {
     name: 'Fluid type and spacing',
-    meaning: 'Sizes that scale smoothly with the viewport.',
+    meaning:
+      'Type and space grow smoothly with the viewport or container between chosen minimum and maximum sizes.',
   },
   {
-    name: 'Touch vs pointer input',
-    meaning: 'Fingers are big and can’t hover; mice are precise.',
+    id: 'responsive-touch-vs-pointer-input',
+    name: 'Pointer precision and hover',
+    meaning:
+      'A finger is a coarse pointer and a mouse is fine. Check hover support separately. A device can offer both touch and mouse input.',
   },
   {
     name: 'Thumb zone',
-    meaning: 'The screen area a thumb reaches easily.',
+    meaning:
+      'The area a thumb can reach comfortably changes with grip, hand and device size.',
   },
   {
     name: 'Safe areas / notch',

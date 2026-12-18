@@ -2,44 +2,36 @@ import type { Term } from '@/types/vocabulary.types';
 
 export const uxPrincipleTerms: Term[] = [
   {
+    aliases: ['ux-principles-von-restorff-effect'],
     name: 'Visual hierarchy',
-    meaning: 'Size, weight and colour tell people what matters first.',
+    meaning:
+      'Size, weight and colour guide attention. A lone contrasting item can also be easier to remember (the Von Restorff effect).',
   },
   {
     name: 'Progressive disclosure',
-    meaning: 'Show the basics; reveal advanced options on request.',
+    meaning: 'Show the basics first and reveal advanced options on request.',
   },
   {
-    name: 'Affordances / signifiers',
-    meaning: 'Cues that show what can be clicked, dragged or typed.',
+    id: 'ux-principles-affordances-signifiers',
+    name: 'Affordances vs signifiers',
+    meaning:
+      'An affordance is an action an object allows, such as dragging. A signifier is the cue that suggests it, such as a grip.',
   },
-  {
-    name: 'Gestalt principles',
-    meaning: 'We see groups, closure and continuity, not separate parts.',
-  },
-  {
-    name: "Fitts's law",
-    meaning: 'Bigger, closer targets are faster to hit.',
-  },
+  { name: "Fitts's law", meaning: 'Bigger, closer targets are faster to hit.' },
   {
     name: "Hick's law",
-    meaning: 'More choices make decisions slower.',
+    meaning:
+      'Choosing among similar options tends to take longer as choices grow. Clear grouping can make a long list easier to scan.',
   },
   {
     name: "Jakob's law",
     meaning: 'People expect your site to work like the ones they know.',
   },
   {
-    name: "Miller's law",
-    meaning: 'We hold about 7 items in short-term memory; chunk info.',
-  },
-  {
-    name: "Tesler's law",
-    meaning: 'Complexity can’t vanish; move it to the system.',
-  },
-  {
-    name: 'Doherty threshold',
-    meaning: 'Responses under ~400ms keep people in flow.',
+    id: 'ux-principles-miller-s-law',
+    name: 'Chunking / Miller’s law',
+    meaning:
+      'Group related information into memorable units, like the digits of a phone number. Miller’s research sets no fixed menu size.',
   },
   {
     name: 'Recognition over recall',
@@ -53,13 +45,11 @@ export const uxPrincipleTerms: Term[] = [
     name: 'Information scent',
     meaning: 'Labels that tell people they are on the right path.',
   },
-  {
-    name: 'Cognitive load',
-    meaning: 'The mental effort a screen demands.',
-  },
+  { name: 'Cognitive load', meaning: 'The mental effort a screen demands.' },
   {
     name: 'Sensible defaults',
-    meaning: 'Pre-set the choice most people would make.',
+    meaning:
+      'Start with a safe, useful choice. Leave optional consent unchecked.',
   },
   {
     name: 'Error prevention',
@@ -68,25 +58,5 @@ export const uxPrincipleTerms: Term[] = [
   {
     name: 'Forgiving formats',
     meaning: 'Accept input in any reasonable form.',
-  },
-  {
-    name: 'Peak-end rule',
-    meaning: 'People judge an experience by its peak and its end.',
-  },
-  {
-    name: 'Aesthetic-usability effect',
-    meaning: 'Beautiful things feel easier to use.',
-  },
-  {
-    name: 'Von Restorff effect',
-    meaning: 'The one thing that differs gets remembered.',
-  },
-  {
-    name: 'Goal gradient effect',
-    meaning: 'People speed up as they near the finish.',
-  },
-  {
-    name: 'Zeigarnik effect',
-    meaning: 'Unfinished tasks stick in the mind.',
   },
 ];

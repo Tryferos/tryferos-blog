@@ -2,51 +2,28 @@ import type { Term } from '@/types/vocabulary.types';
 
 export const polishTerms: Term[] = [
   {
-    name: 'Pixel snapping',
-    meaning: 'Lines and edges land on whole pixels so they stay crisp.',
+    id: 'polish-layout-shift-cls',
+    name: 'Cumulative Layout Shift (CLS)',
+    meaning:
+      'A layout shift moves visible content. CLS measures the highest-scoring cluster of unexpected shifts over the page’s lifetime.',
   },
   {
-    name: 'Layout shift (CLS)',
-    meaning: 'Content jumping as late things load.',
-  },
-  {
-    name: 'Image aspect ratios / placeholders',
-    meaning: 'Fixed shapes and soft placeholders while images load.',
-  },
-  {
+    aliases: ['ux-principles-doherty-threshold'],
     name: 'Perceived performance',
-    meaning: 'Making waits feel shorter than they are.',
+    meaning:
+      'Give immediate press feedback, then show progress for longer jobs. The Doherty threshold is a historical guideline, not a universal deadline.',
   },
   {
     name: 'Dark mode parity',
     meaning: 'Dark mode gets the same care as light.',
   },
   {
-    name: 'Favicon / OG image',
-    meaning: 'The tab icon and the preview card when shared.',
-  },
-  {
     name: 'Squint test',
-    meaning: 'Blur your eyes: the important thing should still win.',
+    meaning: 'Squint at the screen to see which element stands out first.',
   },
   {
     name: 'Reference matching',
-    meaning: 'Comparing the build with the design side by side.',
-  },
-  {
-    name: 'Heuristic evaluation',
-    meaning: 'Checking a design against usability rules.',
-  },
-  {
-    name: 'Design QA',
-    meaning: 'Checking spacing, states and details before shipping.',
-  },
-  {
-    name: 'Visual regression testing',
-    meaning: 'Automated screenshots compared to catch visual changes.',
-  },
-  {
-    name: 'Usability testing',
-    meaning: 'Watching real people try real tasks.',
+    meaning:
+      'Compare a build with its reference at the same viewport and zoom. Check type, alignment and spacing.',
   },
 ];

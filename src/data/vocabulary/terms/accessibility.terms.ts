@@ -3,50 +3,91 @@ import type { Term } from '@/types/vocabulary.types';
 export const accessibilityTerms: Term[] = [
   {
     name: 'Semantic HTML',
-    meaning: 'The right element for the job: nav, main, button.',
+    meaning:
+      'Use elements that describe their purpose, like nav for navigation and button for an action.',
   },
   {
-    name: 'ARIA roles / labels',
-    meaning: 'Extra names and roles for screen readers.',
+    id: 'accessibility-aria-roles-labels',
+    name: 'ARIA roles vs accessible names',
+    meaning:
+      'A role says what a control is, such as a button. Its name says which one, like “Send”. Native elements and visible labels often provide both.',
+  },
+  {
+    name: 'Accessible name and description',
+    meaning:
+      'The name identifies a control, like “Remove attachment”. A description adds context, like “The original file stays on your device”.',
   },
   {
     name: 'Keyboard navigation / tab order',
-    meaning: 'Everything works by keyboard, in a sensible order.',
+    meaning:
+      'Tab moves between controls in a logical order. Arrow keys often move inside a group such as a tab list.',
   },
   {
-    name: 'Focus management / focus trap',
-    meaning: 'Moving focus where it should go, keeping it in dialogs.',
+    id: 'accessibility-focus-management-focus-trap',
+    name: 'Focus management vs focus trap',
+    meaning:
+      'Move focus into a modal, keep it inside while open, provide a way to close it and return focus to the trigger when appropriate.',
+  },
+  {
+    name: 'Focus not obscured',
+    meaning:
+      'Keep the focused control in view above sticky bars. WCAG AA requires that author-created content never hides it completely.',
+  },
+  {
+    name: 'Non-drag alternatives',
+    meaning:
+      'Let people perform a drag action with taps or clicks too. Offer Move up and Move down beside a sortable row.',
   },
   {
     name: 'Screen reader announcements',
-    meaning: 'Telling assistive tech that something changed.',
+    meaning:
+      'Announce a status like “Saved” without moving focus. Reserve interrupting alerts for urgent information.',
   },
   {
     name: 'Skip links',
-    meaning: 'A hidden-until-focused link to jump to content.',
+    meaning:
+      'A shortcut past repeated content. Keep it visible or reveal it when the link receives focus.',
   },
   {
     name: 'Alt text',
-    meaning: 'A text description of an image.',
+    meaning:
+      'Describe the image’s purpose in context. Name the action for an image button and use empty alt text for decorative images.',
   },
   {
-    name: 'Dynamic type / text scaling',
-    meaning: 'Layouts that survive 200% text size.',
+    id: 'accessibility-dynamic-type-text-scaling',
+    name: 'Dynamic Type vs text scaling',
+    meaning:
+      'Apple Dynamic Type adapts text to the preferred size. On the web, check text resized to 200% without losing content or controls.',
   },
   {
-    name: 'High contrast mode',
-    meaning: 'A forced-colours mode with only a few colours.',
+    name: 'Reflow',
+    meaning:
+      'Rearrange content as space shrinks. At 320 CSS pixels wide, an article should read without horizontal scrolling.',
+  },
+  {
+    id: 'accessibility-high-contrast-mode',
+    name: 'Forced colours vs contrast preference',
+    meaning:
+      'Forced colours replaces the palette with system colours. A preference for more contrast can leave the palette under your control.',
   },
   {
     name: 'Colour never the only signal',
     meaning: 'Pair colour with an icon, text or pattern.',
   },
   {
-    name: 'RTL / localization',
-    meaning: 'Mirroring layouts for right-to-left languages.',
+    name: 'Non-text contrast',
+    meaning:
+      'Essential visual cues for controls, states and graphics generally need at least 3:1 contrast against adjacent colours.',
+  },
+  {
+    id: 'accessibility-rtl-localization',
+    name: 'RTL vs localisation',
+    meaning:
+      'Right-to-left layouts adapt reading order and directional cues while preserving mixed text like phone numbers. Localisation also covers dates, numbers and language.',
   },
   {
     name: 'Text expansion',
-    meaning: 'Translations can be 30–40% longer.',
+    meaning:
+      'Short labels can grow several times longer in translation. Try real translations and artificially lengthened text during testing.',
   },
 ];

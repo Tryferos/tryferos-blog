@@ -1,29 +1,31 @@
 import type { CSSProperties } from 'react';
-
 import { Column } from '@/components/shared/Column';
 import { CopyButton } from '@/components/shared/CopyButton';
-import type { DashboardShadows } from '@/types/vocabulary.types';
+import { MeetingInvite } from './MeetingInvite';
 
-import { ExamplyDashboard } from './ExamplyDashboard';
+type Props = { shadow: string; description: string };
 
-type Props = { shadows: DashboardShadows; description: string };
-
-export function ShadowExample({ shadows, description }: Props) {
-  const shadowStyle: CSSProperties & DashboardShadows = { ...shadows };
-  const css = Object.entries(shadows)
-    .map(([property, value]) => `${property}: ${value};`)
-    .join('\n');
+export function ShadowExample({ shadow, description }: Props) {
+  const shadowStyle: CSSProperties & Record<'--invite-shadow', string> = {
+    '--invite-shadow': shadow,
+  };
   return (
     <Column gap="md">
-      <div inert style={shadowStyle}>
-        <ExamplyDashboard />
+      <div className="grid place-items-center rounded-xl bg-muted px-5 py-14 md:px-8 lg:py-20">
+        <div
+          inert
+          className="w-full max-w-80 rounded-xl shadow-(--invite-shadow)"
+          style={shadowStyle}
+        >
+          <MeetingInvite />
+        </div>
       </div>
       <p className="text-sm leading-relaxed text-prose">
-        <span className="sr-only">Examply analytics dashboard. </span>
+        <span className="sr-only">Examply design review invitation. </span>
         {description}
       </p>
       <div>
-        <CopyButton value={css}>Copy CSS</CopyButton>
+        <CopyButton value={`box-shadow: ${shadow};`}>Copy CSS</CopyButton>
       </div>
     </Column>
   );

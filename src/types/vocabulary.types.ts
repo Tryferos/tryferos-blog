@@ -9,8 +9,20 @@ export type VocabularySectionSlug = VocabularySection['slug'];
 
 export type ThemedImage = { light: string; dark: string };
 
+export type UiStyle =
+  | 'minimalism'
+  | 'swiss'
+  | 'brutalism'
+  | 'neobrutalism'
+  | 'glassmorphism'
+  | 'neumorphism'
+  | 'skeuomorphism'
+  | 'flat';
+
 type TermExampleShot = { label: string } & (
-  { image: ThemedImage } | { shadow: string; description: string }
+  | { image: ThemedImage }
+  | { shadow: string; description: string }
+  | { uiStyle: UiStyle; description: string }
 );
 
 export type TermExample = {

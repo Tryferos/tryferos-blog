@@ -1,7 +1,10 @@
 import { showcaseExample } from '@/lib/showcase-example';
 import type { TermExample } from '@/types/vocabulary.types';
 
+import { uiStyleExamples } from './ui-style.examples';
+
 export const termExamples: Partial<Record<string, TermExample>> = {
+  ...uiStyleExamples,
   'depth-layered-shadows': {
     linkLabel: 'Before and after',
     shots: [

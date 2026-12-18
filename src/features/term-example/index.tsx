@@ -18,6 +18,7 @@ import type {
 } from '@/types/vocabulary.types';
 
 import { ShadowExample } from './components/layered-shadows/ShadowExample';
+import { UiStyleExample } from './components/music-player/UiStyleExample';
 import { ThemedShot } from './components/ThemedShot';
 import { priorityShotCount } from './data/example.config';
 
@@ -58,12 +59,19 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
           >
             <Eyebrow>{shot.label}</Eyebrow>
             <Spacer size="sm" />
-            {'shadow' in shot ? (
+            {'uiStyle' in shot && (
+              <UiStyleExample
+                uiStyle={shot.uiStyle}
+                description={shot.description}
+              />
+            )}
+            {'shadow' in shot && (
               <ShadowExample
                 shadow={shot.shadow}
                 description={shot.description}
               />
-            ) : (
+            )}
+            {'image' in shot && (
               <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border bg-background">
                 <ThemedShot
                   image={shot.image}

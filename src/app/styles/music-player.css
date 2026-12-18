@@ -1,0 +1,844 @@
+@layer components {
+  .music-player {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    aspect-ratio: 9 / 19;
+    overflow: hidden;
+    padding: 0.75rem 1.25rem 1.25rem;
+    font-size: 0.75rem;
+    line-height: 1.3;
+
+    [data-part='status'] {
+      padding-inline: 0.5rem;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    [data-part='bar-button'],
+    [data-part='like'],
+    [data-part='control'],
+    [data-part='minor'],
+    [data-part='play'] {
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+    }
+
+    [data-part='bar-caption'] {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    [data-part='bar-title'] {
+      font-weight: 600;
+    }
+
+    [data-part='cover-frame'] {
+      overflow: hidden;
+    }
+
+    [data-part='cover'] {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+
+    [data-part='cover-sun'] {
+      position: absolute;
+      top: 18%;
+      left: 30%;
+      width: 40%;
+      height: 40%;
+      border-radius: 50%;
+    }
+
+    [data-part='cover-wave'],
+    [data-part='cover-sea'] {
+      position: absolute;
+      inset-inline: 0;
+    }
+
+    [data-part='cover-wave'] {
+      bottom: 24%;
+      height: 8%;
+    }
+
+    [data-part='cover-sea'] {
+      bottom: 0;
+      height: 16%;
+    }
+
+    [data-part='title'] {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    [data-part='artist'] {
+      font-size: 0.875rem;
+    }
+
+    [data-part='meter'] {
+      position: relative;
+      width: 100%;
+      height: 4px;
+    }
+
+    [data-part='meter-fill'] {
+      position: absolute;
+      inset-block: 0;
+      left: 0;
+      width: var(--meter-value);
+    }
+
+    [data-part='meter-thumb'] {
+      position: absolute;
+      top: 50%;
+      left: var(--meter-value);
+      width: 12px;
+      height: 12px;
+      translate: -50% -50%;
+    }
+
+    [data-part='time'] {
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-part='extras']:last-child {
+      padding-inline: 1.5rem;
+    }
+
+    [data-part='play'] {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 50%;
+    }
+  }
+
+  .music-player[data-ui-style='minimalism'] {
+    background: #fff;
+    color: #0a0a0a;
+
+    [data-part='bar-button'],
+    [data-part='bar-caption'],
+    [data-part='artist'],
+    [data-part='time'] {
+      color: #a3a3a3;
+    }
+
+    [data-part='bar-caption'] {
+      letter-spacing: 0.2em;
+    }
+
+    [data-part='bar-title'] {
+      font-weight: 500;
+    }
+
+    [data-part='cover'] {
+      border-radius: 6px;
+      background: #f5f5f5;
+    }
+
+    [data-part='cover-sun'] {
+      top: 30%;
+      left: 38%;
+      width: 24%;
+      height: 24%;
+      background: #0a0a0a;
+    }
+
+    [data-part='cover-wave'],
+    [data-part='cover-sea'] {
+      background: #e5e5e5;
+    }
+
+    [data-part='title'] {
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    [data-part='meter'] {
+      height: 1px;
+      background: #e5e5e5;
+    }
+
+    [data-part='meter-fill'] {
+      background: #0a0a0a;
+    }
+
+    [data-part='meter-thumb'] {
+      display: none;
+    }
+
+    [data-part='minor'],
+    [data-part='extras'] {
+      color: #d4d4d4;
+    }
+
+    [data-part='play'] {
+      background: #0a0a0a;
+      color: #fff;
+    }
+  }
+
+  .music-player[data-ui-style='swiss'] {
+    --swiss-red: #e30613;
+    --swiss-paper: #f2f0eb;
+    background: var(--swiss-paper);
+    color: #000;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    [data-part='bar'] {
+      border-bottom: 4px solid #000;
+      padding-bottom: 0.5rem;
+    }
+
+    [data-part='bar-caption'] {
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    [data-part='bar-title'],
+    [data-part='time'] {
+      font-weight: 700;
+    }
+
+    [data-part='cover'] {
+      background: var(--swiss-red);
+    }
+
+    [data-part='cover-sun'] {
+      top: -10%;
+      left: 50%;
+      width: 60%;
+      height: 60%;
+      background: #000;
+    }
+
+    [data-part='cover-wave'] {
+      height: 3%;
+      background: var(--swiss-paper);
+    }
+
+    [data-part='cover-sea'] {
+      height: 3%;
+      bottom: 12%;
+      background: var(--swiss-paper);
+    }
+
+    [data-part='title'] {
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    [data-part='artist'] {
+      font-weight: 700;
+      color: var(--swiss-red);
+    }
+
+    [data-part='meter'] {
+      height: 8px;
+      background: rgb(0 0 0 / 0.15);
+    }
+
+    [data-part='meter-fill'] {
+      background: #000;
+    }
+
+    [data-part='meter-thumb'] {
+      display: none;
+    }
+
+    [data-part='minor'],
+    [data-part='extras'] {
+      color: rgb(0 0 0 / 0.35);
+    }
+
+    [data-part='play'] {
+      border-radius: 0;
+      background: var(--swiss-red);
+      color: #fff;
+    }
+  }
+
+  .music-player[data-ui-style='brutalism'] {
+    --brutal-link: #0000ee;
+    background: #fff;
+    color: #000;
+    font-family: var(--font-mono);
+
+    [data-part='bar'] {
+      border-bottom: 2px solid #000;
+      padding-bottom: 0.5rem;
+    }
+
+    [data-part='bar-button'],
+    [data-part='like'],
+    [data-part='control'] {
+      border: 2px solid #000;
+      padding: 0.25rem;
+    }
+
+    [data-part='bar-caption'] {
+      letter-spacing: 0;
+    }
+
+    [data-part='bar-title'],
+    [data-part='artist'] {
+      font-weight: 400;
+      color: var(--brutal-link);
+      text-decoration: underline;
+    }
+
+    [data-part='artist'] {
+      font-size: 0.75rem;
+    }
+
+    [data-part='cover-frame'] {
+      border: 2px solid #000;
+    }
+
+    [data-part='cover'] {
+      background:
+        repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 16px),
+        repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 16px), #fff;
+    }
+
+    [data-part='cover-sun'] {
+      border-radius: 0;
+      background: #000;
+    }
+
+    [data-part='cover-wave'],
+    [data-part='cover-sea'] {
+      height: 4%;
+      background: #000;
+    }
+
+    [data-part='title'] {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 2.25rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    [data-part='meter'] {
+      height: 16px;
+      border: 2px solid #000;
+      background: #fff;
+    }
+
+    [data-part='meter-fill'] {
+      background: #000;
+    }
+
+    [data-part='meter-thumb'] {
+      display: none;
+    }
+
+    [data-part='control'] {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    [data-part='play'] {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0;
+      background: #000;
+      color: #fff;
+    }
+  }
+
+  .music-player[data-ui-style='neobrutalism'] {
+    --neo-outline: 3px solid #000;
+    --neo-shadow: 4px 4px 0 #000;
+    background: #fff4d6;
+    color: #000;
+
+    [data-part='bar-button'],
+    [data-part='cover-frame'],
+    [data-part='panel'],
+    [data-part='play'] {
+      border: var(--neo-outline);
+      box-shadow: var(--neo-shadow);
+    }
+
+    [data-part='bar-button'] {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    [data-part='bar-caption'] {
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    [data-part='bar-title'],
+    [data-part='title'] {
+      font-weight: 800;
+    }
+
+    [data-part='cover-frame'] {
+      border-radius: 12px;
+    }
+
+    [data-part='cover'] {
+      background: #7df9ff;
+    }
+
+    [data-part='cover-sun'] {
+      border: var(--neo-outline);
+      background: #ffde59;
+    }
+
+    [data-part='cover-wave'],
+    [data-part='cover-sea'] {
+      border-block: var(--neo-outline);
+      background: #ff6b9d;
+    }
+
+    [data-part='cover-sea'] {
+      border-bottom: 0;
+    }
+
+    [data-part='panel'] {
+      border-radius: 12px;
+      background: #fff;
+      padding: 0.75rem;
+    }
+
+    [data-part='artist'],
+    [data-part='time'] {
+      font-weight: 600;
+    }
+
+    [data-part='like'] {
+      color: #ff4d6d;
+    }
+
+    [data-part='meter'] {
+      height: 12px;
+      border: 2px solid #000;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    [data-part='meter-fill'] {
+      border-radius: 999px;
+      background: #a388ee;
+    }
+
+    [data-part='meter-thumb'] {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #000;
+      border-radius: 50%;
+      background: #ffde59;
+    }
+
+    [data-part='play'] {
+      width: 3.25rem;
+      height: 3.25rem;
+      border-radius: 12px;
+      background: #ffde59;
+    }
+  }
+
+  .music-player[data-ui-style='glassmorphism'] {
+    --glass-edge: 1px solid rgb(255 255 255 / 0.4);
+    --glass-fill: rgb(255 255 255 / 0.15);
+    --glass-shadow: 0 8px 32px rgb(0 0 0 / 0.2);
+    background:
+      radial-gradient(circle at 10% 15%, #ff6fd8 0, transparent 40%),
+      radial-gradient(circle at 90% 45%, #ffb36b 0, transparent 35%),
+      radial-gradient(circle at 20% 85%, #00c2ff 0, transparent 40%),
+      linear-gradient(160deg, #6a11cb, #2575fc);
+    color: #fff;
+
+    [data-part='bar-button'],
+    [data-part='cover-frame'],
+    [data-part='panel'],
+    [data-part='play'] {
+      border: var(--glass-edge);
+      background: var(--glass-fill);
+      backdrop-filter: blur(24px);
+    }
+
+    [data-part='bar-button'] {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+    }
+
+    [data-part='bar-caption'],
+    [data-part='artist'],
+    [data-part='time'] {
+      color: rgb(255 255 255 / 0.75);
+    }
+
+    [data-part='cover-frame'] {
+      border-radius: 24px;
+      padding: 0.5rem;
+      box-shadow: var(--glass-shadow);
+    }
+
+    [data-part='cover'] {
+      border-radius: 16px;
+      background: linear-gradient(160deg, #4facfe, #a18cd1);
+    }
+
+    [data-part='cover-sun'] {
+      background: linear-gradient(135deg, #ffd86f, #fc6262);
+    }
+
+    [data-part='cover-wave'],
+    [data-part='cover-sea'] {
+      background: rgb(255 255 255 / 0.3);
+    }
+
+    [data-part='panel'] {
+      border-radius: 24px;
+      padding: 1rem;
+      box-shadow: var(--glass-shadow);
+    }
+
+    [data-part='meter'] {
+      height: 6px;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 0.25);
+    }
+
+    [data-part='meter-fill'],
+    [data-part='meter-thumb'] {
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    [data-part='meter-thumb'] {
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+    }
+
+    [data-part='minor'],
+    [data-part='extras'] {
+      color: rgb(255 255 255 / 0.65);
+    }
+  }
+
+  .music-player[data-ui-style='neumorphism'] {
+    --neu-surface: #e6ebf2;
+    --neu-dark: #c2c8d0;
+    --neu-light: #fff;
+    --neu-raised: 4px 4px 8px var(--neu-dark), -4px -4px 8px var(--neu-light);
+    background: var(--neu-surface);
+    color: #4a5568;
+
+    [data-part='bar-button'],
+    [data-part='like'],
+    [data-part='control'],
+    [data-part='meter-thumb'] {
+      background: var(--neu-surface);
+      box-shadow: var(--neu-raised);
+    }
+
+    [data-part='bar-button'],
+    [data-part='like'] {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+    }
+
+    [data-part='bar-caption'],
+    [data-part='artist'],
+    [data-part='time'],
+    [data-part='minor'],
+    [data-part='extras'] {
+      color: #8a94a6;
+    }
+
+    [data-part='cover-frame'] {
+      border-radius: 32px;
+      background: var(--neu-surface);
+      padding: 0.75rem;
+      box-shadow:
+        10px 10px 20px var(--neu-dark),
+        -10px -10px 20px var(--neu-light);
+    }
+
+    [data-part='cover'] {
+      border-radius: 22px;
+      background: linear-gradient(160deg, #a5b4fc, #f0abfc);
+    }
+
+    [data-part='cover-sun'] {
+      background: rgb(255 255 255 / 0.8);
+    }
+
+    [data-part='cover-wave'],
+    [data-part='cover-sea'] {
+      background: rgb(255 255 255 / 0.4);
+    }
+
+    [data-part='title'] {
+      color: #3b4252;
+    }
+
+    [data-part='like'] {
+      color: #f472b6;
+    }
+
+    [data-part='meter'] {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--neu-surface);
+      box-shadow:
+        inset 2px 2px 4px var(--neu-dark),
+        inset -2px -2px 4px var(--neu-light);
+    }
+
+    [data-part='meter-fill'] {
+      border-radius: 999px;
+      background: #8b9cf7;
+    }
+
+    [data-part='meter-thumb'] {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+
+    [data-part='control'] {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+    }
+
+    [data-part='play'] {
+      width: 4rem;
+      height: 4rem;
+      border: 1px solid rgb(255 255 255 / 0.7);
+      background: var(--neu-surface);
+      color: #6b7cf0;
+      box-shadow:
+        inset 5px 5px 10px var(--neu-dark),
+        inset -5px -5px 10px var(--neu-light);
+    }
+  }
+
+  .music-player[data-ui-style='skeuomorphism'] {
+    --metal: linear-gradient(#fafafa, #b4b4ba);
+    --metal-edge: 1px solid #6e6e73;
+    --metal-shadow: inset 0 1px 0 #fff, 0 1px 3px rgb(0 0 0 / 0.5);
+    --engraved: 0 1px 0 #fff;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgb(255 255 255 / 0.03) 0 1px,
+        transparent 1px 3px
+      ),
+      linear-gradient(#3a3a3c, #141416);
+    color: #fff;
+
+    [data-part='bar'] {
+      margin-inline: -1.25rem;
+      border-block: 1px solid #000;
+      background: linear-gradient(#6b6b70, #2e2e31);
+      padding: 0.375rem 1.25rem;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+    }
+
+    [data-part='bar-button'],
+    [data-part='control'],
+    [data-part='play'] {
+      border: var(--metal-edge);
+      background: var(--metal);
+      color: #2c2c2e;
+      box-shadow: var(--metal-shadow);
+    }
+
+    [data-part='bar-button'] {
+      border-radius: 6px;
+      padding: 0.125rem 0.375rem;
+    }
+
+    [data-part='bar-caption'] {
+      color: rgb(255 255 255 / 0.6);
+      letter-spacing: 0.05em;
+    }
+
+    [data-part='bar-title'] {
+      font-weight: 700;
+      text-shadow: 0 -1px 0 #000;
+    }
+
+    [data-part='cover-frame'] {
+      border-radius: 2px;
+      outline: 1px solid #000;
+      box-shadow: 0 12px 24px rgb(0 0 0 / 0.7);
+    }
+
+    [data-part='cover'] {
+      background: linear-gradient(#ff9a3c, #ff4f5a 55%, #6a1b6b);
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          155deg,
+          rgb(255 255 255 / 0.45),
+          transparent 45%
+        );
+      }
+    }
+
+    [data-part='cover-sun'] {
+      background: #ffe7a3;
+      box-shadow: 0 0 24px #ffd36b;
+    }
+
+    [data-part='cover-wave'],
+    [data-part='cover-sea'] {
+      background: rgb(43 15 58 / 0.7);
+    }
+
+    [data-part='panel'] {
+      border: 1px solid rgb(0 0 0 / 0.7);
+      border-radius: 12px;
+      background: linear-gradient(#e4e4e8, #a9a9ae);
+      padding: 0.75rem;
+      color: #1c1c1e;
+      box-shadow:
+        inset 0 1px 0 #fff,
+        0 3px 8px rgb(0 0 0 / 0.6);
+    }
+
+    [data-part='title'],
+    [data-part='artist'] {
+      text-shadow: var(--engraved);
+    }
+
+    [data-part='title'] {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    [data-part='artist'],
+    [data-part='panel'] [data-part='minor'] {
+      color: #48484c;
+    }
+
+    [data-part='like'] {
+      color: #d63a3a;
+      filter: drop-shadow(var(--engraved));
+    }
+
+    [data-part='meter'] {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(#4a4a4e, #8a8a8f);
+      box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.7);
+    }
+
+    [data-part='meter-fill'] {
+      border-radius: 999px;
+      background: linear-gradient(#8cc4ff, #1f6fd6);
+    }
+
+    [data-part='meter-thumb'] {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 35% 30%,
+        #fff,
+        #b8b8bd 60%,
+        #6d6d72
+      );
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.7);
+    }
+
+    [data-part='time'] {
+      font-weight: 600;
+    }
+
+    [data-part='control'] {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+    }
+
+    [data-part='minor'],
+    [data-part='extras'] {
+      color: rgb(255 255 255 / 0.6);
+    }
+  }
+
+  .music-player[data-ui-style='flat'] {
+    --flat-muted: #95a5a6;
+    --flat-accent: #1abc9c;
+    background: #2d3e50;
+    color: #fff;
+
+    [data-part='bar-caption'],
+    [data-part='artist'],
+    [data-part='time'],
+    [data-part='minor'],
+    [data-part='extras'] {
+      color: var(--flat-muted);
+    }
+
+    [data-part='bar-title'],
+    [data-part='title'] {
+      font-weight: 700;
+    }
+
+    [data-part='cover'] {
+      border-radius: 8px;
+      background: var(--flat-accent);
+    }
+
+    [data-part='cover-sun'] {
+      background: #f1c40f;
+    }
+
+    [data-part='cover-wave'],
+    [data-part='cover-sea'] {
+      background: #16a085;
+    }
+
+    [data-part='like'] {
+      color: #e74c3c;
+    }
+
+    [data-part='meter'] {
+      height: 6px;
+      border-radius: 999px;
+      background: #1f2d3a;
+    }
+
+    [data-part='meter-fill'] {
+      border-radius: 999px;
+      background: var(--flat-accent);
+    }
+
+    [data-part='meter-thumb'] {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    [data-part='play'] {
+      background: #e74c3c;
+    }
+  }
+}

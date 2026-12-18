@@ -2,18 +2,14 @@
 
 import { IconSearch } from '@tabler/icons-react';
 
-import { IconButton } from '@/components/shared/IconButton';
+import { Button } from '@/components/ui/Button';
 import { openSearch } from '@/lib/open-search';
 
 export function SearchTermsButton() {
   return (
-    <IconButton
-      tooltip="Search terms"
-      variant="ghost"
-      size="icon-xs"
-      onClick={openSearch}
-    >
-      <IconSearch />
-    </IconButton>
+    <Button variant="ghost" size="xs" onClick={openSearch} className="-my-1">
+      <IconSearch data-icon="inline-start" />
+      Search
+    </Button>
   );
 }

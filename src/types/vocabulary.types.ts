@@ -22,7 +22,7 @@ export type UiStyle =
 type TermExampleShot = { label: string } & (
   | { image: ThemedImage }
   | { shadow: string; description: string }
-  | { uiStyle: UiStyle; description: string }
+  | { uiStyle: UiStyle }
 );
 
 export type UiStyleTab = {
@@ -30,7 +30,6 @@ export type UiStyleTab = {
   name: string;
   meaning: string;
   uiStyle: UiStyle;
-  description: string;
   href: string;
   sectionHref: string;
 };

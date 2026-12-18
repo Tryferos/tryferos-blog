@@ -102,7 +102,6 @@ export function uiStyleTabs(
         name: term.name,
         meaning: term.meaning,
         uiStyle: shot.uiStyle,
-        description: shot.description,
         href: detailHref(section, group, term),
         sectionHref: `${vocabularySectionModel.href(section)}#${termId}`,
       },

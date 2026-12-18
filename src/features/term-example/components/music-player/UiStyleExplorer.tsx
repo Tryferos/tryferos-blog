@@ -73,10 +73,7 @@ export function UiStyleExplorer({
                   <figure>
                     <Eyebrow>Now playing</Eyebrow>
                     <Spacer size="sm" />
-                    <UiStyleExample
-                      uiStyle={tab.uiStyle}
-                      description={tab.description}
-                    />
+                    <UiStyleExample uiStyle={tab.uiStyle} />
                   </figure>
                 </Grid>
               </Tabs.Content>

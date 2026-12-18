@@ -3,13 +3,13 @@
     --dial-size: 21rem;
     --dial-knob: 9rem;
     --dial-ring-radius: 6.6rem;
-    --dial-label-radius: 8.4rem;
+    --dial-label-gap: 16px;
     --dial-major-length: 0.7rem;
     --dial-minor-length: 0.35rem;
     --dial-minors: 6;
-    --dial-label: color-mix(in oklab, var(--foreground), transparent 35%);
-    --dial-mark: color-mix(in oklab, var(--foreground), transparent 55%);
-    --dial-minor-mark: color-mix(in oklab, var(--foreground), transparent 82%);
+    --dial-label: color-mix(in oklab, var(--foreground), transparent 60%);
+    --dial-mark: color-mix(in oklab, var(--foreground), transparent 70%);
+    --dial-minor-mark: color-mix(in oklab, var(--foreground), transparent 85%);
     --dial-light: rgb(255 255 255 / 0.95);
     --dial-shade: rgb(110 90 70 / 0.28);
     --dial-rib-light: color-mix(in oklab, var(--background), white 60%);
@@ -97,8 +97,10 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       white-space: nowrap;
+      translate: calc(-50% + 50% * var(--dial-side-x))
+        calc(-50% + 50% * var(--dial-side-y));
       transform: rotate(var(--dial-angle))
-        translateY(calc(var(--dial-label-radius) * -1))
+        translateY(calc((var(--dial-ring-radius) + var(--dial-label-gap)) * -1))
         rotate(calc(var(--dial-angle) * -1));
       transition: color 0.2s;
 

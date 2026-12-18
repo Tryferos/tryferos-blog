@@ -165,6 +165,20 @@ const markAttrs = (state: DialState, index: number) => ({
   'data-active': index === state.value ? '' : undefined,
 });
 
+const sideOf = (value: number) => Math.sign(Math.round(value * 1000));
+
+const labelAttrs = (state: DialState, index: number) => {
+  const radians = (index * stepDegreesOf(state) * Math.PI) / halfTurn;
+  return {
+    ...markAttrs(state, index),
+    style: css({
+      '--dial-angle': `${String(index * stepDegreesOf(state))}deg`,
+      '--dial-side-x': sideOf(Math.sin(radians)),
+      '--dial-side-y': -sideOf(Math.cos(radians)),
+    }),
+  };
+};
+
 const dial = definePrimitive({
   name: 'dial',
   options: {
@@ -307,7 +321,7 @@ const dial = definePrimitive({
     }),
     label: slot<DialMarkProps>({
       props: { value: 'string', index: 'number' },
-      attrs: (state, part) => markAttrs(state, part.props.index),
+      attrs: (state, part) => labelAttrs(state, part.props.index),
       on: {
         click: (event, { api, props }) => {
           api.press(props.index, event);

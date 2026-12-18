@@ -5,7 +5,7 @@ function musicPlayerExample(
   description: string,
 ): TermExample {
   return {
-    linkLabel: 'Music player',
+    linkLabel: 'Examples',
     shots: [{ label: 'Now playing', uiStyle, description }],
   };
 }

@@ -21,6 +21,7 @@ import { Button } from '@/components/ui/Button';
 import { analyticsEvents } from '@/data/analytics.events';
 import { heartsToFill } from '@/data/article-hearts.config';
 import { track } from '@/lib/analytics';
+import { vibrate } from '@/lib/vibrate';
 import {
   heartFillBounce,
   heartNudgeDelayMilliseconds,
@@ -137,9 +138,4 @@ function labelOf(hearts: ArticleHearts, articleTitle: string) {
   if (isLoading) return `Give ${articleTitle} a heart`;
   if (isFull) return `You loved ${articleTitle}, ${total} hearts`;
   return `Give ${articleTitle} a heart, ${total} so far`;
-}
-
-function vibrate(pattern: number | number[]) {
-  const canVibrate = 'vibrate' in navigator;
-  if (canVibrate) navigator.vibrate(pattern);
 }

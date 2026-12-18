@@ -131,10 +131,12 @@
       aspect-ratio: 1;
       border-radius: 50%;
       background: repeating-conic-gradient(
-        var(--dial-rib-dark) 0 3deg,
-        var(--dial-rib-light) 3deg 6deg
+        var(--dial-rib-dark) 0 2.25deg,
+        var(--dial-rib-light) 3deg 5.25deg,
+        var(--dial-rib-dark) 6deg
       );
       box-shadow:
+        inset 0 0 0 1px var(--dial-rib-dark),
         10px 10px 20px var(--dial-shade),
         -8px -8px 18px var(--dial-light);
 

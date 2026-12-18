@@ -19,7 +19,7 @@ export const layout = defineLayout({
       paths: ['features/*'],
       isolated: true,
       entries: ['index', 'skeleton'],
-      entryExports: ['{Module}Screen', '{Module}', 'Skeleton'],
+      entryExports: ['{Module}Screen', '{Module}', '{Module}Skeleton'],
     },
     { name: 'app', paths: ['app'] },
   ],

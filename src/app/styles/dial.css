@@ -1,5 +1,5 @@
 @layer components {
-  [data-slot='style-dial'] {
+  [data-slot='dial'] {
     --dial-size: 20.5rem;
     --dial-knob: 9rem;
     --dial-label-radius: 8.75rem;
@@ -21,7 +21,7 @@
       cursor: grabbing;
     }
 
-    &[data-dragging] [data-slot='style-dial-knob'] {
+    &[data-dragging] [data-slot='dial-knob'] {
       transition: none;
     }
 
@@ -29,7 +29,7 @@
       outline: none;
     }
 
-    &:focus-visible [data-slot='style-dial-knob'] {
+    &:focus-visible [data-slot='dial-knob'] {
       outline: 2px solid var(--ring);
       outline-offset: 6px;
     }
@@ -41,8 +41,8 @@
       --dial-rib-dark: color-mix(in oklab, var(--background), black 40%);
     }
 
-    [data-slot='style-dial-tick'],
-    [data-slot='style-dial-label'] {
+    [data-slot='dial-tick'],
+    [data-slot='dial-label'] {
       position: absolute;
       top: 50%;
       left: 50%;
@@ -51,7 +51,7 @@
         rotate(calc(var(--dial-angle) * -1));
     }
 
-    [data-slot='style-dial-tick'] {
+    [data-slot='dial-tick'] {
       --dial-offset: calc(var(--dial-tick-radius) * -1);
       width: 6px;
       height: 6px;
@@ -70,7 +70,7 @@
       }
     }
 
-    [data-slot='style-dial-label'] {
+    [data-slot='dial-label'] {
       --dial-offset: calc(var(--dial-label-radius) * -1);
       color: var(--muted-foreground);
       font-size: 11px;
@@ -86,7 +86,7 @@
       }
     }
 
-    [data-slot='style-dial-well'] {
+    [data-slot='dial-well'] {
       display: grid;
       place-items: center;
       width: calc(var(--dial-knob) + 1.75rem);
@@ -98,7 +98,7 @@
         inset -6px -6px 12px var(--dial-light);
     }
 
-    [data-slot='style-dial-knob'] {
+    [data-slot='dial-knob'] {
       position: relative;
       width: var(--dial-knob);
       aspect-ratio: 1;
@@ -131,7 +131,7 @@
       }
     }
 
-    [data-slot='style-dial-indicator'] {
+    [data-slot='dial-indicator'] {
       position: absolute;
       top: 18%;
       left: 50%;
@@ -146,7 +146,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      [data-slot='style-dial-knob'] {
+      [data-slot='dial-knob'] {
         transition: none;
       }
     }

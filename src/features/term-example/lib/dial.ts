@@ -4,11 +4,14 @@ import { dialInertia, dialTickStaggerMilliseconds } from '@/data/motion.tokens';
 import { playSound } from '@/lib/sounds';
 
 import {
+  centerRatio,
+  degreesPerRadian,
+  dialDeadZonePixels,
   dialFlick,
   fullTurnDegrees,
   halfTurnDegrees,
 } from '../data/style-dial';
-import type { DialSpin } from '../types/style-dial.types';
+import type { DialSpin, StyleDialState } from '../types/style-dial.types';
 
 export function shortestTurn(degrees: number) {
   const isPastHalfClockwise = degrees > halfTurnDegrees;
@@ -48,4 +51,25 @@ export function spinDial({
       onComplete(rotation);
     },
   });
+}
+
+export function stepDegreesOf({ labels }: Pick<StyleDialState, 'labels'>) {
+  return fullTurnDegrees / Math.max(1, labels.length);
+}
+
+export function restRotationOf(state: StyleDialState) {
+  const target = state.value * stepDegreesOf(state);
+  return (
+    state.rotation + shortestTurn(target - (state.rotation % fullTurnDegrees))
+  );
+}
+
+export function pointerAngle(el: HTMLElement, x: number, y: number) {
+  const dial = el.getBoundingClientRect();
+  const fromCenterX = x - (dial.left + dial.width * centerRatio);
+  const fromCenterY = y - (dial.top + dial.height * centerRatio);
+  const isInDeadZone =
+    Math.hypot(fromCenterX, fromCenterY) < dialDeadZonePixels;
+  if (isInDeadZone) return undefined;
+  return Math.atan2(fromCenterX, -fromCenterY) * degreesPerRadian;
 }

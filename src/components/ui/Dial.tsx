@@ -43,6 +43,7 @@ type DialDrag = {
   onTurn: (rotation: number) => void;
   onDetent: (detent: number, steps: number, event?: Event) => void;
   onSettle: (rotation: number) => void;
+  onPress: (angle: number, event: PointerEvent) => void;
 };
 
 const fullTurn = 360;
@@ -92,7 +93,8 @@ function dragDial(el: HTMLElement, down: PointerEvent, drag: DialDrag) {
   let spin: AnimationPlaybackControls | null = null;
   let rotation = drag.from;
   let detent = drag.detentAt(rotation);
-  let lastAngle = pointerAngle(el, down.clientX, down.clientY);
+  const downAngle = pointerAngle(el, down.clientX, down.clientY);
+  let lastAngle = downAngle;
   let velocity = 0;
   let lastTime = down.timeStamp;
   let hasMoved = false;
@@ -128,7 +130,11 @@ function dragDial(el: HTMLElement, down: PointerEvent, drag: DialDrag) {
       follow(rotation, event);
     },
     onEnd: (event, canceled) => {
-      if (!hasMoved && drag.isResting) return;
+      const isPress = !hasMoved && drag.isResting && !canceled;
+      if (isPress) {
+        if (downAngle !== undefined) drag.onPress(downAngle, event);
+        return;
+      }
       const isHeld = event.timeStamp - lastTime > flick.heldMilliseconds;
       const speed = canceled || isHeld ? 0 : velocity;
       if (Math.abs(speed) <= flick.minDegreesPerMillisecond) {
@@ -264,6 +270,9 @@ const dial = definePrimitive({
         if (event.button !== 0) return;
         stopDrag?.();
         const state = store.get();
+        const isOnLabel =
+          event.target instanceof Element &&
+          event.target.closest('[data-slot="dial-label"]') !== null;
         stopDrag = dragDial(el, event, {
           from: state.draft ?? restRotationOf(state),
           isResting: state.draft === null,
@@ -281,6 +290,10 @@ const dial = definePrimitive({
           },
           onSettle: rotation => {
             store.set({ draft: null, rotation: detentAt(rotation) * step() });
+          },
+          onPress: (angle, pressEvent) => {
+            if (isOnLabel) return;
+            turnTo(wrap(detentAt(angle), 0, count()), 'item-press', pressEvent);
           },
         });
       },

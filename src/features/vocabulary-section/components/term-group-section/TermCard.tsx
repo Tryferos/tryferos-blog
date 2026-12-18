@@ -4,11 +4,14 @@ import { CopyButton } from '@/components/shared/CopyButton';
 import { Link } from '@/components/shared/Link';
 import { Spacer } from '@/components/shared/Spacer';
 import { Item } from '@/components/ui/Item';
+import { copySources, termOpenTriggers } from '@/data/analytics.events';
 import { sectionTermGroups } from '@/data/vocabulary/section.term-groups';
 import { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
 import * as vocabularySectionModel from '@/models/vocabulary-section.model';
 import * as termModel from '@/models/term.model';
+import { TermDetailLink } from './TermDetailLink';
 import { TermMedia } from './TermMedia';
+import type { TrackedTerm } from '@/types/analytics.types';
 import type {
   Term,
   TermBreakdown,
@@ -21,6 +24,7 @@ type Props = {
   breakdown?: TermBreakdown;
   plateHref: string;
   detailHref?: string;
+  trackedTerm: TrackedTerm;
 };
 
 export function TermCard({
@@ -29,6 +33,7 @@ export function TermCard({
   breakdown,
   plateHref,
   detailHref,
+  trackedTerm,
 }: Props) {
   const related = relatedLink(term.related);
   return (
@@ -39,13 +44,16 @@ export function TermCard({
             scene={breakdown?.scene}
             plateHref={plateHref}
             detailHref={detailHref}
+            trackedTerm={trackedTerm}
           />
           <Spacer size="sm" />
         </div>
       </Item.Header>
       <Item.Content>
         <Item.Title size="lg-static">
-          <CopyButton value={term.name}>{term.name}</CopyButton>
+          <CopyButton value={term.name} source={copySources.termName}>
+            {term.name}
+          </CopyButton>
         </Item.Title>
         <div className="collapsible group-data-[view=names]/term-view:collapsed">
           <Item.Description variant="detail">
@@ -64,8 +72,10 @@ export function TermCard({
         {breakdown && detailHref !== undefined && (
           <>
             <Spacer size="xs" />
-            <Link
+            <TermDetailLink
               href={detailHref}
+              trackedTerm={trackedTerm}
+              trigger={termOpenTriggers.breakdownLink}
               variant="outline"
               size="sm"
               className="self-start"
@@ -74,14 +84,16 @@ export function TermCard({
               <IconSparkles />
               View breakdown
               <IconArrowRight />
-            </Link>
+            </TermDetailLink>
           </>
         )}
         {example && detailHref !== undefined && (
           <>
             <Spacer size="xs" />
-            <Link
+            <TermDetailLink
               href={detailHref}
+              trackedTerm={trackedTerm}
+              trigger={termOpenTriggers.examplesLink}
               variant="outline"
               size="sm"
               className="self-start"
@@ -90,7 +102,7 @@ export function TermCard({
               <IconPhoto />
               {example.linkLabel ?? <>{example.shots.length} examples</>}
               <IconArrowRight />
-            </Link>
+            </TermDetailLink>
           </>
         )}
       </Item.Content>

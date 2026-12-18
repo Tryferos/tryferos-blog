@@ -1,9 +1,38 @@
-import type { analyticsEvents } from '@/data/analytics.events';
+import type {
+  analyticsEvents,
+  copySources,
+  termOpenTriggers,
+} from '@/data/analytics.events';
+import type { SceneDevice, ScenePass } from '@/types/reward-scene.types';
+import type { RewardScene } from '@/types/vocabulary.types';
 
 type AnalyticsEvents = typeof analyticsEvents;
 
-export type AnalyticsEventProperties = {
-  [analyticsEvents.articleHeartFilled]: { article_slug: string };
-};
-
 export type AnalyticsEvent = AnalyticsEvents[keyof AnalyticsEvents];
+
+export type CopySource = (typeof copySources)[keyof typeof copySources];
+
+export type TermOpenTrigger =
+  (typeof termOpenTriggers)[keyof typeof termOpenTriggers];
+
+export type TrackedTerm = { section: string; term: string };
+
+export type AnalyticsEventProperties = {
+  [analyticsEvents.articleHeartTapped]: {
+    article_slug: string;
+    tap_count: number;
+  };
+  [analyticsEvents.articleHeartFilled]: { article_slug: string };
+  [analyticsEvents.contentCopied]: { source: CopySource };
+  [analyticsEvents.termOpened]: TrackedTerm & { trigger: TermOpenTrigger };
+  [analyticsEvents.sceneExamplePlayed]: {
+    scene: RewardScene;
+    device: SceneDevice;
+    pass: ScenePass;
+  };
+  [analyticsEvents.sectionNavClicked]: {
+    section_id: string;
+    index: number;
+    was_in_view: boolean;
+  };
+};

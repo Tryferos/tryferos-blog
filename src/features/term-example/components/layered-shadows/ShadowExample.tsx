@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Column } from '@/components/shared/Column';
 import { CopyButton } from '@/components/shared/CopyButton';
+import { copySources } from '@/data/analytics.events';
 import { MeetingInvite } from './MeetingInvite';
 
 type Props = { shadow: string; description: string };
@@ -25,7 +26,12 @@ export function ShadowExample({ shadow, description }: Props) {
         {description}
       </p>
       <div>
-        <CopyButton value={`box-shadow: ${shadow};`}>Copy CSS</CopyButton>
+        <CopyButton
+          value={`box-shadow: ${shadow};`}
+          source={copySources.termCss}
+        >
+          Copy CSS
+        </CopyButton>
       </div>
     </Column>
   );

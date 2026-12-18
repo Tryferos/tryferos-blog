@@ -1,15 +1,22 @@
 import type { MouseEvent } from 'react';
 
 import { Row } from '@/components/shared/Row';
+import { analyticsEvents } from '@/data/analytics.events';
+import { track } from '@/lib/analytics';
 import { jumpToSection } from '@/lib/jump-to-section';
 import type { SectionNavItem } from '@/types/section-nav.types';
 
-type Props = { link: SectionNavItem; isActive: boolean };
+type Props = { link: SectionNavItem; index: number; isActive: boolean };
 
-export function SectionNavLink({ link, isActive }: Props) {
+export function SectionNavLink({ link, index, isActive }: Props) {
   const hasCount = link.count !== undefined;
 
   function onClick(event: MouseEvent<HTMLAnchorElement>) {
+    track(analyticsEvents.sectionNavClicked, {
+      section_id: link.id,
+      index,
+      was_in_view: isActive,
+    });
     const isPlainClick =
       event.button === 0 &&
       !event.metaKey &&

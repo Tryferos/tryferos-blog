@@ -8,6 +8,7 @@ import { Grid } from '@/components/shared/Grid';
 import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
 import { Tabs } from '@/components/ui/Tabs';
+import { copySources } from '@/data/analytics.events';
 import { rewardPrompts } from '@/data/reward.prompts';
 import { sceneDevices, scenePasses } from '@/data/scene.devices';
 import { playSound } from '@/lib/sounds';
@@ -84,6 +85,7 @@ export function SceneExamples({ scene }: Props) {
               key={pass.slug}
               title={`${pass.label} prompt`}
               text={rewardPrompts[scene][pass.slug]}
+              source={copySources.scenePrompt}
             />
           ))}
         </Grid>

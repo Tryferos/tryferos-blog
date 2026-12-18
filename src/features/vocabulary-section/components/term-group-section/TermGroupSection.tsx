@@ -57,6 +57,7 @@ export function TermGroupSection({ section, group, position }: Props) {
                 example={termModel.example(group, term)}
                 breakdown={termModel.breakdown(group, term)}
                 plateHref={termModel.plateHref(section, group, term)}
+                trackedTerm={{ section: section.slug, term: id }}
                 detailHref={
                   termModel.hasDetail(group, term)
                     ? termModel.detailHref(section, group, term)

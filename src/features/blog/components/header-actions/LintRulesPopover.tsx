@@ -9,6 +9,7 @@ import { CopySnippet } from '@/components/shared/CopySnippet';
 import { Button } from '@/components/ui/Button';
 import { Popover } from '@/components/ui/Popover';
 import { Tabs } from '@/components/ui/Tabs';
+import { copySources } from '@/data/analytics.events';
 import {
   linterInstallCommand,
   linterInstallPrompt,
@@ -64,10 +65,18 @@ export function LintRulesPopover() {
               </Tabs.Trigger>
             </Tabs.List>
             <Tabs.Content value={installMethods.manual}>
-              <CopySnippet title="Terminal" text={linterInstallCommand} />
+              <CopySnippet
+                title="Terminal"
+                text={linterInstallCommand}
+                source={copySources.lintRulesSetup}
+              />
             </Tabs.Content>
             <Tabs.Content value={installMethods.agent}>
-              <CopySnippet title="Prompt" text={linterInstallPrompt} />
+              <CopySnippet
+                title="Prompt"
+                text={linterInstallPrompt}
+                source={copySources.lintRulesSetup}
+              />
             </Tabs.Content>
           </Tabs>
         </Column>

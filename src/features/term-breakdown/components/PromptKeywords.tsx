@@ -2,6 +2,7 @@ import { Column } from '@/components/shared/Column';
 import { CopyButton } from '@/components/shared/CopyButton';
 import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
+import { copySources } from '@/data/analytics.events';
 import { rewardKeywords } from '@/data/reward.prompts';
 import type { RewardScene } from '@/types/vocabulary.types';
 
@@ -24,7 +25,9 @@ export function PromptKeywords({ scene, position }: Props) {
       <Row gap="md" wrap render={<ul />}>
         {rewardKeywords[scene].map(keyword => (
           <li key={keyword}>
-            <CopyButton value={keyword}>{keyword}</CopyButton>
+            <CopyButton value={keyword} source={copySources.promptKeyword}>
+              {keyword}
+            </CopyButton>
           </li>
         ))}
       </Row>

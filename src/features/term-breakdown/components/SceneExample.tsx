@@ -13,8 +13,10 @@ import { IconButton } from '@/components/shared/IconButton';
 import { Row } from '@/components/shared/Row';
 import { RewardScene } from '@/components/reward-scene/RewardScene.shared';
 import { Badge } from '@/components/ui/Badge';
+import { analyticsEvents } from '@/data/analytics.events';
 import { playbackStatuses } from '@/data/playback.statuses';
 import { useRewardTimeline } from '@/hooks/useRewardTimeline';
+import { track } from '@/lib/analytics';
 import type { SceneDevice, ScenePass } from '@/types/reward-scene.types';
 import type { RewardScene as RewardSceneSlug } from '@/types/vocabulary.types';
 
@@ -42,6 +44,11 @@ export function SceneExample({
     });
   const isPlaying = status === playbackStatuses.playing;
 
+  function startPlayback(start: () => void) {
+    start();
+    track(analyticsEvents.sceneExamplePlayed, { scene, device, pass });
+  }
+
   return (
     <Column gap="sm">
       <div className="relative rounded-2xl border bg-card p-2">
@@ -53,7 +60,9 @@ export function SceneExample({
           tooltip="Play"
           variant="outline"
           disabled={isReducedMotion || isPlaying}
-          onClick={play}
+          onClick={() => {
+            startPlayback(play);
+          }}
         >
           <IconPlayerPlayFilled />
         </IconButton>
@@ -69,7 +78,9 @@ export function SceneExample({
           tooltip="Restart"
           variant="outline"
           disabled={isReducedMotion}
-          onClick={replay}
+          onClick={() => {
+            startPlayback(replay);
+          }}
         >
           <IconRotateClockwise />
         </IconButton>

@@ -40,7 +40,7 @@ export function SectionNav({ links, action }: Props) {
       <Spacer size="md" />
       <ScrollArea className="min-h-0">
         <Column render={<ol ref={listRef} />} gap="xs">
-          {links.map(link => (
+          {links.map((link, index) => (
             <li key={link.id}>
               {link.heading !== undefined && (
                 <>
@@ -49,7 +49,11 @@ export function SectionNav({ links, action }: Props) {
                   <Spacer size="xs" />
                 </>
               )}
-              <SectionNavLink link={link} isActive={link.id === activeId} />
+              <SectionNavLink
+                link={link}
+                index={index}
+                isActive={link.id === activeId}
+              />
             </li>
           ))}
         </Column>

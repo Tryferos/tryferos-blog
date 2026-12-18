@@ -8,6 +8,7 @@ import { CopySnippet } from '@/components/shared/CopySnippet';
 import { Button } from '@/components/ui/Button';
 import { Popover } from '@/components/ui/Popover';
 import { Tabs } from '@/components/ui/Tabs';
+import { copySources } from '@/data/analytics.events';
 import type { PublishedArticle } from '@/types/content.types';
 
 const promptKinds = { linter: 'linter', agentsMd: 'agents-md' } as const;
@@ -53,11 +54,19 @@ export function PromptPopover({ prompts }: Props) {
             </Tabs.List>
             {prompts.linter !== undefined && (
               <Tabs.Content value={promptKinds.linter}>
-                <CopySnippet title="Prompt" text={prompts.linter} />
+                <CopySnippet
+                  title="Prompt"
+                  text={prompts.linter}
+                  source={copySources.articlePrompt}
+                />
               </Tabs.Content>
             )}
             <Tabs.Content value={promptKinds.agentsMd}>
-              <CopySnippet title="Prompt" text={prompts.agentsMd} />
+              <CopySnippet
+                title="Prompt"
+                text={prompts.agentsMd}
+                source={copySources.articlePrompt}
+              />
             </Tabs.Content>
           </Tabs>
         </Column>

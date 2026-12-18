@@ -64,6 +64,10 @@ export function ArticleHeart({ articleSlug, articleTitle }: Props) {
     const nextTaps = hearts.taps + 1;
     const isFilled = nextTaps === heartsToFill;
     hearts.tap();
+    track(analyticsEvents.articleHeartTapped, {
+      article_slug: articleSlug,
+      tap_count: nextTaps,
+    });
     setFloaters(current => [...current, createFloater()]);
     playHeartTap(nextTaps);
     vibrate(isFilled ? vibration.fill : vibration.tap);

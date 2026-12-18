@@ -14,8 +14,11 @@ import {
   copyIconShown,
   copyIconTransition,
 } from '@/data/motion.tokens';
+import { analyticsEvents } from '@/data/analytics.events';
 import { useStateMachine } from '@/hooks/useStateMachine';
+import { track } from '@/lib/analytics';
 import { playSound } from '@/lib/sounds';
+import type { CopySource } from '@/types/analytics.types';
 import type { StateMachine, Transitions } from '@/types/state-machine.types';
 import { cn } from 'cn';
 
@@ -44,9 +47,9 @@ const copyMachine = {
   },
 } satisfies StateMachine<CopyState, CopyEvent>;
 
-type Props = { value: string; children?: ReactNode };
+type Props = { value: string; source: CopySource; children?: ReactNode };
 
-export function CopyButton({ value, children }: Props) {
+export function CopyButton({ value, source, children }: Props) {
   const { state, send } = useStateMachine(copyMachine);
   const isCopied = state === copyStates.copied;
   const hasLabel = children !== undefined;
@@ -57,6 +60,7 @@ export function CopyButton({ value, children }: Props) {
       .then(() => {
         send(copyEvents.copy);
         playSound('copied');
+        track(analyticsEvents.contentCopied, { source });
       })
       .catch(() => toast.error('Couldn’t copy to the clipboard'));
   };

@@ -58,9 +58,9 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
           >
             <Eyebrow>{shot.label}</Eyebrow>
             <Spacer size="sm" />
-            {'shadow' in shot ? (
+            {'shadows' in shot ? (
               <ShadowExample
-                shadow={shot.shadow}
+                shadows={shot.shadows}
                 description={shot.description}
               />
             ) : (

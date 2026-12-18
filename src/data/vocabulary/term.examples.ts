@@ -1,22 +1,38 @@
 import { showcaseExample } from '@/lib/showcase-example';
 import type { TermExample } from '@/types/vocabulary.types';
 
+const layeredShadow =
+  '0 1px 2px rgb(0 0 0 / 4%), 0 2px 6px -1px rgb(0 0 0 / 5%), 0 10px 20px -8px rgb(0 0 0 / 10%)';
+
 export const termExamples: Partial<Record<string, TermExample>> = {
   'depth-layered-shadows': {
     linkLabel: 'Before and after',
     shots: [
       {
-        label: 'Before · Single shadow',
-        shadow: '12px 16px 10px 3px rgb(0 0 0 / 78%)',
+        label: 'Before · Mixed hard shadows',
+        shadows: {
+          '--dashboard-edge': 'transparent',
+          '--header-shadow': '0 6px 3px rgb(0 0 0 / 45%)',
+          '--revenue-shadow': '6px 6px 0 rgb(0 0 0 / 90%)',
+          '--users-shadow': '0 14px 8px -2px rgb(0 0 0 / 70%)',
+          '--sources-shadow': '-8px 10px 5px rgb(0 0 0 / 60%)',
+          '--orders-shadow': '0 0 16px 4px rgb(0 0 0 / 55%)',
+        },
         description:
-          'One dark, offset shadow creates a heavy edge along the bottom and right of the card.',
+          'Every card has its own dark shadow, offset in a different direction. Without borders, the shadows have to draw the edges, so the page looks heavy and the light seems to come from everywhere.',
       },
       {
-        label: 'After · Layered shadows',
-        shadow:
-          '0 1px 2px rgb(0 0 0 / 8%), 0 4px 8px -2px rgb(0 0 0 / 8%), 0 16px 28px -8px rgb(0 0 0 / 16%)',
+        label: 'After · Layered shadows and borders',
+        shadows: {
+          '--dashboard-edge': 'rgb(0 0 0 / 8%)',
+          '--header-shadow': 'none',
+          '--revenue-shadow': layeredShadow,
+          '--users-shadow': layeredShadow,
+          '--sources-shadow': layeredShadow,
+          '--orders-shadow': layeredShadow,
+        },
         description:
-          'A tight shadow defines the edge. Two softer shadows spread underneath it, so the card appears to lift gently off the page.',
+          'A hairline border draws each edge. One shared stack of soft shadows sits underneath every card, with one light source, so the cards lift gently and the data stays in front.',
       },
     ],
   },

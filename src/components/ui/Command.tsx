@@ -70,10 +70,12 @@ function CommandInput({
   className,
   variant = 'default',
   startContent,
+  endContent,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input> & {
   variant?: 'default' | 'bare';
   startContent?: React.ReactNode;
+  endContent?: React.ReactNode;
 }) {
   if (variant === 'bare') {
     return (
@@ -91,6 +93,7 @@ function CommandInput({
           )}
           {...props}
         />
+        {endContent}
       </div>
     );
   }

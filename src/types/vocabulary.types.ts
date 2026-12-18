@@ -9,8 +9,18 @@ export type VocabularySectionSlug = VocabularySection['slug'];
 
 export type ThemedImage = { light: string; dark: string };
 
+export type DashboardShadows = Record<
+  | '--dashboard-edge'
+  | '--header-shadow'
+  | '--revenue-shadow'
+  | '--users-shadow'
+  | '--sources-shadow'
+  | '--orders-shadow',
+  string
+>;
+
 type TermExampleShot = { label: string } & (
-  { image: ThemedImage } | { shadow: string; description: string }
+  { image: ThemedImage } | { shadows: DashboardShadows; description: string }
 );
 
 export type TermExample = {

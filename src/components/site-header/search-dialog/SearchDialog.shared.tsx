@@ -14,6 +14,7 @@ import type {
   SearchScope,
 } from '@/types/search.types';
 
+import { SearchClear } from './SearchClear';
 import { SearchClose } from './SearchClose';
 import { SearchFooter } from './SearchFooter';
 import { SearchPreview } from './SearchPreview';
@@ -43,11 +44,8 @@ export function SearchDialog<Link extends SearchLink>({
   const [isScoped, setIsScoped] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
   const activeScope = isScoped ? scope : undefined;
+  const hasSearch = search.length > 0;
   const visibleGroups = activeScope?.groups ?? groups;
-  const placeholder =
-    activeScope === undefined
-      ? copy.placeholder
-      : `Search ${activeScope.title.toLowerCase()}…`;
 
   const searchAll = () => {
     setIsScoped(false);
@@ -92,7 +90,7 @@ export function SearchDialog<Link extends SearchLink>({
               value={search}
               onValueChange={setSearch}
               onKeyDown={leaveScopeOnBackspace}
-              placeholder={placeholder}
+              placeholder={searchPlaceholder(copy, activeScope)}
               startContent={
                 activeScope && (
                   <SearchScopeChip
@@ -102,6 +100,7 @@ export function SearchDialog<Link extends SearchLink>({
                   />
                 )
               }
+              endContent={hasSearch && <SearchClear onClear={clearSearch} />}
             />
             <SearchClose />
           </Row>
@@ -134,6 +133,14 @@ export function SearchDialog<Link extends SearchLink>({
       </Command>
     </Command.Dialog>
   );
+}
+
+function searchPlaceholder<Link extends SearchLink>(
+  copy: SearchCopy,
+  scope?: SearchScope<Link>,
+) {
+  if (scope === undefined) return copy.placeholder;
+  return `Search ${scope.title.toLowerCase()}…`;
 }
 
 const isMatch = 1;

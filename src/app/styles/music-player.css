@@ -200,19 +200,31 @@
 
   .music-player[data-ui-style='swiss'] {
     --swiss-red: #e30613;
-    --swiss-paper: #f2f0eb;
+    --swiss-paper: #f4f2ee;
     background: var(--swiss-paper);
     color: #000;
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
     [data-part='bar'] {
-      border-bottom: 4px solid #000;
-      padding-bottom: 0.5rem;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      border-top: 6px solid #000;
+      padding-top: 0.5rem;
+    }
+
+    [data-part='bar-button']:last-child {
+      margin-left: auto;
+    }
+
+    [data-part='bar-label'] {
+      align-items: flex-start;
     }
 
     [data-part='bar-caption'] {
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--swiss-red);
     }
 
     [data-part='bar-title'],
@@ -221,33 +233,55 @@
     }
 
     [data-part='cover'] {
-      background: var(--swiss-red);
+      background: #111;
+
+      &::after {
+        content: '03';
+        position: absolute;
+        top: 6%;
+        right: 7%;
+        color: var(--swiss-paper);
+        font-size: 3.5rem;
+        font-weight: 700;
+        line-height: 0.8;
+        letter-spacing: -0.06em;
+      }
     }
 
     [data-part='cover-sun'] {
-      top: -10%;
+      top: 34%;
+      left: -22%;
+      width: 78%;
+      height: 78%;
+      background: var(--swiss-red);
+    }
+
+    [data-part='cover-wave'],
+    [data-part='cover-sea'] {
       left: 50%;
-      width: 60%;
-      height: 60%;
-      background: #000;
+      height: 2.5%;
+      background: var(--swiss-paper);
     }
 
     [data-part='cover-wave'] {
-      height: 3%;
-      background: var(--swiss-paper);
+      bottom: 46%;
     }
 
     [data-part='cover-sea'] {
-      height: 3%;
-      bottom: 12%;
-      background: var(--swiss-paper);
+      right: 22%;
+      bottom: 38%;
+    }
+
+    [data-part='panel'] {
+      border-top: 2px solid #000;
+      padding-top: 0.5rem;
     }
 
     [data-part='title'] {
-      font-size: 2.25rem;
+      font-size: 2.6rem;
       font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.05em;
+      line-height: 0.9;
+      letter-spacing: -0.06em;
     }
 
     [data-part='artist'] {
@@ -256,11 +290,13 @@
     }
 
     [data-part='meter'] {
-      height: 8px;
+      height: 2px;
       background: rgb(0 0 0 / 0.15);
     }
 
     [data-part='meter-fill'] {
+      top: -2px;
+      bottom: -2px;
       background: #000;
     }
 
@@ -270,7 +306,7 @@
 
     [data-part='minor'],
     [data-part='extras'] {
-      color: rgb(0 0 0 / 0.35);
+      color: rgb(0 0 0 / 0.4);
     }
 
     [data-part='play'] {

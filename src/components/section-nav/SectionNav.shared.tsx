@@ -6,6 +6,7 @@ import { Column } from '@/components/shared/Column';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Row } from '@/components/shared/Row';
 import { Spacer } from '@/components/shared/Spacer';
+import { ScrollArea } from '@/components/ui/ScrollArea';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import type { SectionNavItem } from '@/types/section-nav.types';
 
@@ -19,19 +20,31 @@ export function SectionNav({ links, action }: Props) {
   if (links.length === 0) return null;
 
   return (
-    <nav aria-labelledby={titleId} className="max-lg:hidden">
+    <nav
+      aria-labelledby={titleId}
+      className="flex min-h-0 flex-col max-lg:hidden"
+    >
       <Row gap="sm" className="items-center justify-between">
         <Eyebrow id={titleId}>On this page</Eyebrow>
         {action}
       </Row>
       <Spacer size="md" />
-      <Column render={<ol />} gap="xs">
-        {links.map(link => (
-          <li key={link.id}>
-            <SectionNavLink link={link} isActive={link.id === activeId} />
-          </li>
-        ))}
-      </Column>
+      <ScrollArea className="min-h-0">
+        <Column render={<ol />} gap="xs">
+          {links.map(link => (
+            <li key={link.id}>
+              {link.heading !== undefined && (
+                <>
+                  <Spacer size="md" />
+                  <Eyebrow className="px-3">{link.heading}</Eyebrow>
+                  <Spacer size="xs" />
+                </>
+              )}
+              <SectionNavLink link={link} isActive={link.id === activeId} />
+            </li>
+          ))}
+        </Column>
+      </ScrollArea>
     </nav>
   );
 }

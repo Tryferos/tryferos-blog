@@ -1,3 +1,4 @@
+import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Grid } from '@/components/shared/Grid';
 import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
@@ -6,6 +7,7 @@ import { Separator } from '@/components/ui/Separator';
 import * as termModel from '@/models/term.model';
 import type { TermGroup, VocabularySection } from '@/types/vocabulary.types';
 
+import { areaHeadings } from '../../data/area.headings';
 import { TermCard } from './TermCard';
 import { TermItem } from './TermItem';
 
@@ -16,6 +18,7 @@ type Props = {
 };
 
 export function TermGroupSection({ section, group, position }: Props) {
+  const areaHeading = areaHeadings[group.slug];
   const titleId = `${group.slug}-title`;
   return (
     <Reveal
@@ -26,8 +29,14 @@ export function TermGroupSection({ section, group, position }: Props) {
       aria-labelledby={titleId}
       className="-m-4 scroll-mt-20 p-4 render-when-near"
     >
+      {areaHeading !== undefined && (
+        <>
+          <Eyebrow>{areaHeading}</Eyebrow>
+          <Spacer size="sm" />
+        </>
+      )}
       <Row gap="md" className="items-center">
-        <h2 id={titleId} className="shrink-0 text-2xl font-semibold">
+        <h2 id={titleId} className="text-2xl font-semibold">
           {group.title}
         </h2>
         <Separator className="flex-1" />

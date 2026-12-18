@@ -18,3 +18,7 @@
     transition: none;
   }
 }
+
+@utility max-h-below-header {
+  max-height: calc(100dvh - var(--site-header-offset) - var(--spacing) * 16);
+}

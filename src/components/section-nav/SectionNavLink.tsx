@@ -30,7 +30,13 @@ export function SectionNavLink({ link, isActive }: Props) {
     >
       <Row gap="sm" className="items-center">
         {link.icon}
-        <span className="flex-1 truncate">{link.title}</span>
+        <span
+          className={
+            hasCount ? 'min-w-0 flex-1 text-pretty' : 'flex-1 truncate'
+          }
+        >
+          {link.title}
+        </span>
         {hasCount && (
           <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground tabular-nums">
             {link.count}

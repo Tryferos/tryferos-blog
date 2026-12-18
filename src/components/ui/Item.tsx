@@ -172,6 +172,7 @@ const itemDescriptionVariants = cva(
       variant: {
         default:
           'line-clamp-2 text-sm leading-normal text-muted-foreground group-data-[size=xs]/item:text-xs',
+        detail: 'text-sm leading-normal text-muted-foreground',
         prose: 'text-base leading-relaxed text-prose',
         lead: 'line-clamp-2 text-base leading-normal text-muted-foreground',
       },

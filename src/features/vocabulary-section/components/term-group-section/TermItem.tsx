@@ -8,18 +8,27 @@ import { termHighlightFlash } from '@/data/motion.tokens';
 
 import { useNavigationEntry } from '../../hooks/useNavigationEntry';
 
-type Props = { id: string; children: ReactNode };
+type Props = { id: string; aliases?: string[]; children: ReactNode };
 
-export function TermItem({ id, children }: Props) {
+export function TermItem({ id, aliases, children }: Props) {
   const entry = useNavigationEntry();
   const targetHash = new URL(entry?.url ?? 'about:blank').hash;
-  const isTarget = targetHash === `#${id}`;
+  const targetId = targetHash.slice(1);
+  const isTarget = targetId === id || (aliases?.includes(targetId) ?? false);
   return (
     <li
       id={id}
       data-scroll-anchor=""
       className="group/term relative scroll-mt-8"
     >
+      {aliases?.map(alias => (
+        <span
+          key={alias}
+          id={alias}
+          aria-hidden
+          className="absolute inset-x-0 top-0 scroll-mt-8"
+        />
+      ))}
       {children}
       {isTarget && <TermHighlight key={entry?.key} />}
     </li>

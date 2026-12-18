@@ -11,6 +11,7 @@ import type {
 } from '@/types/vocabulary.types';
 
 export function id(group: TermGroup, term: Term) {
+  if (term.id !== undefined) return term.id;
   const termSlug = term.name
     .toLowerCase()
     .replaceAll(/[^a-z0-9]+/g, '-')
@@ -26,7 +27,7 @@ export function plateHref(
   return `${vocabularySectionModel.platesSpriteHref(section)}#${id(group, term)}`;
 }
 
-function link(
+export function link(
   section: VocabularySection,
   group: TermGroup,
   term: Term,

@@ -4,6 +4,10 @@ import { CopyButton } from '@/components/shared/CopyButton';
 import { Link } from '@/components/shared/Link';
 import { Spacer } from '@/components/shared/Spacer';
 import { Item } from '@/components/ui/Item';
+import { sectionTermGroups } from '@/data/vocabulary/section.term-groups';
+import { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
+import * as vocabularySectionModel from '@/models/vocabulary-section.model';
+import * as termModel from '@/models/term.model';
 import { TermMedia } from './TermMedia';
 import type {
   Term,
@@ -26,6 +30,7 @@ export function TermCard({
   plateHref,
   detailHref,
 }: Props) {
+  const related = relatedLink(term.related);
   return (
     <Item variant="plain" size="flush" className="items-start">
       <Item.Header>
@@ -43,7 +48,18 @@ export function TermCard({
           <CopyButton value={term.name}>{term.name}</CopyButton>
         </Item.Title>
         <div className="collapsible group-data-[view=names]/term-view:collapsed">
-          <Item.Description>{term.meaning}</Item.Description>
+          <Item.Description variant="detail">
+            {term.meaning}
+            {related && (
+              <>
+                {' '}
+                <Link size="inline" className="mx-0 px-0" href={related.href}>
+                  {related.name}
+                  <IconArrowRight />
+                </Link>
+              </>
+            )}
+          </Item.Description>
         </div>
         {breakdown && detailHref !== undefined && (
           <>
@@ -80,4 +96,16 @@ export function TermCard({
       </Item.Content>
     </Item>
   );
+}
+
+function relatedLink(related: Term['related']) {
+  if (related === undefined) return undefined;
+  const section = vocabularySectionModel.find(
+    vocabularySections,
+    related.section,
+  );
+  const match = termModel.find(sectionTermGroups[related.section], related.id);
+  const isMissing = !section || !match;
+  if (isMissing) return undefined;
+  return termModel.link(section, match.group, match.term);
 }

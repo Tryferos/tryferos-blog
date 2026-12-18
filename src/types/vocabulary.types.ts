@@ -20,6 +20,9 @@ export type RewardScene = 'order-completed';
 export type TermBreakdown = { scene: RewardScene };
 
 export type Term = {
+  id?: string;
+  aliases?: string[];
+  related?: { section: VocabularySectionSlug; id: string };
   name: string;
   meaning: string;
 };

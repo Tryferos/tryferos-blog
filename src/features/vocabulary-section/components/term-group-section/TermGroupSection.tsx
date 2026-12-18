@@ -42,7 +42,7 @@ export function TermGroupSection({ section, group, position }: Props) {
         {group.terms.map(term => {
           const id = termModel.id(group, term);
           return (
-            <TermItem key={id} id={id}>
+            <TermItem key={id} id={id} aliases={term.aliases}>
               <TermCard
                 term={term}
                 example={termModel.example(group, term)}

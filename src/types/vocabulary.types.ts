@@ -25,6 +25,16 @@ type TermExampleShot = { label: string } & (
   | { uiStyle: UiStyle; description: string }
 );
 
+export type UiStyleTab = {
+  id: string;
+  name: string;
+  meaning: string;
+  uiStyle: UiStyle;
+  description: string;
+  href: string;
+  sectionHref: string;
+};
+
 export type TermExample = {
   linkLabel?: string;
   shots: TermExampleShot[];

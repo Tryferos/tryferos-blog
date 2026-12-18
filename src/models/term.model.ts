@@ -7,6 +7,7 @@ import type {
   TermGroup,
   TermLink,
   TermMatch,
+  UiStyleTab,
   VocabularySection,
 } from '@/types/vocabulary.types';
 
@@ -84,6 +85,29 @@ export function detailHref(
   term: Term,
 ) {
   return `${vocabularySectionModel.href(section)}/${id(group, term)}`;
+}
+
+export function uiStyleTabs(
+  section: VocabularySection,
+  group: TermGroup,
+): UiStyleTab[] {
+  return group.terms.flatMap(term => {
+    const shot = example(group, term)?.shots[0];
+    const isUiStyleShot = shot !== undefined && 'uiStyle' in shot;
+    if (!isUiStyleShot) return [];
+    const termId = id(group, term);
+    return [
+      {
+        id: termId,
+        name: term.name,
+        meaning: term.meaning,
+        uiStyle: shot.uiStyle,
+        description: shot.description,
+        href: detailHref(section, group, term),
+        sectionHref: `${vocabularySectionModel.href(section)}#${termId}`,
+      },
+    ];
+  });
 }
 
 export function find(groups: TermGroup[], termId: string) {

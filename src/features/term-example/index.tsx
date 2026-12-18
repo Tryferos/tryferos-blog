@@ -1,8 +1,5 @@
-import { IconArrowLeft } from '@tabler/icons-react';
-
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Grid } from '@/components/shared/Grid';
-import { Link } from '@/components/shared/Link';
 import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
@@ -18,7 +15,8 @@ import type {
 } from '@/types/vocabulary.types';
 
 import { ShadowExample } from './components/layered-shadows/ShadowExample';
-import { UiStyleExample } from './components/music-player/UiStyleExample';
+import { BackToSectionLink } from './components/BackToSectionLink.shared';
+import { UiStyleExplorer } from './components/music-player/UiStyleExplorer';
 import { ThemedShot } from './components/ThemedShot';
 import { priorityShotCount } from './data/example.config';
 
@@ -31,15 +29,27 @@ type Props = {
 
 export function TermExampleScreen({ section, group, term, example }: Props) {
   const sectionHref = vocabularySectionModel.href(section);
+  const crumbs = [
+    { href: vocabularyHref, label: 'AI Vocabulary' },
+    { href: sectionHref, label: section.title },
+  ];
+  const termId = termModel.id(group, term);
+  const uiStyleTabs = termModel.uiStyleTabs(section, group);
+  const uiStyleTab = uiStyleTabs.find(tab => tab.id === termId);
+  if (uiStyleTab)
+    return (
+      <PageMain>
+        <UiStyleExplorer
+          crumbs={crumbs}
+          sectionTitle={section.title}
+          tabs={uiStyleTabs}
+          initialTab={uiStyleTab}
+        />
+      </PageMain>
+    );
   return (
     <PageMain>
-      <PageBreadcrumb
-        crumbs={[
-          { href: vocabularyHref, label: 'AI Vocabulary' },
-          { href: sectionHref, label: section.title },
-        ]}
-        current={term.name}
-      />
+      <PageBreadcrumb crumbs={crumbs} current={term.name} />
       <Spacer size="lg" />
       <Reveal part="header" className="max-w-2xl">
         <h1 className="text-4xl/tight font-semibold text-balance sm:text-5xl/tight">
@@ -59,12 +69,6 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
           >
             <Eyebrow>{shot.label}</Eyebrow>
             <Spacer size="sm" />
-            {'uiStyle' in shot && (
-              <UiStyleExample
-                uiStyle={shot.uiStyle}
-                description={shot.description}
-              />
-            )}
             {'shadow' in shot && (
               <ShadowExample
                 shadow={shot.shadow}
@@ -85,15 +89,10 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
       </Grid>
       <Spacer size="xl" />
       <Reveal part="section" position={example.shots.length}>
-        <Link
-          href={`${sectionHref}#${termModel.id(group, term)}`}
-          variant="ghost"
-          className="-ml-2.5"
-          prefetch
-        >
-          <IconArrowLeft />
-          Back to {section.title.toLowerCase()}
-        </Link>
+        <BackToSectionLink
+          href={`${sectionHref}#${termId}`}
+          sectionTitle={section.title}
+        />
       </Reveal>
     </PageMain>
   );

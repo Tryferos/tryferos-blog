@@ -333,12 +333,14 @@
     }
 
     [data-part='cover-frame'] {
-      width: 84%;
-      border: 1px solid #000;
+      width: 78%;
+      margin-left: 18%;
+      border: 2px solid #000;
     }
 
     [data-part='cover-image'] {
-      filter: contrast(1.4) saturate(1.6);
+      filter: grayscale(1) contrast(2.4);
+      mix-blend-mode: screen;
     }
 
     [data-part='cover'] {
@@ -356,8 +358,16 @@
       }
     }
 
+    [data-part='panel'] {
+      position: relative;
+      margin-top: -2.75rem;
+    }
+
     [data-part='title'] {
-      font-size: 2.9rem;
+      width: fit-content;
+      background: #ff0;
+      padding-inline: 0.125rem;
+      font-size: 3.4rem;
       font-weight: 700;
       line-height: 0.82;
       letter-spacing: -0.04em;

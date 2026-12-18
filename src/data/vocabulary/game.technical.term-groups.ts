@@ -1,11 +1,7 @@
 import {
   IconChecklist,
-  IconClock,
-  IconFocus2,
   IconGauge,
   IconNetwork,
-  IconPlant,
-  IconPolygon,
   IconSettings,
 } from '@tabler/icons-react';
 
@@ -17,62 +13,43 @@ import { performanceTerms } from './terms/performance.terms';
 import { geometryTerms } from './terms/geometry.terms';
 import { qualityTerms } from './terms/quality.terms';
 import { productionTerms } from './terms/production.terms';
+import * as termModel from '@/models/term.model';
 import type { TermGroup } from '@/types/vocabulary.types';
 
 export const technicalTermGroups: TermGroup[] = [
   {
     slug: 'systems',
-    title: 'Game simulation',
+    title: 'Simulation and generation',
     description:
-      'The update loop, time and the state needed to reproduce a run.',
+      'The update loop, the state behind a run and how generators create variation without breaking play.',
     Icon: IconSettings,
-    terms: systemsTerms,
-  },
-  {
-    slug: 'generation',
-    title: 'Procedural worlds',
-    description:
-      'How generators create variation without breaking the rules of play.',
-    Icon: IconPlant,
-    terms: generationTerms,
+    terms: [
+      ...termModel.withIdsFrom(systemsTerms, 'systems'),
+      ...termModel.withIdsFrom(generationTerms, 'generation'),
+    ],
   },
   {
     slug: 'responsiveness',
-    title: 'Responsiveness',
+    title: 'Latency and netcode',
     description:
-      'Where input delay comes from and how to make waits understandable.',
-    Icon: IconClock,
-    terms: responsivenessTerms,
-  },
-  {
-    slug: 'netcode',
-    title: 'Netcode',
-    description:
-      'How machines share time, inputs and a consistent view of play.',
+      'Where input delay comes from and how machines share a consistent view of play.',
     Icon: IconNetwork,
-    terms: netcodeTerms,
+    terms: [
+      ...termModel.withIdsFrom(responsivenessTerms, 'responsiveness'),
+      ...termModel.withIdsFrom(netcodeTerms, 'netcode'),
+    ],
   },
   {
     slug: 'performance',
-    title: 'Performance',
-    description: 'Measuring frame delivery and deciding where to spend work.',
-    Icon: IconGauge,
-    terms: performanceTerms,
-  },
-  {
-    slug: 'geometry',
-    title: 'Geometry and detail',
-    description: 'How objects take shape and move.',
-    Icon: IconPolygon,
-    terms: geometryTerms,
-  },
-  {
-    slug: 'quality',
-    title: 'Image quality',
+    title: 'Performance and image quality',
     description:
-      'Recognising jagged edges, flicker, ghosting and texture blur.',
-    Icon: IconFocus2,
-    terms: qualityTerms,
+      'Measuring frame delivery, shaping objects and spotting jagged edges, flicker and blur.',
+    Icon: IconGauge,
+    terms: [
+      ...termModel.withIdsFrom(performanceTerms, 'performance'),
+      ...termModel.withIdsFrom(geometryTerms, 'geometry'),
+      ...termModel.withIdsFrom(qualityTerms, 'quality'),
+    ],
   },
   {
     slug: 'production',

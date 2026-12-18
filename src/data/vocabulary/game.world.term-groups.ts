@@ -1,16 +1,9 @@
 import {
-  IconAccessible,
   IconBrush,
-  IconCamera,
-  IconCloudFog,
-  IconFlipVertical,
-  IconGridDots,
   IconMap,
   IconPointer,
-  IconShadow,
   IconSun,
   IconTexture,
-  IconTrees,
   IconViewfinder,
   IconVolume,
 } from '@tabler/icons-react';
@@ -29,71 +22,66 @@ import { reflectionsTerms } from './terms/reflections.terms';
 import { atmosphereTerms } from './terms/atmosphere.terms';
 import { cameraTerms } from './terms/camera.terms';
 import { audioTerms } from './terms/audio.terms';
+import * as termModel from '@/models/term.model';
 import type { TermGroup } from '@/types/vocabulary.types';
 
 export const worldTermGroups: TermGroup[] = [
   {
     slug: 'levels',
-    title: 'Level design',
-    description: 'How routes, obstacles and encounters guide the player.',
+    title: 'Levels and environments',
+    description:
+      'How routes and encounters guide the player, and how terrain, sky and water set the scene.',
     Icon: IconMap,
-    terms: levelsTerms,
+    terms: [
+      ...termModel.withIdsFrom(levelsTerms, 'levels'),
+      ...termModel.withIdsFrom(natureTerms, 'nature'),
+      ...termModel.withIdsFrom(atmosphereTerms, 'atmosphere'),
+    ],
   },
   {
     slug: 'game-camera',
-    title: 'Gameplay camera',
-    description: 'What players see and how the view follows them.',
+    title: 'Cameras and lenses',
+    description:
+      'How the view follows the player and how lens and colour treatment shape the image.',
     Icon: IconViewfinder,
-    terms: gameCameraTerms,
+    terms: [
+      ...termModel.withIdsFrom(gameCameraTerms, 'game-camera'),
+      ...termModel.withIdsFrom(cameraTerms, 'camera'),
+    ],
   },
   {
     slug: 'art',
-    title: 'Game art styles',
-    description: 'How the same scene can look in different games.',
+    title: 'Art and effects',
+    description:
+      'How a game finds its look and how images become moving characters and layered worlds.',
     Icon: IconBrush,
-    terms: artTerms,
-  },
-  {
-    slug: 'sprites',
-    title: '2D art and effects',
-    description: 'How images become moving characters and layered worlds.',
-    Icon: IconGridDots,
-    terms: spritesTerms,
+    terms: [
+      ...termModel.withIdsFrom(artTerms, 'art'),
+      ...termModel.withIdsFrom(spritesTerms, 'sprites'),
+    ],
   },
   {
     slug: 'interface',
-    title: 'Interface',
-    description: 'How players read the game and operate its menus.',
+    title: 'Interface and accessibility',
+    description:
+      'How players read the game, operate its menus and adapt it to how they play.',
     Icon: IconPointer,
-    terms: interfaceTerms,
-  },
-  {
-    slug: 'access',
-    title: 'Game accessibility',
-    description: 'Different ways to control, perceive and pace a game.',
-    Icon: IconAccessible,
-    terms: accessTerms,
-  },
-  {
-    slug: 'nature',
-    title: 'Nature and terrain',
-    description: 'How places grow, change and fit together.',
-    Icon: IconTrees,
-    terms: natureTerms,
+    terms: [
+      ...termModel.withIdsFrom(interfaceTerms, 'interface'),
+      ...termModel.withIdsFrom(accessTerms, 'access'),
+    ],
   },
   {
     slug: 'light',
-    title: 'Light',
-    description: 'How a scene is lit and how light travels between surfaces.',
+    title: 'Light and shadow',
+    description:
+      'How a scene is lit, where shadows fall and what shows up in reflections.',
     Icon: IconSun,
-    terms: lightTerms,
-  },
-  {
-    slug: 'shadows',
-    title: 'Shadows and darkness',
-    description: 'How shadows show distance, contact and depth.',
-    Icon: IconShadow,
-    terms: shadowsTerms,
+    terms: [
+      ...termModel.withIdsFrom(lightTerms, 'light'),
+      ...termModel.withIdsFrom(shadowsTerms, 'shadows'),
+      ...termModel.withIdsFrom(reflectionsTerms, 'reflections'),
+    ],
   },
   {
     slug: 'materials',
@@ -101,27 +89,6 @@ export const worldTermGroups: TermGroup[] = [
     description: 'How surfaces reflect, transmit and wear.',
     Icon: IconTexture,
     terms: materialsTerms,
-  },
-  {
-    slug: 'reflections',
-    title: 'Reflections',
-    description: 'What appears in mirrors, water and polished materials.',
-    Icon: IconFlipVertical,
-    terms: reflectionsTerms,
-  },
-  {
-    slug: 'atmosphere',
-    title: 'Sky, air and water',
-    description: 'Weather, visibility and the look of water.',
-    Icon: IconCloudFog,
-    terms: atmosphereTerms,
-  },
-  {
-    slug: 'camera',
-    title: 'Lenses and colour',
-    description: 'How a virtual lens and colour treatment shape the image.',
-    Icon: IconCamera,
-    terms: cameraTerms,
   },
   {
     slug: 'audio',

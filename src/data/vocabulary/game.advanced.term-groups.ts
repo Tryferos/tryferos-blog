@@ -1,26 +1,24 @@
-import {
-  IconBulb,
-  IconCircuitCell,
-  IconCpu,
-  IconLayersSubtract,
-  IconServer,
-} from '@tabler/icons-react';
+import { IconBulb, IconCpu, IconServer } from '@tabler/icons-react';
 
 import { simulationTerms } from './terms/simulation.terms';
 import { servicesTerms } from './terms/services.terms';
 import { gpuTerms } from './terms/gpu.terms';
 import { renderingTerms } from './terms/rendering.terms';
 import { surfaceTechTerms } from './terms/surface-tech.terms';
+import * as termModel from '@/models/term.model';
 import type { TermGroup } from '@/types/vocabulary.types';
 
 export const advancedTermGroups: TermGroup[] = [
   {
     slug: 'simulation',
-    title: 'Simulation internals',
+    title: 'Engine internals',
     description:
-      'Data layout, precision and the cost of updating many entities.',
+      'Data layout, precision and how graphics hardware schedules and draws work.',
     Icon: IconCpu,
-    terms: simulationTerms,
+    terms: [
+      ...termModel.withIdsFrom(simulationTerms, 'simulation'),
+      ...termModel.withIdsFrom(gpuTerms, 'gpu'),
+    ],
   },
   {
     slug: 'services',
@@ -31,24 +29,14 @@ export const advancedTermGroups: TermGroup[] = [
     terms: servicesTerms,
   },
   {
-    slug: 'gpu',
-    title: 'GPU performance',
-    description: 'How graphics hardware schedules, selects and draws work.',
-    Icon: IconCircuitCell,
-    terms: gpuTerms,
-  },
-  {
     slug: 'rendering',
-    title: 'Light transport',
-    description: 'How renderers sample and reuse light.',
+    title: 'Rendering internals',
+    description:
+      'How renderers sample light and represent material response and detail.',
     Icon: IconBulb,
-    terms: renderingTerms,
-  },
-  {
-    slug: 'surface-tech',
-    title: 'Surface models',
-    description: 'How renderers represent material response and detail.',
-    Icon: IconLayersSubtract,
-    terms: surfaceTechTerms,
+    terms: [
+      ...termModel.withIdsFrom(renderingTerms, 'rendering'),
+      ...termModel.withIdsFrom(surfaceTechTerms, 'surface-tech'),
+    ],
   },
 ];

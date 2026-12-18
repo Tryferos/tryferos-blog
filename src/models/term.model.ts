@@ -11,12 +11,20 @@ import type {
 } from '@/types/vocabulary.types';
 
 export function id(group: TermGroup, term: Term) {
+  return idIn(term, group.slug);
+}
+
+export function withIdsFrom(terms: Term[], groupSlug: string): Term[] {
+  return terms.map(term => ({ ...term, id: idIn(term, groupSlug) }));
+}
+
+function idIn(term: Term, groupSlug: string) {
   if (term.id !== undefined) return term.id;
   const termSlug = term.name
     .toLowerCase()
     .replaceAll(/[^a-z0-9]+/g, '-')
     .replaceAll(/^-|-$/g, '');
-  return `${group.slug}-${termSlug}`;
+  return `${groupSlug}-${termSlug}`;
 }
 
 export function plateHref(

@@ -1,15 +1,9 @@
 import {
-  IconBolt,
-  IconCoins,
   IconConfetti,
   IconDeviceGamepad,
   IconDeviceGamepad2,
-  IconFlag,
-  IconRobot,
-  IconRun,
   IconSwords,
   IconUsers,
-  IconWalk,
 } from '@tabler/icons-react';
 
 import { genresTerms } from './terms/genres.terms';
@@ -23,79 +17,54 @@ import { enemiesTerms } from './terms/enemies.terms';
 import { funTerms } from './terms/fun.terms';
 import { progressionTerms } from './terms/progression.terms';
 import { multiplayerTerms } from './terms/multiplayer.terms';
+import * as termModel from '@/models/term.model';
 import type { TermGroup } from '@/types/vocabulary.types';
 
 export const gameplayTermGroups: TermGroup[] = [
   {
     slug: 'genres',
-    title: 'Game types',
-    description: 'How players spend a turn, a level or a whole run.',
+    title: 'Game types and rules',
+    description:
+      'How a game is structured, what players can do and how they win.',
     Icon: IconDeviceGamepad2,
-    terms: genresTerms,
-  },
-  {
-    slug: 'rules',
-    title: 'Rules and objectives',
-    description: 'What players can do, how they win and what happens next.',
-    Icon: IconFlag,
-    terms: rulesTerms,
+    terms: [
+      ...termModel.withIdsFrom(genresTerms, 'genres'),
+      ...termModel.withIdsFrom(rulesTerms, 'rules'),
+    ],
   },
   {
     slug: 'controls-game',
-    title: 'Controls and input',
-    description: 'How buttons, pointers and sticks translate into actions.',
+    title: 'Controls and game feel',
+    description:
+      'How input becomes movement, and how every jump, hit and landing feels.',
     Icon: IconDeviceGamepad,
-    terms: controlsGameTerms,
-  },
-  {
-    slug: 'movement',
-    title: 'Movement and physics',
-    description: 'Steering, jumping, contact and momentum.',
-    Icon: IconRun,
-    terms: movementTerms,
+    terms: [
+      ...termModel.withIdsFrom(controlsGameTerms, 'controls-game'),
+      ...termModel.withIdsFrom(movementTerms, 'movement'),
+      ...termModel.withIdsFrom(gameFeelTerms, 'game-feel'),
+    ],
   },
   {
     slug: 'combat',
-    title: 'Combat and damage',
-    description: 'When attacks connect and how defenders can respond.',
-    Icon: IconSwords,
-    terms: combatTerms,
-  },
-  {
-    slug: 'game-feel',
-    title: 'Game feel',
+    title: 'Combat and characters',
     description:
-      'How play feels in the moment, from a tiny pickup to a heavy landing.',
-    Icon: IconBolt,
-    terms: gameFeelTerms,
-  },
-  {
-    slug: 'animation',
-    title: 'Character animation',
-    description: 'How poses, movement and physics work together.',
-    Icon: IconWalk,
-    terms: animationTerms,
-  },
-  {
-    slug: 'enemies',
-    title: 'Enemies and encounters',
-    description: 'How opponents sense, decide, move and fight.',
-    Icon: IconRobot,
-    terms: enemiesTerms,
+      'How characters move, attack and react, and how enemies decide what to do.',
+    Icon: IconSwords,
+    terms: [
+      ...termModel.withIdsFrom(combatTerms, 'combat'),
+      ...termModel.withIdsFrom(enemiesTerms, 'enemies'),
+      ...termModel.withIdsFrom(animationTerms, 'animation'),
+    ],
   },
   {
     slug: 'fun',
-    title: 'Fun and motivation',
-    description: 'How challenge, choices and feedback shape the experience.',
+    title: 'Motivation and progression',
+    description: 'How challenge, rewards and unlocks keep players coming back.',
     Icon: IconConfetti,
-    terms: funTerms,
-  },
-  {
-    slug: 'progression',
-    title: 'Progression and economy',
-    description: 'What players earn, spend, unlock and keep.',
-    Icon: IconCoins,
-    terms: progressionTerms,
+    terms: [
+      ...termModel.withIdsFrom(funTerms, 'fun'),
+      ...termModel.withIdsFrom(progressionTerms, 'progression'),
+    ],
   },
   {
     slug: 'multiplayer',

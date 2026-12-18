@@ -133,67 +133,82 @@
   }
 
   .music-player[data-ui-style='minimalism'] {
-    background: #fff;
-    color: #0a0a0a;
+    --minimal-ink: #111;
+    --minimal-quiet: #a8a8a4;
+    background: #fafaf8;
+    padding-inline: 1.75rem;
+    color: var(--minimal-ink);
 
-    [data-part='bar-button'],
     [data-part='bar-caption'],
-    [data-part='artist'],
-    [data-part='time'] {
-      color: #a3a3a3;
-    }
-
-    [data-part='bar-caption'] {
-      letter-spacing: 0.2em;
-    }
-
-    [data-part='bar-title'] {
-      font-weight: 500;
-    }
-
-    [data-part='cover'] {
-      border-radius: 6px;
-      background: #f5f5f5;
-    }
-
-    [data-part='cover-sun'] {
-      top: 30%;
-      left: 38%;
-      width: 24%;
-      height: 24%;
-      background: #0a0a0a;
-    }
-
-    [data-part='cover-wave'],
-    [data-part='cover-sea'] {
-      background: #e5e5e5;
-    }
-
-    [data-part='title'] {
-      font-weight: 500;
-      letter-spacing: -0.02em;
-    }
-
-    [data-part='meter'] {
-      height: 1px;
-      background: #e5e5e5;
-    }
-
-    [data-part='meter-fill'] {
-      background: #0a0a0a;
-    }
-
+    [data-part='cover-sea'],
     [data-part='meter-thumb'] {
       display: none;
     }
 
-    [data-part='minor'],
+    [data-part='minor'] {
+      visibility: hidden;
+    }
+
+    [data-part='bar-button'],
+    [data-part='artist'],
+    [data-part='time'],
+    [data-part='like'],
     [data-part='extras'] {
-      color: #d4d4d4;
+      color: var(--minimal-quiet);
+    }
+
+    [data-part='bar-title'] {
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    [data-part='cover'] {
+      border-radius: 2px;
+      background: #efeeea;
+    }
+
+    [data-part='cover-sun'] {
+      top: 38%;
+      left: 43%;
+      width: 14%;
+      height: 14%;
+      background: var(--minimal-ink);
+    }
+
+    [data-part='cover-wave'] {
+      inset-inline: 22%;
+      bottom: 38%;
+      height: 1px;
+      background: var(--minimal-ink);
+    }
+
+    [data-part='title'] {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    [data-part='meter'] {
+      height: 1px;
+      background: #e4e4e0;
+    }
+
+    [data-part='meter-fill'] {
+      background: var(--minimal-ink);
+    }
+
+    [data-part='extras'] [data-part='meter-fill'] {
+      background: var(--minimal-quiet);
+    }
+
+    [data-part='control'] {
+      color: var(--minimal-ink);
     }
 
     [data-part='play'] {
-      background: #0a0a0a;
+      width: 3rem;
+      height: 3rem;
+      background: var(--minimal-ink);
       color: #fff;
     }
   }

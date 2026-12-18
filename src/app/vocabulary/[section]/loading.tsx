@@ -1,5 +1,5 @@
-import { Skeleton } from '@/features/vocabulary-section/skeleton';
+import { VocabularySectionSkeleton } from '@/features/vocabulary-section/skeleton';
 
 export default function SectionLoading() {
-  return <Skeleton />;
+  return <VocabularySectionSkeleton />;
 }

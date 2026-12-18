@@ -42,10 +42,21 @@ export function SearchDialog<Link extends SearchLink>({
 }: Props<Link>) {
   const [search, setSearch] = useState('');
   const [isScoped, setIsScoped] = useState(true);
+  const [wasOpen, setWasOpen] = useState(open);
   const inputRef = useRef<HTMLInputElement>(null);
   const activeScope = isScoped ? scope : undefined;
   const hasSearch = search.length > 0;
   const visibleGroups = activeScope?.groups ?? groups;
+  const isReopening = open && !wasOpen;
+  const hasOpenChanged = open !== wasOpen;
+
+  if (hasOpenChanged) {
+    setWasOpen(open);
+    if (isReopening) {
+      setSearch('');
+      setIsScoped(true);
+    }
+  }
 
   const searchAll = () => {
     setIsScoped(false);
@@ -57,16 +68,6 @@ export function SearchDialog<Link extends SearchLink>({
     inputRef.current?.focus();
   };
 
-  const close = (isOpen: boolean) => {
-    if (!isOpen) setIsScoped(true);
-    onOpenChange(isOpen);
-  };
-
-  const select = (href: string) => {
-    setIsScoped(true);
-    onSelect(href);
-  };
-
   const leaveScopeOnBackspace = (event: KeyboardEvent<HTMLInputElement>) => {
     const isBackspace = event.key === keys.backspace;
     const isEmpty = search.length === 0;
@@ -76,7 +77,7 @@ export function SearchDialog<Link extends SearchLink>({
   return (
     <Command.Dialog
       open={open}
-      onOpenChange={close}
+      onOpenChange={onOpenChange}
       title={copy.title}
       description={copy.description}
       variant="search"
@@ -111,7 +112,7 @@ export function SearchDialog<Link extends SearchLink>({
             groups={visibleGroups}
             search={search}
             noun={copy.noun}
-            onSelect={select}
+            onSelect={onSelect}
             onClear={clearSearch}
             wider={
               activeScope && {
@@ -125,7 +126,7 @@ export function SearchDialog<Link extends SearchLink>({
             groups={visibleGroups}
             renderPreview={renderPreview}
             onNavigate={() => {
-              close(false);
+              onOpenChange(false);
             }}
           />
         </div>

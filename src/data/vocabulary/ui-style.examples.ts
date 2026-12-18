@@ -17,11 +17,11 @@ export const uiStyleExamples: Partial<Record<string, TermExample>> = {
   ),
   'ui-styles-swiss-international-style': musicPlayerExample(
     'swiss',
-    'A red cover block, an oversized flush-left title and a heavy rule align to one grid. The play button is a plain square.',
+    'A cropped red circle, a large track number and a flush-left title sit on one grid of heavy rules. The play button is a plain red square.',
   ),
   'ui-styles-brutalism': musicPlayerExample(
     'brutalism',
-    'Monospace labels, a serif title, underlined blue links and bare boxed controls. The grid behind the cover stays visible.',
+    'Times type, underlined blue links, grey default buttons and pure primary colours, as if the browser styled the page.',
   ),
   'ui-styles-neobrutalism': musicPlayerExample(
     'neobrutalism',
@@ -37,7 +37,7 @@ export const uiStyleExamples: Partial<Record<string, TermExample>> = {
   ),
   'ui-styles-skeuomorphism': musicPlayerExample(
     'skeuomorphism',
-    'A glossy cover, a brushed-metal control plate, round metal buttons and a recessed progress groove.',
+    'A wooden case, a stitched leather strip, a brushed-metal plate with screws, an amber display and a ridged play dial.',
   ),
   'ui-styles-flat-design': musicPlayerExample(
     'flat',

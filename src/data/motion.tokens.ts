@@ -245,6 +245,7 @@ export const termHighlightFlash = {
 } satisfies { animate: TargetAndTransition; transition: Transition };
 
 export const termViewSettleMilliseconds = 600;
+export const dialTickStaggerMilliseconds = 45;
 export const scrollAnchorLinePixels = 96;
 export const pagePreviewOpenDelayMilliseconds = 100;
 export const pagePreviewCloseDelayMilliseconds = 0;

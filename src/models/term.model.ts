@@ -72,15 +72,7 @@ export function find(groups: TermGroup[], termId: string) {
 export function exampleParams(groups: TermGroup[]) {
   return groups.flatMap(group =>
     group.terms
-      .filter(term => term.example !== undefined)
-      .map(term => ({ term: id(group, term) })),
-  );
-}
-
-export function breakdownParams(groups: TermGroup[]) {
-  return groups.flatMap(group =>
-    group.terms
-      .filter(term => term.breakdown !== undefined)
+      .filter(term => hasPage(term))
       .map(term => ({ term: id(group, term) })),
   );
 }

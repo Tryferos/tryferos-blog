@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { sectionTermGroups } from '@/data/vocabulary/section.term-groups';
 import { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
+import { TermBreakdownScreen } from '@/features/term-breakdown';
 import { TermExampleScreen } from '@/features/term-example';
 import * as termModel from '@/models/term.model';
 import * as vocabularySectionModel from '@/models/vocabulary-section.model';
@@ -22,9 +23,8 @@ async function resolve(
   const section = vocabularySectionModel.find(vocabularySections, sectionSlug);
   if (!section) return undefined;
   const match = termModel.find(sectionTermGroups[section.slug], termId);
-  const example = match?.term.example;
-  if (!match || !example) return undefined;
-  return { section, match, example };
+  if (!match || !termModel.hasPage(match.term)) return undefined;
+  return { section, match };
 }
 
 export async function generateMetadata({
@@ -34,7 +34,9 @@ export async function generateMetadata({
   if (!resolved) return {};
 
   return {
-    title: `${resolved.match.term.name}: example`,
+    title: resolved.match.term.breakdown
+      ? `${resolved.match.term.name}: breakdown`
+      : `${resolved.match.term.name}: example`,
     description: resolved.match.term.meaning,
   };
 }
@@ -45,7 +47,18 @@ export default async function TermExamplePage({
   const resolved = await resolve(params);
   if (!resolved) notFound();
 
-  const { section, match, example } = resolved;
+  const { section, match } = resolved;
+  const { breakdown, example } = match.term;
+  if (breakdown)
+    return (
+      <TermBreakdownScreen
+        section={section}
+        group={match.group}
+        term={match.term}
+        breakdown={breakdown}
+      />
+    );
+  if (!example) notFound();
   return (
     <TermExampleScreen
       section={section}

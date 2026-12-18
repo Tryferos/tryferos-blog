@@ -2,6 +2,24 @@ import { showcaseExample } from '@/lib/showcase-example';
 import type { TermExample } from '@/types/vocabulary.types';
 
 export const termExamples: Partial<Record<string, TermExample>> = {
+  'depth-layered-shadows': {
+    linkLabel: 'Before and after',
+    shots: [
+      {
+        label: 'Before · Single shadow',
+        shadow: '12px 16px 10px 3px rgb(0 0 0 / 78%)',
+        description:
+          'One dark, offset shadow creates a heavy edge along the bottom and right of the card.',
+      },
+      {
+        label: 'After · Layered shadows',
+        shadow:
+          '0 1px 2px rgb(0 0 0 / 8%), 0 4px 8px -2px rgb(0 0 0 / 8%), 0 16px 28px -8px rgb(0 0 0 / 16%)',
+        description:
+          'A tight shadow defines the edge. Two softer shadows spread underneath it, so the card appears to lift gently off the page.',
+      },
+    ],
+  },
   'line-art-isometric-line-art': showcaseExample('isometric-line-art', [
     { slug: 'sync', label: 'Cloud sync setup' },
     { slug: 'servers', label: 'Hosting product page' },

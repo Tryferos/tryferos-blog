@@ -17,6 +17,7 @@ import type {
   VocabularySection,
 } from '@/types/vocabulary.types';
 
+import { ShadowExample } from './components/layered-shadows/ShadowExample';
 import { ThemedShot } from './components/ThemedShot';
 import { priorityShotCount } from './data/example.config';
 
@@ -48,22 +49,29 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
       </Reveal>
       <Spacer size="xl" />
       <Grid gap="xl" className="sm:grid-cols-2">
-        {example.shots.map(({ label, image }, index) => (
+        {example.shots.map((shot, index) => (
           <Reveal
-            key={image.light}
+            key={shot.label}
             part="section"
             position={index}
             render={<figure />}
           >
-            <Eyebrow>{label}</Eyebrow>
+            <Eyebrow>{shot.label}</Eyebrow>
             <Spacer size="sm" />
-            <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border bg-background">
-              <ThemedShot
-                image={image}
-                alt={`${label} in ${term.name.toLowerCase()}`}
-                isPriority={index < priorityShotCount}
+            {'shadow' in shot ? (
+              <ShadowExample
+                shadow={shot.shadow}
+                description={shot.description}
               />
-            </div>
+            ) : (
+              <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border bg-background">
+                <ThemedShot
+                  image={shot.image}
+                  alt={`${shot.label} in ${term.name.toLowerCase()}`}
+                  isPriority={index < priorityShotCount}
+                />
+              </div>
+            )}
           </Reveal>
         ))}
       </Grid>

@@ -88,7 +88,7 @@ export function TermCard({
               prefetch
             >
               <IconPhoto />
-              {example.shots.length} examples
+              {example.linkLabel ?? <>{example.shots.length} examples</>}
               <IconArrowRight />
             </Link>
           </>

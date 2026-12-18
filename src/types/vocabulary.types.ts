@@ -9,9 +9,12 @@ export type VocabularySectionSlug = VocabularySection['slug'];
 
 export type ThemedImage = { light: string; dark: string };
 
-type TermExampleShot = { label: string; image: ThemedImage };
+type TermExampleShot = { label: string } & (
+  { image: ThemedImage } | { shadow: string; description: string }
+);
 
 export type TermExample = {
+  linkLabel?: string;
   shots: TermExampleShot[];
 };
 

@@ -21,6 +21,6 @@ export const layout = defineLayout({
       entries: ['index', 'skeleton'],
       entryExports: ['{Module}Screen', '{Module}', '{Module}Skeleton'],
     },
-    { name: 'app', paths: ['app'] },
+    { name: 'app', paths: ['app', 'instrumentation-client.ts'] },
   ],
 });

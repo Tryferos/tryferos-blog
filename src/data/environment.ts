@@ -10,4 +10,6 @@ if (isConvexUrlMissing) {
 
 const isDevelopment = process.env.NODE_ENV === nodeEnvironments.development;
 
-export const environment = { convexUrl, isDevelopment };
+const posthogToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+
+export const environment = { convexUrl, isDevelopment, posthogToken };

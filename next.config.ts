@@ -1,6 +1,7 @@
 import createMDX from '@next/mdx';
 import { wgslTurbopackRule } from '@vgpu/wgsl/next';
 import type { NextConfig } from 'next';
+import { analyticsConfig } from './src/data/analytics.config';
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
@@ -14,6 +15,22 @@ const nextConfig: NextConfig = {
       {
         source: '/_next/static/:path*.woff2',
         headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
+      },
+    ]),
+  skipTrailingSlashRedirect: true,
+  rewrites: () =>
+    Promise.resolve([
+      {
+        source: `${analyticsConfig.proxyPath}/static/:path*`,
+        destination: `${analyticsConfig.assetsHost}/static/:path*`,
+      },
+      {
+        source: `${analyticsConfig.proxyPath}/array/:path*`,
+        destination: `${analyticsConfig.assetsHost}/array/:path*`,
+      },
+      {
+        source: `${analyticsConfig.proxyPath}/:path*`,
+        destination: `${analyticsConfig.ingestHost}/:path*`,
       },
     ]),
   redirects: () =>

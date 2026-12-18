@@ -5,6 +5,7 @@ import { SectionNav } from '@/components/section-nav/SectionNav.shared';
 import { Column } from '@/components/shared/Column';
 import type { TermGroup } from '@/types/vocabulary.types';
 
+import { SearchTermsButton } from './components/SearchTermsButton';
 import { overviewSection } from './data/overview.section';
 
 type Props = { groups: TermGroup[]; children?: ReactNode };
@@ -26,7 +27,7 @@ export function VocabularySectionSidebar({ groups, children }: Props) {
       className="shrink-0 max-lg:order-first lg:sticky-below-site-header lg:w-fit lg:max-w-58"
     >
       <Column gap="lg">
-        <SectionNav links={links} />
+        <SectionNav links={links} action={<SearchTermsButton />} />
         {children}
       </Column>
     </aside>

@@ -2,12 +2,13 @@
 
 import { IconSearch } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { Kbd } from '@/components/ui/Kbd';
 import { useModLabel } from '@/hooks/useModLabel';
 import { useModShortcut } from '@/hooks/useModShortcut';
+import { onOpenSearch } from '@/lib/open-search';
 import type { SearchControls } from '@/types/search.types';
 
 const shortcutKey = 'k';
@@ -23,6 +24,13 @@ export function SearchLauncher({ label, children }: Props) {
   useModShortcut(shortcutKey, () => {
     setOpen(isOpen => !isOpen);
   });
+  useEffect(
+    () =>
+      onOpenSearch(() => {
+        setOpen(true);
+      }),
+    [],
+  );
 
   const goTo = (href: string) => {
     setOpen(false);

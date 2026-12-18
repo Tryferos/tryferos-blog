@@ -11,6 +11,16 @@ export default defineConfig(
     maintaining: {
       'no-literal-duration': { allowedFiles: ['src/data/motion.tokens.ts'] },
       'no-literal-offset': { allowedFiles: ['src/data/motion.tokens.ts'] },
+      'preferred-apis': {
+        preferred: [
+          {
+            kind: 'import',
+            from: 'posthog-js',
+            use: 'Use `track` from `@/lib/analytics`.',
+            allowedFiles: ['src/lib/analytics.ts'],
+          },
+        ],
+      },
     },
     meta: {
       'root-config-without-rules': {

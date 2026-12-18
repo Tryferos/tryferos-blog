@@ -4,46 +4,46 @@ export const uiStylesTerms: Term[] = [
   {
     name: 'Minimalism',
     meaning:
-      'Keep one clear action, a short type scale and generous empty space. Let alignment separate sections.',
+      'Keep one clear action, a few type sizes and generous empty space. Let alignment, not lines, separate sections.',
   },
   {
     name: 'Editorial design',
     meaning:
-      'Give the headline room, set body copy in readable columns and crop photographs boldly, like a magazine spread.',
+      'Lay out screens like a magazine spread: a large headline, readable text columns and boldly cropped photos.',
   },
   {
     name: 'Swiss / International style',
     meaning:
-      'Align sans-serif type and images to a strict grid. Use asymmetry, clear hierarchy and restrained colour.',
+      'Align sans-serif type and images to a strict grid, with asymmetric layouts, clear hierarchy and restrained colour.',
   },
   {
     name: 'Brutalism',
     meaning:
-      'Expose the structure with stark type, plain links and raw edges. Keep navigation legible even when the layout breaks convention.',
+      'Expose the raw structure with default fonts, plain links and stark blocks. Break convention but keep navigation clear.',
   },
   {
     name: 'Neobrutalism',
     meaning:
-      'Frame bright blocks with thick outlines and hard offset shadows. Make buttons look like physical cutouts.',
+      'Frame bright blocks with thick black outlines and hard offset shadows, so buttons look like physical cutouts.',
   },
   {
     name: 'Glassmorphism',
     meaning:
-      'Layer translucent panels over a colourful background. Add backdrop blur and a fine bright edge while keeping text clear.',
+      'Layer translucent, blurred panels with a fine bright edge over a colourful background. Keep text readable.',
   },
   {
     name: 'Neumorphism',
     meaning:
-      'Use a matching surface and background with paired light and dark shadows to suggest raised or pressed shapes. Give controls clear boundaries.',
+      'Shape controls out of the background with paired light and dark shadows, so they look raised or pressed.',
   },
   {
     name: 'Skeuomorphism',
     meaning:
-      'Borrow the appearance of a real object, like a ridged volume dial with engraved tick marks.',
+      'Imitate real objects and materials, like brushed metal, wood grain and a ridged volume dial.',
   },
   {
     name: 'Flat design',
     meaning:
-      'Use simple silhouettes, solid colour and typography to separate elements with little or no simulated depth.',
+      'Separate elements with solid colour, simple shapes and type. Use little or no shadow or depth.',
   },
 ];

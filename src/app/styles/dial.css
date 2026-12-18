@@ -21,7 +21,7 @@
       cursor: grabbing;
     }
 
-    &[data-dragging] [data-slot='dial-knob'] {
+    &[data-dragging] [data-slot='dial-indicator'] {
       transition: none;
     }
 
@@ -110,8 +110,6 @@
       box-shadow:
         10px 10px 20px var(--dial-shade),
         -8px -8px 18px var(--dial-light);
-      rotate: var(--dial-rotation);
-      transition: rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 
       &::before {
         content: '';
@@ -133,20 +131,28 @@
 
     [data-slot='dial-indicator'] {
       position: absolute;
-      top: 18%;
-      left: 50%;
-      width: 6px;
-      height: 20px;
-      border-radius: 3px;
-      background: var(--primary);
-      translate: -50% 0;
-      box-shadow:
-        0 0 10px color-mix(in oklab, var(--primary), transparent 30%),
-        inset 0 1px 1px rgb(255 255 255 / 0.4);
+      inset: 0;
+      rotate: var(--dial-rotation);
+      transition: rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 18%;
+        left: 50%;
+        width: 6px;
+        height: 20px;
+        border-radius: 3px;
+        background: var(--primary);
+        translate: -50% 0;
+        box-shadow:
+          0 0 10px color-mix(in oklab, var(--primary), transparent 30%),
+          inset 0 1px 1px rgb(255 255 255 / 0.4);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      [data-slot='dial-knob'] {
+      [data-slot='dial-indicator'] {
         transition: none;
       }
     }

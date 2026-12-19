@@ -10,6 +10,7 @@ import {
   siteName,
 } from '@/data/site.config';
 import { fontVariables } from '@/data/site.fonts';
+import { siteOpenGraph } from '@/data/site.metadata';
 import { cn } from 'cn';
 
 import './globals.css';
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     template: `%s · ${siteName}`,
   },
   description: `${ownerName}, ${ownerRole}.`,
-  openGraph: { type: 'website', siteName, locale: 'en_US' },
+  openGraph: siteOpenGraph,
   twitter: {
     card: 'summary_large_image',
     site: ownerXHandle,

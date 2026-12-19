@@ -34,7 +34,7 @@ export function SceneExamplePlayback({
   onToggleMute,
 }: Props) {
   const isPlaying = status === playbackStatuses.playing;
-  const isPaused = status === playbackStatuses.paused;
+  const isPlayDisabled = isReducedMotion && !isPlaying;
 
   return (
     <fieldset
@@ -43,25 +43,15 @@ export function SceneExamplePlayback({
     >
       <Row gap="sm" className="items-center">
         <IconButton
-          tooltip="Play"
+          tooltip={isPlaying ? 'Pause' : 'Play'}
           variant="playback"
           size="icon-playback"
           data-part="play"
           data-engaged={isPlaying}
-          disabled={isReducedMotion || isPlaying}
-          onClick={onPlay}
+          disabled={isPlayDisabled}
+          onClick={isPlaying ? onPause : onPlay}
         >
-          <IconPlayerPlayFilled />
-        </IconButton>
-        <IconButton
-          tooltip="Pause"
-          variant="playback"
-          size="icon-playback"
-          data-engaged={isPaused}
-          disabled={!isPlaying}
-          onClick={onPause}
-        >
-          <IconPlayerPauseFilled />
+          {isPlaying ? <IconPlayerPauseFilled /> : <IconPlayerPlayFilled />}
         </IconButton>
         <IconButton
           tooltip="Restart"

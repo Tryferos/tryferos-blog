@@ -294,6 +294,13 @@
       "skillPath": "skills/learn-taste/SKILL.md",
       "computedHash": "edaec540d02abdad48727b7d769574d0ee42e79304826c899a7aba90ef0197c1"
     },
+    "mascots": {
+      "source": "Tryferos/skills",
+      "commit": "968c83af02e76b6b3836d0c63fa72cd5dd23301a",
+      "sourceType": "github",
+      "skillPath": "skills/mascots/SKILL.md",
+      "computedHash": "fd203f290885f79bf01bbf70e24f0e584e76b4a6d036dc08fd1fe45649e05103"
+    },
     "prototype": {
       "source": "emilkowalski/skills",
       "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",

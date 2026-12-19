@@ -105,7 +105,7 @@ export const blanketPoses = {
 const perch = {
   travel: 0,
   lift: 0,
-  grow: 1.9,
+  scale: 1.33,
   tilt: 0,
   size: 1,
   reach: 0.8,
@@ -114,12 +114,12 @@ const perch = {
 };
 
 export const blanketLaunch = [
-  { ...perch, at: 0, grow: 1, reach: 0, raise: 0 },
+  { ...perch, at: 0, scale: null, reach: 0, raise: 0 },
   {
     ...perch,
     at: 0.11,
     lift: -motion.crouch,
-    grow: 1.55,
+    scale: 1.085,
     size: 0.78,
     tilt: 6,
     reach: 0.48,

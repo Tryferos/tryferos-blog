@@ -142,7 +142,7 @@ function launchFrame(stage: BlanketStage, key: LaunchKey, offset: number) {
       x,
       y,
       grip: translate(x, y - direction * motion.reach * raise),
-      scale: lerp(perch * key.grow, motion.scale, key.travel),
+      scale: lerp(key.scale ?? perch, motion.scale, key.travel),
       size: key.size,
       tilt: key.tilt,
       reach: key.reach,

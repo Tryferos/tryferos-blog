@@ -1,5 +1,6 @@
 'use client';
 
+import { IconMoon, IconSun } from '@tabler/icons-react';
 import { useTheme } from 'next-themes';
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -8,7 +9,6 @@ import { IconButton } from '@/components/shared/IconButton';
 import { playSound } from '@/lib/sounds';
 import { pullBlanket } from '@/lib/pull-blanket';
 import { ThemeBlanket } from './ThemeBlanket';
-import { ThemeMascot } from './ThemeMascot';
 
 const themes = { light: 'light', dark: 'dark' } as const;
 
@@ -67,8 +67,8 @@ export function ThemeToggle() {
         }}
         className="-mr-2.5 size-11"
       >
-        <ThemeMascot night className="size-7 dark:hidden" />
-        <ThemeMascot night={false} className="hidden size-7 dark:block" />
+        <IconMoon aria-hidden className="size-5 dark:hidden" />
+        <IconSun aria-hidden className="hidden size-5 dark:block" />
       </IconButton>
       {takeover !== undefined && (
         <ThemeBlanket ref={blanket} night={takeover === themes.dark} />

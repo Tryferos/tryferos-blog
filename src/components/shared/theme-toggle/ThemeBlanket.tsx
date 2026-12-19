@@ -50,7 +50,7 @@ export function ThemeBlanket({ night, ref }: Props) {
       </g>
       <g data-head="">
         <g transform="translate(-20 -20)">
-          <ThemeMascot night={night} large />
+          <ThemeMascot night={night} />
         </g>
       </g>
       <g

@@ -10,7 +10,7 @@ export function pullBlanket(svg: SVGSVGElement, icon: DOMRect, night: boolean) {
       : blanketMotion.upMilliseconds,
     fill: 'both',
   } as const;
-  const parts = ['head', 'eyes', 'hands', 'arms', 'strain'] as const;
+  const parts = ['head', 'hands', 'arms'] as const;
   for (const part of parts) {
     const layer = svg.querySelector(`[data-${part}]`);
     layer?.animate(
@@ -19,8 +19,17 @@ export function pullBlanket(svg: SVGSVGElement, icon: DOMRect, night: boolean) {
     );
   }
   const steps = blanketModel.legs(night);
+  const looks = blanketModel.eyes(night);
   for (const side of ['left', 'right'] as const) {
     svg.querySelector(`[data-leg=${side}]`)?.animate(steps[side], timing);
+    svg.querySelector(`[data-eye=${side}]`)?.animate(
+      looks[side].map(look => look.eye),
+      timing,
+    );
+    svg.querySelector(`[data-squint=${side}]`)?.animate(
+      looks[side].map(look => look.squint),
+      timing,
+    );
   }
   const stitches = frames.map(frame => frame.hem);
   for (const path of svg.querySelectorAll('[data-hem] path')) {

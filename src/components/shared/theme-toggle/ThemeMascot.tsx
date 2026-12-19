@@ -1,6 +1,11 @@
 import { ThemeLegs } from './ThemeLegs';
 import { ThemeSun } from './ThemeSun';
 
+const eyes = [
+  { side: 'left', x: -5, squint: 'M-2 -2L1.5 0L-2 2' },
+  { side: 'right', x: 5, squint: 'M2 -2L-1.5 0L2 2' },
+];
+
 type Props = { night: boolean; large?: boolean; className?: string };
 
 export function ThemeMascot({ night, large = false, className }: Props) {
@@ -32,22 +37,28 @@ export function ThemeMascot({ night, large = false, className }: Props) {
         />
       )}
       <g transform={night ? 'translate(16 24)' : 'translate(20 20)'}>
-        {large && (
-          <path
-            data-strain=""
-            d="M-7 -2L-3.5 0L-7 2M7 -2L3.5 0L7 2"
-            className="stroke-mascot-ink"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2.4"
-            opacity="0"
-          />
-        )}
-        <g data-eyes="" className="fill-mascot-ink">
-          <ellipse cx="-5" rx="2" ry="3.5" />
-          <ellipse cx="5" rx="2" ry="3.5" />
-        </g>
+        {eyes.map(eye => (
+          <g key={eye.side} transform={`translate(${String(eye.x)} 0)`}>
+            {large && (
+              <path
+                data-squint={eye.side}
+                d={eye.squint}
+                className="stroke-mascot-ink"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2.4"
+                opacity="0"
+              />
+            )}
+            <ellipse
+              data-eye={eye.side}
+              rx="2"
+              ry="3.5"
+              className="fill-mascot-ink"
+            />
+          </g>
+        ))}
       </g>
     </svg>
   );

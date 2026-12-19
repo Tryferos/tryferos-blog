@@ -197,14 +197,7 @@ export const blanketLegs = {
   ],
 };
 
-export const openEye =
-  'M-2 0C-2 -1.93 -1.1 -3.5 0 -3.5C1.1 -3.5 2 -1.93 2 0C2 1.93 1.1 3.5 0 3.5C-1.1 3.5 -2 1.93 -2 0Z';
-const closedEye =
-  'M-3 0C-3 -0.8 -2 -1 0 -1C2 -1 3 -0.8 3 0C3 0.8 2 1 0 1C-2 1 -3 0.8 -3 0Z';
-const happyEye =
-  'M-3.5 0.6C-2.9 -1.3 -1.6 -2.5 0 -2.5C1.6 -2.5 2.9 -1.3 3.5 0.6C3.9 2.2 2.1 3 0 -0.3C-2.1 3 -3.9 2.2 -3.5 0.6Z';
-
-const neutral = { angle: 0, shape: openEye, x: 0, look: 0, open: 1 };
+const neutral = { effort: 0, angle: 0, x: 0, look: 0, open: 1 };
 const glance = {
   ...neutral,
   look: -motion.gaze,
@@ -214,8 +207,9 @@ const glance = {
 const grabLook = { ...neutral, look: -motion.gaze, open: 1.08 };
 const squint = {
   ...neutral,
+  effort: 0.6,
   angle: motion.squintAngle,
-  shape: closedEye,
+  open: 0.72,
   look: -motion.gaze,
 };
 const ahead = { ...neutral, look: motion.gaze };
@@ -230,17 +224,16 @@ export const blanketEyes = {
   launch: [
     { ...neutral, at: 0 },
     { ...neutral, at: 0.075, open: 1.17 },
-    { ...neutral, at: 0.13, shape: closedEye },
-    { ...neutral, at: 0.21, shape: happyEye },
-    { ...neutral, at: 0.345, shape: happyEye },
-    { ...neutral, at: 0.39, shape: closedEye },
+    { ...neutral, at: 0.13, open: 0.85 },
+    { ...neutral, at: 0.21, open: 0.78 },
+    { ...neutral, at: 0.345, open: 0.78 },
     { ...glance, at: 0.48 },
     { ...glance, at: 0.69, open: 0.93 },
     { ...grabLook, at: 0.84 },
   ],
   down: [
     ...braceLook,
-    { ...neutral, at: 0.28, open: 0.7 },
+    { ...neutral, at: 0.28, open: 0.91 },
     { ...ahead, at: 0.36, open: 1.1 },
     { ...ahead, at: 0.63 },
     { ...neutral, at: 1 },

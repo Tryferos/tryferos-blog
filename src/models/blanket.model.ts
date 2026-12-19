@@ -210,7 +210,6 @@ function eyeStep(key: EyeKey, direction: number, side: number) {
   return {
     offset: key.at,
     easing: eyeEase,
-    d: `path("${key.shape}")`,
     transform: `${translate(key.x, direction * key.look)} rotate(${String(side * key.angle)}deg) ${stretch(1, key.open)}`,
   };
 }
@@ -226,6 +225,12 @@ export function eyes(night: boolean) {
     })),
   ];
   return {
+    effort: keys.map(key => ({
+      offset: key.at,
+      easing: eyeEase,
+      opacity: key.effort,
+      transform: translate(key.effort * motion.effortDrift, 0),
+    })),
     left: keys.map(key => eyeStep(key, direction, 1)),
     right: keys.map(key => eyeStep(key, direction, -1)),
   };

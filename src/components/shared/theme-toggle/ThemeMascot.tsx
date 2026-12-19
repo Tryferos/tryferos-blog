@@ -1,5 +1,3 @@
-import { openEye } from '@/data/blanket.poses';
-
 import { ThemeLegs } from './ThemeLegs';
 import { ThemeSun } from './ThemeSun';
 
@@ -41,7 +39,12 @@ export function ThemeMascot({ night, large = false, className }: Props) {
       <g transform={night ? 'translate(16 24)' : 'translate(20 20)'}>
         {eyes.map(eye => (
           <g key={eye.side} transform={`translate(${String(eye.x)} 0)`}>
-            <path data-eye={eye.side} d={openEye} className="fill-mascot-ink" />
+            <ellipse
+              data-eye={eye.side}
+              rx="2"
+              ry="3.5"
+              className="fill-mascot-ink"
+            />
           </g>
         ))}
       </g>

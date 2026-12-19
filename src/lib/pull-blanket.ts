@@ -25,6 +25,9 @@ export function pullBlanket(svg: SVGSVGElement, icon: DOMRect, night: boolean) {
     svg.querySelector(`[data-leg=${side}]`)?.animate(steps[side], timing);
     svg.querySelector(`[data-eye=${side}]`)?.animate(looks[side], timing);
   }
+  for (const mark of svg.querySelectorAll('[data-effort]')) {
+    mark.animate(looks.effort, timing);
+  }
   const stitches = frames.map(frame => frame.hem);
   for (const path of svg.querySelectorAll('[data-hem] path')) {
     path.animate(stitches, timing);

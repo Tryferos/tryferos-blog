@@ -36,6 +36,17 @@ export function ThemeBlanket({ night, ref }: Props) {
         />
       </g>
       <g data-head="">
+        <g className={night ? 'fill-mascot-arm' : 'fill-mascot-sun'}>
+          {[-1, 1].map(side => (
+            <g key={side} transform={`scale(${String(side)} 1)`}>
+              <path
+                data-effort=""
+                opacity="0"
+                d="M21 -5Q24 -10 26 -9C28 -7 25 -6 21 -5Z M22 -2Q27 -3 26 -1Q25 0 22 -2Z"
+              />
+            </g>
+          ))}
+        </g>
         <g transform="translate(-20 -20)">
           <ThemeMascot night={night} large />
         </g>

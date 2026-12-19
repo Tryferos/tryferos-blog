@@ -275,7 +275,7 @@ export const sceneMotion = {
   spinDegrees: 720,
   stagger: 0.06,
   rise: 6,
-  press: 0.96,
+  press: { scale: 0.96, travelPixels: 2 },
   hidden: { sheet: '100%', banner: '-140%' },
   pulse: { scale: 2.6, opacity: 0.6, duration: 0.7 },
 };

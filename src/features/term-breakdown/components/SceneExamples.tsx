@@ -1,18 +1,23 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 
 import { Column } from '@/components/shared/Column';
 import { Grid } from '@/components/shared/Grid';
 import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
 import { Tabs } from '@/components/ui/Tabs';
+import { sceneMotion } from '@/data/motion.tokens';
 import { sceneDevices, scenePasses } from '@/data/scene.devices';
 import { playSound } from '@/lib/sounds';
 import type { RewardScene } from '@/types/vocabulary.types';
 
 import { PromptKeywords } from './PromptKeywords';
 import { SceneExample } from './SceneExample';
+
+const deviceKeyStyle: CSSProperties & Record<'--key-travel', string> = {
+  '--key-travel': `${String(sceneMotion.press.travelPixels)}px`,
+};
 
 type Props = { scene: RewardScene };
 
@@ -40,6 +45,7 @@ export function SceneExamples({ scene }: Props) {
                     key={device.slug}
                     value={device.slug}
                     size="playback"
+                    style={deviceKeyStyle}
                   >
                     <device.icon aria-hidden />
                     {device.label}

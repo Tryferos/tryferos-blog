@@ -11,6 +11,12 @@
       0 1px 0 var(--glint);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .scene-device-switch .playback-key:is(:active, [data-active]) {
+      transform: translateY(var(--key-travel));
+    }
+  }
+
   @media (width < 22.5rem) {
     .scene-device-switch svg {
       display: none;

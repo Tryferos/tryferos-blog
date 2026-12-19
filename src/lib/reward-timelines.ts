@@ -35,7 +35,7 @@ function payButton(beats: PayBeats): AnimationSequence {
   return [
     [
       part('pay'),
-      { scale: [1, sceneMotion.press, 1] },
+      { scale: [1, sceneMotion.press.scale, 1] },
       { at: beats.press, ...settle },
     ],
     [

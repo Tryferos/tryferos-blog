@@ -2,14 +2,14 @@
   .scene-console,
   .scene-device-switch,
   .scene-playback {
-    --glint: light-dark(#fff, #ffffff30);
+    --glint: light-dark(#fff, #fff4e71c);
     --shade: light-dark(#45382b38, #0009);
   }
 
   .scene-console {
-    --case-top: light-dark(#faf9f5, #494745);
-    --case-bottom: light-dark(#efede7, #353331);
-    --case-edge: light-dark(#c5c0b7, #1d1b19);
+    --case-top: light-dark(#faf9f5, #2d2a28);
+    --case-bottom: light-dark(#efede7, #211f1d);
+    --case-edge: light-dark(#c5c0b7, #151311);
     justify-self: center;
     width: min(100%, 36rem);
     min-width: 0;
@@ -111,7 +111,7 @@
       background-image: linear-gradient(
         145deg,
         var(--case-bottom),
-        light-dark(#d5d1c9, #191817)
+        light-dark(#d5d1c9, #141210)
       );
     }
 

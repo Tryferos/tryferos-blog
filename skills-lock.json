@@ -1,6 +1,13 @@
 {
   "version": 2,
   "skills": {
+    "animate-mascot": {
+      "source": "Tryferos/skills",
+      "commit": "968c83af02e76b6b3836d0c63fa72cd5dd23301a",
+      "sourceType": "github",
+      "skillPath": "skills/animate-mascot/SKILL.md",
+      "computedHash": "06abcbf7d7e0620d4845f81ad4fb44fed20bcd8212d23ff4ab910bf1ac25413e"
+    },
     "convex": {
       "source": "convex/agent-skills",
       "commit": "603f4920e15334e26614dcdca44816a4007ee255",
@@ -272,6 +279,13 @@
       "skillPath": "skills/convex-verify/SKILL.md",
       "computedHash": "5bb7da26480ce5a94475c81b9ec85e6935757c959873ab62dc9a0a67f13d1b2a",
       "installMode": "copy"
+    },
+    "design-mascot": {
+      "source": "Tryferos/skills",
+      "commit": "968c83af02e76b6b3836d0c63fa72cd5dd23301a",
+      "sourceType": "github",
+      "skillPath": "skills/design-mascot/SKILL.md",
+      "computedHash": "2c3a7cd75a875f5a102348bdb25d0e929b01556f5e68dfd23e8b0ca3de78b957"
     },
     "learn-taste": {
       "source": "emilkowalski/skills",

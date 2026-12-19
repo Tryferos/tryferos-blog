@@ -37,7 +37,7 @@ export function ComingSoon({ topic, article }: Props) {
           part="section"
           position={0}
           render={<p />}
-          className="text-body text-prose"
+          className="max-w-article text-body text-prose"
         >
           This article is still being written. Check back soon, or read one that
           is already out.

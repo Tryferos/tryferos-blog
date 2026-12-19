@@ -45,7 +45,7 @@ export function TermGroupSection({ section, group, position }: Props) {
         </span>
       </Row>
       <Spacer size="sm" />
-      <p className="text-muted-foreground">{group.description}</p>
+      <p className="max-w-article text-muted-foreground">{group.description}</p>
       <Spacer size="lg" />
       <Grid render={<ol />} gap="xl" className="sm:grid-cols-2 xl:grid-cols-3">
         {group.terms.map(term => {

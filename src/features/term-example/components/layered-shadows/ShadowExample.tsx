@@ -21,7 +21,7 @@ export function ShadowExample({ shadow, description }: Props) {
           <MeetingInvite />
         </div>
       </div>
-      <p className="text-sm leading-relaxed text-prose">
+      <p className="max-w-lg text-sm leading-relaxed text-prose">
         <span className="sr-only">Examply design review invitation. </span>
         {description}
       </p>

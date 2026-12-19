@@ -1,5 +1,4 @@
-const rayStep = 45;
-const rays = Array.from({ length: 8 }, (_, index) => index * rayStep);
+import { ThemeSun } from './ThemeSun';
 
 type Props = { night: boolean; large?: boolean; className?: string };
 
@@ -19,16 +18,7 @@ export function ThemeMascot({ night, large = false, className }: Props) {
           d="M20 2C21.7 2 22.3 3.4 21.6 5C17.9 13.8 26.2 22.1 35 18.4C36.6 17.7 38 18.3 38 20A18 18 0 1 1 20 2Z"
         />
       ) : (
-        <g className="fill-mascot-rays">
-          {rays.map(angle => (
-            <path
-              key={angle}
-              transform={`rotate(${String(angle)} 20 20)`}
-              d="M14 9L17.6 2Q20 -2 22.4 2L26 9Z"
-            />
-          ))}
-          <circle cx="20" cy="20" r="14" className="fill-mascot-sun" />
-        </g>
+        <ThemeSun large={large} />
       )}
       {large && (
         <path

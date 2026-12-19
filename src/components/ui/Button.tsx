@@ -19,6 +19,8 @@ const buttonVariants = cva(
         link: 'text-primary underline-offset-4 hover:underline',
         subtle:
           'text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
+        playback:
+          'playback-key focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-ring disabled:opacity-100 motion-reduce:transition-none',
         field:
           'border-foreground/10 bg-card font-normal text-muted-foreground shadow-xs hover:border-foreground/20',
       },
@@ -34,6 +36,8 @@ const buttonVariants = cva(
         'icon-sm':
           'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
         'icon-lg': 'size-9',
+        'icon-playback':
+          "size-11 rounded-xl [&_svg:not([class*='size-'])]:size-5",
         'icon-round': 'size-11 rounded-full',
         field: 'h-10.5 justify-start gap-2.5 rounded-xl pr-2 pl-3.5',
         chip: 'h-11 rounded-full px-4 md:h-8',

@@ -15,6 +15,10 @@ export function pullBlanket(svg: SVGSVGElement, icon: DOMRect, night: boolean) {
       timing,
     );
   }
+  const handFrames = frames.map(frame => frame.hand);
+  for (const hand of svg.querySelectorAll('[data-hand]')) {
+    hand.animate(handFrames, timing);
+  }
   const steps = blanketModel.legs(night);
   const looks = blanketModel.eyes(night);
   for (const side of ['left', 'right'] as const) {

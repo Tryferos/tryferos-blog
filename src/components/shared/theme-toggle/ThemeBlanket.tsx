@@ -46,15 +46,17 @@ export function ThemeBlanket({ night, ref }: Props) {
       >
         {[-blanketMotion.span, blanketMotion.span].map(x => (
           <g key={x} transform={`translate(${String(x)} 0)`}>
-            <ellipse cy="3" rx="12" ry="14" className="fill-mascot-ink/25" />
-            <rect x="-11" y="-14" width="22" height="28" rx="11" />
-            <path
-              d="M-6 -4Q-6 -8 -2 -9"
-              fill="none"
-              strokeLinecap="round"
-              strokeWidth="3"
-              className="stroke-white/55"
-            />
+            <g data-hand="">
+              <ellipse cy="3" rx="12" ry="14" className="fill-mascot-ink/25" />
+              <rect x="-11" y="-14" width="22" height="28" rx="11" />
+              <path
+                d="M-6 -4Q-6 -8 -2 -9"
+                fill="none"
+                strokeLinecap="round"
+                strokeWidth="3"
+                className="stroke-white/55"
+              />
+            </g>
           </g>
         ))}
       </g>

@@ -300,6 +300,7 @@ export const orderCompletedBeats = {
 
 export const blanketMotion = {
   launchMilliseconds: 940,
+  launchHandScale: 0.66,
   hop: 2,
   crouch: 14,
   arc: 68,

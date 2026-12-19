@@ -24,5 +24,6 @@ export type BlanketBody = {
   size: number;
   tilt: number;
   reach: number;
+  handScale: number;
   raise: number;
 };

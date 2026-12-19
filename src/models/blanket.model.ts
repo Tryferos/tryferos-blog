@@ -110,7 +110,7 @@ function layers(
   timing: { offset: number; easing: string },
 ) {
   const direction = stage.night ? 1 : -1;
-  const { reach, scale, size } = body;
+  const { reach, scale, size, handScale } = body;
   const transform = (value: string) => ({ ...timing, transform: value });
   return {
     clip: { ...timing, clipPath: cloth.clip },
@@ -119,6 +119,7 @@ function layers(
       `${translate(body.x, body.y)} rotate(${String(body.tilt)}deg) ${stretch(scale, scale * size)}`,
     ),
     arms: transform(`${body.grip} ${stretch(reach, direction * body.raise)}`),
+    hand: transform(stretch(handScale, handScale)),
     hands: transform(`${body.grip} scale(${String(reach)})`),
   };
 }
@@ -147,6 +148,7 @@ function launchFrame(stage: BlanketStage, key: LaunchKey, offset: number) {
       size: key.size,
       tilt: key.tilt,
       reach: key.reach,
+      handScale: lerp(motion.launchHandScale, 1, key.travel),
       raise,
     },
     { offset, easing: key.easing },
@@ -167,6 +169,7 @@ function pullFrame(stage: BlanketStage, pose: BlanketPose, offset: number) {
       size: pose.size,
       tilt: pose.tilt,
       reach: 1,
+      handScale: 1,
       raise: pose.size,
     },
     { offset, easing: pose.easing },

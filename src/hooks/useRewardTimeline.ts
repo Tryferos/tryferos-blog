@@ -33,7 +33,7 @@ export function useRewardTimeline(
   const elapsedSeconds = useMotionValue(0);
   const timeline = useRef<Timeline>(null);
   const isMutedRef = useRef(isMuted);
-  const [status, setStatus] = useState<PlaybackStatus>(playbackStatuses.ended);
+  const [status, setStatus] = useState<PlaybackStatus>(playbackStatuses.idle);
   const isReducedMotion = useSyncExternalStore(
     subscribeToMotionPreference,
     () => window.matchMedia(reducedMotionQuery).matches,

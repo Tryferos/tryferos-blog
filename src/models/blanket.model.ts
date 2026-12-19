@@ -10,7 +10,6 @@ import type {
   BlanketStage,
   BlanketPose,
   EyeKey,
-  EyeSide,
   LaunchKey,
   LegKey,
 } from '@/types/blanket.types';
@@ -20,8 +19,7 @@ const legEase = 'cubic-bezier(0.45,0,0.55,1)';
 const shoulder = 0.24;
 const fold = 0.3;
 const trailingCorner = 0.78;
-const eyeEase = 'cubic-bezier(0.22,1,0.36,1)';
-const widenSpread = 0.4;
+const eyeEase = 'cubic-bezier(0.32,0,0.22,1)';
 
 function seam(stage: BlanketStage, y: number, slack: number) {
   const { width } = stage;
@@ -208,13 +206,12 @@ export function legs(night: boolean) {
   };
 }
 
-function eyeStep(key: EyeKey, side: EyeSide, direction: number) {
-  const open = key[side];
-  const widen = 1 + Math.max(open - 1, 0) * widenSpread;
+function eyeStep(key: EyeKey, direction: number, side: number) {
   return {
     offset: key.at,
     easing: eyeEase,
-    transform: `${translate(key.x, direction * motion.gaze * key.look)} ${stretch(widen, open)}`,
+    d: `path("${key.shape}")`,
+    transform: `${translate(key.x, direction * key.look)} rotate(${String(side * key.angle)}deg) ${stretch(1, key.open)}`,
   };
 }
 
@@ -228,14 +225,8 @@ export function eyes(night: boolean) {
       at: phase.pull(key.at),
     })),
   ];
-  const smile = blanketEyes.smile.map(({ at, opacity }) => ({
-    offset: phase.launch(at),
-    opacity,
-    easing: eyeEase,
-  }));
   return {
-    smile,
-    left: keys.map(key => eyeStep(key, 'left', direction)),
-    right: keys.map(key => eyeStep(key, 'right', direction)),
+    left: keys.map(key => eyeStep(key, direction, 1)),
+    right: keys.map(key => eyeStep(key, direction, -1)),
   };
 }

@@ -14,7 +14,6 @@ export type BlanketStage = {
 export type BlanketPose = (typeof blanketPoses.down)[number];
 export type LegKey = (typeof blanketLegs.down)[number];
 export type EyeKey = (typeof blanketEyes.down)[number];
-export type EyeSide = 'left' | 'right';
 export type LaunchKey = (typeof blanketLaunch)[number];
 export type BlanketBody = {
   x: number;

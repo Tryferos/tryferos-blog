@@ -306,6 +306,7 @@ export const blanketMotion = {
   arc: 68,
   inset: 36,
   glance: 1.4,
+  squintAngle: 14,
   downMilliseconds: 1400,
   upMilliseconds: 1700,
   hemStart: -18,

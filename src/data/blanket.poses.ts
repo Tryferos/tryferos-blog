@@ -197,58 +197,62 @@ export const blanketLegs = {
   ],
 };
 
-const effort = { look: -1, left: 0.45, right: 0.36 };
+export const openEye =
+  'M-2 0C-2 -1.93 -1.1 -3.5 0 -3.5C1.1 -3.5 2 -1.93 2 0C2 1.93 1.1 3.5 0 3.5C-1.1 3.5 -2 1.93 -2 0Z';
+const closedEye =
+  'M-3 0C-3 -0.8 -2 -1 0 -1C2 -1 3 -0.8 3 0C3 0.8 2 1 0 1C-2 1 -3 0.8 -3 0Z';
+const happyEye =
+  'M-3.5 0.6C-2.9 -1.3 -1.6 -2.5 0 -2.5C1.6 -2.5 2.9 -1.3 3.5 0.6C3.9 2.2 2.1 3 0 -0.3C-2.1 3 -3.9 2.2 -3.5 0.6Z';
+
+const neutral = { angle: 0, shape: openEye, x: 0, look: 0, open: 1 };
+const glance = {
+  ...neutral,
+  look: -motion.gaze,
+  x: -motion.glance,
+  open: 1.08,
+};
+const grabLook = { ...neutral, look: -motion.gaze, open: 1.08 };
+const squint = {
+  ...neutral,
+  angle: motion.squintAngle,
+  shape: closedEye,
+  look: -motion.gaze,
+};
+const ahead = { ...neutral, look: motion.gaze };
+const braceLook = [
+  { ...grabLook, at: 0 },
+  { ...grabLook, at: 0.065 },
+  { ...squint, at: 0.135 },
+  { ...squint, at: 0.19 },
+];
 
 export const blanketEyes = {
-  smile: [
-    { at: 0, opacity: 0 },
-    { at: 0.14, opacity: 0 },
-    { at: 0.2, opacity: 1 },
-    { at: 0.38, opacity: 1 },
-    { at: 0.44, opacity: 0 },
-    { at: 1, opacity: 0 },
-  ],
   launch: [
-    { at: 0, x: 0, look: 0, left: 1, right: 1 },
-    { at: 0.08, x: 0, look: 0, left: 1.35, right: 1.35 },
-    { at: 0.14, x: 0, look: 0, left: 1, right: 1 },
-    { at: 0.39, x: 0, look: 0, left: 1, right: 1 },
-    { at: 0.47, x: -motion.glance, look: -1, left: 1.2, right: 1.2 },
-    { at: 0.72, x: -motion.glance, look: -1, left: 0.85, right: 0.85 },
-    { at: 0.93, x: 0, look: -1.5, left: 1.2, right: 1.2 },
+    { ...neutral, at: 0 },
+    { ...neutral, at: 0.075, open: 1.17 },
+    { ...neutral, at: 0.13, shape: closedEye },
+    { ...neutral, at: 0.21, shape: happyEye },
+    { ...neutral, at: 0.345, shape: happyEye },
+    { ...neutral, at: 0.39, shape: closedEye },
+    { ...glance, at: 0.48 },
+    { ...glance, at: 0.69, open: 0.93 },
+    { ...grabLook, at: 0.84 },
   ],
   down: [
-    { at: 0, x: 0, look: -1.5, left: 1.2, right: 1.2 },
-    { ...effort, at: 0.09, x: 0 },
-    { ...effort, at: 0.12, x: 0.3 },
-    { ...effort, at: 0.15, x: -0.3 },
-    { ...effort, at: 0.18, x: 0.3 },
-    { ...effort, at: 0.21, x: -0.3 },
-    { ...effort, at: 0.24, x: 0.3 },
-    { ...effort, at: 0.27, x: -0.3 },
-    { ...effort, at: 0.3, x: 0 },
-    { ...effort, at: 0.36, x: 0 },
-    { at: 0.5, x: 0, look: 1, left: 0.8, right: 0.8 },
-    { at: 0.7, x: 0, look: 1, left: 1, right: 1 },
-    { at: 1, x: 0, look: 0, left: 1, right: 1 },
+    ...braceLook,
+    { ...neutral, at: 0.28, open: 0.7 },
+    { ...ahead, at: 0.36, open: 1.1 },
+    { ...ahead, at: 0.63 },
+    { ...neutral, at: 1 },
   ],
   up: [
-    { at: 0, x: 0, look: -1.5, left: 1.2, right: 1.2 },
-    { ...effort, at: 0.09, x: 0 },
-    { ...effort, at: 0.12, x: 0.3 },
-    { ...effort, at: 0.15, x: -0.3 },
-    { ...effort, at: 0.18, x: 0.3 },
-    { ...effort, at: 0.21, x: -0.3 },
-    { ...effort, at: 0.24, x: 0 },
-    { ...effort, at: 0.38, x: 0 },
-    { ...effort, at: 0.41, x: 0.45 },
-    { ...effort, at: 0.44, x: -0.45 },
-    { ...effort, at: 0.47, x: 0.45 },
-    { ...effort, at: 0.5, x: -0.45 },
-    { ...effort, at: 0.53, x: 0 },
-    { ...effort, at: 0.58, x: 0 },
-    { at: 0.7, x: 0, look: 1, left: 0.8, right: 0.8 },
-    { at: 0.82, x: 0, look: 1, left: 1, right: 1 },
-    { at: 1, x: 0, look: 0, left: 1, right: 1 },
+    ...braceLook,
+    { ...grabLook, at: 0.265, open: 0.82 },
+    { ...grabLook, at: 0.335, open: 0.9 },
+    { ...squint, at: 0.4 },
+    { ...squint, at: 0.475 },
+    { ...ahead, at: 0.56, open: 1.12 },
+    { ...ahead, at: 0.77 },
+    { ...neutral, at: 1 },
   ],
 };

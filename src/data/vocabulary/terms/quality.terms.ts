@@ -6,66 +6,64 @@ export const qualityTerms: Term[] = [
     aliases: ['camera-image-stability'],
     name: 'Image stability / temporal stability',
     meaning:
-      'Watch a slow camera pan for shimmer, crawl, flicker or popping between frames, even if a still image looks clean.',
+      'Check for shimmer, flicker or sudden detail changes as the camera moves.',
   },
   {
     id: 'camera-taa-temporal-anti-aliasing',
     name: 'TAA (temporal anti-aliasing)',
     meaning:
-      'Combine current samples with reprojected details from earlier frames. Reject history where the scene has changed.',
+      'Combine current samples with reprojected details from earlier frames.',
   },
   {
     id: 'camera-taau-temporal-upscaling',
     name: 'TAAU / temporal upscaling',
     meaning:
-      'Temporal upscaling uses earlier frames to reconstruct a higher-resolution image from a smaller render. Compare detail in motion as well as at rest.',
+      'Use past frames to rebuild a sharper image from a smaller render.',
   },
   {
     id: 'camera-msaa-fxaa-smaa',
     name: 'MSAA, FXAA and SMAA',
     meaning:
-      'MSAA tests coverage at several points per pixel. FXAA and SMAA detect and smooth edges in the image, with some SMAA variants adding more samples.',
+      'MSAA samples geometry edges. FXAA and SMAA smooth edges in the rendered image.',
   },
   {
     id: 'camera-ghosting',
     name: 'Ghosting',
     meaning:
-      'Stale image history can leave a silhouette behind a moving object. Compare it with intentional motion blur.',
+      'Stale image history can leave a silhouette behind a moving object.',
   },
   {
     id: 'camera-disocclusion',
     name: 'Disocclusion',
-    meaning:
-      'A moving object uncovers a surface with no reliable history at that pixel, like scenery appearing behind a fence.',
+    meaning: 'Motion reveals a surface that was hidden in the previous frame.',
   },
   {
     id: 'camera-motion-vectors',
     name: 'Motion vectors',
     meaning:
-      'Vectors connect screen positions of a surface between frames for effects such as blur and temporal reconstruction.',
+      'Show how far and in which direction a surface moved between frames.',
   },
   {
     id: 'camera-specular-aliasing',
     name: 'Specular aliasing',
-    meaning:
-      'Small bright highlights flicker as the camera moves, even when the object’s outline looks smooth.',
+    meaning: 'Small reflections sparkle or flicker as the camera moves.',
   },
   {
     id: 'camera-mip-mapping',
     name: 'Mip mapping',
     meaning:
-      'Select a prefiltered texture level based on how much texture each pixel covers, including surfaces seen at a steep angle.',
+      'Choose a smaller, prefiltered texture when a surface covers fewer pixels.',
   },
   {
     id: 'camera-anisotropic-filtering',
     name: 'Anisotropic filtering',
     meaning:
-      'Keep a texture sharp when viewed at a grazing angle, like road markings stretching towards the horizon.',
+      'Keep textures sharp at shallow angles, like road markings in the distance.',
   },
   {
     id: 'camera-blue-noise-dithering',
     name: 'Dithering and blue noise',
     meaning:
-      'Dithering trades visible bands for finer variation. Blue noise is one pattern that spreads that variation without obvious clumps.',
+      'Add controlled noise to hide colour bands. Blue noise avoids visible clumps.',
   },
 ];

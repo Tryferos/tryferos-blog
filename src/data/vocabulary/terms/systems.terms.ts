@@ -4,33 +4,32 @@ export const systemsTerms: Term[] = [
   {
     name: 'Game loop / delta time',
     meaning:
-      'Read input, update state and draw. Delta time is elapsed time between updates. Use it to keep a four-unit-per-second walk consistent at different frame rates.',
+      'Read input, update and draw repeatedly. Delta time measures time between steps.',
   },
   {
     name: 'Fixed timestep',
-    meaning:
-      'Advance simulation in equal increments. Rendering can run at another rate and interpolate between states. Equal steps alone cannot guarantee identical replays.',
+    meaning: 'Advance simulation in equal increments.',
     related: { section: 'game', id: 'systems-determinism' },
   },
   {
     name: 'Determinism',
     meaning:
-      'Given the same starting state and inputs, each step produces the same state. Include random seeds and update order when reproducing a run.',
+      'Given the same starting state and inputs, each step produces the same state.',
   },
   {
     name: 'Seeded random number generation (RNG)',
     meaning:
-      'A seed starts a repeatable random sequence for a given generator. Store the seed, generator version and call order for reproduction.',
+      'A seed starts a repeatable random sequence for a given generator.',
   },
   {
     name: 'Object pooling',
     meaning:
-      'Reuse inactive objects instead of repeatedly creating and destroying them. Reset velocity, timers and ownership when reusing a projectile.',
+      'Reuse inactive objects instead of repeatedly creating and destroying them.',
   },
   {
     aliases: ['systems-vacuously-true'],
     name: 'Invariants',
     meaning:
-      'Rules that must hold throughout play, like an item belonging to only one inventory. Check that the test actually attempts a transfer.',
+      'Rules that must hold throughout play, like an item belonging to only one inventory.',
   },
 ];

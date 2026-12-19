@@ -4,7 +4,7 @@ export const atmosphereTerms: Term[] = [
   {
     name: 'Skybox',
     meaning:
-      'A distant background around the scene that rotates with the view but stays far away as the camera moves.',
+      'A distant backdrop that turns with the view but stays put as you move.',
   },
   {
     name: 'Physically based sky / atmospheric scattering',
@@ -17,12 +17,12 @@ export const atmosphereTerms: Term[] = [
   {
     name: 'Distance fog / linear vs exponential',
     meaning:
-      'Fade distant surfaces into fog. A linear ramp changes between two distances. Exponential fog builds with optical depth.',
+      'Fog builds with distance at a steady rate or along an exponential curve.',
   },
   {
     name: 'Volumetric fog / froxels',
     meaning:
-      'Fog with varying density and lighting throughout space. Froxels are cells in a view-aligned grid used by some renderers.',
+      'A 3D grid of cells called froxels stores fog density and lighting.',
   },
   {
     name: 'God rays / light shafts',
@@ -30,13 +30,12 @@ export const atmosphereTerms: Term[] = [
   },
   {
     name: 'Volumetric clouds',
-    meaning:
-      'Clouds have volume, density and changing light within them. Ray marching is one way to sample that volume.',
+    meaning: 'Clouds have volume, density and changing light within them.',
   },
   {
     name: 'Height fog',
     meaning:
-      'Vary fog density with elevation, for example thick mist in a valley with clear air above.',
+      'Vary fog with height, like thick mist in a valley and clear air above.',
   },
   {
     name: 'Rain / rain streaks / splashes',
@@ -50,8 +49,7 @@ export const atmosphereTerms: Term[] = [
   },
   {
     name: 'Underwater scattering / absorption',
-    meaning:
-      'Water filters wavelengths and scatters light into haze. The colour changes with water type, depth, particles and illumination.',
+    meaning: 'Water filters wavelengths and scatters light into haze.',
   },
   {
     name: 'Refraction',
@@ -60,6 +58,6 @@ export const atmosphereTerms: Term[] = [
   {
     name: 'FFT ocean',
     meaning:
-      'An FFT ocean converts a frequency spectrum into a wave field with a fast Fourier transform. Shore interaction needs separate treatment.',
+      'Use a fast Fourier transform to turn a wave spectrum into an ocean surface.',
   },
 ];

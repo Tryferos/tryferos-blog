@@ -4,18 +4,17 @@ export const animationTerms: Term[] = [
   {
     name: 'Idle, locomotion and blending',
     meaning:
-      'Blend from standing to walking and running as speed rises. Match footfalls to prevent feet sliding across the ground.',
+      'Blend standing and movement animations as the character changes speed.',
   },
   {
     name: 'Animation events / notifies',
     meaning:
-      'Trigger a sound when a foot meets the ground or open a hitbox during a swing. Cancel events when the move ends early.',
+      'Trigger a sound when a foot meets the ground or open a hitbox during a swing.',
   },
   {
     id: 'game-feel-animation-principles-anticipation-follow-through-overshoot',
     name: 'Anticipation, follow-through and overshoot',
-    meaning:
-      'A wind-up prepares a swing. A cape keeps moving after the body stops. A hand passes its target and settles back.',
+    meaning: 'Wind up, move past the target and let trailing parts settle.',
   },
   {
     id: 'game-feel-squash-and-stretch',
@@ -33,30 +32,30 @@ export const animationTerms: Term[] = [
     id: 'game-feel-root-motion',
     name: 'Root motion',
     meaning:
-      'Extract movement or rotation from the animation and apply it to the character. Collision can still constrain the result.',
+      'Extract movement or rotation from the animation and apply it to the character.',
   },
   {
     id: 'game-feel-motion-matching',
     name: 'Motion matching',
     meaning:
-      'Search recorded motion for a segment that fits the current pose and intended path, then blend into it.',
+      'Find a recorded pose that fits the current motion and intended path, then blend into it.',
   },
   {
     id: 'game-feel-inverse-kinematics-ik-foot-planting',
     name: 'Inverse kinematics (IK) / foot planting',
     meaning:
-      'IK solves joint angles to reach a target. Foot planting keeps a foot anchored during contact on uneven ground.',
+      'Solve joint angles to reach a target, like keeping a foot planted on uneven ground.',
   },
   {
     id: 'game-feel-procedural-animation',
     name: 'Procedural animation',
     meaning:
-      'Generate or adjust motion at runtime, like reaching for a moving handle while a recorded walk cycle plays.',
+      'Generate movement during play, like a hand reaching for a moving handle.',
   },
   {
     id: 'game-feel-ragdoll-active-ragdoll',
     name: 'Ragdoll vs active ragdoll',
     meaning:
-      'A ragdoll responds to physics. An active ragdoll drives joints towards a pose while forces can still knock it over.',
+      'A ragdoll goes limp. An active ragdoll uses forces to hold a pose.',
   },
 ];

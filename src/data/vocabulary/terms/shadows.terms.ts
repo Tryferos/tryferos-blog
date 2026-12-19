@@ -3,8 +3,7 @@ import type { Term } from '@/types/vocabulary.types';
 export const shadowsTerms: Term[] = [
   {
     name: 'Blob shadow',
-    meaning:
-      'A simple dark shape beneath a character suggests where a jump will land without rendering a detailed shadow.',
+    meaning: 'A simple shadow under a character shows where a jump will land.',
   },
   {
     name: 'Shadow maps',
@@ -12,35 +11,31 @@ export const shadowsTerms: Term[] = [
   },
   {
     name: 'Cascaded shadow maps',
-    meaning:
-      'Divide camera depth into ranges for a directional light. Usually give nearby objects more shadow detail.',
+    meaning: 'Divide camera depth into ranges for a directional light.',
   },
   {
     name: 'Ray-traced shadows',
-    meaning:
-      'Trace visibility towards a light. Shadow softness depends on emitter size, sampling and filtering.',
+    meaning: 'Trace visibility towards a light.',
   },
   {
     id: 'shadows-pcf-pcss-soft-shadows',
     name: 'PCF vs PCSS soft shadows',
     meaning:
-      'Percentage-closer filtering averages shadow comparisons over an area. PCSS estimates blocker distance to vary that area and soften shadows away from contact.',
+      'PCF filters shadow edges. PCSS varies softness with the distance from the blocker.',
   },
   {
     name: 'Contact shadows',
-    meaning:
-      'Small shadows ground objects where they meet. Screen-space contact shadows can add fine detail missed by a shadow map.',
+    meaning: 'Small shadows ground objects where they meet.',
   },
   {
     id: 'shadows-shadow-bias-acne-peter-panning',
     name: 'Shadow bias, acne and peter-panning',
     meaning:
-      'Too little depth offset can stripe a surface with self-shadowing. Too much detaches the shadow from its caster.',
+      'Too little bias causes dark speckles. Too much detaches shadows from objects.',
   },
   {
     name: 'Ambient occlusion (SSAO / GTAO / RTAO)',
-    meaning:
-      'Estimate how much nearby geometry blocks ambient light. SSAO and GTAO commonly use screen data, while RTAO traces rays into the scene.',
+    meaning: 'Estimate how much nearby geometry blocks ambient light.',
   },
   {
     name: 'Specular occlusion',

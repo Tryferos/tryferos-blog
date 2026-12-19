@@ -4,34 +4,33 @@ export const geometryTerms: Term[] = [
   {
     name: 'Alpha testing vs alpha blending',
     meaning:
-      'Cut out pixels above or below a threshold for leaves. Blend partially transparent pixels for glass and account for drawing order.',
+      'Alpha testing discards pixels below a threshold. Blending mixes colours by opacity.',
   },
   {
     id: 'geometry-hair-and-fur-strands',
     name: 'Hair strands vs cards',
-    meaning:
-      'Render individual curves for fine detail or textured strips for larger locks. Compare the cost at gameplay distance.',
+    meaning: 'Render individual hairs or group them on textured strips.',
   },
   {
     name: 'Cloth simulation',
     meaning:
-      'Model flexible fabric responding to constraints, wind and collisions. A mesh of linked points is one approach.',
+      'Model flexible fabric responding to constraints, wind and collisions.',
   },
   {
     id: 'geometry-skinning-blend-shapes',
     name: 'Skinning vs blend shapes',
     meaning:
-      'Skinning moves vertices with joints. Blend shapes interpolate sculpted forms. Both can contribute to one expression.',
+      'Skinning moves vertices with bones. Blend shapes mix preset mesh poses.',
   },
   {
     name: 'Silhouette detail',
     meaning:
-      'Check whether a character’s outline reads at gameplay scale against a busy background. Clarify the pose before adding detail.',
+      'Keep characters recognisable by outline alone against a busy background.',
   },
   {
     id: 'geometry-bevelled-edges-edge-wear',
     name: 'Bevelled edges vs edge wear',
     meaning:
-      'A bevel changes shape or shading to catch light. A wear mask changes the surface condition along an edge.',
+      'Bevels round edges to catch light. Wear adds marks where surfaces rub.',
   },
 ];

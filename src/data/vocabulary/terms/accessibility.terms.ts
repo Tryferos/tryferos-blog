@@ -4,44 +4,40 @@ export const accessibilityTerms: Term[] = [
   {
     name: 'Semantic HTML',
     meaning:
-      'Use elements that describe their purpose, like nav for navigation and button for an action.',
+      'Use HTML elements that describe their purpose, like a button for an action.',
   },
   {
     id: 'accessibility-aria-roles-labels',
     name: 'ARIA roles vs accessible names',
     meaning:
-      'A role says what a control is, such as a button. Its name says which one, like “Send”. Native elements and visible labels often provide both.',
+      'A role tells you what a control is. Its name tells you what it does.',
   },
   {
     name: 'Accessible name and description',
     meaning:
-      'The name identifies a control, like “Remove attachment”. A description adds context, like “The original file stays on your device”.',
+      'The name identifies a control. The description adds context or instructions.',
   },
   {
     name: 'Keyboard navigation / tab order',
-    meaning:
-      'Tab moves between controls in a logical order. Arrow keys often move inside a group such as a tab list.',
+    meaning: 'Tab moves between controls in a logical order.',
   },
   {
     id: 'accessibility-focus-management-focus-trap',
     name: 'Focus management vs focus trap',
     meaning:
-      'Move focus into a modal, keep it inside while open, provide a way to close it and return focus to the trigger when appropriate.',
+      'Move focus into a modal, keep it there until it closes, then return it.',
   },
   {
     name: 'Focus not obscured',
-    meaning:
-      'Keep the focused control in view above sticky bars. WCAG AA requires that author-created content never hides it completely.',
+    meaning: 'Keep the focused control in view above sticky bars.',
   },
   {
     name: 'Non-drag alternatives',
-    meaning:
-      'Let people perform a drag action with taps or clicks too. Offer Move up and Move down beside a sortable row.',
+    meaning: 'Let people perform a drag action with taps or clicks too.',
   },
   {
     name: 'Screen reader announcements',
-    meaning:
-      'Announce a status like “Saved” without moving focus. Reserve interrupting alerts for urgent information.',
+    meaning: 'Announce a status like “Saved” without moving focus.',
   },
   {
     name: 'Skip links',
@@ -50,25 +46,23 @@ export const accessibilityTerms: Term[] = [
   },
   {
     name: 'Alt text',
-    meaning:
-      'Describe the image’s purpose in context. Name the action for an image button and use empty alt text for decorative images.',
+    meaning: 'Describe the image’s purpose in context.',
   },
   {
     id: 'accessibility-dynamic-type-text-scaling',
     name: 'Dynamic Type vs text scaling',
     meaning:
-      'Apple Dynamic Type adapts text to the preferred size. On the web, check text resized to 200% without losing content or controls.',
+      'Dynamic Type follows Apple’s text size setting. Text scaling also covers custom sizes.',
   },
   {
     name: 'Reflow',
-    meaning:
-      'Rearrange content as space shrinks. At 320 CSS pixels wide, an article should read without horizontal scrolling.',
+    meaning: 'Rearrange content as space shrinks.',
   },
   {
     id: 'accessibility-high-contrast-mode',
     name: 'Forced colours vs contrast preference',
     meaning:
-      'Forced colours replaces the palette with system colours. A preference for more contrast can leave the palette under your control.',
+      'Forced colours replace the palette. Contrast preferences request a change.',
   },
   {
     name: 'Colour never the only signal',
@@ -77,17 +71,16 @@ export const accessibilityTerms: Term[] = [
   {
     name: 'Non-text contrast',
     meaning:
-      'Essential visual cues for controls, states and graphics generally need at least 3:1 contrast against adjacent colours.',
+      'Key graphics and control outlines generally need 3:1 contrast with adjacent colours.',
   },
   {
     id: 'accessibility-rtl-localization',
     name: 'RTL vs localisation',
     meaning:
-      'Right-to-left layouts adapt reading order and directional cues while preserving mixed text like phone numbers. Localisation also covers dates, numbers and language.',
+      'RTL adapts reading direction. Localisation also adapts language and formats.',
   },
   {
     name: 'Text expansion',
-    meaning:
-      'Short labels can grow several times longer in translation. Try real translations and artificially lengthened text during testing.',
+    meaning: 'Short labels can grow several times longer in translation.',
   },
 ];

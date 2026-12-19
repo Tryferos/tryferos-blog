@@ -4,62 +4,56 @@ export const lightTerms: Term[] = [
   {
     name: 'Directional, point and spot lights',
     meaning:
-      'A directional light sends parallel rays like sunlight. A point light radiates from one place. A spotlight confines the beam to a cone.',
+      'Directional light uses parallel rays, point light spreads out and spotlights form cones.',
   },
   {
     name: 'Ambient, fill and rim light',
     meaning:
-      'Ambient light lifts the surroundings. Fill softens shadows. A rim light catches the silhouette from behind.',
+      'Ambient light sets a base, fill softens shadows and rim light outlines edges.',
   },
   {
     name: 'Baked lighting / lightmaps vs dynamic light',
     meaning:
-      'Store precomputed illumination in textures for static scenery. Update dynamic lighting at runtime for moving objects or changing lights.',
+      'Lightmaps store lighting in advance. Dynamic lights update during play.',
   },
   {
     id: 'light-pbr-physically-based-rendering',
     name: 'Physically based rendering (PBR)',
-    meaning:
-      'Use physically motivated lighting and material rules to make a surface respond consistently as the light changes.',
+    meaning: 'Model how materials respond to light using physical rules.',
   },
   {
     name: 'Linear colour space',
     meaning:
-      'Combine light in linear values, then encode the result for the intended display or output format.',
+      'Combine light in linear values before converting colours for display.',
   },
   {
     id: 'light-hdr-rendering',
     name: 'HDR rendering vs HDR display',
     meaning:
-      'An internal high dynamic range buffer preserves bright highlights. Tone mapping can present that scene on either an SDR or HDR display.',
+      'HDR rendering keeps a wide brightness range. HDR displays can show brighter highlights.',
   },
   {
     id: 'light-global-illumination-gi',
     aliases: ['light-multi-bounce-gi'],
     name: 'Global illumination (GI) / multi-bounce GI',
-    meaning:
-      'Indirect light carries colour between surfaces. Additional bounces can brighten a corner beyond the first reflected patch.',
+    meaning: 'Indirect light carries colour between surfaces.',
   },
   {
     name: 'Path tracing',
-    meaning:
-      'Estimate light transport by sampling paths through a scene. More samples usually reduce noise at a cost.',
+    meaning: 'Estimate light transport by sampling paths through a scene.',
   },
   {
     name: 'Ray tracing / hardware ray queries',
-    meaning:
-      'Trace rays against scene geometry to find intersections. Hardware ray queries can accelerate those tests on supported devices.',
+    meaning: 'Trace rays against scene geometry to find intersections.',
   },
   {
     name: 'Screen-space GI (SSGI)',
-    meaning:
-      'Estimate bounce light from visible scene data. Move a bright object off screen to see where the approximation breaks down.',
+    meaning: 'Estimate bounce light from visible scene data.',
   },
   {
     id: 'light-light-probes-reflection-probes',
     name: 'Light probes',
-    meaning:
-      'Sample indirect light at points in a scene so moving objects can pick up nearby illumination.',
+    meaning: 'Sample nearby light to shade moving objects.',
     related: {
       section: 'game',
       id: 'reflections-reflection-probes-box-projection',
@@ -67,25 +61,23 @@ export const lightTerms: Term[] = [
   },
   {
     name: 'Image-based lighting (IBL)',
-    meaning:
-      'Light a scene from a panoramic image. Rotate the environment to move the highlights on a polished object.',
+    meaning: 'Light a scene from a panoramic image.',
   },
   {
     name: 'Area lights',
     meaning:
-      'An emitter with visible extent can create soft shadow edges and broad highlights. Support varies across renderers.',
+      'A light with a visible surface creates soft shadows and broad highlights.',
   },
   {
     id: 'light-photometric-lights-ies-profiles',
     aliases: ['light-physically-based-sun-and-sky-intensity'],
     name: 'Photometric lights and IES profiles',
     meaning:
-      'Use measured units for physically based sun and sky intensity. IES profiles describe how fixtures distribute light by angle.',
+      'Set light intensity in real units and use IES files to match a fixture’s beam.',
   },
   {
     name: 'Emissive surfaces',
-    meaning:
-      'A surface can look self-lit without illuminating its neighbours. Specify whether nearby walls should receive light and whether the source has a halo.',
+    meaning: 'A surface can look self-lit without illuminating its neighbours.',
   },
   {
     name: 'Caustics',

@@ -9,46 +9,39 @@ export const enemiesTerms: Term[] = [
   {
     name: 'Patrol, chase and search',
     meaning:
-      'Patrol until a guard sees the player. Search the last known position for five seconds before returning.',
+      'Enemies follow a route, pursue a target and search after losing sight of it.',
   },
   {
     name: 'Aggro and leash distance',
     meaning:
-      'Aggro determines who attracts an enemy’s attention. A leash limits how far it will pursue them from home.',
+      'Aggro starts pursuit. Leash distance limits how far an enemy follows.',
   },
   {
     name: 'Finite state machine (FSM)',
-    meaning:
-      'One state controls behaviour at a time. Conditions like losing sight of a target trigger transitions between patrol, chase and return.',
+    meaning: 'One state controls behaviour at a time.',
   },
   {
     name: 'Behaviour tree / blackboard',
-    meaning:
-      'A tree selects actions using conditions. A blackboard holds facts such as a target’s last known position.',
+    meaning: 'A tree picks actions using facts stored on a shared blackboard.',
   },
   {
     name: 'Utility AI',
-    meaning:
-      'Score possible actions and choose the most useful one. As health drops, taking cover can outrank attacking.',
+    meaning: 'Score possible actions and choose the most useful one.',
   },
   {
     name: 'Pathfinding / A* / navmesh',
-    meaning:
-      'A navigation mesh describes walkable space. A* can search connected areas for a low-cost path around obstacles.',
+    meaning: 'A* can find a route across a mesh of walkable areas.',
   },
   {
     name: 'Local avoidance',
-    meaning:
-      'Steer around nearby allies while following a route. Replan or choose a fallback if the destination becomes unreachable.',
+    meaning: 'Steer around nearby allies while following a route.',
   },
   {
     name: 'Spawn points and waves',
-    meaning:
-      'Choose safe entry points and release groups over time. Give players room to react before enemies can attack.',
+    meaning: 'Spawn points set where enemies appear. Waves group them by time.',
   },
   {
     name: 'Boss phases',
-    meaning:
-      'Change the attack pattern at a threshold, like half health. Signal the transition and leave an opening to learn the new pattern.',
+    meaning: 'Change the attack pattern at a threshold, like half health.',
   },
 ];

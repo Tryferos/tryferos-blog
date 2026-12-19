@@ -5,19 +5,19 @@ export const gpuTerms: Term[] = [
     id: 'performance-bandwidth-bound-fill-rate-bound',
     name: 'Bandwidth vs fill rate',
     meaning:
-      'A frame can be limited by moving data or by processing pixels. Test memory traffic and resolution separately.',
+      'Bandwidth limits data transfer. Fill rate limits how fast pixels are drawn.',
   },
   {
     id: 'performance-state-changes',
     name: 'State changes',
     meaning:
-      'A renderer can change pipelines, textures or blend settings between draws. Measure the cost before reorganising the order.',
+      'A renderer can change pipelines, textures or blend settings between draws.',
   },
   {
     id: 'performance-gpu-driven-rendering',
     name: 'GPU-driven rendering',
     meaning:
-      'The GPU selects visible work and can prepare draws for ordinary instances or clustered meshes with less CPU involvement.',
+      'Let the GPU pick visible objects and prepare draws to reduce CPU work.',
   },
   {
     id: 'performance-indirect-draws',
@@ -34,14 +34,13 @@ export const gpuTerms: Term[] = [
   {
     id: 'performance-shader-permutations',
     name: 'Shader permutations',
-    meaning:
-      'Feature switches generate shader variants. More combinations can increase build time, storage and pipeline count.',
+    meaning: 'Feature switches generate shader variants.',
   },
   {
     id: 'performance-register-pressure-occupancy',
     name: 'Register pressure and occupancy',
     meaning:
-      'High register use can limit how many groups of threads stay resident at once. Higher occupancy alone does not ensure better performance.',
+      'Using more registers per thread can limit how many threads run at once.',
   },
   {
     id: 'performance-async-compute',
@@ -59,7 +58,7 @@ export const gpuTerms: Term[] = [
     id: 'geometry-virtualized-geometry-meshlets',
     name: 'Virtualised geometry vs meshlets',
     meaning:
-      'Virtualised geometry manages detail and residency. Meshlets group triangles for processing and can work without a streaming system.',
+      'Meshlets group triangles. Virtualised geometry streams detail as needed.',
   },
   {
     id: 'geometry-mesh-shaders',
@@ -76,7 +75,6 @@ export const gpuTerms: Term[] = [
   {
     id: 'geometry-order-independent-transparency',
     name: 'Order-independent transparency',
-    meaning:
-      'Combine transparent layers without requiring pre-sorted objects. Some methods approximate the resulting colour.',
+    meaning: 'Combine transparent layers without requiring pre-sorted objects.',
   },
 ];

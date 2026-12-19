@@ -4,8 +4,7 @@ export const responsivenessTerms: Term[] = [
   {
     id: 'multiplayer-input-to-photon-latency',
     name: 'Input-to-photon latency',
-    meaning:
-      'Time from physical input to a visible response. Input sampling, simulation, rendering and display queues contribute even offline.',
+    meaning: 'Time from physical input to a visible response.',
   },
   {
     name: 'Perceived latency',
@@ -13,15 +12,13 @@ export const responsivenessTerms: Term[] = [
   },
   {
     name: 'Instant feedback',
-    meaning:
-      'Acknowledge accepted input promptly, such as a pressed button or recoil. Measure the full delay on target devices.',
+    meaning: 'Show a response as soon as input registers.',
     related: { section: 'game', id: 'multiplayer-input-to-photon-latency' },
   },
   {
     related: { section: 'design', id: 'motion-optimistic-ui' },
     name: 'Optimistic UI',
-    meaning:
-      'Show a backpack item moving immediately. If the server rejects the move, restore the item and explain what happened.',
+    meaning: 'Show a change immediately and undo it if the server rejects it.',
   },
   {
     aliases: ['responsiveness-skeleton-screens-placeholders'],
@@ -31,18 +28,17 @@ export const responsivenessTerms: Term[] = [
     },
     name: 'Loading feedback / skeleton screens',
     meaning:
-      'Use placeholders to preview an inventory layout, a spinner for an unknown wait or a progress bar when the amount of work is measurable.',
+      'Preview the layout with placeholders, show a spinner or track progress with a bar.',
   },
   {
     id: 'responsiveness-loading-masking-corridors-elevators-fades',
     name: 'Loading masking',
-    meaning:
-      'Hide asset loading behind a lift ride, corridor or fade. Check that slower storage does not leave players trapped without feedback.',
+    meaning: 'Hide asset loading behind a lift ride, corridor or fade.',
   },
   {
     id: 'responsiveness-debounce-throttle',
     name: 'Debounce vs throttle',
     meaning:
-      'Debounce waits for a pause in input. Throttle limits how often a preview updates. Suppressing combat presses can change play.',
+      'Debounce waits for a pause. Throttle limits how often an action runs.',
   },
 ];

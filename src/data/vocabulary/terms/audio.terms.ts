@@ -5,29 +5,27 @@ export const audioTerms: Term[] = [
     id: 'audio-spatial-audio-hrtf',
     name: 'Spatial audio and HRTF',
     meaning:
-      'Spatial audio places sound around the listener. Head-related transfer functions model how the head and ears filter sound from each direction.',
+      'HRTFs mimic how the head and ears shape sound from different directions.',
   },
   {
     name: 'Distance attenuation / falloff',
-    meaning:
-      'Set how quickly sound fades with distance. Keep a nearby footstep clear and a distant one barely audible.',
+    meaning: 'Set how quickly sound fades with distance.',
   },
   {
     id: 'audio-occlusion-obstruction',
     name: 'Occlusion vs obstruction',
     meaning:
-      'Describe what a barrier blocks. A pillar may obstruct the direct path while a closed room muffles reflected sound too. Engines use different labels.',
+      'A barrier can block direct sound alone or also muffle reflected sound.',
   },
   {
     id: 'audio-reverb-zones-convolution-reverb',
     name: 'Reverb zones vs convolution',
     meaning:
-      'A zone determines where a reverberant tail applies. Convolution recreates a response using a recorded or designed impulse.',
+      'Zones set reverb by location. Convolution recreates a recorded acoustic response.',
   },
   {
     name: 'Doppler effect',
-    meaning:
-      'Relative motion along the line of sight shifts sound higher on approach and lower on departure.',
+    meaning: 'Pitch rises as a sound approaches and falls as it moves away.',
   },
   {
     name: 'Ambience beds',
@@ -36,18 +34,16 @@ export const audioTerms: Term[] = [
   {
     id: 'audio-randomized-variation-pitch-volume',
     name: 'Sample variation',
-    meaning:
-      'Rotate recordings and vary pitch or volume slightly. Avoid immediate repeats while keeping critical cues recognisable.',
+    meaning: 'Rotate recordings and vary pitch or volume slightly.',
   },
   {
     name: 'Surface-dependent footsteps',
-    meaning:
-      'Select a footstep sound at ground contact using the surface under that foot, like gravel, wood or water.',
+    meaning: 'Match each footstep sound to the surface underfoot.',
   },
   {
     name: 'Mix buses and ducking',
     meaning:
-      'Route sounds into groups such as music and speech. Duck the music while dialogue plays, then bring it back smoothly.',
+      'Route sounds through a shared channel and lower one group when another plays.',
   },
   {
     name: 'Seamless loop vs one-shot',
@@ -56,23 +52,20 @@ export const audioTerms: Term[] = [
   },
   {
     name: 'Music stinger',
-    meaning:
-      'A short musical accent signals an event, like a victory chord that lands on the next beat.',
+    meaning: 'A short musical cue marks an event, like a victory chord.',
   },
   {
     name: 'Adaptive / dynamic music',
-    meaning:
-      'Add layers as tension rises or switch between musical sections at a beat or bar boundary.',
+    meaning: 'Change musical layers or sections as the action changes.',
   },
   {
     id: 'audio-sound-priority-voice-limiting',
     name: 'Voice limiting and priority',
     meaning:
-      'A voice limit caps simultaneous playback. Priority helps choose which sounds stay audible, stop or continue silently.',
+      'When too many sounds play at once, keep the most important ones audible.',
   },
   {
     name: 'Audio LOD',
-    meaning:
-      'Reduce processing for distant or less important sounds, or keep playback time advancing silently in a virtual voice.',
+    meaning: 'Simplify distant sounds or track their playback silently.',
   },
 ];

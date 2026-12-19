@@ -5,39 +5,35 @@ export const artTerms: Term[] = [
     name: 'Pixel art',
     related: { section: 'illustration', id: '3d-looking-pixel-art' },
     meaning:
-      'Build characters and environments from deliberate pixel clusters, often with a limited palette and crisp edges.',
+      'Build crisp shapes from groups of pixels, often with a limited palette.',
   },
   {
     name: 'Low poly',
     meaning:
-      'Use simple meshes with visible planes and distinctive silhouettes. Flat shading can emphasise each face.',
+      'Use simple meshes with visible planes and distinctive silhouettes.',
   },
   {
     name: 'Cel / toon shading',
     related: { section: 'illustration', id: '3d-looking-cel-shading' },
     meaning:
-      'Divide light into a few hard-edged bands, like painted animation cels. Add outlines where shapes need separation.',
+      'Divide light into a few hard-edged bands, like painted animation cels.',
   },
   {
     name: 'Voxel art',
     related: { section: 'illustration', id: '3d-looking-voxel' },
-    meaning:
-      'Build volumes from cells in a 3D grid, often shown as exposed cubes that players can remove or place.',
+    meaning: 'Build 3D objects from grid cells, often shown as cubes.',
   },
   {
     name: 'Hand-painted',
-    meaning:
-      'Use painted highlights, brush marks and colour variation to describe form directly on the surface.',
+    meaning: 'Paint light, colour and texture directly onto a model’s surface.',
   },
   {
     name: 'Flat-shaded art',
-    meaning:
-      'Give each face a constant shading direction so changes between planes stay crisp, even on a detailed mesh.',
+    meaning: 'Give each face one shading direction to keep edges crisp.',
   },
   {
     name: 'Silhouette art',
-    meaning:
-      'Separate solid character outlines from contrasting backgrounds. Make the pose and facing direction legible without interior detail.',
+    meaning: 'Separate solid character outlines from contrasting backgrounds.',
   },
   {
     name: 'Paper cutout',
@@ -45,23 +41,22 @@ export const artTerms: Term[] = [
       section: 'illustration',
       id: 'texture-and-print-paper-cut-collage',
     },
-    meaning:
-      'Layer thin shapes with visible edges and small cast shadows. Pivot separate limbs at their joints.',
+    meaning: 'Layer thin shapes with visible edges and small cast shadows.',
   },
   {
     name: 'Diorama',
     meaning:
-      'Frame a self-contained piece of the world like a miniature stage, with a visible base and carefully placed props.',
+      'Frame a small scene like a miniature stage with a base and props.',
   },
   {
     name: 'Retro 3D',
     meaning:
-      'Use sparse geometry, low-resolution textures and a short draw distance to evoke early 3D games.',
+      'Simple models, small textures and short views evoke early 3D games.',
   },
   {
     name: 'Stylised realism',
     meaning:
-      'Keep believable light and materials while exaggerating selected proportions, colours or silhouettes.',
+      'Mix believable lighting and materials with exaggerated shapes or colours.',
   },
   {
     name: 'Photorealism',
@@ -72,6 +67,6 @@ export const artTerms: Term[] = [
     id: 'production-look-development',
     name: 'Look development',
     meaning:
-      'Look development uses a representative scene to test how silhouettes, materials, lighting and camera choices fit together.',
+      'Test how shapes, materials, lighting and camera choices work together in one scene.',
   },
 ];

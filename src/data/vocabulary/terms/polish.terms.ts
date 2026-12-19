@@ -4,14 +4,13 @@ export const polishTerms: Term[] = [
   {
     id: 'polish-layout-shift-cls',
     name: 'Cumulative Layout Shift (CLS)',
-    meaning:
-      'A layout shift moves visible content. CLS measures the highest-scoring cluster of unexpected shifts over the page’s lifetime.',
+    meaning: 'CLS measures how much visible content shifts unexpectedly.',
   },
   {
     aliases: ['ux-principles-doherty-threshold'],
     name: 'Perceived performance',
     meaning:
-      'Give immediate press feedback, then show progress for longer jobs. The Doherty threshold is a historical guideline, not a universal deadline.',
+      'Give immediate press feedback, then show progress for longer jobs.',
   },
   {
     name: 'Dark mode parity',
@@ -24,6 +23,6 @@ export const polishTerms: Term[] = [
   {
     name: 'Reference matching',
     meaning:
-      'Compare a build with its reference at the same viewport and zoom. Check type, alignment and spacing.',
+      'Compare a build with its reference at the same viewport and zoom.',
   },
 ];

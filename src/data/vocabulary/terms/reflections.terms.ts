@@ -3,24 +3,21 @@ import type { Term } from '@/types/vocabulary.types';
 export const reflectionsTerms: Term[] = [
   {
     name: 'Screen-space reflections (SSR)',
-    meaning:
-      'Trace through screen depth to reflect visible detail. A reflected object can disappear when its source leaves the view.',
+    meaning: 'Trace through screen depth to reflect visible detail.',
   },
   {
     name: 'Ray-traced reflections',
     meaning:
-      'Trace into the scene to include off-screen objects that are present in the tracing representation.',
+      'Trace rays through the scene to reflect objects outside the camera view.',
   },
   {
     name: 'Planar reflections',
-    meaning:
-      'Render a mirrored camera view for a flat surface. Resolution, clipping and update rate affect cost and quality.',
+    meaning: 'Render a mirrored camera view for a flat surface.',
   },
   {
     id: 'reflections-reflection-probes-box-projection',
     name: 'Reflection probes and box projection',
-    meaning:
-      'A probe captures its surroundings in a cubemap. Box projection adjusts the lookup to better match nearby walls.',
+    meaning: 'Align captured reflections with the walls of a room.',
     related: { section: 'game', id: 'light-light-probes-reflection-probes' },
   },
   {
@@ -31,6 +28,6 @@ export const reflectionsTerms: Term[] = [
     id: 'reflections-hybrid-reflections-screen-space-ray-traced-probe-fallback',
     name: 'Hybrid reflections',
     meaning:
-      'Combine methods, for example screen-space detail, traced rays for missing areas and probe data as a fallback.',
+      'Combine screen reflections with traced rays or probes to fill missing details.',
   },
 ];

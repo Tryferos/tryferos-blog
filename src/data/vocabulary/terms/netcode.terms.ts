@@ -4,22 +4,21 @@ export const netcodeTerms: Term[] = [
   {
     name: 'Ping / round-trip time (RTT)',
     meaning:
-      'Measure how long a message takes to reach another machine and return. The two directions can take different amounts of time.',
+      'Measure how long a message takes to reach another machine and return.',
   },
   {
     name: 'Jitter and packet loss',
     meaning:
-      'Jitter is variation in arrival delay. Packet loss means some messages never arrive. Test both separately from steady latency.',
+      'Jitter varies packet arrival times. Packet loss means some never arrive.',
   },
   {
     name: 'Input delay / deterministic lockstep',
     meaning:
-      'Lockstep advances each step with agreed inputs on all machines. Deliberate input delay gives messages time to arrive before play must wait.',
+      'Delay inputs so every machine can advance each step with the same actions.',
   },
   {
     name: 'Desync',
-    meaning:
-      'Machines that should agree produce different states. Compare state checksums by tick and replay inputs to locate the first divergence.',
+    meaning: 'Machines that should agree produce different states.',
   },
   {
     id: 'multiplayer-client-side-prediction',
@@ -36,8 +35,7 @@ export const netcodeTerms: Term[] = [
   {
     id: 'multiplayer-rubber-banding-network',
     name: 'Rubber-banding (network)',
-    meaning:
-      'The player visibly snaps back after a network correction. Difficulty rubber-banding changes competitive balance instead.',
+    meaning: 'The player visibly snaps back after a network correction.',
     related: { section: 'game', id: 'fun-rubber-banding-difficulty' },
   },
   {
@@ -50,19 +48,19 @@ export const netcodeTerms: Term[] = [
     id: 'multiplayer-extrapolation-dead-reckoning',
     name: 'Extrapolation / dead reckoning',
     meaning:
-      'Extrapolation estimates beyond the latest update. Dead reckoning uses a motion model and corrects it as fresh state arrives.',
+      'Predict the next position from the last known position and velocity.',
   },
   {
     id: 'multiplayer-lag-compensation-rewind',
     name: 'Lag compensation / rewind',
     meaning:
-      'One way to compensate for delay is to test a shot against past target positions. Specify which objects rewind and limit how far back.',
+      'One way to compensate for delay is to test a shot against past target positions.',
   },
   {
     id: 'multiplayer-rollback-netcode',
     name: 'Rollback netcode',
     meaning:
-      'Predict missing inputs, then restore and resimulate if they differ. Avoid playing a sound twice when replaying the same hit.',
+      'Predict missing inputs, then restore and resimulate if they differ.',
     related: {
       section: 'game',
       id: 'netcode-input-delay-deterministic-lockstep',
@@ -71,20 +69,18 @@ export const netcodeTerms: Term[] = [
   {
     id: 'multiplayer-authoritative-server',
     name: 'Authoritative server',
-    meaning:
-      'The server has the final say over shared state. Clients can predict locally and send requests that the server validates.',
+    meaning: 'The server has the final say over shared state.',
   },
   {
     id: 'multiplayer-tick-rate',
     name: 'Tick rate vs snapshot rate',
     meaning:
-      'Tick rate counts simulation steps per second. Snapshot rate counts state updates sent over the network. Rendering has its own frame rate.',
+      'Tick rate counts simulation steps. Snapshot rate counts state updates sent.',
   },
   {
     id: 'multiplayer-snapshot-compression-delta-encoding',
     name: 'Snapshot compression and delta encoding',
-    meaning:
-      'Compress state to reduce data size. Delta encoding sends differences from a shared baseline, often an acknowledged snapshot.',
+    meaning: 'Send only what changed since a known snapshot to save bandwidth.',
   },
   {
     id: 'multiplayer-interest-management-relevancy',
@@ -94,26 +90,23 @@ export const netcodeTerms: Term[] = [
   {
     id: 'multiplayer-jitter-buffer',
     name: 'Jitter buffer',
-    meaning:
-      'Queue arriving updates briefly to smooth irregular delivery. A longer buffer can hide more jitter but adds delay.',
+    meaning: 'Queue arriving updates briefly to smooth irregular delivery.',
   },
   {
     id: 'multiplayer-clock-synchronization',
     name: 'Clock synchronization',
-    meaning:
-      'Estimate clock offset and drift so events can share a timeline despite changing network delays.',
+    meaning: 'Estimate clock differences so networked events share a timeline.',
   },
   {
     id: 'multiplayer-bandwidth-budget',
     name: 'Bandwidth budget',
     meaning:
-      'Budget incoming and outgoing data per second, including overhead and bursts when many objects change.',
+      'Allow for routine data, overhead and bursts of traffic in both directions.',
   },
   {
     id: 'multiplayer-cheat-resistance',
     name: 'Cheat resistance',
-    meaning:
-      'Check important actions against game rules on the server, such as whether a trade contains items the player owns.',
+    meaning: 'Have the server verify moves, trades and rewards.',
     related: { section: 'game', id: 'multiplayer-authoritative-server' },
   },
 ];

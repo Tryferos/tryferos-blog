@@ -4,8 +4,7 @@ export const uxPrincipleTerms: Term[] = [
   {
     aliases: ['ux-principles-von-restorff-effect'],
     name: 'Visual hierarchy',
-    meaning:
-      'Size, weight and colour guide attention. A lone contrasting item can also be easier to remember (the Von Restorff effect).',
+    meaning: 'Size, weight and colour guide attention.',
   },
   {
     name: 'Progressive disclosure',
@@ -15,13 +14,13 @@ export const uxPrincipleTerms: Term[] = [
     id: 'ux-principles-affordances-signifiers',
     name: 'Affordances vs signifiers',
     meaning:
-      'An affordance is an action an object allows, such as dragging. A signifier is the cue that suggests it, such as a grip.',
+      'An affordance is what you can do. A signifier shows how to do it.',
   },
   { name: "Fitts's law", meaning: 'Bigger, closer targets are faster to hit.' },
   {
     name: "Hick's law",
     meaning:
-      'Choosing among similar options tends to take longer as choices grow. Clear grouping can make a long list easier to scan.',
+      'Choosing among similar options tends to take longer as choices grow.',
   },
   {
     name: "Jakob's law",
@@ -31,7 +30,7 @@ export const uxPrincipleTerms: Term[] = [
     id: 'ux-principles-miller-s-law',
     name: 'Chunking / Miller’s law',
     meaning:
-      'Group related information into memorable units, like the digits of a phone number. Miller’s research sets no fixed menu size.',
+      'Group related information into memorable units, like the digits of a phone number.',
   },
   {
     name: 'Recognition over recall',

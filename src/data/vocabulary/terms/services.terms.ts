@@ -10,55 +10,49 @@ export const servicesTerms: Term[] = [
   {
     id: 'systems-deadlock-freedom',
     name: 'Deadlock freedom',
-    meaning:
-      'Tasks cannot end up permanently blocked waiting for each other, like two trades each holding an item the other needs.',
+    meaning: 'Tasks can’t get stuck waiting forever on each other.',
   },
   {
     id: 'systems-livelock',
     name: 'Livelock',
-    meaning:
-      'Tasks keep reacting without progressing, like two services repeatedly withdrawing and retrying the same trade together.',
+    meaning: 'Tasks keep reacting to each other without making progress.',
   },
   {
     id: 'systems-starvation',
     name: 'Starvation',
-    meaning:
-      'One task waits indefinitely while others progress, like a low-priority streaming job that never gets a turn.',
+    meaning: 'One task waits indefinitely while others keep running.',
   },
   {
     id: 'systems-race-conditions',
     name: 'Race conditions',
     meaning:
-      'Timing or ordering changes an outcome, like two callbacks awarding the same pickup. This can happen even on one thread.',
+      'Timing or ordering changes an outcome, like two callbacks awarding the same pickup.',
   },
   {
     id: 'systems-linearizability',
     name: 'Linearizability',
     meaning:
-      'Each operation appears to take effect at one instant between its request and reply, respecting the order of non-overlapping operations.',
+      'Each operation appears to happen at one instant between its request and response.',
   },
   {
     id: 'systems-serializability',
     name: 'Serializability',
     meaning:
-      'All transaction reads and writes must match some one-at-a-time order. Equal final balances alone can hide a problem.',
+      'All transaction reads and writes must match some one-at-a-time order.',
   },
   {
     id: 'systems-eventual-consistency',
     name: 'Eventual consistency',
-    meaning:
-      'Copies of a leaderboard can temporarily disagree but converge once updates stop and changes propagate.',
+    meaning: 'Once updates stop and changes spread, all copies agree.',
   },
   {
     id: 'systems-idempotency',
     name: 'Idempotency',
-    meaning:
-      'Repeating the same request has the same effect as doing it once. Retrying a reward claim grants only one item.',
+    meaning: 'Repeating the same request has the same effect as doing it once.',
   },
   {
     id: 'systems-atomicity',
     name: 'Atomicity',
-    meaning:
-      'A trade updates both inventories together or neither of them. A failed transfer cannot leave one side empty-handed.',
+    meaning: 'A trade updates both inventories together or neither of them.',
   },
 ];

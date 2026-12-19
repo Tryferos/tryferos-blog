@@ -8,13 +8,11 @@ export const depthTerms: Term[] = [
   },
   {
     name: 'Stacking context',
-    meaning:
-      'A group of layers that stacks as one unit. A menu can stay behind a neighbouring panel even with a huge local z-index.',
+    meaning: 'A group of layers that stacks as one unit.',
   },
   {
     name: 'Elevation scale',
-    meaning:
-      'A set of perceived heights for surfaces, expressed through shadows, surface tones or both.',
+    meaning: 'A set of surface heights shown through shadows or colour.',
   },
   {
     name: 'Layered shadows',
@@ -22,8 +20,7 @@ export const depthTerms: Term[] = [
   },
   {
     name: 'Inset highlights',
-    meaning:
-      'A bright inner edge that catches the light. Vary its width and position with the material and light source.',
+    meaning: 'A bright inner edge that catches the light.',
   },
   {
     name: 'Border vs shadow separation',
@@ -31,8 +28,7 @@ export const depthTerms: Term[] = [
   },
   {
     name: 'Hairline borders',
-    meaning:
-      'A fine stroke for subtle separation. Keep essential outlines strong enough to identify the control.',
+    meaning: 'A fine stroke for subtle separation.',
   },
   {
     name: 'Corner radius scale',
@@ -41,20 +37,19 @@ export const depthTerms: Term[] = [
   {
     name: 'Concentric radii',
     meaning:
-      'For nested circular corners with an even inset, subtract the inset from the outer radius. Stop at zero.',
+      'Subtract the inset from the outer radius, with a minimum of zero.',
   },
   {
     id: 'depth-corner-smoothing-squircles',
     name: 'Corner smoothing vs squircles',
     meaning:
-      'Smoothing eases the transition from a straight edge into a curve. A squircle is a specific shape between a square and a circle.',
+      'Smoothing softens the transition into a corner. A squircle blends a square and circle.',
   },
   {
     id: 'depth-background-blur-glass',
     name: 'Background blur / backdrop blur',
     related: { section: 'design', id: 'ui-styles-glassmorphism' },
-    meaning:
-      'A frosted panel softens the scene behind it. Use an opaque fallback when transparency hurts readability.',
+    meaning: 'A frosted panel softens the scene behind it.',
   },
   {
     name: 'Noise / grain',

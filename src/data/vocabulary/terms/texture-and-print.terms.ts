@@ -9,22 +9,20 @@ export const textureAndPrintTerms: Term[] = [
   {
     name: 'Risograph',
     meaning:
-      'A few grainy ink colours print in separate passes, often leaving slightly misaligned edges.',
+      'Print grainy colours in separate passes with slightly misaligned edges.',
   },
   {
     name: 'Halftone',
-    meaning:
-      'A regular pattern of dots creates tones. Larger or more closely spaced dots make an area look darker.',
+    meaning: 'A regular pattern of dots creates tones.',
   },
   {
     name: 'Screen print',
-    meaning:
-      'Ink passes through a mesh stencil one colour at a time, leaving bold shapes that can overlap.',
+    meaning: 'Push ink through a mesh stencil one colour at a time.',
   },
   {
     name: 'Linocut / woodcut',
     meaning:
-      'Carved lines stay the colour of the paper while the raised parts of the block print in ink.',
+      'Raised areas print in ink while carved lines show the paper beneath.',
   },
   {
     name: 'Paper cut / collage',

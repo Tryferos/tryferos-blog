@@ -3,8 +3,7 @@ import type { Term } from '@/types/vocabulary.types';
 export const genresTerms: Term[] = [
   {
     name: 'Platformer',
-    meaning:
-      'Time jumps between platforms, avoid hazards and reach the exit. Decide whether the screen scrolls or each room fits in one view.',
+    meaning: 'Time jumps between platforms, avoid hazards and reach the exit.',
   },
   {
     name: 'Puzzle game',
@@ -23,33 +22,29 @@ export const genresTerms: Term[] = [
   },
   {
     name: 'Strategy / tactics',
-    meaning:
-      'Strategy sets longer-term goals like controlling territory. Tactics cover immediate decisions like flanking a unit.',
+    meaning: 'Strategy sets long-term goals. Tactics decide the next move.',
   },
   {
     name: 'Survival',
-    meaning:
-      'Manage scarce resources and threats to stay alive. Decide whether food, shelter or time is the main pressure.',
+    meaning: 'Manage scarce resources and threats to stay alive.',
   },
   {
     name: 'Roguelike / roguelite',
     meaning:
-      'Runs often feature changing layouts and a reset on death. Specify which upgrades persist, a common roguelite feature.',
+      'Death resets a run. Roguelites often keep some upgrades between runs.',
   },
   {
     id: 'fun-sandbox-toybox',
     name: 'Sandbox / toybox',
-    meaning:
-      'A sandbox or toybox gives players tools and freedom to set their own goals, sometimes alongside optional objectives.',
+    meaning: 'Give players tools to experiment and set their own goals.',
   },
   {
     name: 'Action RPG',
     meaning:
-      'Control a character in real-time combat and develop their abilities, equipment and role over time.',
+      'Fight in real time and develop a character’s skills and equipment.',
   },
   {
     name: 'Co-op vs competitive play',
-    meaning:
-      'Players can pursue a shared goal, compete for the same prize or cooperate in teams against one another.',
+    meaning: 'Work towards a shared goal or compete against other players.',
   },
 ];

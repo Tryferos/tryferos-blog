@@ -6,7 +6,7 @@ export const motionTerms: Term[] = [
   {
     name: 'Spring physics',
     meaning:
-      'Stiffness, damping, mass and initial velocity shape how a spring settles. Some tools also expose duration.',
+      'Stiffness, damping, mass and initial velocity shape how a spring settles.',
   },
   { name: 'Duration scale', meaning: 'A set of named timings for motion.' },
   {
@@ -32,8 +32,7 @@ export const motionTerms: Term[] = [
   },
   {
     name: 'Interruptible animation',
-    meaning:
-      'A new action can redirect a moving element from its current position without a jump.',
+    meaning: 'Redirect an animation from its current position without a jump.',
   },
   {
     name: 'Press feedback / scale on tap',
@@ -42,7 +41,7 @@ export const motionTerms: Term[] = [
   {
     name: 'Hover intent',
     meaning:
-      'Use a brief delay or pointer direction to avoid opening a menu when someone is just passing over it.',
+      'Wait for a pause or deliberate movement before opening a menu on hover.',
   },
   {
     name: 'Direct manipulation',
@@ -51,13 +50,11 @@ export const motionTerms: Term[] = [
   {
     name: 'Drag and drop affordances',
     related: { section: 'design', id: 'accessibility-non-drag-alternatives' },
-    meaning:
-      'Grips and drop zones show what can move and where. Offer controls like Move up and Move down too.',
+    meaning: 'Show what can move, where it can land and when a drop is valid.',
   },
   {
     name: 'Gestures',
-    meaning:
-      'Swipe, pinch or long-press to act. Pair hidden gestures with visible alternatives such as zoom buttons.',
+    meaning: 'Swipe, pinch or long-press to act.',
   },
   {
     name: 'Scroll-linked animation',
@@ -66,7 +63,6 @@ export const motionTerms: Term[] = [
   { name: 'Haptics', meaning: 'Small vibrations that confirm a touch.' },
   {
     name: 'Reduced motion',
-    meaning:
-      'Respect the reduced motion setting. Replace a sweeping slide with an instant change and keep the success message visible.',
+    meaning: 'Respect the reduced motion setting.',
   },
 ];

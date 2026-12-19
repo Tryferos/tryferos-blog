@@ -14,26 +14,25 @@ export const colourTerms: Term[] = [
     id: 'colour-accent-colour-60-30-10',
     aliases: ['colour-saturation-discipline'],
     name: 'Accent colour',
-    meaning:
-      'Try a saturated accent against quiet surfaces. The optional 60-30-10 rule gives 60% to a dominant colour, 30% to a secondary and 10% to an accent.',
+    meaning: 'Try a saturated accent against quiet surfaces.',
   },
   {
     id: 'colour-contrast-ratio-wcag-aa',
     name: 'Text contrast ratio (WCAG AA)',
     related: { section: 'design', id: 'accessibility-non-text-contrast' },
     meaning:
-      'Most text needs 4.5:1 against its background, or 3:1 for large text. Logos and inactive controls are among the exceptions.',
+      'Most text needs 4.5:1 against its background, or 3:1 for large text.',
   },
   {
     id: 'colour-oklch-perceptual-uniformity',
     name: 'OKLCH',
     meaning:
-      'An approximately perceptually uniform colour space. Adjust lightness, chroma or hue independently.',
+      'Describe a colour by its perceived lightness, colour intensity and hue.',
   },
   {
     name: 'Dark mode elevation',
     meaning:
-      'Lighter surface tones can make raised panels stand out in dark mode. Shadows can still add depth.',
+      'Lighter surface tones can make raised panels stand out in dark mode.',
   },
   {
     name: 'Colour-blind safe palettes',
@@ -46,27 +45,27 @@ export const colourTerms: Term[] = [
   {
     name: 'Gradients / mesh gradients',
     meaning:
-      'Linear gradients blend along a line and radial ones spread from a centre. Mesh gradients blend colours around multiple points.',
+      'Blend colours along a line, around a centre or across points in a mesh.',
   },
   {
     id: 'colour-overlays-scrims',
     name: 'Image overlays vs scrims',
     meaning:
-      'An overlay can darken a photo behind a caption. A modal scrim dims the inactive screen behind a dialog.',
+      'An overlay covers an image. A scrim improves contrast for text or controls.',
   },
   {
     name: 'Categorical, sequential and diverging palettes',
     meaning:
-      'Use distinct hues for categories, an ordered ramp for amounts and two directions around a midpoint for gains and losses.',
+      'Use distinct hues for groups, a gradient for amounts and two hues around a midpoint.',
   },
   {
     name: 'Light, dark and system themes',
     meaning:
-      'Offer explicit light and dark choices plus a system option that follows the device through prefers-color-scheme.',
+      'Let people choose light or dark mode or follow their device setting.',
   },
   {
     name: 'State layers',
     meaning:
-      'A translucent tint over a surface can signal hover or press while preserving the underlying colour.',
+      'A translucent tint shows when someone hovers over or presses a control.',
   },
 ];

@@ -4,28 +4,24 @@ export const funTerms: Term[] = [
   {
     name: 'Core loop',
     meaning:
-      'The repeated cycle of player actions, such as scout, gather and return. A game loop is the code that updates the simulation.',
+      'The repeated cycle of player actions, such as scout, gather and return.',
     related: { section: 'game', id: 'systems-game-loop-delta-time' },
   },
   {
     name: 'Meta loop',
-    meaning:
-      'The longer cycle around individual runs, like earning upgrades after a match and trying a new build next time.',
+    meaning: 'Progress between runs, like earning upgrades to try next time.',
   },
   {
     name: 'Mechanics, dynamics and aesthetics (MDA)',
-    meaning:
-      'Rules shape behaviour in play, which creates feelings. A shared oxygen supply can make two players coordinate and feel tension.',
+    meaning: 'Rules shape how play unfolds and how it feels.',
   },
   {
     name: 'Flow',
-    meaning:
-      'Sustained absorption in play. Matching challenge to skill can help, alongside clear goals and feedback.',
+    meaning: 'Deep focus during play when the challenge matches your skill.',
   },
   {
     name: 'Emergence',
-    meaning:
-      'Interacting rules produce unexpected situations. Wind spreading fire might open a route through a wooden barrier.',
+    meaning: 'Interacting rules produce unexpected situations.',
   },
   {
     name: 'Systemic design',
@@ -38,13 +34,13 @@ export const funTerms: Term[] = [
     related: { section: 'design', id: 'ux-principles-affordances-signifiers' },
     name: 'Affordances and signifiers',
     meaning:
-      'A ledge affords climbing. A worn edge, sound or vibration can signal that the action is available.',
+      'A ledge allows climbing. A painted edge signals that you can climb it.',
   },
   {
     id: 'fun-discoverability-secrets',
     name: 'Discoverability vs secrets',
     meaning:
-      'Discoverability is how readily players find a possibility. Make the exit easy to spot while hinting at a hidden room.',
+      'Make core actions easy to find and leave optional rewards for curious players.',
   },
   {
     name: 'Intrinsic vs extrinsic motivation',
@@ -53,34 +49,32 @@ export const funTerms: Term[] = [
   {
     name: 'Mastery curve',
     meaning:
-      'The progression from learning a move to applying it under pressure. Show which challenge demonstrates each new skill.',
+      'The progression from learning a move to applying it under pressure.',
   },
   {
     name: 'Skill floor and skill ceiling',
-    meaning:
-      'The floor is the skill needed to participate effectively. The ceiling is how far practice can improve performance.',
+    meaning: 'The skill needed to start versus the room left for mastery.',
   },
   {
     id: 'fun-difficulty-curve-pacing',
     name: 'Difficulty curve vs pacing',
     meaning:
-      'Difficulty tracks the challenge. Pacing sets the rhythm of action and rest. A quiet room can separate two equally hard fights.',
+      'Difficulty sets how hard play gets. Pacing sets when pressure rises or eases.',
   },
   {
     name: 'Dynamic difficulty adjustment',
-    meaning:
-      'Adapt challenge to recent performance, such as easing enemy accuracy after repeated failures. Make automatic help optional.',
+    meaning: 'Adjust the challenge as players improve or struggle.',
   },
   {
     name: 'Positive and negative feedback loops',
     meaning:
-      'Positive feedback amplifies a change, like extra income for the leader. Negative feedback counteracts it by giving trailing players more options.',
+      'Positive feedback amplifies a change. Negative feedback counteracts it.',
   },
   {
     id: 'fun-rubber-banding-difficulty',
     name: 'Catch-up mechanics / rubber-banding',
     meaning:
-      'Help trailing competitors close a gap or limit a leader’s advantage. Network rubber-banding is a separate position correction.',
+      'Help trailing competitors close a gap or limit a leader’s advantage.',
     related: { section: 'game', id: 'multiplayer-rubber-banding-network' },
   },
   {
@@ -101,23 +95,20 @@ export const funTerms: Term[] = [
   },
   {
     name: 'Power fantasy',
-    meaning:
-      'Give players a sense of exceptional ability, like a late upgrade that lets them sweep through earlier threats.',
+    meaning: 'Let players feel powerful by easily beating once-tough enemies.',
   },
   {
     id: 'fun-onboarding-first-time-user-experience-ftue',
     name: 'Onboarding / first-time experience (FTUE)',
-    meaning:
-      'Introduce goals, controls and feedback over the first sessions. Let returning players skip familiar steps.',
+    meaning: 'Introduce goals, controls and feedback over the first sessions.',
   },
   {
     name: 'Teach by doing',
     meaning:
-      'Offer a safe first attempt, then ask players to use the same move under pressure. Let them retry immediately.',
+      'Offer a safe first attempt, then ask players to use the same move under pressure.',
   },
   {
     name: 'Replayability',
-    meaning:
-      'Alternate routes, strategies, objectives and starting conditions give people a reason to return.',
+    meaning: 'New routes, goals or strategies give players a reason to return.',
   },
 ];

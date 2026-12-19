@@ -4,7 +4,7 @@ export const controlsGameTerms: Term[] = [
   {
     name: 'Eight-way movement / twin-stick controls',
     meaning:
-      'Move in eight directions at equal speed, including diagonals. In twin-stick play, a second stick aims independently.',
+      'Move in eight directions and use a second stick to aim independently.',
   },
   {
     name: 'Click-to-move',
@@ -20,43 +20,40 @@ export const controlsGameTerms: Term[] = [
     id: 'game-feel-input-buffering',
     name: 'Input buffering',
     meaning:
-      'Remember a press briefly and consume it at the next valid moment. Discard it when the buffer expires.',
+      'Remember a press briefly and consume it at the next valid moment.',
   },
   {
     id: 'game-feel-jump-buffering',
     name: 'Jump buffering',
-    meaning:
-      'Press jump shortly before landing to jump on touchdown. Set how long the early press stays valid.',
+    meaning: 'Press jump shortly before landing to jump on touchdown.',
     related: { section: 'game', id: 'game-feel-coyote-time' },
   },
   {
     id: 'game-feel-input-dead-zones-response-curves',
     name: 'Stick dead zone vs response curve',
     meaning:
-      'Ignore slight drift around neutral, then map the remaining travel to output. A gentle initial curve helps fine aiming.',
+      'A dead zone ignores small inputs. A response curve maps stick travel to output.',
   },
   {
     id: 'game-feel-turn-rate-sensitivity-curves',
     name: 'Turn rate vs sensitivity',
     meaning:
-      'A stick can control degrees per second at full tilt. Mouse sensitivity sets rotation per distance moved.',
+      'Turn rate is how fast you rotate. Sensitivity sets how input affects rotation.',
   },
   {
     id: 'game-feel-aim-assist-magnetism',
     name: 'Aim assist / magnetism',
-    meaning:
-      'Aim friction slows the reticle over a target. Reticle assistance nudges the view. Bullet magnetism adjusts the shot itself.',
+    meaning: 'Slow the aim near a target or nudge shots towards it.',
   },
   {
     id: 'game-feel-haptics-rumble',
     name: 'Haptics / rumble',
-    meaning:
-      'Rumble is one kind of touch feedback. Try a short pulse for a pickup and a longer vibration for heavy impact.',
+    meaning: 'Rumble is one kind of touch feedback.',
   },
   {
     id: 'game-feel-adaptive-triggers',
     name: 'Adaptive triggers',
     meaning:
-      'Supported controllers can vary trigger resistance, like tension on a bow. Keep the action usable without resistance.',
+      'Supported controllers can vary trigger resistance, like tension on a bow.',
   },
 ];

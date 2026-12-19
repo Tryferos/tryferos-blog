@@ -5,19 +5,18 @@ export const cameraTerms: Term[] = [
     id: 'camera-tone-mapping-aces-agx',
     name: 'Tone mapping, ACES and AgX',
     meaning:
-      'Fit a scene’s brightness range to a display. ACES and AgX also shape how colours appear as highlights get brighter.',
+      'ACES and AgX map a wide range of scene brightness to what a display can show.',
   },
   {
     id: 'camera-exposure-eye-adaptation',
     name: 'Exposure vs eye adaptation',
     meaning:
-      'Exposure controls image brightness. Automatic adaptation changes exposure over time as the view moves between sunlight and shade.',
+      'Exposure sets image brightness. Eye adaptation adjusts it over time.',
   },
   {
     id: 'camera-colour-grading-lut',
     name: 'Colour grading and LUTs',
-    meaning:
-      'Grade colours to set a mood, such as cool shadows and warm highlights. A lookup table stores a colour transformation.',
+    meaning: 'Adjust colours for a look, then use a lookup table to repeat it.',
   },
   {
     name: 'White balance',
@@ -28,24 +27,23 @@ export const cameraTerms: Term[] = [
     id: 'camera-physical-camera-aperture-shutter-iso',
     name: 'Physical camera / aperture, shutter and ISO',
     meaning:
-      'Aperture affects light and focus depth, shutter duration affects exposure and motion blur, and ISO affects brightness. Virtual cameras can simulate these independently.',
+      'Aperture controls light and focus depth, shutter time affects blur and ISO sets gain.',
   },
   {
     id: 'camera-depth-of-field-bokeh',
     name: 'Depth of field and bokeh',
     meaning:
-      'Depth of field is the range that appears sharp. Bokeh is the character of out-of-focus detail, especially bright highlights.',
+      'Depth of field sets what looks sharp. Bokeh describes the look of the blur.',
   },
   {
     name: 'Motion blur',
-    meaning:
-      'Smear motion over a simulated shutter interval. Let players adjust camera blur separately from moving-object blur.',
+    meaning: 'Smear motion over a simulated shutter interval.',
   },
   {
     id: 'camera-bloom-glare',
     name: 'Bloom and glare',
     meaning:
-      'Bloom spreads brightness around intense highlights. Glare also includes effects such as streaks from bright sources.',
+      'Bloom adds a halo to bright areas. Glare can also add streaks or starbursts.',
   },
   {
     name: 'Lens flare',
@@ -54,14 +52,14 @@ export const cameraTerms: Term[] = [
   {
     name: 'Chromatic aberration',
     meaning:
-      'Colour fringes near high-contrast edges mimic a lens splitting wavelengths. Allow the effect to be turned off.',
+      'Colour fringes near high-contrast edges mimic a lens splitting wavelengths.',
   },
   { name: 'Vignetting', meaning: 'Darkening toward the edges of the frame.' },
   {
     id: 'camera-film-grain-sensor-noise',
     name: 'Film grain vs sensor noise',
     meaning:
-      'Film grain mimics the texture of photographic film. Sensor noise imitates electronic variation, often more noticeable in dark areas.',
+      'Film grain comes from film texture. Sensor noise comes from digital capture.',
   },
   {
     name: 'Lens distortion',
@@ -70,6 +68,6 @@ export const cameraTerms: Term[] = [
   {
     name: 'Halation',
     meaning:
-      'A warm halo around bright edges mimics light reflected back through layers of film.',
+      'A warm glow around bright edges mimics light reflecting inside film.',
   },
 ];

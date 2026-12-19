@@ -4,42 +4,41 @@ export const uiStylesTerms: Term[] = [
   {
     name: 'Minimalism',
     meaning:
-      'Keep one clear action, a few type sizes and generous empty space. Let alignment, not lines, separate sections.',
+      'Keep one clear action, a few type sizes and generous empty space.',
   },
   {
     name: 'Editorial design',
     meaning:
-      'Lay out screens like a magazine spread: a large headline, readable text columns and boldly cropped photos.',
+      'Pair a large headline with readable columns and boldly cropped photos.',
   },
   {
     name: 'Swiss / International style',
     meaning:
-      'Align sans-serif type and images to a strict grid, with asymmetric layouts, clear hierarchy and restrained colour.',
+      'Align type and images to a strict grid with clear hierarchy and restrained colour.',
   },
   {
     name: 'Brutalism',
     meaning:
-      'Expose the raw structure with default fonts, plain links and stark blocks. Break convention but keep navigation clear.',
+      'Expose the raw structure with default fonts, plain links and stark blocks.',
   },
   {
     name: 'Neobrutalism',
-    meaning:
-      'Frame bright blocks with thick black outlines and hard offset shadows, so buttons look like physical cutouts.',
+    meaning: 'Give bold shapes thick black outlines and hard offset shadows.',
   },
   {
     name: 'Glassmorphism',
     meaning:
-      'Layer translucent, blurred panels with a fine bright edge over a colourful background. Keep text readable.',
+      'Layer translucent panels with blurred backgrounds and fine bright edges.',
   },
   {
     name: 'Neumorphism',
     meaning:
-      'Shape controls out of the background with paired light and dark shadows, so they look raised or pressed.',
+      'Pair light and dark shadows to make controls look raised or pressed in.',
   },
   {
     name: 'Skeuomorphism',
     meaning:
-      'Imitate real objects and materials, like brushed metal, wood grain and a ridged volume dial.',
+      'Make controls resemble real objects, like a ridged metal volume dial.',
   },
   {
     name: 'Flat design',

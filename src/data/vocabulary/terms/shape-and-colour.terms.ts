@@ -4,12 +4,11 @@ export const shapeAndColourTerms: Term[] = [
   {
     name: 'Flat illustration',
     meaning:
-      'Solid areas of colour define the shapes, with no shading or perspective to suggest depth.',
+      'Solid blocks of colour define shapes without shading or perspective.',
   },
   {
     name: 'Duotone',
-    meaning:
-      'Two colours carry the whole illustration, one for the darker areas and one for the lighter ones.',
+    meaning: 'Two colours divide the image into lighter and darker areas.',
   },
   {
     name: 'Geometric',
@@ -24,7 +23,7 @@ export const shapeAndColourTerms: Term[] = [
   {
     name: 'Corporate Memphis',
     meaning:
-      'Playful figures with tiny heads, oversized limbs and bold colours, often seen on tech websites.',
+      'Bold figures with tiny heads and oversized limbs, often used on tech sites.',
   },
   {
     name: 'Bauhaus / Swiss',
@@ -34,6 +33,6 @@ export const shapeAndColourTerms: Term[] = [
   {
     name: 'Gradient mesh',
     meaning:
-      'Colours blend in several directions across a shape, creating soft pools of light and shade.',
+      'Blend colours in several directions to create soft areas of light and shade.',
   },
 ];

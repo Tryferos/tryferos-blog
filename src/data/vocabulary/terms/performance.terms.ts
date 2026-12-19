@@ -3,19 +3,17 @@ import type { Term } from '@/types/vocabulary.types';
 export const performanceTerms: Term[] = [
   {
     name: 'Frame budget',
-    meaning:
-      'At 60 fps a frame interval is about 16.67 ms. Set the target for a specific device and account for overlapping CPU and GPU work.',
+    meaning: 'The time available to draw each frame, about 16.67 ms at 60 fps.',
   },
   {
     name: 'Frame pacing',
-    meaning:
-      'Deliver frames at regular intervals. Two runs can average the same frame rate while one feels much smoother.',
+    meaning: 'Deliver frames at regular intervals.',
   },
   {
     id: 'performance-percentile-frame-times-p99-1-lows',
     name: 'p99 frame time vs 1% lows',
     meaning:
-      'p99 is the frame duration at the 99th percentile. A 1% low summarises slow frames in FPS. Its exact calculation varies by tool.',
+      'p99 marks the slowest 1% frame-time threshold. 1% lows report slow frames in FPS.',
   },
   {
     name: 'Hitches / stutter',
@@ -24,13 +22,11 @@ export const performanceTerms: Term[] = [
   },
   {
     name: 'CPU-bound vs GPU-bound',
-    meaning:
-      'Identify whether CPU work or graphics processing limits frame delivery. Confirm it with a performance capture.',
+    meaning: 'Frame speed depends on whether the CPU or GPU takes longer.',
   },
   {
     name: 'Profiling / GPU timers',
-    meaning:
-      'Measure a repeatable scene before and after a change. GPU timers help isolate expensive rendering passes.',
+    meaning: 'Time GPU work in the same scene before and after a change.',
   },
   {
     name: 'Draw calls',
@@ -41,28 +37,26 @@ export const performanceTerms: Term[] = [
     id: 'performance-instancing-batching',
     name: 'Instancing vs batching',
     meaning:
-      'Instancing reuses geometry for many copies. Batching groups compatible work into fewer submissions and can use instancing.',
+      'Instancing repeats one mesh. Batching groups work into fewer draw calls.',
   },
   {
     name: 'LOD (level of detail)',
-    meaning:
-      'Use simpler geometry when an object takes up less screen space. Blend levels to limit visible popping.',
+    meaning: 'Use simpler geometry when an object takes up less screen space.',
   },
   {
     name: 'HLOD',
     meaning:
-      'Hierarchical level of detail combines distant objects into a shared proxy, like a simplified city block.',
+      'Replace distant objects with one simpler model, like a whole city block.',
   },
   {
     name: 'Impostors',
-    meaning:
-      'Replace distant geometry with an image or simple mesh. Check where a moving camera exposes the illusion.',
+    meaning: 'Replace distant geometry with an image or simple mesh.',
   },
   {
     id: 'performance-culling-frustum-occlusion-distance-small-object',
     name: 'Frustum, occlusion and distance culling',
     meaning:
-      'Skip objects outside the view or hidden behind others. Distance and small-object thresholds can also remove visible detail.',
+      'Skip objects outside the view, hidden behind others or too far away.',
   },
   {
     name: 'Streaming',
@@ -73,57 +67,53 @@ export const performanceTerms: Term[] = [
     id: 'responsiveness-prefetching',
     name: 'Prefetching',
     meaning:
-      'Request likely future assets before they are needed, like the next room near a doorway.',
+      'Load assets before they’re needed, like the next room as you approach a door.',
   },
   {
     id: 'performance-asset-compression-texture-mesh',
     name: 'Asset compression',
     meaning:
-      'Texture and mesh compression can target download size, decoded memory or GPU storage. Check each budget independently.',
+      'Texture and mesh compression can target download size, decoded memory or GPU storage.',
   },
   {
     id: 'performance-shader-precompilation-pipeline-cache',
     name: 'Shader precompilation vs pipeline cache',
     meaning:
-      'Prepare shaders ahead of use or reuse pipeline work from a cache. Test the first encounter with a cold cache for hitches.',
+      'Compile shaders early and reuse cached pipelines to avoid stalls.',
   },
   {
     name: 'Time slicing / amortization',
-    meaning:
-      'Spread a costly task over several frames. Set how long the result can stay out of date.',
+    meaning: 'Spread a costly task over several frames.',
     related: { section: 'game', id: 'performance-frame-budget' },
   },
   {
     id: 'performance-dynamic-resolution-upscaling',
     name: 'Dynamic resolution vs upscaling',
     meaning:
-      'Dynamic resolution changes the internal render size under load. Upscaling reconstructs a larger image, even from a fixed input size.',
+      'Dynamic resolution adjusts render size. Upscaling enlarges the result.',
   },
   {
     name: 'Overdraw',
     meaning:
-      'Several overlapping fragments can process the same pixel in one frame. Dense transparent particles can cause heavy overdraw.',
+      'Several overlapping fragments can process the same pixel in one frame.',
   },
   {
     name: 'Thermal throttling',
-    meaning:
-      'A hot device can slow itself down. Check frame delivery after sustained play as well as at startup.',
+    meaning: 'A hot device can slow itself down.',
   },
   {
     name: 'Quality presets / scalability',
     meaning:
-      'Bundle settings such as shadow distance, particle count and resolution into tiers. Keep gameplay cues readable on every tier.',
+      'Bundle settings such as shadow distance, particle count and resolution into tiers.',
   },
   {
     id: 'responsiveness-graceful-degradation',
     name: 'Graceful degradation',
-    meaning:
-      'Fall back to simpler effects during overload or failure. Reduce particles while keeping hazard boundaries clear.',
+    meaning: 'Fall back to simpler effects during overload or failure.',
   },
   {
     id: 'responsiveness-progressive-enhancement',
     name: 'Progressive enhancement',
-    meaning:
-      'Start with a working baseline on target platforms. Add optional haptics where supported and preserve visual cues everywhere.',
+    meaning: 'Start with a working baseline on target platforms.',
   },
 ];

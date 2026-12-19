@@ -3,61 +3,56 @@ import type { Term } from '@/types/vocabulary.types';
 export const combatTerms: Term[] = [
   {
     name: 'Hitbox vs hurtbox',
-    meaning:
-      'An attack’s hitbox checks for contact with a target’s vulnerable hurtbox. Display both in debug view to check reach.',
+    meaning: 'A hitbox delivers a hit. A hurtbox receives it.',
   },
   {
     name: 'Startup, active frames and recovery',
     meaning:
-      'An attack winds up, can connect during its active window, then recovers. Try 200 ms, 100 ms and 300 ms respectively.',
+      'An attack winds up, can hit for a few frames, then takes time to recover.',
   },
   {
     id: 'game-feel-animation-cancelling',
     name: 'Animation cancelling / cancel window',
     meaning:
-      'Allow a second move to interrupt the first during a defined window. Specify whether the interrupt also stops damage or recovery.',
+      'Allow a second move to interrupt the first during a defined window.',
   },
   {
     id: 'game-feel-hitstop',
     name: 'Hitstop',
-    meaning:
-      'Pause the attacker, target or world briefly on contact to give a hit weight. Decide whether inputs still buffer.',
+    meaning: 'Pause briefly on impact to give a hit weight.',
     related: { section: 'game', id: 'combat-hitstun-stagger' },
   },
   {
     name: 'Hitstun / stagger',
-    meaning:
-      'Hitstun briefly restricts the target’s actions after a hit. A stagger can interrupt a move after enough impact builds up.',
+    meaning: 'Hitstun briefly restricts the target’s actions after a hit.',
   },
   {
     name: 'Knockback',
-    meaning:
-      'Push the target away from the impact. Specify distance, direction, resistance and what happens against walls.',
+    meaning: 'Push the target away from the impact.',
   },
   {
     name: 'Invincibility frames (i-frames)',
     meaning:
-      'A short part of a dodge or recovery when specified attacks cannot deal damage. Decide whether contact still pushes the player.',
+      'A short part of a dodge or recovery when specified attacks cannot deal damage.',
   },
   {
     name: 'Block, parry and armour',
     meaning:
-      'Block to reduce incoming damage. Time a parry to deflect an attack. Armour can reduce damage or protect a move from interruption.',
+      'Block to reduce damage, parry to deflect a hit or use armour to resist interruption.',
   },
   {
     name: 'Combo / chain',
     meaning:
-      'Link attacks so the next hit connects before the opponent can recover. Define the timing and which moves can follow each other.',
+      'Link attacks so the next hit connects before the opponent can recover.',
   },
   {
     name: 'Hitscan vs projectile',
     meaning:
-      'Hitscan tests the shot immediately. A projectile travels over time, so moving targets may require leading the shot.',
+      'Hitscan checks the aim line instantly. A projectile travels over time.',
   },
   {
     name: 'Recoil vs spread',
-    meaning:
-      'Recoil kicks the weapon or view after firing. Spread varies the shot direction around the aim point. Tune how quickly each settles.',
+    meaning: 'Recoil moves your aim. Spread scatters shots around it.',
   },
   {
     name: 'Cooldown and resource cost',
@@ -66,13 +61,12 @@ export const combatTerms: Term[] = [
   },
   {
     name: 'Status effects / buffs and debuffs',
-    meaning:
-      'A temporary effect changes a character’s state. Define duration, stacking and whether a second application refreshes or strengthens it.',
+    meaning: 'Buffs strengthen a character. Debuffs weaken them.',
   },
   {
     id: 'game-feel-readability-telegraphing',
     name: 'Readability vs telegraphing',
     meaning:
-      'Readability helps players understand a scene. A telegraph, such as a raised weapon or rising tone, warns them before an attack lands.',
+      'Clear visuals show what’s happening. A warning cues what’s coming next.',
   },
 ];

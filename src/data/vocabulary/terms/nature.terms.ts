@@ -4,14 +4,12 @@ export const natureTerms: Term[] = [
   {
     id: 'fun-ambient-life',
     name: 'Ambient life',
-    meaning:
-      'Background creatures and characters make a world feel inhabited even when they have no role in combat.',
+    meaning: 'Background characters and animals make the world feel inhabited.',
   },
   {
     id: 'fun-daily-rhythm-day-night-routines',
     name: 'Day-night cycle and NPC routines',
-    meaning:
-      'A world clock changes the light. Character schedules can follow it, like shopkeepers closing at dusk.',
+    meaning: 'Change the light and character routines as time passes.',
   },
   {
     name: 'Foliage translucency',
@@ -27,29 +25,29 @@ export const natureTerms: Term[] = [
     aliases: ['nature-grass-blades'],
     name: 'Grass blades, tufts and cards',
     meaning:
-      'Use individual blades near the camera, clusters on textured planes farther away and ground colour in the distance.',
+      'Use individual blades up close and textured planes for distant grass.',
   },
   {
     aliases: ['nature-leaf-litter'],
     name: 'Procedural scattering',
     meaning:
-      'Place plants, rocks and leaf litter by rules for density, clustering and spacing. Exclude paths and clearings.',
+      'Place plants, rocks and leaf litter by rules for density, clustering and spacing.',
   },
   {
     id: 'nature-biome-ecotope-rules',
     name: 'Biome placement rules / ecotopes',
     meaning:
-      'Use slope, moisture and elevation to decide where species thrive, like reeds along low wet banks.',
+      'Place species by slope, moisture and height, like reeds on wet banks.',
   },
   {
     name: 'Terrain blending (objects into ground)',
     meaning:
-      'Soften the seam between a prop and the ground by matching colour, material or small surrounding details.',
+      'Match colour and texture where an object meets the ground to hide seams.',
   },
   {
     id: 'nature-erosion-hydrology',
     name: 'Erosion vs hydrology',
     meaning:
-      'Model how water drains across terrain. Erosion moves sediment and carves channels where water flows.',
+      'Hydrology models water flow. Erosion models how it wears away terrain.',
   },
 ];

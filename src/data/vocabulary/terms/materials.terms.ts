@@ -4,18 +4,17 @@ export const materialsTerms: Term[] = [
   {
     name: 'UV mapping / unwrapping',
     meaning:
-      'Lay a mesh out in two dimensions so each surface point can sample a texture. Place seams where they are hard to see.',
+      'Lay a mesh out in two dimensions so each surface point can sample a texture.',
   },
   {
     name: 'Flat vs smooth shading',
     meaning:
-      'Use one normal per face for crisp planes or interpolate normals across vertices to make a surface look curved.',
+      'Flat shading gives each face a crisp edge. Smooth shading blends across faces.',
   },
   {
     id: 'materials-roughness-metalness-workflow',
     name: 'Base colour, roughness and metalness',
-    meaning:
-      'Base colour supplies pigment or metallic reflection colour. Roughness controls highlight spread. Metalness selects between metal and non-metal responses.',
+    meaning: 'Set colour, reflection sharpness and metallic response.',
     related: { section: 'game', id: 'light-pbr-physically-based-rendering' },
   },
   {
@@ -37,7 +36,7 @@ export const materialsTerms: Term[] = [
     id: 'materials-translucency-transmission',
     name: 'Transmission vs translucency',
     meaning:
-      'Transmission is light passing through a material. Translucency scatters transmitted light and softens the view through it.',
+      'Transmission lets light pass through. Translucency scatters it along the way.',
   },
   {
     name: 'Thin-film interference',
@@ -46,19 +45,18 @@ export const materialsTerms: Term[] = [
   },
   {
     name: 'Fresnel',
-    meaning:
-      'Reflectance varies with viewing angle and material. A pool often looks more reflective at a grazing angle.',
+    meaning: 'Reflectance varies with viewing angle and material.',
   },
   {
     name: 'Normal mapping',
     meaning:
-      'Bend shading normals with a texture to suggest bumps while leaving the mesh silhouette unchanged.',
+      'Use a texture to suggest bumps without changing the model’s outline.',
   },
   {
     id: 'materials-displacement-tessellation',
     name: 'Tessellation vs displacement',
     meaning:
-      'Tessellation adds geometry. Displacement moves surface points to create relief. They can be used separately.',
+      'Tessellation adds vertices. Displacement moves them to shape the surface.',
   },
   {
     name: 'Detail maps',
@@ -67,17 +65,16 @@ export const materialsTerms: Term[] = [
   {
     name: 'Triplanar mapping',
     meaning:
-      'Project textures along three axes and blend them by surface orientation. This can avoid UV seams but may introduce smearing.',
+      'Project textures along three axes and blend them by surface orientation.',
   },
   {
     name: 'Texture bombing / anti-tiling',
     meaning:
-      'Vary the placement, rotation or selection of patches to break up repeats. Texture bombing is one anti-tiling technique.',
+      'Vary the placement, rotation or selection of patches to break up repeats.',
   },
   {
     name: 'Decals',
-    meaning:
-      'Add a local marking such as a crack, sign or footprint by projecting it or placing it on surface geometry.',
+    meaning: 'Add a local mark like a crack, sign or footprint to a surface.',
   },
   {
     name: 'Weathering / wear masks',
@@ -89,24 +86,22 @@ export const materialsTerms: Term[] = [
     aliases: ['atmosphere-shoreline-wetness'],
     name: 'Wetness, puddles and shoreline wetness',
     meaning:
-      'Change a damp surface’s colour and gloss, leave a wet band as waves recede and give pooled water a separate reflective surface.',
+      'Darken damp areas, add shine and show reflections in pools of water.',
   },
   {
     name: 'Texel density',
     meaning:
-      'Texture pixels per metre, kept consistent so nothing looks blurrier than its neighbours.',
+      'Texture pixels per metre of surface, used to keep detail consistent.',
   },
   {
     id: 'materials-scanned-photogrammetry-materials',
     name: 'Scanned materials / photogrammetry',
-    meaning:
-      'Use photographs to reconstruct shape or extract surface maps. Remove captured lighting when the material needs to work under new lights.',
+    meaning: 'Use photographs to reconstruct shape or extract surface maps.',
   },
   {
     id: 'materials-material-layering-blending',
     aliases: ['materials-snow-dust-accumulation'],
     name: 'Material layering / accumulation masks',
-    meaning:
-      'Use masks to blend moss onto stone or collect snow and dust on exposed upward-facing surfaces.',
+    meaning: 'Use masks to place moss, snow or dust where it would collect.',
   },
 ];

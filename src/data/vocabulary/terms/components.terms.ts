@@ -7,28 +7,24 @@ export const componentTerms: Term[] = [
   },
   {
     name: 'Component variants',
-    meaning:
-      'Different versions of one component, such as primary, secondary and ghost buttons.',
+    meaning: 'Variations of one component, like primary and secondary buttons.',
   },
   {
     name: 'Interaction states',
-    meaning:
-      'Show default, hover, focus, pressed and disabled states. A selected item stays selected after release. Fields can also be read-only, busy or invalid.',
+    meaning: 'Show default, hover, focus, pressed and disabled states.',
   },
   {
     name: 'Empty states',
-    meaning:
-      'First use can invite creation. A cleared list can offer undo, no matches can offer a reset and restricted content can offer a way to request access.',
+    meaning: 'Show why a view is empty and what someone can do next.',
   },
   {
     name: 'Loading states / skeleton screens',
-    meaning:
-      'A skeleton previews the layout while data arrives. Use a spinner for an unknown wait or a progress bar for measurable work.',
+    meaning: 'A skeleton previews the layout while data arrives.',
   },
   {
     name: 'Progress indicators',
     meaning:
-      'A determinate bar shows how much is done. Use an indeterminate indicator when the total is unknown, like processing after an upload.',
+      'Show how much work is done or signal that work is still in progress.',
   },
   {
     name: 'Error states',
@@ -49,50 +45,45 @@ export const componentTerms: Term[] = [
     id: 'motion-optimistic-ui',
     name: 'Optimistic UI',
     meaning:
-      'Show the expected result immediately, then reconcile it with the server. On failure, roll back or mark the change unsaved and offer retry.',
+      'Show the expected result immediately, then reconcile it with the server.',
   },
   {
     id: 'motion-undo-over-confirm',
     name: 'Undo and confirmation',
-    meaning:
-      'Offer undo for recoverable actions like archiving. Explain the consequences and ask before an irreversible deletion.',
+    meaning: 'Ask before a risky action or let people reverse it afterwards.',
   },
   {
     aliases: ['ux-principles-zeigarnik-effect'],
     name: 'Saved progress / resume',
-    meaning:
-      'Keep an unfinished draft and reopen it at the last incomplete step so people can continue later.',
+    meaning: 'Save a draft and reopen it where the person left off.',
   },
   {
     name: 'Toasts / snackbars',
-    meaning:
-      'Brief feedback that may include an action like Undo. Give unresolved errors a persistent place on the page.',
+    meaning: 'Brief feedback that may include an action like Undo.',
   },
   {
     name: 'Persistent alert / banner',
-    meaning:
-      'Keep an important message in view while it applies, such as an offline notice until sync resumes.',
+    meaning: 'Keep a message visible while it applies, like an offline notice.',
   },
   {
     id: 'components-modals-sheets-drawers-popovers',
     name: 'Modal vs non-modal dialogs',
     meaning:
-      'A modal drawer blocks the page behind it. A non-modal drawer lets you keep working while it stays open.',
+      'A modal blocks the rest of the page. A non-modal dialog leaves it usable.',
   },
   {
     name: 'Alert dialog',
     meaning:
-      'A modal that interrupts work for an important decision, such as whether to discard unsaved changes.',
+      'A dialog that pauses work for a decision, like discarding changes.',
   },
   {
     name: 'Sheets and drawers',
-    meaning:
-      'A sheet slides over part of a view, often from below. A side drawer can stay open beside content or block it as a modal.',
+    meaning: 'A sheet opens over content. A drawer slides in from an edge.',
   },
   {
     name: 'Popover vs hover card',
     meaning:
-      'A popover opens near its trigger. A hover card previews related content on hover or focus, with a way to open it by touch.',
+      'A popover opens on request. A hover card previews content on hover or focus.',
   },
   { name: 'Tooltips', meaning: 'A short label shown on hover or focus.' },
   {
@@ -103,28 +94,25 @@ export const componentTerms: Term[] = [
   {
     name: 'Segmented controls / tabs',
     meaning:
-      'Tabs switch between panels such as Profile and Billing. Segments can change one chart between weekly and monthly views.',
+      'Tabs switch panels. Segmented controls pick between related options.',
   },
   {
     name: 'Chips / badges / tags',
-    meaning:
-      'Remove a filter chip, read a count badge or scan a category tag. Similar shapes can have different jobs.',
+    meaning: 'Remove a filter chip, read a count badge or scan a category tag.',
   },
   {
     name: 'Data tables',
-    meaning:
-      'Rows and columns with clear headers. Align comparable numbers, then add sorting or row selection where useful.',
+    meaning: 'Rows and columns with clear headers.',
   },
   {
     name: 'Sorting, row selection and bulk actions',
-    meaning:
-      'Sort by a column, select rows with checkboxes and apply an action such as Archive to the selection.',
+    meaning: 'Sort by a column, select rows and act on them together.',
   },
   {
     id: 'components-pagination-infinite-scroll',
     name: 'Pagination vs load more vs infinite scroll',
     meaning:
-      'Choose numbered pages for direct jumps, Load more for manual batches or infinite scroll for automatic loading. Restore the position on return.',
+      'Jump to a page, request another batch or load more as you scroll.',
   },
   {
     name: 'Avatars / fallbacks',
@@ -133,12 +121,10 @@ export const componentTerms: Term[] = [
   {
     aliases: ['polish-pixel-snapping'],
     name: 'Icon stroke weight / icon grid',
-    meaning:
-      'Use a shared grid to size filled and outlined icons. Match stroke widths across outlined icons. Pixel snapping aligns fine edges to device pixels.',
+    meaning: 'Use a shared grid and consistent stroke widths to align icons.',
   },
   {
     name: 'Carousel',
-    meaning:
-      'Browse a sequence of slides with previous and next controls. Let people pause any automatic movement.',
+    meaning: 'Browse a sequence of slides with previous and next controls.',
   },
 ];

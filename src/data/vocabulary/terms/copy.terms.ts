@@ -12,7 +12,7 @@ export const copyTerms: Term[] = [
   {
     name: 'Action-led button labels',
     meaning:
-      'Name the consequence with a verb and object, like “Send invoice”. Keep familiar short labels such as “Save” when the object is clear.',
+      'Name the consequence with a verb and object, like “Send invoice”.',
   },
   {
     name: 'Error messages',
@@ -29,7 +29,7 @@ export const copyTerms: Term[] = [
   {
     name: 'Sentence case',
     meaning:
-      'Capitalise the first word and preserve proper names, acronyms and other capitals the language requires.',
+      'Capitalise the first word and keep proper names and acronyms intact.',
   },
   { name: 'Front-loading', meaning: 'Key words first so a skim catches them.' },
 ];

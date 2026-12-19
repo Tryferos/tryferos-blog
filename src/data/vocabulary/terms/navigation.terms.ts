@@ -7,14 +7,13 @@ export const navigationTerms: Term[] = [
   },
   {
     name: 'Wayfinding',
-    meaning:
-      'Show a current-page marker and a local heading so people can tell where they are and where to go next.',
+    meaning: 'Mark the current page and show where people can go next.',
   },
   {
     id: 'navigation-tab-bar-sidebar-top-nav',
     name: 'Tab bar / sidebar / navbar',
     meaning:
-      'A tab bar switches destinations. A sidebar can hold tools or links. A top navigation bar keeps primary destinations above the content.',
+      'Put navigation across the top, down the side or in tabs for key destinations.',
   },
   { name: 'Breadcrumbs', meaning: 'A trail back up the hierarchy.' },
   {
@@ -25,8 +24,7 @@ export const navigationTerms: Term[] = [
   {
     id: 'navigation-master-detail',
     name: 'List–detail',
-    meaning:
-      'Show a list beside the selected item on wide screens. On small screens, open the detail with a way back to the same list position.',
+    meaning: 'Show a list beside the selected item on wide screens.',
   },
   {
     name: 'Deep linking',
@@ -40,7 +38,7 @@ export const navigationTerms: Term[] = [
     id: 'navigation-search-filters-facets',
     name: 'Search vs filters vs facets',
     meaning:
-      'Search matches a query. Filters narrow results. Facets group available filter values by attribute, often with counts.',
+      'Search by text, narrow results with filters or browse grouped filters called facets.',
   },
   {
     id: 'navigation-onboarding-ftue',

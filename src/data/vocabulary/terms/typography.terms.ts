@@ -4,7 +4,7 @@ export const typographyTerms: Term[] = [
   {
     name: 'Serif, sans-serif and monospace',
     meaning:
-      'Serifs add small finishing strokes. Sans-serif faces omit them. Monospace gives every character the same width, useful for code.',
+      'Serifs add small strokes to letters. Sans omits them. Monospace fixes character width.',
   },
   {
     name: 'Type scale',
@@ -12,8 +12,7 @@ export const typographyTerms: Term[] = [
   },
   {
     name: 'Line height / leading',
-    meaning:
-      'Line height sets the height of a line box. Leading traditionally means extra space between lines of type.',
+    meaning: 'Line height sets the height of a line box.',
   },
   {
     name: 'Tracking / letter-spacing',
@@ -22,8 +21,7 @@ export const typographyTerms: Term[] = [
   { name: 'Kerning', meaning: 'Space between one specific pair of letters.' },
   {
     name: 'Measure / line length',
-    meaning:
-      'The width of a line of text. Try 45–75 characters for body text in Latin script, then check the font and language.',
+    meaning: 'The width of a line of text.',
   },
   {
     name: 'Font pairing',
@@ -50,22 +48,22 @@ export const typographyTerms: Term[] = [
     id: 'typography-text-wrap-balance-pretty',
     name: 'Balanced vs pretty wrapping',
     meaning:
-      'Balance evens out heading lines. Pretty lets the browser improve awkward breaks in prose, including very short last lines.',
+      'Balance evens out line lengths. Pretty wrapping avoids awkward breaks.',
   },
   {
     name: 'Widows / orphans',
     meaning:
-      'A widow is a paragraph’s last line stranded at the top of a page. An orphan is its first line left at the bottom.',
+      'A widow leaves the last line atop a page. An orphan leaves the first at the bottom.',
   },
   {
     name: 'Truncation / line clamp',
     meaning:
-      'Use an ellipsis for one long title or clamp a summary to several lines. Let readers open the full text.',
+      'Truncation cuts text short. A line clamp limits the number of visible lines.',
   },
   {
     id: 'typography-overline-labels-small-caps',
     name: 'Overline / eyebrow vs small caps',
     meaning:
-      'An eyebrow sits above a heading to introduce it. Small caps replace lowercase letters with smaller capital forms anywhere in the text.',
+      'An eyebrow labels a heading. Small caps are capitals sized like lowercase letters.',
   },
 ];

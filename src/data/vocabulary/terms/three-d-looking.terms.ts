@@ -4,12 +4,11 @@ export const threeDLookingTerms: Term[] = [
   {
     name: 'Claymorphism',
     meaning:
-      'Rounded shapes with soft highlights and shadows that make them look like puffed-up clay.',
+      'Rounded shapes with soft highlights and shadows look like puffed clay.',
   },
   {
     name: 'Low-poly',
-    meaning:
-      'Flat polygon faces catch the light at different angles, giving the surface a faceted look.',
+    meaning: 'Flat faces catch light at different angles for a faceted look.',
   },
   {
     name: 'Voxel',
@@ -22,13 +21,12 @@ export const threeDLookingTerms: Term[] = [
   },
   {
     name: 'Isometric 3D',
-    meaning:
-      'A view from above where the three axes are equally spaced and parallel edges stay parallel.',
+    meaning: 'Show three equally spaced axes and keep parallel edges parallel.',
   },
   {
     name: 'Toy-like 3D',
     meaning:
-      'Chunky proportions, simple details and a smooth finish that make objects look like collectible toys.',
+      'Chunky shapes, simple details and a smooth finish suggest collectible toys.',
   },
   {
     name: 'Inflated 3D',

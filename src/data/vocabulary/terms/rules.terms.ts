@@ -4,56 +4,52 @@ export const rulesTerms: Term[] = [
   {
     name: 'Objective / win condition',
     meaning:
-      'An objective gives the player a task. A win condition decides when they succeed, like rescuing three travellers and reaching the exit.',
+      'An objective sets a task. A win condition decides when you’ve won.',
   },
   {
     name: 'Fail state / cost of failure',
-    meaning:
-      'Define what ends an attempt and what it costs. Running out of time might reset the room but preserve collected keys.',
+    meaning: 'Define what ends an attempt and what it costs.',
   },
   {
     name: 'Lives and score',
-    meaning:
-      'Lives count attempts remaining. Score records performance. Decide what earns points, grants another life or breaks a tie.',
+    meaning: 'Lives count attempts left. Score tracks points earned.',
   },
   {
     name: 'Game states / pause and restart',
     meaning:
-      'A state determines which rules run. Pause freezes the match timer. Resume keeps the score. Restart clears the run but preserves settings.',
+      'Switch between play, pause and a fresh start using explicit game states.',
   },
   {
     name: 'Checkpoint / respawn',
-    meaning:
-      'A checkpoint marks where to resume after failure. Respawn at camp with full health and unlocked routes intact.',
+    meaning: 'A checkpoint marks where to resume after failure.',
   },
   {
     name: 'Save and load',
-    meaning:
-      'Store enough state to resume later. Specify when autosave runs, which slots it can replace and what loads after quitting.',
+    meaning: 'Save game progress and restore it later.',
   },
   {
     name: 'Real-time vs turn-based play',
     meaning:
-      'Real-time play advances continuously. In turn-based play, participants take defined turns, which may have their own time limits.',
+      'Real-time play runs continuously. Turn-based play gives each player a turn.',
   },
   {
     name: 'Turn, phase and legal move',
     meaning:
-      'A phase sets the current rules. In one turn, draw a card, play up to two, then discard. Reject a third play without spending it.',
+      'A turn belongs to a player. Its current phase determines which moves are allowed.',
   },
   {
     name: 'Initiative and action points',
     meaning:
-      'Initiative decides who acts first. Action points limit how far a unit can move or how many actions it can take.',
+      'Initiative sets turn order. Action points limit what you can do each turn.',
   },
   {
     name: 'Draw pile, hand and discard',
     meaning:
-      'Draw from the pile into your hand. Send played cards to the discard pile and specify when to reshuffle it.',
+      'Draw cards into your hand and move used cards to the discard pile.',
   },
   {
     name: 'Puzzle hints, undo and softlocks',
     meaning:
-      'A softlock leaves play running with no path to progress. Offer a hint for confusion and undo or reset for a dead end.',
+      'Offer clues or undo so players can recover when a puzzle becomes unwinnable.',
   },
 ];

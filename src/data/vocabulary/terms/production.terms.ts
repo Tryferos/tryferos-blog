@@ -4,7 +4,7 @@ export const productionTerms: Term[] = [
   {
     name: 'Prototype vs vertical slice',
     meaning:
-      'A prototype tests one question quickly. A vertical slice demonstrates a short playable section at the intended production quality.',
+      'A prototype tests an idea. A vertical slice shows a small part at final quality.',
   },
   {
     name: 'Placeholder art',
@@ -13,86 +13,77 @@ export const productionTerms: Term[] = [
   },
   {
     name: 'Debug overlay / developer console',
-    meaning:
-      'Use an overlay for live values and collision visualisation. A console accepts commands, like loading a particular test room.',
+    meaning: 'View live values on screen or enter commands in a console.',
   },
   {
     name: 'Input recording and replay',
-    meaning:
-      'Capture inputs, starting state and timing so a test can run again. For non-deterministic systems, record state snapshots too.',
+    meaning: 'Record player actions and play them back to reproduce a session.',
   },
   {
     name: 'Playtesting',
-    meaning:
-      'Watch people play without coaching. Note confusion, retries and completion, then ask what they experienced.',
+    meaning: 'Watch people play without coaching.',
   },
   {
     id: 'production-a-b-captures',
     name: 'Side-by-side captures',
     meaning:
-      'Compare builds or settings at the same camera pose, time, seed and exposure. A/B tests with players answer a different question.',
+      'Compare builds or settings at the same camera pose, time, seed and exposure.',
   },
   {
     name: 'Blind review',
-    meaning:
-      'Hide which variant is which and vary presentation order. Decide what reviewers should judge before showing the images.',
+    meaning: 'Hide which variant is which and vary presentation order.',
   },
   {
     id: 'production-reference-matching-photo-targets',
     name: 'Reference matching',
-    meaning:
-      'Compare a render with a photograph or stylised reference. Match scale, camera and lighting before judging differences.',
+    meaning: 'Compare a render with a photograph or stylised reference.',
   },
   {
     id: 'production-telemetry-heatmaps',
     name: 'Telemetry and heatmaps',
-    meaning:
-      'Record selected events to answer a question. A heatmap can show where players repeatedly miss a jump.',
+    meaning: 'Log play events and map where they happen to reveal patterns.',
   },
   {
     id: 'systems-fuzzing',
     name: 'Fuzzing',
     meaning:
-      'Feed generated inputs or action sequences into a system to expose failures. Inputs can be structured as well as random.',
+      'Feed generated inputs or action sequences into a system to expose failures.',
   },
   {
     id: 'systems-property-based-testing',
     name: 'Property-based testing',
-    meaning:
-      'Test a rule across many generated cases, like saving and loading every valid inventory without losing items.',
+    meaning: 'Check that a rule holds across many generated inputs.',
   },
   {
     id: 'systems-golden-snapshot-tests',
     name: 'Golden tests and snapshots',
-    meaning:
-      'Compare output with an approved reference. A snapshot can capture state, text or a rendered image.',
+    meaning: 'Compare current output with a saved, approved result.',
   },
   {
     related: { section: 'design', id: 'polish-visual-regression-testing' },
     name: 'Visual regression testing',
-    meaning:
-      'Compare rendered images against approved baselines. Fix the camera, time and seed, with tolerances for platform differences.',
+    meaning: 'Compare rendered images against approved baselines.',
   },
   {
     name: 'Crash reporting',
     meaning:
-      'Collect available context such as build, platform and stack trace when a game fails. Some failures prevent a report from uploading.',
+      'Collect available context such as build, platform and stack trace when a game fails.',
   },
   {
     name: 'Bisecting regressions',
     meaning:
-      'Test a midpoint between known good and bad builds to narrow down a reproducible regression. Repeat trials for intermittent failures.',
+      'Test a midpoint between known good and bad builds to narrow down a reproducible regression.',
   },
   {
     id: 'systems-regression-gates',
     name: 'Regression gates',
     meaning:
-      'Block a release when a repeatable scene exceeds a performance threshold or a required test fails. Account for measurement noise.',
+      'Block a release when a required test fails or performance falls below a set target.',
   },
   {
     id: 'production-kill-switches-feature-flags',
     name: 'Feature flags vs kill switches',
     meaning:
-      'A feature flag selects behaviour. A kill switch quickly disables a feature. Remote changes need supporting infrastructure.',
+      'Flags switch features on or off. A kill switch shuts one down quickly.',
   },
 ];

@@ -10,34 +10,31 @@ export const controlsTerms: Term[] = [
     id: 'components-touch-targets-44pt',
     name: 'Target size / touch targets',
     meaning:
-      'Apple generally recommends 44 × 44 pt and Android 48 × 48 dp. WCAG 2.2 AA sets a 24 × 24 CSS px minimum with exceptions for spacing and other cases. AAA generally calls for 44 × 44 CSS px.',
+      'Give fingers enough room to tap a control without hitting its neighbours.',
   },
   {
     id: 'components-focus-rings',
     name: 'Focus rings',
-    meaning:
-      'A visible outline shows where keyboard input goes. On the web, :focus-visible lets the browser decide when to show it.',
+    meaning: 'A visible outline shows where keyboard input goes.',
   },
   {
     name: 'Checkbox, radio group and switch',
     meaning:
-      'Tick several checkboxes for topics, choose one radio option for frequency or flip a switch to mute immediately.',
+      'Check any number of options, pick one with radio buttons or toggle a setting.',
   },
   {
     name: 'Select vs dropdown menu',
-    meaning:
-      'A select holds a value such as a country. A menu button opens commands such as Duplicate or Archive.',
+    meaning: 'A select sets a value. A dropdown menu can also offer actions.',
   },
   {
     name: 'Context menu',
     meaning:
-      'Actions specific to the selected object, often opened with a secondary click. Provide a visible menu button too.',
+      'Actions specific to the selected object, often opened with a secondary click.',
   },
   {
     id: 'components-combobox-typeahead',
     name: 'Combobox / typeahead',
-    meaning:
-      'A combobox controls a popup of choices and can be select-only. Typeahead finds matches as you type.',
+    meaning: 'A combobox offers choices. Typeahead narrows them as you type.',
   },
   {
     name: 'Slider',
@@ -46,19 +43,17 @@ export const controlsTerms: Term[] = [
   },
   {
     name: 'Disclosure vs accordion',
-    meaning:
-      'A disclosure opens one hidden section. An accordion groups several, such as FAQ answers that can open independently.',
+    meaning: 'A disclosure expands one section. An accordion groups several.',
   },
   {
     name: 'Fieldset and legend',
-    meaning:
-      'A fieldset groups related inputs. Its legend gives them a shared question like “When should we deliver?”',
+    meaning: 'A fieldset groups related controls. Its legend names the group.',
   },
   {
     id: 'components-inline-validation',
     name: 'Inline validation',
     meaning:
-      'Show errors beside the field once the person has had a chance to finish, then clear them as they correct the input.',
+      'Show errors beside a field after entry and clear them as they’re fixed.',
   },
   {
     id: 'components-input-masks',
@@ -69,17 +64,16 @@ export const controlsTerms: Term[] = [
   {
     name: 'Error summary',
     meaning:
-      'After a failed submission, focus a list of links to invalid fields. Keep the answers and show each error beside its field too.',
+      'After a failed submission, focus a list of links to invalid fields.',
   },
   {
     id: 'components-stepper-wizard',
     name: 'Step indicator vs wizard',
     meaning:
-      'A step indicator shows your place in a wizard, a flow across several screens. A numeric stepper changes a value with plus and minus.',
+      'An indicator shows progress. A wizard guides you through the steps.',
   },
   {
     name: 'Review before submission',
-    meaning:
-      'Show a summary before committing. Let people change one answer and return directly to the summary.',
+    meaning: 'Show a summary before committing.',
   },
 ];

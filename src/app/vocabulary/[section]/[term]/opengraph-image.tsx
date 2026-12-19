@@ -18,6 +18,8 @@ export default async function TermOpenGraphImage({
   const match = termModel.find(sectionTermGroups[section.slug], termId);
   if (!match) notFound();
 
+  // Satori renders this without CSS: it reads only `tw` with default Tailwind
+  // values, so theme tokens are unavailable and colors mirror colors.css.
   return new ImageResponse(
     <div tw="flex h-full w-full flex-col justify-between bg-[#fbf9f6] p-20 text-[#2b2622]">
       <div tw="flex items-center text-[36px] text-[#7a736c]">

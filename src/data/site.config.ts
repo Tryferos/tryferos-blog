@@ -5,3 +5,4 @@ export const siteIcon = '/icon.svg';
 export const ownerName = 'Tryfon Mazarakis';
 export const ownerRole = 'Frontend Engineer';
 export const legacySiteUrl = 'https://legacy.tryferos.net';
+export const ownerXHandle = '@tryferos1';

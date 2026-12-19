@@ -3,7 +3,12 @@ import { AppPreferences } from '@/components/shared/AppPreferences';
 import { Column } from '@/components/shared/Column';
 import { ConvexClientProvider } from '@/components/shared/ConvexClientProvider';
 import { Toaster } from '@/components/ui/Toaster';
-import { ownerName, ownerRole, siteName } from '@/data/site.config';
+import {
+  ownerName,
+  ownerRole,
+  ownerXHandle,
+  siteName,
+} from '@/data/site.config';
 import { fontVariables } from '@/data/site.fonts';
 import { cn } from 'cn';
 
@@ -15,6 +20,12 @@ export const metadata: Metadata = {
     template: `%s · ${siteName}`,
   },
   description: `${ownerName}, ${ownerRole}.`,
+  openGraph: { type: 'website', siteName, locale: 'en_US' },
+  twitter: {
+    card: 'summary_large_image',
+    site: ownerXHandle,
+    creator: ownerXHandle,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

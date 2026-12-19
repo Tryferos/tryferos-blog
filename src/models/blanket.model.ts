@@ -1,8 +1,9 @@
 import { blanketMotion as motion } from '@/data/motion.tokens';
-import { blanketPoses } from '@/data/blanket.poses';
-import type { BlanketStage, BlanketPose } from '@/types/blanket.types';
+import { blanketLegs, blanketPoses } from '@/data/blanket.poses';
+import type { BlanketStage, BlanketPose, LegKey } from '@/types/blanket.types';
 
 const half = 0.5;
+const legEase = 'cubic-bezier(0.45,0,0.55,1)';
 const shoulder = 0.24;
 const fold = 0.3;
 const trailingCorner = 0.78;
@@ -88,4 +89,20 @@ function frame(stage: BlanketStage, pose: BlanketPose) {
 export function timeline(stage: BlanketStage) {
   const poses = stage.night ? blanketPoses.down : blanketPoses.up;
   return poses.map(pose => frame(stage, pose));
+}
+
+function legStep(angle: number, key: LegKey) {
+  return {
+    offset: key.at,
+    easing: legEase,
+    transform: `rotate(${String(angle)}deg) scale(${String(key.size)})`,
+  };
+}
+
+export function legs(night: boolean) {
+  const keys = night ? blanketLegs.down : blanketLegs.up;
+  return {
+    left: keys.map(key => legStep(key.left, key)),
+    right: keys.map(key => legStep(key.right, key)),
+  };
 }

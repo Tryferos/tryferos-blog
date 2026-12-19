@@ -1,4 +1,4 @@
-import type { blanketPoses } from '@/data/blanket.poses';
+import type { blanketLegs, blanketPoses } from '@/data/blanket.poses';
 
 export type BlanketStage = {
   width: number;
@@ -7,3 +7,4 @@ export type BlanketStage = {
   night: boolean;
 };
 export type BlanketPose = (typeof blanketPoses.down)[number];
+export type LegKey = (typeof blanketLegs.down)[number];

@@ -1,3 +1,4 @@
+import { ThemeLegs } from './ThemeLegs';
 import { ThemeSun } from './ThemeSun';
 
 type Props = { night: boolean; large?: boolean; className?: string };
@@ -12,6 +13,7 @@ export function ThemeMascot({ night, large = false, className }: Props) {
       aria-hidden
       className={className}
     >
+      {large && <ThemeLegs night={night} />}
       {night ? (
         <path
           className="fill-mascot-moon"

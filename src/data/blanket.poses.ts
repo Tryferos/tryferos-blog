@@ -138,3 +138,38 @@ export const blanketPoses = {
   ],
   grip: grab.at,
 };
+
+const sprout = { at: 0, left: 0, right: 0, size: 0 };
+const tuck = { at: 0.08, left: -14, right: 14, size: 0.7 };
+const dangle = { at: 0.22, left: 10, right: -10, size: 1 };
+
+export const blanketLegs = {
+  down: [
+    sprout,
+    tuck,
+    dangle,
+    { at: 0.29, left: 30, right: -6, size: 1 },
+    { at: 0.34, left: -4, right: -28, size: 1 },
+    { at: 0.39, left: 26, right: 8, size: 1 },
+    { at: 0.44, left: 2, right: -24, size: 1 },
+    { at: 0.5, left: 8, right: -8, size: 1 },
+    { at: 0.64, left: -10, right: 10, size: 0.9 },
+    { at: 0.8, left: 18, right: -18, size: 1.05 },
+    { at: 1, left: 4, right: -4, size: 1 },
+  ],
+  up: [
+    sprout,
+    tuck,
+    dangle,
+    { at: 0.32, left: 20, right: -20, size: 1.1 },
+    { at: 0.36, left: 18, right: -23, size: 1.1 },
+    { at: 0.44, left: 7, right: -7, size: 1 },
+    { at: 0.5, left: 23, right: -19, size: 1.1 },
+    { at: 0.52, left: 19, right: -24, size: 1.1 },
+    { at: 0.55, left: 24, right: -20, size: 1.1 },
+    { at: 0.6, left: -13, right: 25, size: 1 },
+    { at: 0.66, left: 20, right: -4, size: 1 },
+    { at: 0.72, left: 10, right: -10, size: 0.9 },
+    { at: 1, left: -16, right: 16, size: 1.1 },
+  ],
+};

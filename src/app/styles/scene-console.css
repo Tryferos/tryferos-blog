@@ -2,8 +2,9 @@
   .scene-console,
   .scene-device-switch,
   .scene-playback {
-    --glint: light-dark(#fff, #fff4e71c);
-    --shade: light-dark(#45382b38, #0009);
+    --glint: light-dark(#ffffffbf, #fff4e716);
+    --shade: light-dark(#45382b25, #0006);
+    --ambient: light-dark(#45382b13, #0003);
   }
 
   .scene-console {
@@ -22,7 +23,7 @@
       0 0 0 1px var(--shade),
       0 3px 0 var(--case-edge),
       0 5px 5px -2px var(--shade),
-      3px 10px 20px -8px var(--shade);
+      3px 10px 20px -8px var(--ambient);
 
     figcaption {
       display: flex;

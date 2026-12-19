@@ -36,7 +36,7 @@ export function ArticleLayout({ topic, article, action, children }: Props) {
       <div
         data-membrane-area
         data-blueprint={isPublished || undefined}
-        className="group/hero relative isolate overflow-hidden rounded-2xl bg-hero-paper data-blueprint:bg-plate-paper lg:data-blueprint:flex lg:data-blueprint:flex-row-reverse lg:data-blueprint:items-center md:-mx-4 xl:-mx-16"
+        className="group/hero relative isolate overflow-hidden rounded-2xl bg-hero-paper data-blueprint:bg-plate-paper lg:data-blueprint:flex lg:data-blueprint:flex-row-reverse lg:data-blueprint:items-center md:-mx-4 xl:-mx-8"
       >
         {isPublished ? (
           <div className="mx-auto w-full max-w-lg overflow-hidden lg:w-2/5 lg:mask-x-from-85%">
@@ -112,14 +112,14 @@ function UpcomingArtwork({ article }: { article: Article }) {
         alt=""
         fill
         sizes={cardSizes}
-        className="-z-10 hidden object-cover object-left-bottom lg:block dark:lg:hidden"
+        className="-z-10 hidden object-cover object-bottom-left lg:block dark:lg:hidden"
       />
       <Image
         src={headerFade.dark}
         alt=""
         fill
         sizes={cardSizes}
-        className="-z-10 hidden object-cover object-left-bottom dark:lg:block"
+        className="-z-10 hidden object-cover object-bottom-left dark:lg:block"
       />
     </>
   );

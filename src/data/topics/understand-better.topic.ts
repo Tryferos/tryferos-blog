@@ -1,4 +1,4 @@
-import { blueprintImages } from '@/data/blueprint.images';
+import { blueprintImages, blueprintShareImages } from '@/data/blueprint.images';
 import explicitDataFlowIllustration from '@/content/illustrations/explicit-data-flow.webp';
 import smallFilesIllustration from '@/content/illustrations/small-files.webp';
 import typesAsDocumentationIllustration from '@/content/illustrations/types-as-documentation.webp';
@@ -30,6 +30,7 @@ export const understandBetter: Topic = {
         'Use named conditions, status values and thresholds to make rules readable where they run.',
       illustration: {
         src: blueprintImages.nameConditions,
+        shareSrc: blueprintShareImages.nameConditions,
         alt: 'A dial points to the start of a rose band marked MAX_TEMP.',
       },
       publishedAt: '2026-11-28',
@@ -80,6 +81,7 @@ Then apply them to the codebase. Give numbers names that say what they control a
         'Stop using comments as a justification for bad naming conventions',
       illustration: {
         src: blueprintImages.comments,
+        shareSrc: blueprintShareImages.comments,
         alt: 'A comment in the margin adds context to one line of code.',
       },
       publishedAt: '2026-11-14',

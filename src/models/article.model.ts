@@ -13,6 +13,16 @@ export function sectionsOf(tableOfContents: Toc): Section[] {
   );
 }
 
+export function shareImage(article: Article) {
+  const { illustration } = article;
+  return {
+    url: illustration.shareSrc ?? illustration.src.src,
+    width: illustration.src.width,
+    height: illustration.src.height,
+    alt: illustration.alt,
+  };
+}
+
 export function headlineParts(article: Article) {
   const lastSpace = article.title.lastIndexOf(' ');
   return {

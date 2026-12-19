@@ -14,7 +14,7 @@ type ArticleSummary = {
   slug: string;
   title: string;
   description: string;
-  illustration: { src: StaticImageData; alt: string };
+  illustration: { src: StaticImageData; alt: string; shareSrc?: string };
 };
 
 type ArticlePrompts = { agentsMd: string; linter?: string };

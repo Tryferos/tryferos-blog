@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
+import { ownerName } from '@/data/site.config';
+import { siteOpenGraph } from '@/data/site.metadata';
 import { topics } from '@/data/topics/content.topics';
 import { ArticleScreen } from '@/features/article';
 import * as articleModel from '@/models/article.model';
@@ -14,14 +16,25 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps<'/blog/[topic]/[article]'>): Promise<Metadata> {
-  const { topic, article } = await params;
-  const entry = topicModel.findArticle(topics, topic, article);
+  const { topic: topicSlug, article: articleSlug } = await params;
+  const entry = topicModel.findArticle(topics, topicSlug, articleSlug);
   if (!entry) return {};
 
+  const { topic, article } = entry;
+  const isPublished = articleModel.isPublished(article);
+
   return {
-    title: entry.article.title,
-    description: entry.article.description,
-    robots: { index: articleModel.isPublished(entry.article) },
+    title: article.title,
+    description: article.description,
+    robots: { index: isPublished },
+    openGraph: {
+      ...siteOpenGraph,
+      type: 'article',
+      section: topic.title,
+      authors: [ownerName],
+      publishedTime: isPublished ? article.publishedAt : undefined,
+      images: articleModel.shareImage(article),
+    },
   };
 }
 

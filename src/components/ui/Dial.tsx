@@ -15,14 +15,16 @@ import { animateValue, type AnimationPlaybackControls } from 'motion/react';
 
 import { dialInertia } from '@/data/motion.tokens';
 
+type DialReason = 'drag' | 'keyboard' | 'item-press';
+
+type DialCommit = { reason: DialReason; from: number; steps: number };
+
 type DialOptions = {
   value?: number;
   defaultValue?: number;
   labels?: string[];
-  onValueChange?: (
-    value: number,
-    details: ChangeDetails<'drag' | 'keyboard' | 'item-press'>,
-  ) => void;
+  onValueChange?: (value: number, details: ChangeDetails<DialReason>) => void;
+  onValueCommit?: (value: number, commit: DialCommit) => void;
   onTick?: (steps: number) => void;
 };
 
@@ -192,6 +194,7 @@ const dial = definePrimitive({
     defaultValue: 'number',
     labels: 'list',
     onValueChange: 'callback',
+    onValueCommit: 'callback',
     onTick: 'callback',
   },
   controlled: ['value'],
@@ -234,9 +237,12 @@ const dial = definePrimitive({
       if (steps === 0) return;
       tick(Math.abs(steps));
       store.set({ rotation: restRotationOf(state) + steps * step() });
-      change('value', wrap(state.value + steps, 0, count()), {
+      const next = wrap(state.value + steps, 0, count());
+      change('value', next, { reason, event });
+      context.options().onValueCommit?.(next, {
         reason,
-        event,
+        from: state.value,
+        steps: Math.abs(steps),
       });
     };
 
@@ -273,6 +279,8 @@ const dial = definePrimitive({
         const isOnLabel =
           event.target instanceof Element &&
           event.target.closest('[data-slot="dial-label"]') !== null;
+        const from = state.value;
+        let travelled = 0;
         stopDrag = dragDial(el, event, {
           from: state.draft ?? restRotationOf(state),
           isResting: state.draft === null,
@@ -282,6 +290,7 @@ const dial = definePrimitive({
             store.set({ draft });
           },
           onDetent: (detent, steps, moveEvent) => {
+            travelled += steps;
             tick(steps);
             change('value', wrap(detent, 0, count()), {
               reason: 'drag',
@@ -290,6 +299,13 @@ const dial = definePrimitive({
           },
           onSettle: rotation => {
             store.set({ draft: null, rotation: detentAt(rotation) * step() });
+            const to = wrap(detentAt(rotation), 0, count());
+            if (to === from) return;
+            context.options().onValueCommit?.(to, {
+              reason: 'drag',
+              from,
+              steps: travelled,
+            });
           },
           onPress: (angle, pressEvent) => {
             if (isOnLabel) return;

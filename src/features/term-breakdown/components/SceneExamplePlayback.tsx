@@ -6,16 +6,20 @@ import {
   IconVolumeOff,
 } from '@tabler/icons-react';
 
+import type { MotionValue } from 'motion/react';
+
 import { IconButton } from '@/components/shared/IconButton';
 import { Row } from '@/components/shared/Row';
-import { Separator } from '@/components/ui/Separator';
 import { playbackStatuses } from '@/data/playback.statuses';
 import { playSound } from '@/lib/sounds';
 import type { PlaybackStatus } from '@/types/reward-scene.types';
 
+import { SceneExampleTimer } from './SceneExampleTimer';
+
 type Props = {
   label: string;
   status: PlaybackStatus;
+  elapsedSeconds: MotionValue<number>;
   isReducedMotion: boolean;
   isMuted: boolean;
   onPlay: () => void;
@@ -27,6 +31,7 @@ type Props = {
 export function SceneExamplePlayback({
   label,
   status,
+  elapsedSeconds,
   isReducedMotion,
   isMuted,
   onPlay,
@@ -72,7 +77,7 @@ export function SceneExamplePlayback({
         >
           <IconRotateClockwise />
         </IconButton>
-        <Separator orientation="vertical" variant="strong" />
+        <SceneExampleTimer elapsedSeconds={elapsedSeconds} />
         <IconButton
           tooltip={isMuted ? 'Unmute' : 'Mute'}
           variant="playback"

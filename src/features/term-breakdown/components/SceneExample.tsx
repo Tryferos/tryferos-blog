@@ -27,11 +27,18 @@ export function SceneExample({
   isMuted,
   onToggleMute,
 }: Props) {
-  const { scope, status, isReducedMotion, play, pause, replay } =
-    useRewardTimeline(scene, device, {
-      isMuted,
-      pass,
-    });
+  const {
+    scope,
+    status,
+    elapsedSeconds,
+    isReducedMotion,
+    play,
+    pause,
+    replay,
+  } = useRewardTimeline(scene, device, {
+    isMuted,
+    pass,
+  });
 
   function startPlayback(start: () => void) {
     start();
@@ -48,6 +55,7 @@ export function SceneExample({
         <SceneExamplePlayback
           label={label}
           status={status}
+          elapsedSeconds={elapsedSeconds}
           isReducedMotion={isReducedMotion}
           isMuted={isMuted}
           onPlay={() => {

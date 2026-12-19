@@ -1,4 +1,4 @@
-import { useAnimate } from 'motion/react';
+import { useAnimate, useMotionValue } from 'motion/react';
 import type { Timeline } from 'motion/react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
@@ -30,6 +30,7 @@ export function useRewardTimeline(
   { isMuted = true, pass = scenePassSlugs.after }: RewardTimelineOptions = {},
 ) {
   const [scope, animate] = useAnimate<HTMLDivElement>();
+  const elapsedSeconds = useMotionValue(0);
   const timeline = useRef<Timeline>(null);
   const isMutedRef = useRef(isMuted);
   const [status, setStatus] = useState<PlaybackStatus>(playbackStatuses.ended);
@@ -50,7 +51,11 @@ export function useRewardTimeline(
     if (isReducedMotion) return;
     if (!isMutedRef.current) primeSparkle();
     timeline.current?.stop();
+    elapsedSeconds.set(0);
     const created = animate(rewardTimelines[scene][device](pass), {
+      onUpdate: time => {
+        elapsedSeconds.set(Math.floor(time));
+      },
       onComplete: () => {
         setStatus(playbackStatuses.ended);
       },
@@ -80,5 +85,13 @@ export function useRewardTimeline(
     setStatus(playbackStatuses.paused);
   };
 
-  return { scope, status, isReducedMotion, play, pause, replay };
+  return {
+    scope,
+    status,
+    elapsedSeconds,
+    isReducedMotion,
+    play,
+    pause,
+    replay,
+  };
 }

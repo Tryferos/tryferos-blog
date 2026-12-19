@@ -1,5 +1,4 @@
 @layer components {
-  .scene-playback,
   .scene-device-switch {
     background: linear-gradient(
       light-dark(#e8e5de, #393736),
@@ -27,10 +26,14 @@
     padding: 0.625rem 0.625rem 0.75rem;
     border-radius: 1.375rem;
 
-    [data-slot='separator'] {
-      margin: 0.375rem 0.125rem;
-      box-shadow: 1px 0 var(--glint);
-    }
+    background: linear-gradient(
+      light-dark(#d9d5ce, #262423),
+      light-dark(#efede7, #383634)
+    );
+    box-shadow:
+      inset 0 2px 4px var(--shade),
+      inset 0 0 0 1px var(--shade),
+      0 1px 1px var(--glint);
   }
 
   .playback-key {
@@ -95,6 +98,63 @@
         0 0 0 1px var(--shade),
         0 1px 0 var(--edge),
         0 2px 2px var(--shade);
+    }
+  }
+
+  .scene-timer {
+    --number-flow-mask-height: 0.375em;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 2.5rem;
+    margin: 0.125rem 0.375rem 0;
+    padding: 3px;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: #100f0e;
+    box-shadow:
+      0 0 0 1px var(--case-edge),
+      0 -2px 1px 1px var(--shade),
+      0 2px 1px 1px var(--glint),
+      inset 0 -1px 1px #ffffff38;
+    color: #f6f1e7;
+    font: 400 1.25rem/1 var(--font-header);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    text-shadow: 0 1px 2px #000;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 0.25rem;
+      background:
+        linear-gradient(
+            to right,
+            #0009,
+            transparent 12% 86%,
+            #0009 94%,
+            #050504 94%
+          )
+          0 0 / 1em 100%,
+        linear-gradient(
+          #090807,
+          #46423e 29%,
+          #302d2b 49%,
+          #1a1918 76%,
+          #030303
+        );
+    }
+
+    ::part(digit) {
+      width: 1em;
+      text-align: center;
+    }
+
+    @media (width < 22.5rem) {
+      margin-inline: 0;
+      font-size: 0.875rem;
     }
   }
 }

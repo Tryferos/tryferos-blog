@@ -15,7 +15,7 @@ import type {
 } from '@/types/vocabulary.types';
 
 import { ShadowExample } from './components/layered-shadows/ShadowExample';
-import { BackToSectionLink } from './components/BackToSectionLink.shared';
+import { BackToSectionLink } from '@/components/shared/BackToSectionLink';
 import { UiStyleExplorer } from './components/music-player/UiStyleExplorer';
 import { ThemedShot } from './components/ThemedShot';
 import { priorityShotCount } from './data/example.config';

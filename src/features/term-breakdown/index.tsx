@@ -1,6 +1,4 @@
-import { IconArrowLeft } from '@tabler/icons-react';
-
-import { Link } from '@/components/shared/Link';
+import { BackToSectionLink } from '@/components/shared/BackToSectionLink';
 import { PageBreadcrumb } from '@/components/shared/PageBreadcrumb';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
@@ -54,15 +52,10 @@ export function TermBreakdownScreen({
       <SceneExamples scene={breakdown.scene} />
       <Spacer size="xl" />
       <Reveal part="section" position={backLinkPosition}>
-        <Link
+        <BackToSectionLink
           href={`${sectionHref}#${termModel.id(group, term)}`}
-          variant="ghost"
-          className="-ml-2.5"
-          prefetch
-        >
-          <IconArrowLeft />
-          Back to {section.title.toLowerCase()}
-        </Link>
+          sectionTitle={section.title}
+        />
       </Reveal>
     </PageMain>
   );

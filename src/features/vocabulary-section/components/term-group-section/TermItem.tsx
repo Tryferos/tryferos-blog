@@ -5,6 +5,7 @@ import * as m from 'motion/react-m';
 import type { ReactNode } from 'react';
 
 import { termHighlightFlash } from '@/data/motion.tokens';
+import { isQuietReturn } from '@/lib/quiet-term-return';
 
 import { useNavigationEntry } from '../../hooks/useNavigationEntry';
 
@@ -15,6 +16,7 @@ export function TermItem({ id, aliases, children }: Props) {
   const targetHash = new URL(entry?.url ?? 'about:blank').hash;
   const targetId = targetHash.slice(1);
   const isTarget = targetId === id || (aliases?.includes(targetId) ?? false);
+  const isHighlighted = isTarget && entry !== null && !isQuietReturn(entry);
   return (
     <li
       id={id}
@@ -30,7 +32,7 @@ export function TermItem({ id, aliases, children }: Props) {
         />
       ))}
       {children}
-      {isTarget && <TermHighlight key={entry?.key} />}
+      {isHighlighted && <TermHighlight key={entry.key} />}
     </li>
   );
 }

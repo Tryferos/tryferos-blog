@@ -9,7 +9,7 @@ import { Reveal } from '@/components/shared/Reveal';
 import { Spacer } from '@/components/shared/Spacer';
 import type { UiStyleTab } from '@/types/vocabulary.types';
 
-import { BackToSectionLink } from '../BackToSectionLink.shared';
+import { BackToSectionLink } from '@/components/shared/BackToSectionLink';
 import { StyleDial } from './StyleDial';
 import { UiStyleExample } from './UiStyleExample';
 

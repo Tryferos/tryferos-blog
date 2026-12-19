@@ -11,9 +11,9 @@ export function WebCheckout() {
   return (
     <div
       data-part="checkout"
-      className="absolute inset-0 grid grid-cols-5 opacity-0"
+      className="reward-checkout absolute inset-0 grid opacity-0"
     >
-      <div className="col-span-3 p-5">
+      <div className="p-5">
         <Column gap="sm">
           <StoreMark />
           <WebField label="Contact" value={orderExample.email} />
@@ -30,7 +30,7 @@ export function WebCheckout() {
           />
         </Column>
       </div>
-      <div className="col-span-2 border-l bg-muted/60 p-5">
+      <div className="border-l bg-muted/60 p-5">
         <Column gap="sm">
           <p className="text-xs font-semibold">Order summary</p>
           {orderExample.items.map(item => (

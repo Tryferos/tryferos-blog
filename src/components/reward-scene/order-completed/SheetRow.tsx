@@ -6,8 +6,8 @@ type Props = { label: string; value: string; isStrong?: boolean };
 export function SheetRow({ label, value, isStrong = false }: Props) {
   return (
     <Row gap="sm" className="justify-between">
-      <span className="text-muted-foreground">{label}</span>
-      <span className={cn('truncate', isStrong && 'font-semibold')}>
+      <span className="shrink-0 text-muted-foreground">{label}</span>
+      <span className={cn('text-right', isStrong && 'font-semibold')}>
         {value}
       </span>
     </Row>

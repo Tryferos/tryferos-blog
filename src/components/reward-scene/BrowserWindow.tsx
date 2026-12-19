@@ -7,7 +7,7 @@ type Props = { urls: ReactNode; children: ReactNode };
 
 export function BrowserWindow({ urls, children }: Props) {
   return (
-    <div className="absolute inset-6 flex flex-col overflow-hidden rounded-lg border bg-background shadow-lg">
+    <div className="reward-browser absolute flex flex-col overflow-hidden rounded-lg border bg-background shadow-lg">
       <div
         data-part="browser-bar"
         className="flex h-6 shrink-0 items-center bg-muted px-2.5"

@@ -23,7 +23,7 @@ export function MobileOrderStatus() {
         <div data-part="reveal" className="rounded-lg border p-2">
           <Column gap="sm">
             {orderExample.items.map(item => (
-              <OrderItemRow key={item.name} item={item} />
+              <OrderItemRow key={item.name} item={item} compact />
             ))}
           </Column>
         </div>

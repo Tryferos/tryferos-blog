@@ -13,7 +13,7 @@ export function MobileBag() {
       <Column gap="sm">
         <p className="text-sm font-semibold">Bag</p>
         {orderExample.items.map(item => (
-          <OrderItemRow key={item.name} item={item} />
+          <OrderItemRow key={item.name} item={item} compact />
         ))}
         <Separator />
         <p className="flex justify-between font-semibold">

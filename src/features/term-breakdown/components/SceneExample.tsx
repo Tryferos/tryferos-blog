@@ -42,7 +42,9 @@ export function SceneExample({
     <figure className="scene-console" data-status={status}>
       <figcaption>{label}</figcaption>
       <Column gap="md">
-        <RewardScene ref={scope} scene={scene} device={device} pass={pass} />
+        <div className="scene-display" data-device={device}>
+          <RewardScene ref={scope} scene={scene} device={device} pass={pass} />
+        </div>
         <SceneExamplePlayback
           label={label}
           status={status}

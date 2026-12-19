@@ -32,7 +32,7 @@ export function RewardScene({
     <div
       ref={ref}
       aria-hidden
-      className="reward-scene-stage relative aspect-5/3 w-full overflow-hidden rounded-lg bg-plate-paper select-none"
+      className="reward-scene-stage relative aspect-5/3 overflow-hidden rounded-lg bg-plate-paper select-none"
     >
       <div className="reward-scene-canvas absolute inset-0 font-sans text-foreground">
         <Scene pass={pass} />

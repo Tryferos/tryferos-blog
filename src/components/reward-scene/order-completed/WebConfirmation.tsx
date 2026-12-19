@@ -9,7 +9,7 @@ export function WebConfirmation() {
   return (
     <div
       data-part="confirmation"
-      className="absolute inset-0 grid place-items-center p-5 text-center"
+      className="absolute inset-0 grid place-items-center px-5 text-center"
     >
       <Column gap="sm" className="items-center">
         <span

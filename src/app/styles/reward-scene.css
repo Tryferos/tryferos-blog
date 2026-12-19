@@ -1,9 +1,18 @@
 @utility reward-scene-stage {
   container-type: inline-size;
+  width: var(--scene-width, 100%);
+}
+
+@utility reward-browser {
+  inset: calc(var(--spacing) * var(--browser-inset, 6));
+}
+
+@utility reward-checkout {
+  grid-template-columns: var(--checkout-columns, 3fr 2fr);
 }
 
 @utility reward-scene-canvas {
-  --spacing: calc(100cqw / 160);
+  --spacing: calc(100cqw / var(--scene-columns, 160));
   --radius: calc(var(--spacing) * 2.5);
   --text-3xs: calc(var(--spacing) * 2);
   --text-3xs--line-height: 1.4;

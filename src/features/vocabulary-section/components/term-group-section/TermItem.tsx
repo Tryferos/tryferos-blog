@@ -18,17 +18,13 @@ export function TermItem({ id, aliases, children }: Props) {
   const isTarget = targetId === id || (aliases?.includes(targetId) ?? false);
   const isHighlighted = isTarget && entry !== null && !isQuietReturn(entry);
   return (
-    <li
-      id={id}
-      data-scroll-anchor=""
-      className="group/term relative scroll-mt-8"
-    >
-      {aliases?.map(alias => (
+    <li data-scroll-anchor="" className="group/term relative">
+      {[id, ...(aliases ?? [])].map(anchorId => (
         <span
-          key={alias}
-          id={alias}
+          key={anchorId}
+          id={anchorId}
           aria-hidden
-          className="absolute inset-x-0 top-0 scroll-mt-8"
+          className="absolute inset-x-0 top-1/2 scroll-mt-viewport-middle"
         />
       ))}
       {children}

@@ -5,6 +5,8 @@
   --font-heading: var(--font-header);
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
+  --spacing-viewport-middle: 50dvh;
+
   --text-body: 1.125rem;
   --text-body--line-height: 1.8;
   --text-inline-code: 0.875em;

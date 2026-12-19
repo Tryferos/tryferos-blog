@@ -3,7 +3,7 @@ import { CopyButton } from '@/components/shared/CopyButton';
 import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
 import { copySources } from '@/data/analytics.events';
-import { rewardKeywords } from '@/data/reward.prompts';
+import { rewardKeywords } from '@/data/reward.keywords';
 import type { RewardScene } from '@/types/vocabulary.types';
 
 type Props = { scene: RewardScene; position: number };

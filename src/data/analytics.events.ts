@@ -21,7 +21,6 @@ export const copySources = {
   termName: 'term_name',
   termCss: 'term_css',
   promptKeyword: 'prompt_keyword',
-  scenePrompt: 'scene_prompt',
 } as const;
 
 export const termOpenTriggers = {

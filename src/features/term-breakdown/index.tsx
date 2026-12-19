@@ -17,9 +17,7 @@ import type {
 
 import { SceneExamples } from './components/SceneExamples';
 
-const trailingBreakdownSections = 2;
-const sceneExamplesSections = 1;
-const backLinkPosition = sceneExamplesSections + trailingBreakdownSections;
+const backLinkPosition = 2;
 
 type Props = {
   section: VocabularySection;

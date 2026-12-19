@@ -1,6 +1,6 @@
-const travel = 'cubic-bezier(0.35,0,0.65,1)';
-const accelerate = 'cubic-bezier(0.4,0,0.75,0.6)';
-const coast = 'cubic-bezier(0.25,0.4,0.5,1)';
+const travel = 'cubic-bezier(0.45,0,0.55,1)';
+const accelerate = 'cubic-bezier(0.45,0,0.7,0.7)';
+const coast = 'cubic-bezier(0.3,0.27,0.5,1)';
 
 const peek = {
   easing: travel,
@@ -15,14 +15,14 @@ const peek = {
 };
 const windUp = {
   ...peek,
-  at: 0.06,
-  size: 0.78,
+  at: 0.08,
+  size: 0.82,
   tilt: 9,
   gaze: -2,
   blink: 0.55,
 };
 const grab = {
-  at: 0.28,
+  at: 0.22,
   easing: travel,
   strain: false,
   pull: 0,
@@ -33,11 +33,11 @@ const grab = {
   blink: 1.15,
 };
 const brace = {
-  at: 0.39,
+  at: 0.34,
   easing: travel,
   strain: true,
-  pull: 0.115,
-  slack: 0.14,
+  pull: 0.09,
+  slack: 0.11,
   size: 0.87,
   tilt: 5,
   gaze: -1,
@@ -62,10 +62,10 @@ export const blanketPoses = {
     grab,
     brace,
     {
-      at: 0.53,
+      at: 0.48,
       easing: accelerate,
       strain: false,
-      pull: 0.067,
+      pull: 0.06,
       slack: 0.08,
       size: 1,
       tilt: -4,
@@ -73,10 +73,10 @@ export const blanketPoses = {
       blink: 1,
     },
     {
-      at: 0.78,
+      at: 0.76,
       easing: coast,
       strain: false,
-      pull: 0.72,
+      pull: 0.64,
       slack: 0.29,
       size: 1.08,
       tilt: 4,
@@ -91,10 +91,10 @@ export const blanketPoses = {
     grab,
     brace,
     {
-      at: 0.46,
+      at: 0.44,
       easing: travel,
       strain: false,
-      pull: 0.067,
+      pull: 0.06,
       slack: 0.08,
       size: 1,
       tilt: -9,
@@ -102,21 +102,21 @@ export const blanketPoses = {
       blink: 1.2,
     },
     {
-      at: 0.56,
+      at: 0.54,
       easing: travel,
       strain: true,
-      pull: 0.21,
-      slack: 0.24,
+      pull: 0.17,
+      slack: 0.2,
       size: 0.82,
       tilt: 8,
       gaze: -1,
       blink: 0.14,
     },
     {
-      at: 0.63,
+      at: 0.62,
       easing: accelerate,
       strain: false,
-      pull: 0.13,
+      pull: 0.11,
       slack: 0.15,
       size: 0.94,
       tilt: -5,
@@ -127,7 +127,7 @@ export const blanketPoses = {
       at: 0.82,
       easing: coast,
       strain: false,
-      pull: 0.79,
+      pull: 0.66,
       slack: 0.37,
       size: 1.12,
       tilt: 6,

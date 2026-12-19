@@ -45,7 +45,7 @@ function TermHighlight() {
         initial={{ opacity: 0 }}
         animate={termHighlightFlash.animate}
         transition={termHighlightFlash.transition}
-        className="pointer-events-none absolute -inset-3 rounded-2xl bg-plate-red/5 ring-2 ring-plate-red"
+        className="pointer-events-none absolute -inset-3 rounded-2xl ring-1 ring-plate-red/60"
       />
     </LazyMotion>
   );

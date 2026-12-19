@@ -228,12 +228,12 @@ export const connectBubbleHidden = { opacity: 0, x: connectLift, scale: 0.8 };
 export const connectBubbleShown = { opacity: 1, x: 0, scale: 1 };
 export const connectBubbleExit = { opacity: 0, x: connectNudge, scale: 0.9 };
 
-const termHighlightKeyframeAt = { shown: 0.1, fading: 0.75 };
+const termHighlightKeyframeAt = { shown: 0.15, fading: 0.45 };
 
 export const termHighlightFlash = {
   animate: { opacity: [0, 1, 1, 0] },
   transition: {
-    duration: 2.4,
+    duration: 0.9,
     times: [
       0,
       termHighlightKeyframeAt.shown,

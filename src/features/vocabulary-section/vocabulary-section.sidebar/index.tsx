@@ -6,8 +6,8 @@ import { Column } from '@/components/shared/Column';
 import type { TermGroup } from '@/types/vocabulary.types';
 
 import { areaHeadings } from '../data/area.headings';
+import { overviewSection } from '../data/overview.section';
 import { SearchTermsButton } from './components/SearchTermsButton';
-import { overviewSection } from './data/overview.section';
 
 type Props = { groups: TermGroup[]; children?: ReactNode };
 

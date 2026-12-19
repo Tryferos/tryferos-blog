@@ -297,3 +297,14 @@ export const orderCompletedBeats = {
     banner: 3.2,
   },
 };
+
+export const blanketMotion = {
+  downMilliseconds: 1060,
+  upMilliseconds: 1370,
+  hemStart: -18,
+  reach: 58,
+  span: 32,
+  scale: 2.2,
+  viewBoxSize: 40,
+  gaze: 1,
+};

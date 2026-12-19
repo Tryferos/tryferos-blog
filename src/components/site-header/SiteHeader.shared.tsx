@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { Row } from '@/components/shared/Row';
-import { ThemeToggle } from '@/components/shared/ThemeToggle';
+import { ThemeToggle } from '@/components/shared/theme-toggle/ThemeToggle';
 import { Separator } from '@/components/ui/Separator';
 
 import { ScrollAwareHeader } from './ScrollAwareHeader';

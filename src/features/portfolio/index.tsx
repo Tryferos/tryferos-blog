@@ -6,7 +6,7 @@ import { Eyebrow } from '@/components/shared/Eyebrow';
 import { PageMain } from '@/components/shared/PageMain';
 import { Reveal } from '@/components/shared/Reveal';
 import { Row } from '@/components/shared/Row';
-import { ThemeToggle } from '@/components/shared/ThemeToggle';
+import { ThemeToggle } from '@/components/shared/theme-toggle/ThemeToggle';
 import { ownerName, ownerRole } from '@/data/site.config';
 import { ConnectBubble } from './components/ConnectBubble';
 import { PreAiLink } from './components/PreAiLink';

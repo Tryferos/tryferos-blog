@@ -10,3 +10,30 @@
     animation: none;
   }
 }
+
+.theme-blanket {
+  view-transition-name: theme-blanket;
+}
+
+:root:has(.theme-blanket) {
+  &::view-transition-group(*),
+  &::view-transition-image-pair(*),
+  &::view-transition-old(*),
+  &::view-transition-new(*) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  &::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  &::view-transition-group(theme-blanket) {
+    z-index: 2;
+  }
+}
+
+[data-theme-launch] svg,
+:root:has([data-theme-launch], .theme-blanket) [data-slot='tooltip-content'] {
+  visibility: hidden;
+}

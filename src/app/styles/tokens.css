@@ -61,6 +61,10 @@
   --color-mascot-travel: var(--mascot-travel);
   --color-mascot-linter: var(--mascot-linter);
   --color-mascot-skills: var(--mascot-skills);
+  --color-mascot-arm: var(--mascot-arm);
+  --color-mascot-moon: var(--mascot-moon);
+  --color-mascot-sun: var(--mascot-sun);
+  --color-mascot-rays: var(--mascot-rays);
   --color-mascot-ink: var(--mascot-ink);
   --color-prose: var(--prose);
   --color-link: var(--link);

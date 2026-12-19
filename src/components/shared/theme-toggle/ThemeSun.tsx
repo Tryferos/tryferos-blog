@@ -1,5 +1,7 @@
 const rayStep = 45;
 const rays = Array.from({ length: 8 }, (_, index) => index * rayStep);
+const legGap = 180;
+const standingRays = rays.filter(angle => angle !== legGap);
 
 type Props = { large: boolean };
 
@@ -26,7 +28,7 @@ export function ThemeSun({ large }: Props) {
   }
   return (
     <g className="fill-mascot-rays">
-      {rays.map(angle => (
+      {standingRays.map(angle => (
         <path
           key={angle}
           transform={`rotate(${String(angle)} 20 20)`}

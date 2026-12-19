@@ -57,12 +57,15 @@
       background: radial-gradient(
         circle at 35% 25%,
         white,
-        #ff799c 32%,
-        var(--primary)
+        #ffb1c7 18%,
+        #ff396f 45%,
+        #ac123f 85%
       );
       box-shadow:
         0 0 0 1px var(--shade),
-        0 0 7px #fc437888;
+        inset 0 -1px 2px #79032266,
+        0 0 4px #ff306f,
+        0 0 12px 3px #ff306f55;
     }
 
     figcaption::after {

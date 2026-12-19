@@ -15,7 +15,7 @@ import type { RewardScene } from '@/types/vocabulary.types';
 import { PromptKeywords } from './PromptKeywords';
 import { SceneExample } from './SceneExample';
 
-const deviceKeyStyle: CSSProperties & Record<'--key-travel', string> = {
+const keyStyle: CSSProperties & Record<'--key-travel', string> = {
   '--key-travel': `${String(sceneMotion.press.travelPixels)}px`,
 };
 
@@ -31,6 +31,7 @@ export function SceneExamples({ scene }: Props) {
     <Column gap="2xl">
       <Reveal part="section" position={0} render={<section />}>
         <Tabs
+          style={keyStyle}
           defaultValue={sceneDevices[0].slug}
           onValueChange={() => {
             if (!isMuted) playSound('viewChanged');
@@ -45,7 +46,6 @@ export function SceneExamples({ scene }: Props) {
                     key={device.slug}
                     value={device.slug}
                     size="playback"
-                    style={deviceKeyStyle}
                   >
                     <device.icon aria-hidden />
                     {device.label}

@@ -34,9 +34,14 @@ export function SceneExamples({ scene }: Props) {
           <Column gap="md">
             <Row gap="md" className="flex-wrap items-center justify-between">
               <h2 className="text-2xl font-semibold">Examples</h2>
-              <Tabs.List>
+              <Tabs.List variant="playback" aria-label="Example device">
                 {sceneDevices.map(device => (
-                  <Tabs.Trigger key={device.slug} value={device.slug}>
+                  <Tabs.Trigger
+                    key={device.slug}
+                    value={device.slug}
+                    size="playback"
+                  >
+                    <device.icon aria-hidden />
                     {device.label}
                   </Tabs.Trigger>
                 ))}

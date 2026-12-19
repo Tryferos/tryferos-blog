@@ -29,6 +29,8 @@ const tabsListVariants = cva(
       variant: {
         default: 'bg-muted',
         line: 'gap-1 bg-transparent',
+        playback:
+          'scene-device-switch gap-1.5 rounded-2xl p-1.5 pb-2 group-data-horizontal/tabs:h-auto',
       },
     },
     defaultVariants: {
@@ -56,6 +58,8 @@ const tabsTriggerVariants = cva('', {
   variants: {
     size: {
       default: '',
+      playback:
+        'playback-key h-9 rounded-xl px-2.5 text-foreground dark:text-foreground data-active:text-primary-foreground dark:data-active:text-primary-foreground dark:data-active:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:px-4',
       icon: 'size-7 flex-none px-0 group-data-vertical/tabs:w-7 group-data-vertical/tabs:justify-center',
     },
   },

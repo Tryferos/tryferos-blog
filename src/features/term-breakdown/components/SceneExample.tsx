@@ -2,7 +2,6 @@
 
 import { Column } from '@/components/shared/Column';
 import { RewardScene } from '@/components/reward-scene/RewardScene.shared';
-import { Badge } from '@/components/ui/Badge';
 import { analyticsEvents } from '@/data/analytics.events';
 import { useRewardTimeline } from '@/hooks/useRewardTimeline';
 import { track } from '@/lib/analytics';
@@ -40,25 +39,25 @@ export function SceneExample({
   }
 
   return (
-    <Column gap="md">
-      <div className="relative rounded-2xl border bg-card p-2">
+    <figure className="scene-console" data-status={status}>
+      <figcaption>{label}</figcaption>
+      <Column gap="md">
         <RewardScene ref={scope} scene={scene} device={device} pass={pass} />
-        <Badge className="absolute top-3 left-3">{label}</Badge>
-      </div>
-      <SceneExamplePlayback
-        label={label}
-        status={status}
-        isReducedMotion={isReducedMotion}
-        isMuted={isMuted}
-        onPlay={() => {
-          startPlayback(play);
-        }}
-        onPause={pause}
-        onRestart={() => {
-          startPlayback(replay);
-        }}
-        onToggleMute={onToggleMute}
-      />
-    </Column>
+        <SceneExamplePlayback
+          label={label}
+          status={status}
+          isReducedMotion={isReducedMotion}
+          isMuted={isMuted}
+          onPlay={() => {
+            startPlayback(play);
+          }}
+          onPause={pause}
+          onRestart={() => {
+            startPlayback(replay);
+          }}
+          onToggleMute={onToggleMute}
+        />
+      </Column>
+    </figure>
   );
 }

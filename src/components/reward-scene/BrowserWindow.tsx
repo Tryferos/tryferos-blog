@@ -8,13 +8,19 @@ type Props = { urls: ReactNode; children: ReactNode };
 export function BrowserWindow({ urls, children }: Props) {
   return (
     <div className="absolute inset-6 flex flex-col overflow-hidden rounded-lg border bg-background shadow-lg">
-      <div className="flex h-6 shrink-0 items-center bg-muted px-2.5">
+      <div
+        data-part="browser-bar"
+        className="flex h-6 shrink-0 items-center bg-muted px-2.5"
+      >
         <Row gap="xs">
           <span className="size-1.5 rounded-full bg-foreground/15" />
           <span className="size-1.5 rounded-full bg-foreground/15" />
           <span className="size-1.5 rounded-full bg-foreground/15" />
         </Row>
-        <div className="relative mx-auto h-4 w-52 rounded-sm bg-background text-3xs text-muted-foreground">
+        <div
+          data-part="address"
+          className="relative mx-auto h-4 w-52 rounded-sm bg-background text-3xs text-muted-foreground"
+        >
           {urls}
         </div>
       </div>

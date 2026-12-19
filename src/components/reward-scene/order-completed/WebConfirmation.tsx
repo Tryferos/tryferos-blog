@@ -38,7 +38,7 @@ export function WebConfirmation() {
         </div>
         <span
           data-part="reveal"
-          className="flex h-6 items-center rounded-md border px-3 font-medium"
+          className="scene-track-order flex h-6 items-center rounded-md border px-3 font-medium"
         >
           Track order
         </span>

@@ -5,6 +5,13 @@ export const analyticsEvents = {
   termOpened: 'term_opened',
   sceneExamplePlayed: 'scene_example_played',
   sectionNavClicked: 'section_nav_clicked',
+  uiStyleSwitched: 'ui_style_switched',
+} as const;
+
+export const styleSwitchMethods = {
+  drag: 'drag',
+  click: 'click',
+  keyboard: 'keyboard',
 } as const;
 
 export const copySources = {

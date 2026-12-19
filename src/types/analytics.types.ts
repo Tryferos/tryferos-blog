@@ -1,10 +1,11 @@
 import type {
   analyticsEvents,
   copySources,
+  styleSwitchMethods,
   termOpenTriggers,
 } from '@/data/analytics.events';
 import type { SceneDevice, ScenePass } from '@/types/reward-scene.types';
-import type { RewardScene } from '@/types/vocabulary.types';
+import type { RewardScene, UiStyle } from '@/types/vocabulary.types';
 
 type AnalyticsEvents = typeof analyticsEvents;
 
@@ -14,6 +15,9 @@ export type CopySource = (typeof copySources)[keyof typeof copySources];
 
 export type TermOpenTrigger =
   (typeof termOpenTriggers)[keyof typeof termOpenTriggers];
+
+type StyleSwitchMethod =
+  (typeof styleSwitchMethods)[keyof typeof styleSwitchMethods];
 
 export type TrackedTerm = { section: string; term: string };
 
@@ -34,5 +38,11 @@ export type AnalyticsEventProperties = {
     section_id: string;
     index: number;
     was_in_view: boolean;
+  };
+  [analyticsEvents.uiStyleSwitched]: {
+    from_style: UiStyle;
+    to_style: UiStyle;
+    method: StyleSwitchMethod;
+    steps: number;
   };
 };

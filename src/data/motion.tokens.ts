@@ -71,43 +71,24 @@ export const heartWaveLoop = {
 } as const;
 
 const glance = { center: 0, left: -4, right: 4 };
-const glanceTimes = {
-  holdCenter: 0.3,
-  reachLeft: 0.34,
-  holdLeft: 0.46,
-  backFromLeft: 0.5,
-  holdCenterAgain: 0.75,
-  reachRight: 0.79,
-  holdRight: 0.9,
-  backFromRight: 0.94,
-};
+const glances = [
+  { at: 0, x: glance.center },
+  { at: 0.3, x: glance.center },
+  { at: 0.34, x: glance.left },
+  { at: 0.46, x: glance.left },
+  { at: 0.5, x: glance.center },
+  { at: 0.75, x: glance.center },
+  { at: 0.79, x: glance.right },
+  { at: 0.9, x: glance.right },
+  { at: 0.94, x: glance.center },
+];
 export const heartEyeWander = {
-  x: [
-    glance.center,
-    glance.center,
-    glance.left,
-    glance.left,
-    glance.center,
-    glance.center,
-    glance.right,
-    glance.right,
-    glance.center,
-  ],
+  x: glances.map(frame => frame.x),
   transition: {
     duration: 7,
     ease: heartEaseInOut,
     repeat: Infinity,
-    times: [
-      0,
-      glanceTimes.holdCenter,
-      glanceTimes.reachLeft,
-      glanceTimes.holdLeft,
-      glanceTimes.backFromLeft,
-      glanceTimes.holdCenterAgain,
-      glanceTimes.reachRight,
-      glanceTimes.holdRight,
-      glanceTimes.backFromRight,
-    ],
+    times: [...glances.map(frame => frame.at), 1],
   },
 };
 

@@ -33,7 +33,7 @@ export function SceneExamples({ scene }: Props) {
         <Tabs
           defaultValue={sceneDevices[0].slug}
           onValueChange={() => {
-            playSound('viewChanged');
+            if (!isMuted) playSound('viewChanged');
           }}
         >
           <Column gap="md">

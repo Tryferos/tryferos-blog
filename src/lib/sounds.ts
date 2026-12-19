@@ -7,6 +7,7 @@ const sounds = {
   themeChanged: 'notification/popup',
   copied: 'notification/success',
   viewChanged: 'ui/button_squishy',
+  playbackPressed: 'ui/button_squishy',
   dialTick: 'ui/keystroke_medium',
   orderSuccess: 'ui/success_chime',
   confettiPop: 'ui/pop_open',

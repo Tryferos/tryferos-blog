@@ -10,6 +10,7 @@ import { IconButton } from '@/components/shared/IconButton';
 import { Row } from '@/components/shared/Row';
 import { Separator } from '@/components/ui/Separator';
 import { playbackStatuses } from '@/data/playback.statuses';
+import { playSound } from '@/lib/sounds';
 import type { PlaybackStatus } from '@/types/reward-scene.types';
 
 type Props = {
@@ -36,6 +37,11 @@ export function SceneExamplePlayback({
   const isPlaying = status === playbackStatuses.playing;
   const isPlayDisabled = isReducedMotion && !isPlaying;
 
+  function press(action: () => void) {
+    if (!isMuted) playSound('playbackPressed');
+    action();
+  }
+
   return (
     <fieldset
       className="scene-playback self-center"
@@ -49,7 +55,9 @@ export function SceneExamplePlayback({
           data-part="play"
           data-engaged={isPlaying}
           disabled={isPlayDisabled}
-          onClick={isPlaying ? onPause : onPlay}
+          onClick={() => {
+            press(isPlaying ? onPause : onPlay);
+          }}
         >
           {isPlaying ? <IconPlayerPauseFilled /> : <IconPlayerPlayFilled />}
         </IconButton>
@@ -58,7 +66,9 @@ export function SceneExamplePlayback({
           variant="playback"
           size="icon-playback"
           disabled={isReducedMotion}
-          onClick={onRestart}
+          onClick={() => {
+            press(onRestart);
+          }}
         >
           <IconRotateClockwise />
         </IconButton>
@@ -68,7 +78,10 @@ export function SceneExamplePlayback({
           variant="playback"
           size="icon-playback"
           aria-pressed={isMuted}
-          onClick={onToggleMute}
+          onClick={() => {
+            if (isMuted) playSound('playbackPressed');
+            onToggleMute();
+          }}
         >
           {isMuted ? <IconVolumeOff /> : <IconVolume />}
         </IconButton>

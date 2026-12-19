@@ -2,7 +2,8 @@ import * as blanketModel from '@/models/blanket.model';
 
 export function pullBlanket(svg: SVGSVGElement, icon: DOMRect, night: boolean) {
   const { width, height } = svg.getBoundingClientRect();
-  const frames = blanketModel.timeline({ width, height, icon, night });
+  const stage = { width, height, icon, night };
+  const frames = blanketModel.timeline(stage);
   const timing = {
     duration: blanketModel.duration(night),
     fill: 'both',
@@ -25,8 +26,10 @@ export function pullBlanket(svg: SVGSVGElement, icon: DOMRect, night: boolean) {
     svg.querySelector(`[data-leg=${side}]`)?.animate(steps[side], timing);
     svg.querySelector(`[data-eye=${side}]`)?.animate(looks[side], timing);
   }
-  for (const mark of svg.querySelectorAll('[data-effort]')) {
-    mark.animate(looks.effort, timing);
+  const { origins, drops } = blanketModel.droplets(stage);
+  svg.querySelector('[data-effort]')?.animate(origins, timing);
+  for (const mark of svg.querySelectorAll('[data-effort] path')) {
+    mark.animate(drops, timing);
   }
   const stitches = frames.map(frame => frame.hem);
   for (const path of svg.querySelectorAll('[data-hem] path')) {

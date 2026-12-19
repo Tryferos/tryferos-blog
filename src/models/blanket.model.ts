@@ -225,13 +225,31 @@ export function eyes(night: boolean) {
     })),
   ];
   return {
-    effort: keys.map(key => ({
-      offset: key.at,
-      easing: eyeEase,
-      opacity: key.effort,
-      transform: translate(key.effort * motion.effortDrift, 0),
-    })),
     left: keys.map(key => eyeStep(key, direction, 1)),
     right: keys.map(key => eyeStep(key, direction, -1)),
   };
+}
+
+export function droplets(stage: BlanketStage) {
+  const phase = phases(stage.night);
+  const tugs = stage.night ? blanketPoses.tugs.down : blanketPoses.tugs.up;
+  const origins = [];
+  const drops = [];
+  for (const tug of tugs) {
+    const { x, y } = landing(stage, tug);
+    const transform = `${translate(x, y)} ${stretch(motion.scale, motion.scale)}`;
+    for (const drop of blanketPoses.droplets) {
+      const offset = phase.pull(tug.at + drop.at);
+      origins.push({ offset, transform });
+      drops.push({
+        offset,
+        opacity: drop.opacity,
+        transform: translate(
+          drop.drift * motion.effortDrift,
+          -drop.rise * motion.effortDrift,
+        ),
+      });
+    }
+  }
+  return { origins, drops };
 }

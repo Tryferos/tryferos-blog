@@ -23,6 +23,14 @@ const brace = {
   size: 0.87,
   tilt: 5,
 };
+const secondBrace = {
+  at: 0.41,
+  easing: travel,
+  pull: 0.17,
+  slack: 0.2,
+  size: 0.82,
+  tilt: 8,
+};
 const release = {
   at: 1,
   easing: travel,
@@ -65,14 +73,7 @@ export const blanketPoses = {
       size: 1,
       tilt: -9,
     },
-    {
-      at: 0.41,
-      easing: travel,
-      pull: 0.17,
-      slack: 0.2,
-      size: 0.82,
-      tilt: 8,
-    },
+    secondBrace,
     {
       at: 0.513,
       easing: accelerate,
@@ -92,6 +93,13 @@ export const blanketPoses = {
     release,
   ],
   grab,
+  droplets: [
+    { at: -0.025, drift: 0, rise: 0, opacity: 0 },
+    { at: 0.015, drift: 0.25, rise: 0.125, opacity: 0.6 },
+    { at: 0.08, drift: 0.625, rise: 0.2, opacity: 0.45 },
+    { at: 0.15, drift: 1, rise: -0.125, opacity: 0 },
+  ],
+  tugs: { down: [brace], up: [brace, secondBrace] },
 };
 
 const perch = {
@@ -197,7 +205,7 @@ export const blanketLegs = {
   ],
 };
 
-const neutral = { effort: 0, angle: 0, x: 0, look: 0, open: 1 };
+const neutral = { angle: 0, x: 0, look: 0, open: 1 };
 const glance = {
   ...neutral,
   look: -motion.gaze,
@@ -207,7 +215,6 @@ const glance = {
 const grabLook = { ...neutral, look: -motion.gaze, open: 1.08 };
 const squint = {
   ...neutral,
-  effort: 0.6,
   angle: motion.squintAngle,
   open: 0.72,
   look: -motion.gaze,

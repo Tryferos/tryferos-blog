@@ -39,6 +39,17 @@ export function ThemeMascot({ night, large = false, className }: Props) {
       <g transform={night ? 'translate(16 24)' : 'translate(20 20)'}>
         {eyes.map(eye => (
           <g key={eye.side} transform={`translate(${String(eye.x)} 0)`}>
+            {large && (
+              <path
+                data-smile=""
+                d="M-2.6 1Q0 -4 2.6 1"
+                opacity="0"
+                fill="none"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                className="stroke-mascot-ink"
+              />
+            )}
             <ellipse
               data-eye={eye.side}
               rx="2"

@@ -299,7 +299,12 @@ export const orderCompletedBeats = {
 };
 
 export const blanketMotion = {
-  launchMilliseconds: 760,
+  launchMilliseconds: 940,
+  hop: 2,
+  crouch: 14,
+  arc: 68,
+  inset: 36,
+  glance: 1.4,
   downMilliseconds: 1400,
   upMilliseconds: 1700,
   hemStart: -18,

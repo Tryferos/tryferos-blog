@@ -24,4 +24,5 @@ export type BlanketBody = {
   size: number;
   tilt: number;
   reach: number;
+  raise: number;
 };

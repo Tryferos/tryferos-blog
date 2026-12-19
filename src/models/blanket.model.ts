@@ -118,7 +118,7 @@ function layers(
     head: transform(
       `${translate(body.x, body.y)} rotate(${String(body.tilt)}deg) ${stretch(scale, scale * size)}`,
     ),
-    arms: transform(`${body.grip} ${stretch(reach, reach * direction * size)}`),
+    arms: transform(`${body.grip} ${stretch(reach, direction * body.raise)}`),
     hands: transform(`${body.grip} scale(${String(reach)})`),
   };
 }
@@ -128,22 +128,26 @@ function launchFrame(stage: BlanketStage, key: LaunchKey, offset: number) {
   const direction = night ? 1 : -1;
   const target = landing(stage, blanketPoses.grab);
   const perch = icon.width / motion.viewBoxSize;
-  const x = lerp(icon.x + icon.width * half, target.x, key.travel);
+  const center = icon.x + icon.width * half;
+  const room = Math.min(center, stage.width - center);
+  const inset = Math.max(0, motion.inset - room) * key.reach;
+  const x = lerp(center - inset, target.x, key.travel);
   const y =
-    lerp(icon.y + icon.height * half, target.y, key.travel) -
-    key.lift +
-    direction * key.arc;
+    lerp(icon.y + icon.height * half - key.lift, target.y, key.travel) +
+    (direction * motion.arc * key.travel * (1 - key.travel)) / (half * half);
+  const raise = key.raise * lerp(direction, 1, key.travel);
   return layers(
     stage,
     sheet(stage, 0, 0),
     {
       x,
       y,
-      grip: translate(x, y),
+      grip: translate(x, y - direction * motion.reach * raise),
       scale: lerp(perch * key.grow, motion.scale, key.travel),
       size: key.size,
       tilt: key.tilt,
-      reach: 0,
+      reach: key.reach,
+      raise,
     },
     { offset, easing: key.easing },
   );
@@ -163,6 +167,7 @@ function pullFrame(stage: BlanketStage, pose: BlanketPose, offset: number) {
       size: pose.size,
       tilt: pose.tilt,
       reach: 1,
+      raise: pose.size,
     },
     { offset, easing: pose.easing },
   );
@@ -220,7 +225,13 @@ export function eyes(night: boolean) {
       at: phase.pull(key.at),
     })),
   ];
+  const smile = blanketEyes.smile.map(({ at, opacity }) => ({
+    offset: phase.launch(at),
+    opacity,
+    easing: eyeEase,
+  }));
   return {
+    smile,
     left: keys.map(key => eyeStep(key, 'left', direction)),
     right: keys.map(key => eyeStep(key, 'right', direction)),
   };

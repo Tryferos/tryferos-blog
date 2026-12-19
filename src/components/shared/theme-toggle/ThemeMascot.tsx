@@ -2,8 +2,8 @@ import { ThemeLegs } from './ThemeLegs';
 import { ThemeSun } from './ThemeSun';
 
 const eyes = [
-  { side: 'left', x: -5, squint: 'M-2 -2L1.5 0L-2 2' },
-  { side: 'right', x: 5, squint: 'M2 -2L-1.5 0L2 2' },
+  { side: 'left', x: -5 },
+  { side: 'right', x: 5 },
 ];
 
 type Props = { night: boolean; large?: boolean; className?: string };
@@ -39,18 +39,6 @@ export function ThemeMascot({ night, large = false, className }: Props) {
       <g transform={night ? 'translate(16 24)' : 'translate(20 20)'}>
         {eyes.map(eye => (
           <g key={eye.side} transform={`translate(${String(eye.x)} 0)`}>
-            {large && (
-              <path
-                data-squint={eye.side}
-                d={eye.squint}
-                className="stroke-mascot-ink"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2.4"
-                opacity="0"
-              />
-            )}
             <ellipse
               data-eye={eye.side}
               rx="2"

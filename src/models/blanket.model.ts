@@ -1,10 +1,17 @@
 import { blanketMotion as motion } from '@/data/motion.tokens';
-import { blanketEyes, blanketLegs, blanketPoses } from '@/data/blanket.poses';
+import {
+  blanketEyes,
+  blanketLaunch,
+  blanketLegs,
+  blanketPoses,
+} from '@/data/blanket.poses';
 import type {
+  BlanketBody,
   BlanketStage,
   BlanketPose,
   EyeKey,
   EyeSide,
+  LaunchKey,
   LegKey,
 } from '@/types/blanket.types';
 
@@ -14,9 +21,7 @@ const shoulder = 0.24;
 const fold = 0.3;
 const trailingCorner = 0.78;
 const eyeEase = 'cubic-bezier(0.22,1,0.36,1)';
-const lidFloor = 0.1;
 const widenSpread = 0.4;
-const squintBud = 0.6;
 
 function seam(stage: BlanketStage, y: number, slack: number) {
   const { width } = stage;
@@ -56,82 +61,165 @@ function stretch(x: number, y: number) {
   return `scale(${String(x)}, ${String(y)})`;
 }
 
-function frame(stage: BlanketStage, pose: BlanketPose) {
-  const { icon, width, height, night } = stage;
+function sheet(stage: BlanketStage, pull: number, slack: number) {
+  const { width, height, night } = stage;
   const direction = night ? 1 : -1;
-  const isLaunching = pose.at < blanketPoses.grip;
   const anchor = night ? 0 : height;
-  const edge = anchor + direction * (motion.hemStart + height * pose.pull);
-  const x = isLaunching ? icon.x + icon.width * half : width * half;
-  const y = isLaunching
-    ? icon.y + icon.height * half
-    : edge + direction * motion.reach * pose.size;
-  const scale = isLaunching ? icon.width / motion.viewBoxSize : motion.scale;
+  const edge = anchor + direction * (motion.hemStart + height * pull);
   const fabric = Math.min(height, width);
-  const curve = seam(stage, edge, direction * fabric * pose.slack);
+  const curve = seam(stage, edge, direction * fabric * slack);
   const far = night ? height : 0;
-  const grip = translate(x, isLaunching ? y : edge);
-  const reach = isLaunching ? 0 : 1;
-  const timing = { offset: pose.at, easing: pose.easing };
+  return {
+    edge,
+    curve,
+    clip: `path("${curve} L${String(width)} ${String(far)} H0Z")`,
+  };
+}
+
+function landing(stage: BlanketStage, pose: BlanketPose) {
+  const direction = stage.night ? 1 : -1;
+  const { edge } = sheet(stage, pose.pull, pose.slack);
+  return {
+    x: stage.width * half,
+    y: edge + direction * motion.reach * pose.size,
+  };
+}
+
+function lerp(from: number, to: number, amount: number) {
+  return from + (to - from) * amount;
+}
+
+function phases(night: boolean) {
+  const pull = night ? motion.downMilliseconds : motion.upMilliseconds;
+  const total = motion.launchMilliseconds + pull;
+  return {
+    launch: (at: number) => (at * motion.launchMilliseconds) / total,
+    pull: (at: number) => (motion.launchMilliseconds + at * pull) / total,
+  };
+}
+
+export function duration(night: boolean) {
+  const pull = night ? motion.downMilliseconds : motion.upMilliseconds;
+  return motion.launchMilliseconds + pull;
+}
+
+function layers(
+  stage: BlanketStage,
+  cloth: ReturnType<typeof sheet>,
+  body: BlanketBody,
+  timing: { offset: number; easing: string },
+) {
+  const direction = stage.night ? 1 : -1;
+  const { reach, scale, size } = body;
   const transform = (value: string) => ({ ...timing, transform: value });
   return {
-    clip: {
-      ...timing,
-      clipPath: `path("${curve} L${String(width)} ${String(far)} H0Z")`,
-    },
-    hem: { ...timing, d: `path("${curve}")` },
+    clip: { ...timing, clipPath: cloth.clip },
+    hem: { ...timing, d: `path("${cloth.curve}")` },
     head: transform(
-      `${translate(x, y)} rotate(${String(pose.tilt)}deg) ${stretch(scale, scale * pose.size)}`,
+      `${translate(body.x, body.y)} rotate(${String(body.tilt)}deg) ${stretch(scale, scale * size)}`,
     ),
-    arms: transform(`${grip} ${stretch(reach, reach * direction * pose.size)}`),
-    hands: transform(`${grip} scale(${String(reach)})`),
+    arms: transform(`${body.grip} ${stretch(reach, reach * direction * size)}`),
+    hands: transform(`${body.grip} scale(${String(reach)})`),
   };
+}
+
+function launchFrame(stage: BlanketStage, key: LaunchKey, offset: number) {
+  const { icon, night } = stage;
+  const direction = night ? 1 : -1;
+  const target = landing(stage, blanketPoses.grab);
+  const perch = icon.width / motion.viewBoxSize;
+  const x = lerp(icon.x + icon.width * half, target.x, key.travel);
+  const y =
+    lerp(icon.y + icon.height * half, target.y, key.travel) -
+    key.lift +
+    direction * key.arc;
+  return layers(
+    stage,
+    sheet(stage, 0, 0),
+    {
+      x,
+      y,
+      grip: translate(x, y),
+      scale: lerp(perch * key.grow, motion.scale, key.travel),
+      size: key.size,
+      tilt: key.tilt,
+      reach: 0,
+    },
+    { offset, easing: key.easing },
+  );
+}
+
+function pullFrame(stage: BlanketStage, pose: BlanketPose, offset: number) {
+  const cloth = sheet(stage, pose.pull, pose.slack);
+  const { x, y } = landing(stage, pose);
+  return layers(
+    stage,
+    cloth,
+    {
+      x,
+      y,
+      grip: translate(x, cloth.edge),
+      scale: motion.scale,
+      size: pose.size,
+      tilt: pose.tilt,
+      reach: 1,
+    },
+    { offset, easing: pose.easing },
+  );
 }
 
 export function timeline(stage: BlanketStage) {
   const poses = stage.night ? blanketPoses.down : blanketPoses.up;
-  return poses.map(pose => frame(stage, pose));
+  const phase = phases(stage.night);
+  return [
+    ...blanketLaunch.map(key => launchFrame(stage, key, phase.launch(key.at))),
+    ...poses.map(pose => pullFrame(stage, pose, phase.pull(pose.at))),
+  ];
 }
 
-function legStep(angle: number, key: LegKey) {
+function legStep(angle: number, offset: number, key: LegKey) {
   return {
-    offset: key.at,
+    offset,
     easing: legEase,
     transform: `rotate(${String(angle)}deg) scale(${String(key.size)})`,
   };
 }
 
 export function legs(night: boolean) {
-  const keys = night ? blanketLegs.down : blanketLegs.up;
+  const phase = phases(night);
+  const keys = [
+    ...blanketLegs.launch.map(key => ({ ...key, at: phase.launch(key.at) })),
+    ...(night ? blanketLegs.down : blanketLegs.up).map(key => ({
+      ...key,
+      at: phase.pull(key.at),
+    })),
+  ];
   return {
-    left: keys.map(key => legStep(key.left, key)),
-    right: keys.map(key => legStep(key.right, key)),
+    left: keys.map(key => legStep(key.left, key.at, key)),
+    right: keys.map(key => legStep(key.right, key.at, key)),
   };
 }
 
 function eyeStep(key: EyeKey, side: EyeSide, direction: number) {
   const open = key[side];
-  const isShut = open === 0;
-  const timing = { offset: key.at, easing: eyeEase };
-  const shift = translate(key.x, direction * motion.gaze * key.look);
   const widen = 1 + Math.max(open - 1, 0) * widenSpread;
   return {
-    eye: {
-      ...timing,
-      opacity: isShut ? 0 : 1,
-      transform: `${shift} ${stretch(widen, Math.max(open, lidFloor))}`,
-    },
-    squint: {
-      ...timing,
-      opacity: isShut ? 1 : 0,
-      transform: `${shift} scale(${String(isShut ? 1 : squintBud)})`,
-    },
+    offset: key.at,
+    easing: eyeEase,
+    transform: `${translate(key.x, direction * motion.gaze * key.look)} ${stretch(widen, open)}`,
   };
 }
 
 export function eyes(night: boolean) {
-  const keys = night ? blanketEyes.down : blanketEyes.up;
+  const phase = phases(night);
   const direction = night ? 1 : -1;
+  const keys = [
+    ...blanketEyes.launch.map(key => ({ ...key, at: phase.launch(key.at) })),
+    ...(night ? blanketEyes.down : blanketEyes.up).map(key => ({
+      ...key,
+      at: phase.pull(key.at),
+    })),
+  ];
   return {
     left: keys.map(key => eyeStep(key, 'left', direction)),
     right: keys.map(key => eyeStep(key, 'right', direction)),

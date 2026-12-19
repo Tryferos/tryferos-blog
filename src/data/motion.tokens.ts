@@ -299,8 +299,9 @@ export const orderCompletedBeats = {
 };
 
 export const blanketMotion = {
-  downMilliseconds: 1800,
-  upMilliseconds: 2200,
+  launchMilliseconds: 760,
+  downMilliseconds: 1400,
+  upMilliseconds: 1700,
   hemStart: -18,
   reach: 58,
   span: 32,

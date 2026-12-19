@@ -15,7 +15,7 @@ export function ThemeBlanket({ night, ref }: Props) {
     >
       <g data-hem="" fill="none">
         <path strokeWidth="30" className="stroke-mascot-ink/15" />
-        <path strokeWidth="24" className="stroke-mascot-moon" />
+        <path strokeWidth="24" className="stroke-primary" />
         <path strokeWidth="18" className="stroke-mascot-ink/20" />
         <path
           strokeWidth="2"

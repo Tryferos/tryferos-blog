@@ -1,5 +1,6 @@
 import type {
   FilteredSearch,
+  IndexedSearchEntry,
   IndexedSearchGroup,
   SearchGroupOf,
   SearchLink,
@@ -53,7 +54,7 @@ export function filterSearchGroups<Link extends SearchLink>(
 
 function collectMatchedLinks<Link extends SearchLink>(
   group: SearchGroupOf<Link>,
-  entries: { link: Link; searchText: string }[],
+  entries: IndexedSearchEntry<Link>[],
   query: string,
   entryByHref: Map<string, SearchMatch<Link>>,
 ): Link[] {

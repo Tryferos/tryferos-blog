@@ -1,8 +1,8 @@
 import { ScrollArea } from '@/components/ui/ScrollArea';
 import { Separator } from '@/components/ui/Separator';
 import type {
-  SearchGroupOf,
   SearchLink,
+  SearchMatch,
   SearchRenderers,
 } from '@/types/search.types';
 
@@ -10,7 +10,7 @@ type Props<Link extends SearchLink> = Pick<
   SearchRenderers<Link>,
   'renderPreview'
 > & {
-  activeEntry?: { group: SearchGroupOf<Link>; link: Link };
+  activeEntry?: SearchMatch<Link>;
   onNavigate: () => void;
 };
 

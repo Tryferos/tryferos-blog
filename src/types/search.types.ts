@@ -50,9 +50,14 @@ export type SearchMatch<Link extends SearchLink> = {
   link: Link;
 };
 
+export type IndexedSearchEntry<Link extends SearchLink> = {
+  link: Link;
+  searchText: string;
+};
+
 export type IndexedSearchGroup<Link extends SearchLink> = {
   group: SearchGroupOf<Link>;
-  entries: { link: Link; searchText: string }[];
+  entries: IndexedSearchEntry<Link>[];
 };
 
 export type FilteredSearch<Link extends SearchLink> = {

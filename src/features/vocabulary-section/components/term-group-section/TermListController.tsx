@@ -126,7 +126,8 @@ function markCopied(
   const timer = window.setTimeout(() => {
     button.removeAttribute('data-copied');
     timers.delete(button);
-    setLiveStatus('');
+    const hasActiveCopies = timers.size > 0;
+    if (!hasActiveCopies) setLiveStatus('');
   }, copiedConfirmationMilliseconds);
   timers.set(button, timer);
 }

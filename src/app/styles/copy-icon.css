@@ -1,0 +1,109 @@
+@keyframes term-highlight-flash {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@utility term-highlight-flash {
+  animation: term-highlight-flash 0.9s ease-out both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@utility copy-icon-swap {
+  & > * {
+    transition:
+      opacity 0.3s var(--ease-out-quint),
+      scale 0.3s var(--ease-out-quint),
+      filter 0.3s var(--ease-out-quint);
+  }
+
+  & > [data-copy-state='copied'] {
+    opacity: 0;
+    scale: 0.6;
+    filter: blur(4px);
+  }
+
+  &[data-copied] > [data-copy-state='idle'],
+  [data-copied] & > [data-copy-state='idle'] {
+    opacity: 0;
+    scale: 0.6;
+    filter: blur(4px);
+  }
+
+  &[data-copied] > [data-copy-state='copied'],
+  [data-copied] & > [data-copy-state='copied'] {
+    opacity: 1;
+    scale: 1;
+    filter: blur(0px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & > * {
+      transition: none;
+    }
+  }
+}
+
+@utility copy-icon-mask {
+  position: relative;
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    transition:
+      opacity 0.3s var(--ease-out-quint),
+      scale 0.3s var(--ease-out-quint),
+      filter 0.3s var(--ease-out-quint);
+  }
+
+  &::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666'/%3E%3Cpath d='M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1'/%3E%3C/svg%3E");
+  }
+
+  &::after {
+    opacity: 0;
+    scale: 0.6;
+    filter: blur(4px);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E");
+  }
+
+  [data-copied] &::before {
+    opacity: 0;
+    scale: 0.6;
+    filter: blur(4px);
+  }
+
+  [data-copied] &::after {
+    opacity: 1;
+    scale: 1;
+    filter: blur(0px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before,
+    &::after {
+      transition: none;
+    }
+  }
+}

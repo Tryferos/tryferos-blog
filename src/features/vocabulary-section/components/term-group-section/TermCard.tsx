@@ -1,79 +1,68 @@
 import { IconArrowRight, IconPhoto, IconSparkles } from '@tabler/icons-react';
 
-import { CopyButton } from '@/components/shared/CopyButton';
 import { Link } from '@/components/shared/Link';
 import { Spacer } from '@/components/shared/Spacer';
 import { Item } from '@/components/ui/Item';
-import { copySources, termOpenTriggers } from '@/data/analytics.events';
-import { sectionTermGroups } from '@/data/vocabulary/section.term-groups';
-import { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
-import * as vocabularySectionModel from '@/models/vocabulary-section.model';
-import * as termModel from '@/models/term.model';
+import { termOpenTriggers } from '@/data/analytics.events';
+import type { VocabularySectionSlug } from '@/types/vocabulary.types';
+
+import type { SerializedTermItem } from '../../types/serialized-term.types';
+import { TermCopyButton } from './TermCopyButton';
 import { TermDetailLink } from './TermDetailLink';
 import { TermMedia } from './TermMedia';
-import type { TrackedTerm } from '@/types/analytics.types';
-import type {
-  Term,
-  TermBreakdown,
-  TermExample,
-} from '@/types/vocabulary.types';
 
 type Props = {
-  term: Term;
-  example?: TermExample;
-  breakdown?: TermBreakdown;
-  plateHref: string;
-  detailHref?: string;
-  trackedTerm: TrackedTerm;
+  sectionSlug: VocabularySectionSlug;
+  term: SerializedTermItem;
+  isDeferred: boolean;
 };
 
-export function TermCard({
-  term,
-  example,
-  breakdown,
-  plateHref,
-  detailHref,
-  trackedTerm,
-}: Props) {
-  const related = relatedLink(term.related);
+export function TermCard({ sectionSlug, term, isDeferred }: Props) {
+  const trackedTerm = { section: sectionSlug, term: term.id };
+  const isBreakdown = term.isBreakdown === true;
+  const hasExample = term.exampleLabel !== undefined;
+
   return (
     <Item variant="plain" size="flush" className="items-start">
       <Item.Header>
         <div className="collapsible w-full group-data-[view=names]/term-view:collapsed group-data-[view=text]/term-view:collapsed">
           <TermMedia
-            scene={breakdown?.scene}
-            plateHref={plateHref}
-            detailHref={detailHref}
+            scene={term.scene}
+            plateHref={term.plateHref}
+            detailHref={term.detailHref}
             trackedTerm={trackedTerm}
+            isDeferred={isDeferred}
           />
           <Spacer size="sm" />
         </div>
       </Item.Header>
       <Item.Content>
         <Item.Title size="lg-static">
-          <CopyButton value={term.name} source={copySources.termName}>
-            {term.name}
-          </CopyButton>
+          <TermCopyButton value={term.name}>{term.name}</TermCopyButton>
         </Item.Title>
         <div className="collapsible group-data-[view=names]/term-view:collapsed">
           <Item.Description variant="detail">
             {term.meaning}
-            {related && (
+            {term.related && (
               <>
                 {' '}
-                <Link size="inline" className="mx-0 px-0" href={related.href}>
-                  {related.name}
+                <Link
+                  size="inline"
+                  className="mx-0 px-0"
+                  href={term.related.href}
+                >
+                  {term.related.name}
                   <IconArrowRight />
                 </Link>
               </>
             )}
           </Item.Description>
         </div>
-        {breakdown && detailHref !== undefined && (
+        {isBreakdown && term.detailHref !== undefined && (
           <>
             <Spacer size="xs" />
             <TermDetailLink
-              href={detailHref}
+              href={term.detailHref}
               trackedTerm={trackedTerm}
               trigger={termOpenTriggers.breakdownLink}
               variant="outline"
@@ -87,11 +76,11 @@ export function TermCard({
             </TermDetailLink>
           </>
         )}
-        {example && detailHref !== undefined && (
+        {hasExample && term.detailHref !== undefined && (
           <>
             <Spacer size="xs" />
             <TermDetailLink
-              href={detailHref}
+              href={term.detailHref}
               trackedTerm={trackedTerm}
               trigger={termOpenTriggers.examplesLink}
               variant="outline"
@@ -100,7 +89,7 @@ export function TermCard({
               prefetch
             >
               <IconPhoto />
-              {example.linkLabel ?? <>{example.shots.length} examples</>}
+              {term.exampleLabel}
               <IconArrowRight />
             </TermDetailLink>
           </>
@@ -108,16 +97,4 @@ export function TermCard({
       </Item.Content>
     </Item>
   );
-}
-
-function relatedLink(related: Term['related']) {
-  if (related === undefined) return undefined;
-  const section = vocabularySectionModel.find(
-    vocabularySections,
-    related.section,
-  );
-  const match = termModel.find(sectionTermGroups[related.section], related.id);
-  const isMissing = !section || !match;
-  if (isMissing) return undefined;
-  return termModel.link(section, match.group, match.term);
 }

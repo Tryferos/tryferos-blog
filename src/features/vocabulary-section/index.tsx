@@ -9,12 +9,14 @@ import { SectionHeader } from './components/SectionHeader';
 import { TermGroupList } from './components/term-group-section/TermGroupList';
 import { TermViewSwitch } from './components/TermViewSwitch';
 import { TermViewTabs } from './components/TermViewTabs';
+import { serializeTermGroups } from './lib/serialize-term-groups';
 import { VocabularySectionSidebar } from './vocabulary-section.sidebar';
 
 type Props = { section: VocabularySection };
 
 export function VocabularySectionScreen({ section }: Props) {
   const termGroups = sectionTermGroups[section.slug];
+  const serializedGroups = serializeTermGroups(section, termGroups);
 
   return (
     <PageMain>
@@ -26,7 +28,7 @@ export function VocabularySectionScreen({ section }: Props) {
       <SectionHeader section={section} />
       <Spacer size="2xl" />
       <TermViewTabs className="lg:flex-row lg:items-start lg:justify-between">
-        <TermGroupList section={section} groups={termGroups} />
+        <TermGroupList sectionSlug={section.slug} groups={serializedGroups} />
         <VocabularySectionSidebar groups={termGroups}>
           <TermViewSwitch />
         </VocabularySectionSidebar>

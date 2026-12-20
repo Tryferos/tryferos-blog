@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
@@ -53,7 +54,7 @@ const buttonVariants = cva(
   },
 );
 
-function Button({
+function ButtonRoot({
   className,
   variant = 'default',
   size = 'default',
@@ -67,6 +68,26 @@ function Button({
     />
   );
 }
+
+function StaticButton({
+  className,
+  variant = 'default',
+  size = 'default',
+  ...props
+}: ComponentProps<'button'> & VariantProps<typeof buttonVariants>) {
+  return (
+    <button
+      type="button"
+      data-slot="button"
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  );
+}
+
+const Button = Object.assign(ButtonRoot, {
+  Static: StaticButton,
+});
 
 export { Button };
 export { buttonVariants };

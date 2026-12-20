@@ -1,21 +1,27 @@
-import { Column } from '@/components/shared/Column';
-import type { TermGroup, VocabularySection } from '@/types/vocabulary.types';
+'use client';
 
+import type { VocabularySectionSlug } from '@/types/vocabulary.types';
+
+import type { SerializedTermGroup } from '../../types/serialized-term.types';
 import { TermGroupSection } from './TermGroupSection';
+import { TermListController } from './TermListController';
 
-type Props = { section: VocabularySection; groups: TermGroup[] };
+type Props = {
+  sectionSlug: VocabularySectionSlug;
+  groups: SerializedTermGroup[];
+};
 
-export function TermGroupList({ section, groups }: Props) {
+export function TermGroupList({ sectionSlug, groups }: Props) {
   return (
-    <Column gap="2xl" className="min-w-0 flex-1">
+    <TermListController>
       {groups.map((group, position) => (
         <TermGroupSection
           key={group.slug}
-          section={section}
+          sectionSlug={sectionSlug}
           group={group}
           position={position}
         />
       ))}
-    </Column>
+    </TermListController>
   );
 }

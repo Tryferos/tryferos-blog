@@ -1,5 +1,3 @@
-import type { TargetAndTransition, Transition } from 'motion/react';
-
 export const revealOffsetPixels = { header: 8, section: 12 };
 export const headerToggleScrollPixels = 8;
 export const arrowTrailSlidePixels = 2;
@@ -15,16 +13,9 @@ export const selectedSegmentTransition = {
   duration: 0.3,
 } as const;
 
-export const copyIconShown = { opacity: 1, scale: 1, filter: 'blur(0px)' };
-export const copyIconHidden = { opacity: 0, scale: 0.6, filter: 'blur(4px)' };
-const easeOutQuint = { x1: 0.22, y1: 1, x2: 0.36, y2: 1 };
-
-export const copyIconTransition = {
-  duration: 0.3,
-  ease: [easeOutQuint.x1, easeOutQuint.y1, easeOutQuint.x2, easeOutQuint.y2],
-} as const;
 export const copiedConfirmationMilliseconds = 3000;
 
+const easeOutQuint = { x1: 0.22, y1: 1, x2: 0.36, y2: 1 };
 export const illustrationHidden = { opacity: 0 };
 export const illustrationShown = { opacity: 1 };
 export const illustrationRevealTransition = {
@@ -208,22 +199,6 @@ export const connectBubbleVisibleMilliseconds = 10_000;
 export const connectBubbleHidden = { opacity: 0, x: connectLift, scale: 0.8 };
 export const connectBubbleShown = { opacity: 1, x: 0, scale: 1 };
 export const connectBubbleExit = { opacity: 0, x: connectNudge, scale: 0.9 };
-
-const termHighlightKeyframeAt = { shown: 0.15, fading: 0.45 };
-
-export const termHighlightFlash = {
-  animate: { opacity: [0, 1, 1, 0] },
-  transition: {
-    duration: 0.9,
-    times: [
-      0,
-      termHighlightKeyframeAt.shown,
-      termHighlightKeyframeAt.fading,
-      1,
-    ],
-    ease: 'easeOut',
-  },
-} satisfies { animate: TargetAndTransition; transition: Transition };
 
 export const termViewSettleMilliseconds = 600;
 export const dialTickStaggerMilliseconds = 45;

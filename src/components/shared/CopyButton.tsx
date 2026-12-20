@@ -1,19 +1,12 @@
 'use client';
 
 import { IconCheck, IconCopy } from '@tabler/icons-react';
-import { AnimatePresence, LazyMotion, domAnimation } from 'motion/react';
-import * as m from 'motion/react-m';
 import type { ReactNode } from 'react';
 import { toast } from 'sonner';
 
 import { IconButton } from '@/components/shared/IconButton';
 import { Button } from '@/components/ui/Button';
-import {
-  copiedConfirmationMilliseconds,
-  copyIconHidden,
-  copyIconShown,
-  copyIconTransition,
-} from '@/data/motion.tokens';
+import { copiedConfirmationMilliseconds } from '@/data/motion.tokens';
 import { analyticsEvents } from '@/data/analytics.events';
 import { useStateMachine } from '@/hooks/useStateMachine';
 import { track } from '@/lib/analytics';
@@ -66,7 +59,7 @@ export function CopyButton({ value, source, children }: Props) {
   };
 
   return (
-    <LazyMotion features={domAnimation} strict>
+    <>
       {hasLabel ? (
         <Button variant="ghost" size="inline" onClick={copy}>
           {children}
@@ -88,7 +81,7 @@ export function CopyButton({ value, source, children }: Props) {
       <span aria-live="polite" className="sr-only">
         {isCopied ? 'Copied' : ''}
       </span>
-    </LazyMotion>
+    </>
   );
 }
 
@@ -100,19 +93,17 @@ function CopyIcon({ isCopied, className }: CopyIconProps) {
       aria-hidden
       data-icon="inline-end"
       data-copied={isCopied || undefined}
-      className={cn('grid *:col-start-1 *:row-start-1', className)}
+      className={cn(
+        'copy-icon-swap grid *:col-start-1 *:row-start-1',
+        className,
+      )}
     >
-      <AnimatePresence initial={false}>
-        <m.span
-          key={isCopied ? 'copied' : 'copy'}
-          initial={copyIconHidden}
-          animate={copyIconShown}
-          exit={copyIconHidden}
-          transition={copyIconTransition}
-        >
-          {isCopied ? <IconCheck /> : <IconCopy />}
-        </m.span>
-      </AnimatePresence>
+      <span data-copy-state="idle">
+        <IconCopy />
+      </span>
+      <span data-copy-state="copied">
+        <IconCheck />
+      </span>
     </span>
   );
 }

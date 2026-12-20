@@ -5,6 +5,9 @@ import type { RewardScene } from '@/types/vocabulary.types';
 
 import { TermMediaLink } from './TermMediaLink';
 
+const plateFrameClassName =
+  'relative aspect-5/3 w-full overflow-hidden rounded-lg bg-plate-paper';
+
 const HoverReplayScene = lazy(() =>
   import('@/components/reward-scene/HoverReplayScene').then(module => ({
     default: module.HoverReplayScene,
@@ -16,7 +19,7 @@ type Props = {
   plateHref: string;
   detailHref?: string;
   trackedTerm: TrackedTerm;
-  isDeferred?: boolean;
+  isDeferred: boolean;
 };
 
 export function TermMedia({
@@ -24,7 +27,7 @@ export function TermMedia({
   plateHref,
   detailHref,
   trackedTerm,
-  isDeferred = false,
+  isDeferred,
 }: Props) {
   if (detailHref === undefined) {
     return (
@@ -47,17 +50,13 @@ type TermVisualProps = {
 function TermVisual({ scene, plateHref, isDeferred }: TermVisualProps) {
   if (scene !== undefined) {
     return (
-      <Suspense
-        fallback={
-          <div className="relative aspect-5/3 w-full overflow-hidden rounded-lg bg-plate-paper" />
-        }
-      >
+      <Suspense fallback={<div className={plateFrameClassName} />}>
         <HoverReplayScene scene={scene} />
       </Suspense>
     );
   }
   return (
-    <div className="relative aspect-5/3 w-full overflow-hidden rounded-lg bg-plate-paper">
+    <div className={plateFrameClassName}>
       <svg
         viewBox="0 0 120 72"
         aria-hidden

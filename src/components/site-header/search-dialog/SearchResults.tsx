@@ -48,12 +48,13 @@ export function SearchResults<Link extends SearchLink>({
     const sentinel = sentinelRef.current;
     if (!hasMore || !sentinel) return undefined;
 
+    const viewport = sentinel.closest('[data-slot="scroll-area-viewport"]');
     const observer = new IntersectionObserver(
       entries => {
         const isVisible = entries.some(entry => entry.isIntersecting);
         if (isVisible) onLoadMore();
       },
-      { rootMargin: loadMoreMargin },
+      { root: viewport, rootMargin: loadMoreMargin },
     );
     observer.observe(sentinel);
     return () => {

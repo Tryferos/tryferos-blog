@@ -14,6 +14,7 @@ import type {
 const keys = { backspace: 'Backspace' } as const;
 const initialVisibleCount = 50;
 const visibleCountStep = 50;
+const preloadThreshold = 5;
 
 export function useSearchState<Link extends SearchLink>(
   open: boolean,
@@ -46,9 +47,21 @@ export function useSearchState<Link extends SearchLink>(
   );
   const filtered = filterSearchGroups(indexed, search);
   const renderedGroups = sliceSearchGroups(filtered.groups, visibleLimit);
-  const activeHref = filtered.entryByHref.has(selectedHref)
+  const renderedHrefs = collectRenderedHrefs(renderedGroups);
+  const hasMore = filtered.totalCount > visibleLimit;
+  const activeHref = renderedHrefs.includes(selectedHref)
     ? selectedHref
     : filtered.firstHref;
+
+  const selectHref = (href: string) => {
+    setSelectedHref(href);
+    const index = renderedHrefs.indexOf(href);
+    const isNearEnd =
+      hasMore &&
+      index !== -1 &&
+      index >= renderedHrefs.length - preloadThreshold;
+    if (isNearEnd) setVisibleLimit(current => current + visibleCountStep);
+  };
 
   return {
     inputRef,
@@ -57,19 +70,21 @@ export function useSearchState<Link extends SearchLink>(
     filtered,
     renderedGroups,
     activeHref,
-    hasMore: filtered.totalCount > visibleLimit,
-    setSelectedHref,
+    hasMore,
+    setSelectedHref: selectHref,
     updateSearch: (value: string) => {
       setSearch(value);
       setVisibleLimit(initialVisibleCount);
     },
     searchAll: () => {
       setIsScoped(false);
+      setSelectedHref('');
       setVisibleLimit(initialVisibleCount);
       inputRef.current?.focus();
     },
     clearSearch: () => {
       setSearch('');
+      setSelectedHref('');
       setVisibleLimit(initialVisibleCount);
       inputRef.current?.focus();
     },
@@ -80,7 +95,14 @@ export function useSearchState<Link extends SearchLink>(
       const shouldLeave = event.key === keys.backspace && search.length === 0;
       if (!shouldLeave) return;
       setIsScoped(false);
+      setSelectedHref('');
       setVisibleLimit(initialVisibleCount);
     },
   };
+}
+
+function collectRenderedHrefs<Link extends SearchLink>(
+  groups: SearchGroupOf<Link>[],
+) {
+  return groups.flatMap(group => group.links.map(link => link.href));
 }

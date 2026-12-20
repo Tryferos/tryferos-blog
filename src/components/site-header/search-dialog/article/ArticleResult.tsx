@@ -14,14 +14,9 @@ import { ArticleAvailability } from './ArticleAvailability.shared';
 
 type Props = SearchResultProps<ArticleLink>;
 
-export function ArticleResult({ group, link, search, onSelect }: Props) {
+export function ArticleResult({ link, search, onSelect }: Props) {
   return (
-    <Command.Item
-      value={link.href}
-      keywords={[group.title, link.title, link.description]}
-      onSelect={onSelect}
-      variant="card"
-    >
+    <Command.Item value={link.href} onSelect={onSelect} variant="card">
       <Image
         src={link.illustration.src}
         alt=""

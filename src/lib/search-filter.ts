@@ -27,7 +27,6 @@ export function filterSearchGroups<Link extends SearchLink>(
   const query = rawQuery.trim().toLowerCase();
   const matchedGroups: SearchGroupOf<Link>[] = [];
   const entryByHref = new Map<string, SearchMatch<Link>>();
-  let firstHref = '';
 
   for (const { group, entries } of indexedGroups) {
     const matchedLinks = collectMatchedLinks(
@@ -39,15 +38,12 @@ export function filterSearchGroups<Link extends SearchLink>(
     const hasMatches = matchedLinks.length > 0;
     if (!hasMatches) continue;
     matchedGroups.push({ title: group.title, links: matchedLinks });
-    const hasFirstHref = firstHref !== '';
-    const firstMatch = matchedLinks[0];
-    if (!hasFirstHref && firstMatch !== undefined) firstHref = firstMatch.href;
   }
 
   return {
     groups: matchedGroups,
     entryByHref,
-    firstHref,
+    firstHref: matchedGroups[0]?.links[0]?.href ?? '',
     totalCount: entryByHref.size,
   };
 }

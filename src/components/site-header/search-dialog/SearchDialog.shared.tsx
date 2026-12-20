@@ -67,6 +67,7 @@ export function SearchDialog<Link extends SearchLink>({
         <div className="flex min-h-0 flex-1">
           <SearchResults
             groups={renderedGroups}
+            activeHref={activeHref}
             totalCount={filtered.totalCount}
             hasMore={state.hasMore}
             onLoadMore={state.loadMore}

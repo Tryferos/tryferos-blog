@@ -19,6 +19,7 @@ type Props<Link extends SearchLink> = Pick<
   'renderResult'
 > & {
   groups: SearchGroupOf<Link>[];
+  activeHref: string;
   totalCount: number;
   hasMore: boolean;
   onLoadMore: () => void;
@@ -31,6 +32,7 @@ type Props<Link extends SearchLink> = Pick<
 
 export function SearchResults<Link extends SearchLink>({
   groups,
+  activeHref,
   totalCount,
   hasMore,
   onLoadMore,
@@ -41,8 +43,19 @@ export function SearchResults<Link extends SearchLink>({
   wider,
   renderResult,
 }: Props<Link>) {
+  const listRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const hasResults = totalCount > 0;
+
+  useEffect(() => {
+    const hasActiveHref = activeHref !== '';
+    if (!hasActiveHref) return;
+    listRef.current
+      ?.querySelector(
+        `[data-slot="command-item"][data-value="${CSS.escape(activeHref)}"]`,
+      )
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [activeHref]);
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
@@ -77,7 +90,7 @@ export function SearchResults<Link extends SearchLink>({
 
   return (
     <ScrollArea className="min-h-0 min-w-0 flex-1 md:w-96 md:flex-none">
-      <Command.List variant="pane">
+      <Command.List ref={listRef} variant="pane">
         {groups.map(group => (
           <Command.Group
             key={group.title}

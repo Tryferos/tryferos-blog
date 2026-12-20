@@ -1,6 +1,6 @@
 'use client';
 
-import type { SearchGroup } from '@/types/content.types';
+import type { ArticleLink, SearchGroup } from '@/types/content.types';
 
 import { SearchLauncher } from './SearchLauncher.shared';
 import { ArticlePreview } from './search-dialog/article/ArticlePreview';
@@ -24,10 +24,15 @@ export function ArticleSearch({ groups }: Props) {
           {...controls}
           copy={articleSearchCopy}
           groups={groups}
+          getSearchText={articleSearchText}
           renderResult={props => <ArticleResult {...props} />}
           renderPreview={props => <ArticlePreview {...props} />}
         />
       )}
     </SearchLauncher>
   );
+}
+
+function articleSearchText(groupTitle: string, link: ArticleLink) {
+  return `${groupTitle} ${link.title} ${link.description}`;
 }

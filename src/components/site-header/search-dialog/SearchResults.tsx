@@ -1,9 +1,7 @@
-import { Fragment } from 'react';
-import { useCommandState } from 'cmdk';
+import { Fragment, useEffect, useRef } from 'react';
 
 import { Command } from '@/components/ui/Command';
 import { ScrollArea } from '@/components/ui/ScrollArea';
-import { cn } from 'cn';
 import type {
   SearchCopy,
   SearchGroupOf,
@@ -14,11 +12,16 @@ import type {
 
 import { SearchEmpty } from './SearchEmpty';
 
+const loadMoreMargin = '200px';
+
 type Props<Link extends SearchLink> = Pick<
   SearchRenderers<Link>,
   'renderResult'
 > & {
   groups: SearchGroupOf<Link>[];
+  totalCount: number;
+  hasMore: boolean;
+  onLoadMore: () => void;
   search: string;
   noun: SearchCopy['noun'];
   onSelect: (href: string) => void;
@@ -28,6 +31,9 @@ type Props<Link extends SearchLink> = Pick<
 
 export function SearchResults<Link extends SearchLink>({
   groups,
+  totalCount,
+  hasMore,
+  onLoadMore,
   search,
   noun,
   onSelect,
@@ -35,40 +41,57 @@ export function SearchResults<Link extends SearchLink>({
   wider,
   renderResult,
 }: Props<Link>) {
-  const hasResults = useCommandState(state => state.filtered.count > 0);
-  return (
-    <>
-      <ScrollArea
-        className={cn(
-          'min-h-0 min-w-0 flex-1',
-          hasResults && 'md:w-96 md:flex-none',
-          !hasResults && 'hidden',
-        )}
-      >
-        <Command.List variant="pane">
-          {groups.map(group => (
-            <Command.Group
-              key={group.title}
-              heading={group.title}
-              variant="strong"
-            >
-              {group.links.map(link => (
-                <Fragment key={link.href}>
-                  {renderResult({ group, link, search, onSelect })}
-                </Fragment>
-              ))}
-            </Command.Group>
-          ))}
-        </Command.List>
-      </ScrollArea>
-      <Command.Empty variant="bare" className="min-w-0 flex-1">
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const hasResults = totalCount > 0;
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!hasMore || !sentinel) return undefined;
+
+    const observer = new IntersectionObserver(
+      entries => {
+        const isVisible = entries.some(entry => entry.isIntersecting);
+        if (isVisible) onLoadMore();
+      },
+      { rootMargin: loadMoreMargin },
+    );
+    observer.observe(sentinel);
+    return () => {
+      observer.disconnect();
+    };
+  }, [hasMore, onLoadMore]);
+
+  if (!hasResults) {
+    return (
+      <div className="min-w-0 flex-1">
         <SearchEmpty
           search={search}
           noun={noun}
           onClear={onClear}
           wider={wider}
         />
-      </Command.Empty>
-    </>
+      </div>
+    );
+  }
+
+  return (
+    <ScrollArea className="min-h-0 min-w-0 flex-1 md:w-96 md:flex-none">
+      <Command.List variant="pane">
+        {groups.map(group => (
+          <Command.Group
+            key={group.title}
+            heading={group.title}
+            variant="strong"
+          >
+            {group.links.map(link => (
+              <Fragment key={link.href}>
+                {renderResult({ group, link, search, onSelect })}
+              </Fragment>
+            ))}
+          </Command.Group>
+        ))}
+        {hasMore && <div ref={sentinelRef} aria-hidden className="h-1" />}
+      </Command.List>
+    </ScrollArea>
   );
 }

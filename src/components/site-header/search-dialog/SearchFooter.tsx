@@ -3,7 +3,6 @@ import {
   IconArrowUp,
   IconCornerDownLeft,
 } from '@tabler/icons-react';
-import { useCommandState } from 'cmdk';
 
 import { Row } from '@/components/shared/Row';
 import { Kbd } from '@/components/ui/Kbd';
@@ -12,10 +11,9 @@ import type { SearchCopy } from '@/types/search.types';
 
 const singleResult = 1;
 
-type Props = { noun: SearchCopy['noun'] };
+type Props = { count: number; noun: SearchCopy['noun'] };
 
-export function SearchFooter({ noun }: Props) {
-  const count = useCommandState(state => state.filtered.count);
+export function SearchFooter({ count, noun }: Props) {
   const isSingleResult = count === singleResult;
   return (
     <div className="shrink-0 max-md:hidden">

@@ -1,5 +1,3 @@
-import { useCommandState } from 'cmdk';
-
 import { ScrollArea } from '@/components/ui/ScrollArea';
 import { Separator } from '@/components/ui/Separator';
 import type {
@@ -12,22 +10,16 @@ type Props<Link extends SearchLink> = Pick<
   SearchRenderers<Link>,
   'renderPreview'
 > & {
-  groups: SearchGroupOf<Link>[];
+  activeEntry?: { group: SearchGroupOf<Link>; link: Link };
   onNavigate: () => void;
 };
 
 export function SearchPreview<Link extends SearchLink>({
-  groups,
+  activeEntry,
   renderPreview,
   onNavigate,
 }: Props<Link>) {
-  const activeHref = useCommandState(state => state.value);
-  const hasResults = useCommandState(state => state.filtered.count > 0);
-  const group = groups.find(candidate =>
-    candidate.links.some(link => link.href === activeHref),
-  );
-  const link = group?.links.find(candidate => candidate.href === activeHref);
-  if (!hasResults || !group || !link) return null;
+  if (!activeEntry) return null;
 
   return (
     <>
@@ -35,7 +27,11 @@ export function SearchPreview<Link extends SearchLink>({
       <div className="flex min-w-0 flex-1 bg-muted/50 max-md:hidden">
         <ScrollArea className="min-h-0 flex-1">
           <div className="p-5">
-            {renderPreview({ group, link, onNavigate })}
+            {renderPreview({
+              group: activeEntry.group,
+              link: activeEntry.link,
+              onNavigate,
+            })}
           </div>
         </ScrollArea>
       </div>

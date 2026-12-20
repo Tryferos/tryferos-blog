@@ -15,18 +15,22 @@ const shortcutKey = 'k';
 
 type Props = {
   label: string;
+  onPrepare?: () => void;
   children: (controls: SearchControls) => ReactNode;
 };
 
-export function SearchLauncher({ label, children }: Props) {
+export function SearchLauncher({ label, onPrepare, children }: Props) {
   const [open, setOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const router = useRouter();
   useModShortcut(shortcutKey, () => {
+    setHasOpened(true);
     setOpen(isOpen => !isOpen);
   });
   useEffect(
     () =>
       onOpenSearch(() => {
+        setHasOpened(true);
         setOpen(true);
       }),
     [],
@@ -41,20 +45,27 @@ export function SearchLauncher({ label, children }: Props) {
     <>
       <SearchLauncherTrigger
         label={label}
+        onPrepare={onPrepare}
         onOpen={() => {
+          setHasOpened(true);
           setOpen(true);
         }}
       />
-      {children({ open, onOpenChange: setOpen, onSelect: goTo })}
+      {hasOpened && children({ open, onOpenChange: setOpen, onSelect: goTo })}
     </>
   );
 }
 
-type SearchLauncherTriggerProps = { label: string; onOpen?: () => void };
+type SearchLauncherTriggerProps = {
+  label: string;
+  onOpen?: () => void;
+  onPrepare?: () => void;
+};
 
 export function SearchLauncherTrigger({
   label,
   onOpen,
+  onPrepare,
 }: SearchLauncherTriggerProps) {
   const modLabel = useModLabel();
   return (
@@ -62,6 +73,8 @@ export function SearchLauncherTrigger({
       variant="field"
       size="field"
       onClick={onOpen}
+      onPointerEnter={onPrepare}
+      onFocus={onPrepare}
       className="ml-auto min-w-11 shrink basis-90"
     >
       <IconSearch />

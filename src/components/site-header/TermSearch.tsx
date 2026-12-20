@@ -1,14 +1,11 @@
 'use client';
 
 import { useSelectedLayoutSegment } from 'next/navigation';
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 
-import type { TermSearchSection } from '@/types/vocabulary.types';
+import { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
 
 import { SearchLauncher, SearchLauncherTrigger } from './SearchLauncher.shared';
-import { SearchDialog } from './search-dialog/SearchDialog.shared';
-import { TermPreview } from './search-dialog/term/TermPreview';
-import { TermResult } from './search-dialog/term/TermResult';
 
 const termSearchCopy = {
   title: 'Search terms',
@@ -17,44 +14,45 @@ const termSearchCopy = {
   noun: { one: 'term', many: 'terms' },
 };
 
-type Props = {
-  sections: TermSearchSection[];
-};
+const TermSearchDialog = lazy(
+  () => import('./search-dialog/term/TermSearchDialog'),
+);
 
-export function TermSearch({ sections }: Props) {
+export function TermSearch() {
   return (
     <Suspense
       fallback={<SearchLauncherTrigger label={termSearchCopy.placeholder} />}
     >
-      <ScopedTermSearch sections={sections} />
+      <ScopedTermSearch />
     </Suspense>
   );
 }
 
-type ScopedTermSearchProps = {
-  sections: TermSearchSection[];
-};
-
-function ScopedTermSearch({ sections }: ScopedTermSearchProps) {
+function ScopedTermSearch() {
   const activeSlug = useSelectedLayoutSegment();
-  const groups = sections.flatMap(section => section.groups);
-  const scope = sections.find(section => section.slug === activeSlug);
+  const activeSection = vocabularySections.find(
+    section => section.slug === activeSlug,
+  );
   const label =
-    scope === undefined
+    activeSection === undefined
       ? termSearchCopy.placeholder
-      : `Search ${scope.title.toLowerCase()}…`;
+      : `Search ${activeSection.title.toLowerCase()}…`;
+
   return (
-    <SearchLauncher label={label}>
+    <SearchLauncher label={label} onPrepare={preloadTermSearchDialog}>
       {controls => (
-        <SearchDialog
-          {...controls}
-          copy={termSearchCopy}
-          groups={groups}
-          scope={scope}
-          renderResult={props => <TermResult {...props} />}
-          renderPreview={props => <TermPreview {...props} />}
-        />
+        <Suspense fallback={null}>
+          <TermSearchDialog
+            {...controls}
+            copy={termSearchCopy}
+            activeSlug={activeSlug}
+          />
+        </Suspense>
       )}
     </SearchLauncher>
   );
+}
+
+function preloadTermSearchDialog() {
+  void import('./search-dialog/term/TermSearchDialog');
 }

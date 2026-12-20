@@ -44,3 +44,20 @@ export type SearchControls = {
   onOpenChange: (open: boolean) => void;
   onSelect: (href: string) => void;
 };
+
+export type SearchMatch<Link extends SearchLink> = {
+  group: SearchGroupOf<Link>;
+  link: Link;
+};
+
+export type IndexedSearchGroup<Link extends SearchLink> = {
+  group: SearchGroupOf<Link>;
+  entries: { link: Link; searchText: string }[];
+};
+
+export type FilteredSearch<Link extends SearchLink> = {
+  groups: SearchGroupOf<Link>[];
+  entryByHref: Map<string, SearchMatch<Link>>;
+  firstHref: string;
+  totalCount: number;
+};

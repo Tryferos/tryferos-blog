@@ -10,19 +10,16 @@ import type { TermLink } from '@/types/vocabulary.types';
 import { HighlightedText } from '../HighlightedText.shared';
 import { SelectedHint } from '../SelectedHint.shared';
 
-type Props = SearchResultProps<TermLink>;
+type Props = SearchResultProps<TermLink> & { isMobile: boolean };
 
-export function TermResult({ group, link, search, onSelect }: Props) {
+export function TermResult({ group, link, search, onSelect, isMobile }: Props) {
   return (
-    <Command.Item
-      value={link.href}
-      keywords={[group.title, link.name, link.meaning]}
-      onSelect={onSelect}
-      variant="card"
-    >
-      <div className="md:hidden">
-        <TermPlate href={link.plateHref} scene={link.scene} />
-      </div>
+    <Command.Item value={link.href} onSelect={onSelect} variant="card">
+      {isMobile && (
+        <div className="md:hidden">
+          <TermPlate href={link.plateHref} scene={link.scene} />
+        </div>
+      )}
       <Row gap="sm" className="items-center">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-muted-foreground max-md:hidden">
           <IconLetterCase />

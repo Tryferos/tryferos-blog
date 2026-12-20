@@ -53,6 +53,11 @@ export function useSearchState<Link extends SearchLink>(
     ? selectedHref
     : filtered.firstHref;
 
+  const resetSelection = () => {
+    setSelectedHref('');
+    setVisibleLimit(initialVisibleCount);
+  };
+
   const selectHref = (href: string) => {
     setSelectedHref(href);
     const index = renderedHrefs.indexOf(href);
@@ -71,21 +76,19 @@ export function useSearchState<Link extends SearchLink>(
     renderedGroups,
     activeHref,
     hasMore,
-    setSelectedHref: selectHref,
+    selectHref,
     updateSearch: (value: string) => {
       setSearch(value);
       setVisibleLimit(initialVisibleCount);
     },
     searchAll: () => {
       setIsScoped(false);
-      setSelectedHref('');
-      setVisibleLimit(initialVisibleCount);
+      resetSelection();
       inputRef.current?.focus();
     },
     clearSearch: () => {
       setSearch('');
-      setSelectedHref('');
-      setVisibleLimit(initialVisibleCount);
+      resetSelection();
       inputRef.current?.focus();
     },
     loadMore: () => {
@@ -95,8 +98,7 @@ export function useSearchState<Link extends SearchLink>(
       const shouldLeave = event.key === keys.backspace && search.length === 0;
       if (!shouldLeave) return;
       setIsScoped(false);
-      setSelectedHref('');
-      setVisibleLimit(initialVisibleCount);
+      resetSelection();
     },
   };
 }

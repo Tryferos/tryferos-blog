@@ -51,7 +51,7 @@ export function SearchDialog<Link extends SearchLink>({
         variant="bare"
         shouldFilter={false}
         value={activeHref}
-        onValueChange={state.setSelectedHref}
+        onValueChange={state.selectHref}
       >
         <SearchInputRow
           inputRef={state.inputRef}

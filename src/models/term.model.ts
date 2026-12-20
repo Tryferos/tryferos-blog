@@ -65,6 +65,14 @@ export function example(group: TermGroup, term: Term) {
   return termExamples[id(group, term)];
 }
 
+export function exampleLabel(group: TermGroup, term: Term) {
+  const termExample = example(group, term);
+  if (termExample === undefined) return undefined;
+  return (
+    termExample.linkLabel ?? `${String(termExample.shots.length)} examples`
+  );
+}
+
 export function breakdown(group: TermGroup, term: Term) {
   return termBreakdowns[id(group, term)];
 }

@@ -32,18 +32,13 @@ function serializeTerm(
   group: TermGroup,
   term: Term,
 ): SerializedTermItem {
-  const id = termModel.id(group, term);
-  const example = termModel.example(group, term);
   const breakdown = termModel.breakdown(group, term);
+  const exampleLabel = termModel.exampleLabel(group, term);
   const isBreakdown = breakdown !== undefined;
-  const hasDetail = isBreakdown || example !== undefined;
-  const exampleLabel =
-    example !== undefined
-      ? (example.linkLabel ?? `${String(example.shots.length)} examples`)
-      : undefined;
+  const hasDetail = isBreakdown || exampleLabel !== undefined;
 
   return {
-    id,
+    id: termModel.id(group, term),
     aliases: term.aliases,
     name: term.name,
     meaning: term.meaning,

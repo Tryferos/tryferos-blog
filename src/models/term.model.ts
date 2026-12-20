@@ -69,11 +69,7 @@ export function breakdown(group: TermGroup, term: Term) {
   return termBreakdowns[id(group, term)];
 }
 
-export function isBreakdown(termId: string) {
-  return termBreakdowns[termId] !== undefined;
-}
-
-export function hasDetail(group: TermGroup, term: Term) {
+function hasDetail(group: TermGroup, term: Term) {
   return (
     example(group, term) !== undefined || breakdown(group, term) !== undefined
   );

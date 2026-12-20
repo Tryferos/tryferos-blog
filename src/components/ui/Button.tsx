@@ -69,7 +69,7 @@ function ButtonRoot({
   );
 }
 
-function StaticButton({
+function ButtonStatic({
   className,
   variant = 'default',
   size = 'default',
@@ -85,9 +85,8 @@ function StaticButton({
   );
 }
 
-const Button = Object.assign(ButtonRoot, {
-  Static: StaticButton,
+export const Button = Object.assign(ButtonRoot, {
+  Static: ButtonStatic,
 });
 
-export { Button };
 export { buttonVariants };

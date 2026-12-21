@@ -8,7 +8,7 @@ import type {
 } from '@/types/content.types';
 
 import { fallbackSectionIcon, sectionIcons } from './data/section.icons';
-import { ArticleHeart } from './components/article-heart/ArticleHeart';
+import { ArticleHeart } from './components/ArticleHeart';
 import { KeepReading } from './components/KeepReading';
 
 type Props = {

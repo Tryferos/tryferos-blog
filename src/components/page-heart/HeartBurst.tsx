@@ -8,7 +8,7 @@ import {
   heartRing,
 } from '@/data/motion.tokens';
 import { cn } from 'cn';
-import type { Burst } from '../../types/heart-burst.types';
+import type { Burst } from '@/types/heart-burst.types';
 
 type Props = { burst: Burst; onDone: () => void };
 

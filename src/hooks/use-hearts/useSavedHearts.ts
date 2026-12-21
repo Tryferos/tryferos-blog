@@ -5,11 +5,11 @@ import { toast } from 'sonner';
 import { heartsToFill } from '@/data/article-hearts.config';
 import { useVisitorId } from './useVisitorId';
 
-export function useSavedHearts(articleSlug: string) {
+export function useSavedHearts(slug: string) {
   const visitorId = useVisitorId();
   const saved = useQuery(
     api.articleHearts.get,
-    visitorId === null ? 'skip' : { articleSlug, visitorId },
+    visitorId === null ? 'skip' : { articleSlug: slug, visitorId },
   );
   const addHearts = useMutation(api.articleHearts.add).withOptimisticUpdate(
     (store, args) => {
@@ -29,7 +29,7 @@ export function useSavedHearts(articleSlug: string) {
 
   function save(taps: number) {
     if (visitorId === null) return;
-    addHearts({ articleSlug, visitorId, taps }).catch(() => {
+    addHearts({ articleSlug: slug, visitorId, taps }).catch(() => {
       toast.error('Too many hearts at once. Try again in a moment.');
     });
   }

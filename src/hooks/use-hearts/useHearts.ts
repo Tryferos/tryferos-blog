@@ -1,14 +1,14 @@
 import { useSavedHearts } from './useSavedHearts';
 import { useTapBatch } from './useTapBatch';
-import { heartStatuses } from '../data/heart.statuses';
+import { heartStatuses } from '@/data/heart.statuses';
 import { heartsToFill } from '@/data/article-hearts.config';
-import type { HeartStatus } from '../types/heart-status.types';
+import type { HeartStatus } from '@/types/heart-status.types';
 
 const { loading, untouched, filling, full } = heartStatuses;
 const tappableStatuses = new Set<HeartStatus>([untouched, filling]);
 
-export function useArticleHearts(articleSlug: string) {
-  const { saved, save } = useSavedHearts(articleSlug);
+export function useHearts(slug: string) {
+  const { saved, save } = useSavedHearts(slug);
   const batch = useTapBatch(save);
 
   const taps = (saved?.taps ?? 0) + batch.pendingTaps;

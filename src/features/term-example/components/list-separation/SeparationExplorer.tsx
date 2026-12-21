@@ -9,6 +9,7 @@ import { Popover } from '@/components/ui/Popover';
 import type { SeparationShot } from '@/types/vocabulary.types';
 import { cn } from 'cn';
 
+import { useSongPlayer } from '../../hooks/useSongPlayer';
 import { SeparationDial } from './SeparationDial';
 import { SongList } from './SongList';
 
@@ -16,6 +17,7 @@ type Props = { shots: SeparationShot[] };
 
 export function SeparationExplorer({ shots }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const { playingSrc, toggle } = useSongPlayer();
   const active = shots[activeIndex];
   if (active === undefined) return null;
 
@@ -35,7 +37,11 @@ export function SeparationExplorer({ shots }: Props) {
                   !isActive && 'invisible',
                 )}
               >
-                <SongList separation={shot.separation} />
+                <SongList
+                  separation={shot.separation}
+                  playingSrc={playingSrc}
+                  onToggle={toggle}
+                />
               </Popover.Static>
             );
           })}

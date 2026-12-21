@@ -16,9 +16,13 @@ const itemVariants = {
   accent: 'accent',
 } as const;
 
-type Props = { separation: ListSeparation };
+type Props = {
+  separation: ListSeparation;
+  playingSrc: string | null;
+  onToggle: (src: string) => void;
+};
 
-export function SongList({ separation }: Props) {
+export function SongList({ separation, playingSrc, onToggle }: Props) {
   const isDivided = separation === listSeparations.divider;
   const isSpaced = separation === listSeparations.spacing;
   return (
@@ -26,7 +30,14 @@ export function SongList({ separation }: Props) {
       {songs.map((song, index) => (
         <Fragment key={song.title}>
           {isDivided && index > 0 && <Separator render={<li />} size="thick" />}
-          <SongItem {...song} variant={itemVariants[separation]} />
+          <SongItem
+            {...song}
+            variant={itemVariants[separation]}
+            isPlaying={playingSrc === song.audio}
+            onToggle={() => {
+              onToggle(song.audio);
+            }}
+          />
         </Fragment>
       ))}
     </Column>

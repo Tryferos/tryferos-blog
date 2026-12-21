@@ -1,28 +1,33 @@
-const coversPath = '/vocabulary/music-player';
+export const songVolume = 0.2;
+
+const assetsPath = '/vocabulary/music-player';
 
 export const songs = [
   {
     title: 'Night Swim',
     artist: 'Marlow Vale',
-    duration: '3:52',
-    cover: `${coversPath}/night-swim-cover.webp`,
+    duration: '0:45',
+    cover: `${assetsPath}/night-swim-cover.webp`,
+    audio: `${assetsPath}/night-swim.mp3`,
     accent: 'var(--color-song-accent-1)',
-    waveform: '34468579645874453442',
+    waveform: '45565565555677774795',
   },
   {
     title: 'Paper Lanterns',
     artist: 'The Quiet Hours',
-    duration: '4:07',
-    cover: `${coversPath}/paper-lanterns-cover.webp`,
+    duration: '0:20',
+    cover: `${assetsPath}/paper-lanterns-cover.webp`,
+    audio: `${assetsPath}/paper-lanterns.mp3`,
     accent: 'var(--color-song-accent-2)',
-    waveform: '23344455677898765443',
+    waveform: '67767854574378868961',
   },
   {
     title: 'Low Tide',
     artist: 'Juno Park',
-    duration: '2:45',
-    cover: `${coversPath}/low-tide-cover.webp`,
+    duration: '0:50',
+    cover: `${assetsPath}/low-tide-cover.webp`,
+    audio: `${assetsPath}/low-tide.mp3`,
     accent: 'var(--color-song-accent-3)',
-    waveform: '79532486323794325843',
+    waveform: '46649965598865987486',
   },
 ];

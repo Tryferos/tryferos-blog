@@ -5,4 +5,6 @@ export const separationDialLabels: Record<ListSeparation, string> = {
   spacing: 'Spacing',
   fill: 'Fill',
   divider: 'Dividers',
+  accent: 'Accent',
+  waveform: 'Waveform',
 };

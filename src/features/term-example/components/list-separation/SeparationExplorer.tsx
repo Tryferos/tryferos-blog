@@ -25,24 +25,20 @@ export function SeparationExplorer({ shots }: Props) {
         <Eyebrow>{active.label}</Eyebrow>
         <Spacer size="sm" />
         <div className="grid place-items-center rounded-xl bg-muted px-5 py-14 md:px-8 lg:py-20">
-          <Popover.Static className="w-full max-w-sm">
-            <div className="grid">
-              {shots.map((shot, index) => {
-                const isActive = index === activeIndex;
-                return (
-                  <div
-                    key={shot.separation}
-                    className={cn(
-                      'col-start-1 row-start-1',
-                      !isActive && 'invisible',
-                    )}
-                  >
-                    <SongList separation={shot.separation} />
-                  </div>
-                );
-              })}
-            </div>
-          </Popover.Static>
+          {shots.map((shot, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <Popover.Static
+                key={shot.separation}
+                className={cn(
+                  'col-start-1 row-start-1 w-full max-w-sm',
+                  !isActive && 'invisible',
+                )}
+              >
+                <SongList separation={shot.separation} />
+              </Popover.Static>
+            );
+          })}
         </div>
       </figure>
       <div className="grid place-items-center max-lg:order-first">

@@ -46,6 +46,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-song-accent-1: var(--song-accent-1);
+  --color-song-accent-2: var(--song-accent-2);
+  --color-song-accent-3: var(--song-accent-3);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);

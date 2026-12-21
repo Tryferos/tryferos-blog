@@ -14,7 +14,7 @@ export function BackToSectionLink({ href, sectionTitle }: Props) {
       variant="ghost"
       className="-ml-2.5"
       prefetch
-      onClick={() => {
+      onNavigate={() => {
         returnQuietlyTo(href);
       }}
     >

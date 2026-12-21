@@ -22,7 +22,7 @@ export function SongItem({ title, artist, duration, cover, variant }: Props) {
             alt=""
             width={80}
             height={80}
-            className="transition group-hover/item:blur-xs group-has-focus-visible/item:blur-xs"
+            className="transition group-hover/item:blur-2xs group-hover/item:brightness-90 group-has-focus-visible/item:blur-2xs group-has-focus-visible/item:brightness-90"
           />
           <IconButton
             variant="overlay"

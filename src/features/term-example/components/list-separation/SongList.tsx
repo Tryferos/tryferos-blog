@@ -25,7 +25,11 @@ export function SongList({ separation }: Props) {
       {songs.map((song, index) => (
         <Fragment key={song.title}>
           {isDivided && index > 0 && <Separator render={<li />} size="thick" />}
-          <SongItem {...song} variant={itemVariants[separation]} />
+          <SongItem
+            {...song}
+            position={index + 1}
+            variant={itemVariants[separation]}
+          />
         </Fragment>
       ))}
     </Column>

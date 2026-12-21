@@ -5,6 +5,7 @@ import { IconButton } from '@/components/shared/IconButton';
 import { Item } from '@/components/ui/Item';
 
 type Props = {
+  position: number;
   title: string;
   artist: string;
   duration: string;
@@ -12,26 +13,28 @@ type Props = {
   variant: 'outline' | 'muted' | 'plain';
 };
 
-export function SongItem({ title, artist, duration, cover, variant }: Props) {
+export function SongItem({
+  position,
+  title,
+  artist,
+  duration,
+  cover,
+  variant,
+}: Props) {
   return (
     <Item render={<li />} variant={variant} interactive>
-      <Item.Media variant="image">
-        <div className="relative size-full">
-          <Image
-            src={cover}
-            alt=""
-            width={80}
-            height={80}
-            className="transition group-hover/item:blur-2xs group-has-focus-visible/item:blur-2xs"
-          />
-          <IconButton
-            variant="overlay"
-            size="icon-cover"
-            tooltip={`Play ${title}`}
-          >
+      <div className="grid w-6 place-items-center">
+        <span className="col-start-1 row-start-1 text-muted-foreground tabular-nums transition group-hover/item:opacity-0 group-has-focus-visible/item:opacity-0">
+          {position}
+        </span>
+        <span className="col-start-1 row-start-1 opacity-0 transition group-hover/item:opacity-100 group-has-focus-visible/item:opacity-100">
+          <IconButton variant="ghost" size="icon-xs" tooltip={`Play ${title}`}>
             <IconPlayerPlayFilled />
           </IconButton>
-        </div>
+        </span>
+      </div>
+      <Item.Media variant="image">
+        <Image src={cover} alt="" width={80} height={80} />
       </Item.Media>
       <Item.Content>
         <Item.Title>{title}</Item.Title>

@@ -5,7 +5,7 @@ import type {
   mascotMoods,
   mascotPhases,
   projectMascots,
-} from '../data/project-mascot.config';
+} from '@/data/project-mascot.config';
 
 export type ProjectMascot =
   (typeof projectMascots)[keyof typeof projectMascots];

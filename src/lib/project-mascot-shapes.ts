@@ -4,14 +4,14 @@ import {
   burrGeometry,
   mascotCenterX,
   mascotWidth,
-} from '../data/project-mascot.geometry';
+} from '@/data/project-mascot.geometry';
 import type {
   ArmPose,
   BracePose,
   Curve,
   EyeShape,
   Point,
-} from '../types/project-mascot.types';
+} from '@/types/project-mascot.types';
 
 const decimals = 2;
 const at = (...values: number[]) =>

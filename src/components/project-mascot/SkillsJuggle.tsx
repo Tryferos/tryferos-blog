@@ -1,4 +1,4 @@
-import { juggledShapes } from '../../data/project-mascot.geometry';
+import { juggledShapes } from '@/data/project-mascot.geometry';
 import { MascotEmote } from './MascotEmote.shared';
 
 export function SkillsJuggle() {

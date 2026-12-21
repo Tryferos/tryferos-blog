@@ -1,17 +1,17 @@
 import { useEffect } from 'react';
 import type { FocusEvent, PointerEvent } from 'react';
 
-import { mascotEvents, mascotMoods } from '../data/project-mascot.config';
-import { mascotMachine, moodOf } from '../lib/project-mascot-mood';
+import { mascotEvents, mascotMoods } from '@/data/project-mascot.config';
+import { mascotMachine, moodOf } from '@/lib/project-mascot-mood';
 import { useStateMachine } from '@/hooks/useStateMachine';
 import { playSound } from '@/lib/sounds';
-import type { Project } from '../types/project.types';
+import type { ProjectMascot } from '@/types/project-mascot.types';
 
-export function useProjectMascotMood(project: Project) {
-  const isReleased = project.href !== undefined;
-  const { state, send } = useStateMachine(
-    mascotMachine(project.mascot, isReleased),
-  );
+export function useProjectMascotMood(
+  mascot: ProjectMascot,
+  isReleased: boolean,
+) {
+  const { state, send } = useStateMachine(mascotMachine(mascot, isReleased));
   const mood = moodOf(state);
 
   useEffect(() => {

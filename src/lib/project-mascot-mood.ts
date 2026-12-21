@@ -3,15 +3,15 @@ import {
   mascotMoods,
   mascotOrder,
   mascotPhases,
-} from '../data/project-mascot.config';
-import { mascotPhaseMilliseconds } from '../data/project-mascot.motion';
+} from '@/data/project-mascot.config';
+import { mascotPhaseMilliseconds } from '@/data/project-mascot.motion';
 import type { StateMachine, Transitions } from '@/types/state-machine.types';
 import type {
   MascotEvent,
   MascotMood,
   MascotPhase,
   ProjectMascot,
-} from '../types/project-mascot.types';
+} from '@/types/project-mascot.types';
 
 const {
   idle,

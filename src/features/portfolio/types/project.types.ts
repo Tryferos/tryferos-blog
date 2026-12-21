@@ -1,4 +1,4 @@
-import type { ProjectMascot } from './project-mascot.types';
+import type { ProjectMascot } from '@/types/project-mascot.types';
 
 export type Project = {
   name: string;

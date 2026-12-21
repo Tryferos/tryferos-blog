@@ -1,7 +1,7 @@
 import * as m from 'motion/react-m';
 
-import { pinShadow } from '../../data/project-mascot.geometry';
-import { mascotEmote, mascotRipple } from '../../data/project-mascot.motion';
+import { pinShadow } from '@/data/project-mascot.geometry';
+import { mascotEmote, mascotRipple } from '@/data/project-mascot.motion';
 
 const rings = [0, 1];
 

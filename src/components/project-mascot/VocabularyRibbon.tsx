@@ -1,10 +1,10 @@
 import * as m from 'motion/react-m';
 
-import { ribbonPath } from '../../data/project-mascot.geometry';
-import { ribbonSwing } from '../../data/project-mascot.poses';
-import { poseTarget } from '../../lib/project-mascot-motion';
+import { ribbonPath } from '@/data/project-mascot.geometry';
+import { ribbonSwing } from '@/data/project-mascot.poses';
+import { poseTarget } from '@/lib/project-mascot-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import type { MascotPartProps } from '../../types/project-mascot.types';
+import type { MascotPartProps } from '@/types/project-mascot.types';
 
 const ribbonOrigin = { originY: 0 };
 

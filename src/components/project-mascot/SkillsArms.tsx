@@ -1,10 +1,10 @@
 import * as m from 'motion/react-m';
 
-import { armWidth } from '../../data/project-mascot.geometry';
-import { octopusArms } from '../../data/project-mascot.poses';
-import { poseTarget } from '../../lib/project-mascot-motion';
+import { armWidth } from '@/data/project-mascot.geometry';
+import { octopusArms } from '@/data/project-mascot.poses';
+import { poseTarget } from '@/lib/project-mascot-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import type { MascotPartProps } from '../../types/project-mascot.types';
+import type { MascotPartProps } from '@/types/project-mascot.types';
 
 const layers = ['stroke-mascot-skills', 'stroke-mascot-ink/14'];
 

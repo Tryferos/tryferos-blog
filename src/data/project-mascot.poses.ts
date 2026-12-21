@@ -6,13 +6,13 @@ import {
   eyeShapes,
   octopusHeadPath,
   pinPath,
-} from './project-mascot.geometry';
+} from '@/data/project-mascot.geometry';
 import {
   armPath,
   bookPath,
   bracePath,
   burrPath,
-} from '../lib/project-mascot-shapes';
+} from '@/lib/project-mascot-shapes';
 import type {
   ArmPose,
   BodyPose,
@@ -22,7 +22,7 @@ import type {
   MoodPoses,
   Pose,
   ProjectMascot,
-} from '../types/project-mascot.types';
+} from '@/types/project-mascot.types';
 
 const still: BodyPose = {
   x: { rest: 0 },

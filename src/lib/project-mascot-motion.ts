@@ -5,8 +5,8 @@ import {
   mascotHop,
   mascotMorph,
   mascotShift,
-} from '../data/project-mascot.motion';
-import type { Pose } from '../types/project-mascot.types';
+} from '@/data/project-mascot.motion';
+import type { Pose } from '@/types/project-mascot.types';
 
 function framesOf(pose: Pose) {
   const isHop = 'crouch' in pose;

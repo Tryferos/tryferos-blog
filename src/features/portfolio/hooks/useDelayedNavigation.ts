@@ -2,7 +2,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import type { MouseEvent } from 'react';
 
-import { mascotPhaseMilliseconds } from '../data/project-mascot.motion';
+import { mascotPhaseMilliseconds } from '@/data/project-mascot.motion';
 
 export function useDelayedNavigation() {
   const router = useRouter();

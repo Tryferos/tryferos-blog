@@ -1,7 +1,7 @@
 import * as m from 'motion/react-m';
 
-import { sleepLetters } from '../../data/project-mascot.geometry';
-import { mascotEmote, mascotSnore } from '../../data/project-mascot.motion';
+import { sleepLetters } from '@/data/project-mascot.geometry';
+import { mascotEmote, mascotSnore } from '@/data/project-mascot.motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 export function MascotSnore() {

@@ -1,11 +1,8 @@
 import * as m from 'motion/react-m';
 
-import {
-  cleanCheck,
-  emoteStrokeWidth,
-} from '../../data/project-mascot.geometry';
+import { cleanCheck, emoteStrokeWidth } from '@/data/project-mascot.geometry';
 import { MascotEmote } from './MascotEmote.shared';
-import { mascotCheckDraw } from '../../data/project-mascot.motion';
+import { mascotCheckDraw } from '@/data/project-mascot.motion';
 
 export function LinterCheck() {
   return (

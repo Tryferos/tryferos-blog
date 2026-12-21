@@ -7,10 +7,10 @@ import type { MouseEvent } from 'react';
 import { PreviewLink } from '@/components/shared/PreviewLink';
 import { Badge } from '@/components/ui/Badge';
 import { Item } from '@/components/ui/Item';
-import { ProjectMascot } from '../project-mascot/ProjectMascot';
-import { useProjectMascotMood } from '../../hooks/useProjectMascotMood';
+import { ProjectMascot } from '@/components/project-mascot/ProjectMascot';
+import { useProjectMascotMood } from '@/hooks/useProjectMascotMood';
 import type { Project } from '../../types/project.types';
-import type { MascotPartProps } from '../../types/project-mascot.types';
+import type { MascotPartProps } from '@/types/project-mascot.types';
 
 type Props = {
   project: Project;
@@ -18,7 +18,8 @@ type Props = {
 };
 
 export function ProjectListItem({ project, onNavigate }: Props) {
-  const { mood, handlers } = useProjectMascotMood(project);
+  const isReleased = project.href !== undefined;
+  const { mood, handlers } = useProjectMascotMood(project.mascot, isReleased);
   if (project.href === undefined) {
     return (
       <li>

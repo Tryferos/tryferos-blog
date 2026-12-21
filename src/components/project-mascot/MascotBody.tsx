@@ -1,20 +1,20 @@
 import * as m from 'motion/react-m';
 import { useId } from 'react';
 
-import { projectMascots } from '../../data/project-mascot.config';
+import { projectMascots } from '@/data/project-mascot.config';
 import {
   mascotShadeOffset,
   mascotShines,
   mascotShineWidth,
   pinFace,
-} from '../../data/project-mascot.geometry';
-import { outlinePoses } from '../../data/project-mascot.poses';
-import { poseTarget } from '../../lib/project-mascot-motion';
+} from '@/data/project-mascot.geometry';
+import { outlinePoses } from '@/data/project-mascot.poses';
+import { poseTarget } from '@/lib/project-mascot-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type {
   MascotMood,
   ProjectMascot as ProjectMascotKind,
-} from '../../types/project-mascot.types';
+} from '@/types/project-mascot.types';
 
 type Props = { kind: ProjectMascotKind; mood: MascotMood };
 

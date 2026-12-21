@@ -1,7 +1,7 @@
 import { blogHref } from '@/data/blog.config';
 import { featureFlags } from '@/data/feature.flags';
 import { vocabularyHref } from '@/data/vocabulary.config';
-import { projectMascots } from './project-mascot.config';
+import { projectMascots } from '@/data/project-mascot.config';
 import type { Project } from '../types/project.types';
 
 export const projects: Project[] = [

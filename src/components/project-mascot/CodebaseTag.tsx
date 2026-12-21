@@ -1,7 +1,4 @@
-import {
-  codeTagPaths,
-  emoteStrokeWidth,
-} from '../../data/project-mascot.geometry';
+import { codeTagPaths, emoteStrokeWidth } from '@/data/project-mascot.geometry';
 import { MascotEmote } from './MascotEmote.shared';
 
 const strokes = [codeTagPaths.left, codeTagPaths.slash, codeTagPaths.right];

@@ -1,7 +1,7 @@
 import * as m from 'motion/react-m';
 import type { ReactNode } from 'react';
 
-import { mascotEmote } from '../../data/project-mascot.motion';
+import { mascotEmote } from '@/data/project-mascot.motion';
 
 type Props = { position?: number; children: ReactNode };
 

@@ -17,17 +17,17 @@ import { VocabularyRibbon } from './VocabularyRibbon';
 import {
   mascotBodyClassNames,
   mascotMoods,
-} from '../../data/project-mascot.config';
-import { mascotViewBox } from '../../data/project-mascot.geometry';
-import { bodyPoses } from '../../data/project-mascot.poses';
-import { poseTarget } from '../../lib/project-mascot-motion';
-import { mascotBreath, mascotMorph } from '../../data/project-mascot.motion';
+} from '@/data/project-mascot.config';
+import { mascotViewBox } from '@/data/project-mascot.geometry';
+import { bodyPoses } from '@/data/project-mascot.poses';
+import { poseTarget } from '@/lib/project-mascot-motion';
+import { mascotBreath, mascotMorph } from '@/data/project-mascot.motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type {
   MascotMood,
   MascotPartsByKind,
   ProjectMascot as ProjectMascotKind,
-} from '../../types/project-mascot.types';
+} from '@/types/project-mascot.types';
 
 const groundParts: MascotPartsByKind = { travel: TravelShadow };
 const backParts: MascotPartsByKind = {

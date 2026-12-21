@@ -1,19 +1,16 @@
 import * as m from 'motion/react-m';
 
-import { mascotMoods, mascotOrder } from '../../data/project-mascot.config';
-import {
-  eyePlacements,
-  mascotCenterX,
-} from '../../data/project-mascot.geometry';
-import { eyePairs, gazePoses } from '../../data/project-mascot.poses';
-import { poseTarget } from '../../lib/project-mascot-motion';
-import { eyePath } from '../../lib/project-mascot-shapes';
-import { mascotBlink, mascotMorph } from '../../data/project-mascot.motion';
+import { mascotMoods, mascotOrder } from '@/data/project-mascot.config';
+import { eyePlacements, mascotCenterX } from '@/data/project-mascot.geometry';
+import { eyePairs, gazePoses } from '@/data/project-mascot.poses';
+import { poseTarget } from '@/lib/project-mascot-motion';
+import { eyePath } from '@/lib/project-mascot-shapes';
+import { mascotBlink, mascotMorph } from '@/data/project-mascot.motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type {
   MascotMood,
   ProjectMascot as ProjectMascotKind,
-} from '../../types/project-mascot.types';
+} from '@/types/project-mascot.types';
 
 const blinkingMoods = new Set<MascotMood>([
   mascotMoods.idle,

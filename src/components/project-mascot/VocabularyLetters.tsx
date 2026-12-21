@@ -1,4 +1,4 @@
-import { flyingLetters, letterSize } from '../../data/project-mascot.geometry';
+import { flyingLetters, letterSize } from '@/data/project-mascot.geometry';
 import { MascotEmote } from './MascotEmote.shared';
 
 export function VocabularyLetters() {

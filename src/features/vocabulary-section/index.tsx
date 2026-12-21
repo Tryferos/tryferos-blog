@@ -29,7 +29,7 @@ export function VocabularySectionScreen({ section }: Props) {
       <Spacer size="2xl" />
       <TermViewTabs className="lg:flex-row lg:items-start lg:justify-between">
         <TermGroupList sectionSlug={section.slug} groups={serializedGroups} />
-        <VocabularySectionSidebar groups={termGroups}>
+        <VocabularySectionSidebar section={section} groups={termGroups}>
           <TermViewSwitch />
         </VocabularySectionSidebar>
       </TermViewTabs>

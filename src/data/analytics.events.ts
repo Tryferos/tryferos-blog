@@ -1,6 +1,8 @@
 export const analyticsEvents = {
   articleHeartTapped: 'article_heart_tapped',
   articleHeartFilled: 'article_heart_filled',
+  vocabularyHeartTapped: 'vocabulary_heart_tapped',
+  vocabularyHeartFilled: 'vocabulary_heart_filled',
   contentCopied: 'content_copied',
   termOpened: 'term_opened',
   sceneExamplePlayed: 'scene_example_played',

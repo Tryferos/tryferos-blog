@@ -5,7 +5,11 @@ import type {
   termOpenTriggers,
 } from '@/data/analytics.events';
 import type { SceneDevice, ScenePass } from '@/types/reward-scene.types';
-import type { RewardScene, UiStyle } from '@/types/vocabulary.types';
+import type {
+  RewardScene,
+  UiStyle,
+  VocabularySectionSlug,
+} from '@/types/vocabulary.types';
 
 type AnalyticsEvents = typeof analyticsEvents;
 
@@ -27,6 +31,13 @@ export type AnalyticsEventProperties = {
     tap_count: number;
   };
   [analyticsEvents.articleHeartFilled]: { article_slug: string };
+  [analyticsEvents.vocabularyHeartTapped]: {
+    section_slug: VocabularySectionSlug;
+    tap_count: number;
+  };
+  [analyticsEvents.vocabularyHeartFilled]: {
+    section_slug: VocabularySectionSlug;
+  };
   [analyticsEvents.contentCopied]: { source: CopySource };
   [analyticsEvents.termOpened]: TrackedTerm & { trigger: TermOpenTrigger };
   [analyticsEvents.sceneExamplePlayed]: {

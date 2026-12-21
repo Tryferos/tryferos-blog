@@ -3,15 +3,20 @@ import type { ReactNode } from 'react';
 
 import { SectionNav } from '@/components/section-nav/SectionNav.shared';
 import { Column } from '@/components/shared/Column';
-import type { TermGroup } from '@/types/vocabulary.types';
+import type { TermGroup, VocabularySection } from '@/types/vocabulary.types';
 
 import { areaHeadings } from '../data/area.headings';
 import { overviewSection } from '../data/overview.section';
 import { SearchTermsButton } from './components/SearchTermsButton';
+import { SectionHeart } from './components/SectionHeart';
 
-type Props = { groups: TermGroup[]; children?: ReactNode };
+type Props = {
+  section: VocabularySection;
+  groups: TermGroup[];
+  children?: ReactNode;
+};
 
-export function VocabularySectionSidebar({ groups, children }: Props) {
+export function VocabularySectionSidebar({ section, groups, children }: Props) {
   const links = [
     { ...overviewSection, icon: <IconHome aria-hidden /> },
     ...groups.map(({ slug, title, Icon, terms }) => ({
@@ -31,6 +36,7 @@ export function VocabularySectionSidebar({ groups, children }: Props) {
       <Column gap="lg" className="lg:max-h-below-header">
         <SectionNav links={links} action={<SearchTermsButton />} />
         {children}
+        <SectionHeart section={section} />
       </Column>
     </aside>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { PageHeart } from '@/components/page-heart/PageHeart';
+import { PageHeart } from '@/components/page-heart/PageHeart.shared';
 import { analyticsEvents } from '@/data/analytics.events';
 import { track } from '@/lib/analytics';
 

@@ -24,7 +24,7 @@ export function SongItem({
   return (
     <Item render={<li />} variant={variant} interactive>
       <div className="grid w-6 place-items-center">
-        <span className="col-start-1 row-start-1 text-muted-foreground tabular-nums transition group-hover/item:opacity-0 group-has-focus-visible/item:opacity-0">
+        <span className="col-start-1 row-start-1 text-muted-foreground tabular-nums text-lg transition group-hover/item:opacity-0 group-has-focus-visible/item:opacity-0">
           {position}
         </span>
         <span className="col-start-1 row-start-1 opacity-0 transition group-hover/item:opacity-100 group-has-focus-visible/item:opacity-100">

@@ -28,8 +28,12 @@ const blinks = [
 const inhale = { scaleX: 0.985, scaleY: 1.035 };
 const rippleOpacity = 0.7;
 
+const millisecondsPerSecond = 1000;
+const finalPoseHoldMilliseconds = 100;
+
 export const mascotPhaseMilliseconds = {
-  navigateDelay: 500,
+  navigateDelay:
+    mascotSeconds.hop * millisecondsPerSecond + finalPoseHoldMilliseconds,
   excited: 1600,
   fidget: 1300,
   drowsy: 3000,

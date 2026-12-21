@@ -16,18 +16,23 @@ export function SongItem({ title, artist, duration, cover, variant }: Props) {
   return (
     <Item render={<li />} variant={variant} interactive>
       <Item.Media variant="image">
-        <Image src={cover} alt="" width={80} height={80} />
+        <div className="relative size-full">
+          <Image src={cover} alt="" width={80} height={80} />
+          <IconButton
+            variant="overlay"
+            size="icon-cover"
+            tooltip={`Play ${title}`}
+          >
+            <IconPlayerPlayFilled />
+          </IconButton>
+        </div>
       </Item.Media>
       <Item.Content>
         <Item.Title>{title}</Item.Title>
-        <Item.Description>
-          {artist} · <span className="tabular-nums">{duration}</span>
-        </Item.Description>
+        <Item.Description>{artist}</Item.Description>
       </Item.Content>
       <Item.Actions>
-        <IconButton variant="ghost" size="icon-sm" tooltip={`Play ${title}`}>
-          <IconPlayerPlayFilled />
-        </IconButton>
+        <span className="text-muted-foreground tabular-nums">{duration}</span>
       </Item.Actions>
     </Item>
   );

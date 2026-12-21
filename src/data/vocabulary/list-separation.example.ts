@@ -9,7 +9,7 @@ export const listSeparationExample: TermExample = {
       separation: listSeparations.border,
     },
     {
-      label: 'Spacing only · No gap',
+      label: 'Spacing only',
       separation: listSeparations.spacing,
     },
     {

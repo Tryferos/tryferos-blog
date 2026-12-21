@@ -11,6 +11,7 @@ export const mascotMoods = {
   fidgeting: 'fidgeting',
   interested: 'interested',
   pressed: 'pressed',
+  held: 'held',
   excited: 'excited',
   sleeping: 'sleeping',
 } as const;
@@ -22,6 +23,7 @@ export const mascotPhases = {
   sleeping: 'sleeping',
   interested: 'interested',
   pressed: 'pressed',
+  held: 'held',
   excited: 'excited',
   excitedWhileHovered: 'excitedWhileHovered',
 } as const;
@@ -32,6 +34,8 @@ export const mascotEvents = {
   press: 'press',
   release: 'release',
   click: 'click',
+  lift: 'lift',
+  drop: 'drop',
   settle: 'settle',
 } as const;
 

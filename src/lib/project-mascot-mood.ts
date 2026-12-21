@@ -20,12 +20,19 @@ const {
   sleeping,
   interested,
   pressed,
+  held,
   excited,
   excitedWhileHovered,
 } = mascotPhases;
-const { hover, unhover, press, release, click, settle } = mascotEvents;
+const { hover, unhover, press, release, click, lift, drop, settle } =
+  mascotEvents;
 
-const unattended = { [hover]: interested, [press]: pressed, [click]: excited };
+const unattended = {
+  [hover]: interested,
+  [press]: pressed,
+  [lift]: held,
+  [click]: excited,
+};
 
 const transitions: Transitions<MascotPhase, MascotEvent> = {
   idle: { ...unattended, [settle]: fidgeting },
@@ -40,8 +47,10 @@ const transitions: Transitions<MascotPhase, MascotEvent> = {
   pressed: {
     [unhover]: idle,
     [release]: interested,
+    [lift]: held,
     [click]: excitedWhileHovered,
   },
+  held: { [drop]: excited },
   excited: { ...unattended, [hover]: excitedWhileHovered, [settle]: idle },
   excitedWhileHovered: {
     [unhover]: excited,
@@ -94,6 +103,7 @@ const moods: Record<MascotPhase, MascotMood> = {
   sleeping: mascotMoods.sleeping,
   interested: mascotMoods.interested,
   pressed: mascotMoods.pressed,
+  held: mascotMoods.held,
   excited: mascotMoods.excited,
   excitedWhileHovered: mascotMoods.excited,
 };

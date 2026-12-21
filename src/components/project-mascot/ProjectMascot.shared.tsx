@@ -26,6 +26,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type {
   MascotMood,
   MascotPartsByKind,
+  Point,
   ProjectMascot as ProjectMascotKind,
 } from '@/types/project-mascot.types';
 
@@ -45,9 +46,9 @@ const excitedEmotes: Record<ProjectMascotKind, ComponentType> = {
 const standingOrigin = 'origin-bottom! transform-view!';
 const breathless = { scaleX: 1, scaleY: 1 };
 
-type Props = { kind: ProjectMascotKind; mood: MascotMood };
+type Props = { kind: ProjectMascotKind; mood: MascotMood; lookAt?: Point };
 
-export function ProjectMascot({ kind, mood }: Props) {
+export function ProjectMascot({ kind, mood, lookAt }: Props) {
   const isStill = useReducedMotion();
   const isExcited = mood === mascotMoods.excited;
   const isSleeping = mood === mascotMoods.sleeping;
@@ -76,7 +77,7 @@ export function ProjectMascot({ kind, mood }: Props) {
           >
             {BackPart && <BackPart mood={mood} />}
             <MascotBody kind={kind} mood={mood} />
-            <MascotEyes kind={kind} mood={mood} />
+            <MascotEyes kind={kind} mood={mood} lookAt={lookAt} />
           </m.g>
         </m.g>
         <AnimatePresence>

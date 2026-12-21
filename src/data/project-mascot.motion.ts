@@ -120,3 +120,5 @@ export const mascotSnore = {
   delay: mascotDelaySeconds.snore,
   stagger: 1.5,
 };
+export const mascotThrow = { bounceStiffness: 260, bounceDamping: 14 };
+export const mascotReturn = { bounceStiffness: 400, bounceDamping: 40 };

@@ -40,6 +40,7 @@ const sharedBodyPoses: MoodPoses<BodyPose> = {
     scaleY: { crouch: 0.82, launch: 1.12, peak: 1.02, land: 0.88, rest: 1 },
   },
   pressed: { ...still, scaleX: { rest: 1.12 }, scaleY: { rest: 0.82 } },
+  held: { ...still, scaleX: { rest: 0.92 }, scaleY: { rest: 1.1 } },
   interested: {
     ...still,
     x: { rest: 0.6 },
@@ -78,6 +79,7 @@ function heldOutline(path: string): MoodPoses<Pose<string>> {
   return {
     excited: { rest: path },
     pressed: { rest: path },
+    held: { rest: path },
     interested: { rest: path },
     idle: { rest: path },
     fidgeting: { rest: path },
@@ -116,6 +118,7 @@ export const outlinePoses: Record<ProjectMascot, MoodPoses<Pose<string>>> = {
       rest: brace.open,
     },
     pressed: { rest: brace.closed },
+    held: { rest: brace.flung },
     interested: { rest: brace.open },
     idle: { rest: brace.rest },
     fidgeting: { out: brace.open, back: brace.closed, rest: brace.rest },
@@ -130,6 +133,7 @@ export const outlinePoses: Record<ProjectMascot, MoodPoses<Pose<string>>> = {
       rest: book.open,
     },
     pressed: { rest: book.dropped },
+    held: { rest: book.raised },
     interested: { rest: book.open },
     idle: { rest: book.rest },
     fidgeting: { out: book.open, back: book.drooped, rest: book.rest },
@@ -146,6 +150,7 @@ export const outlinePoses: Record<ProjectMascot, MoodPoses<Pose<string>>> = {
       rest: burr.smooth,
     },
     pressed: { rest: burr.flat },
+    held: { rest: burr.bristled },
     interested: { rest: burr.bristled },
     idle: { rest: burr.rest },
     fidgeting: { out: burr.bristled, back: burr.flat, rest: burr.rest },
@@ -172,6 +177,7 @@ function octopusArm(
       rest: raised,
     },
     pressed: { rest: slumped },
+    held: { rest: waved },
     interested: { rest: arm('curled') },
     idle: { rest },
     fidgeting: isMirrored
@@ -192,6 +198,7 @@ export const octopusArms = [
 export const ribbonSwing: MoodPoses<Pose<number>> = {
   excited: { crouch: 0, launch: 16, peak: -14, land: 10, rest: 0 },
   pressed: { rest: 0 },
+  held: { rest: 0 },
   interested: { rest: -8 },
   idle: { rest: 0 },
   fidgeting: { out: 8, back: -6, rest: 0 },
@@ -201,6 +208,7 @@ export const ribbonSwing: MoodPoses<Pose<number>> = {
 export const shadowScale: MoodPoses<Pose<number>> = {
   excited: { crouch: 1.1, launch: 0.6, peak: 0.45, land: 1.2, rest: 1 },
   pressed: { rest: 1.15 },
+  held: { rest: 0.6 },
   interested: { rest: 0.9 },
   idle: { rest: 1 },
   fidgeting: { rest: 1 },
@@ -210,6 +218,7 @@ export const shadowScale: MoodPoses<Pose<number>> = {
 export const gazePoses: MoodPoses<Gaze> = {
   excited: { x: { rest: 0 }, y: { rest: -0.5 } },
   pressed: { x: { rest: 0 }, y: { rest: 1 } },
+  held: { x: { rest: 0 }, y: { rest: 1.4 } },
   interested: { x: { rest: 1.8 }, y: { rest: -0.8 } },
   idle: { x: { rest: 0 }, y: { rest: 0 } },
   fidgeting: {
@@ -223,6 +232,7 @@ const bothEyes = (shape: EyeShape): EyePair => ({ left: shape, right: shape });
 const sharedEyePairs: MoodPoses<EyePair> = {
   excited: bothEyes(eyeShapes.happy),
   pressed: bothEyes(eyeShapes.squeezed),
+  held: bothEyes(eyeShapes.wide),
   interested: bothEyes(eyeShapes.wide),
   idle: bothEyes(eyeShapes.open),
   fidgeting: bothEyes(eyeShapes.open),

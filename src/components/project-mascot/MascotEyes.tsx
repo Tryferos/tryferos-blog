@@ -9,6 +9,7 @@ import { mascotBlink, mascotMorph } from '@/data/project-mascot.motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type {
   MascotMood,
+  Point,
   ProjectMascot as ProjectMascotKind,
 } from '@/types/project-mascot.types';
 
@@ -22,11 +23,20 @@ const sides = [
   { name: 'right', direction: 1 },
 ] as const;
 
-type Props = { kind: ProjectMascotKind; mood: MascotMood };
+const watchfulMoods = new Set<MascotMood>([
+  mascotMoods.idle,
+  mascotMoods.interested,
+]);
 
-export function MascotEyes({ kind, mood }: Props) {
+type Props = { kind: ProjectMascotKind; mood: MascotMood; lookAt?: Point };
+
+export function MascotEyes({ kind, mood, lookAt }: Props) {
   const isStill = useReducedMotion();
   const isBlinking = !isStill && blinkingMoods.has(mood);
+  const isWatching = lookAt !== undefined && watchfulMoods.has(mood);
+  const gaze = isWatching
+    ? { x: { rest: lookAt.x }, y: { rest: lookAt.y } }
+    : gazePoses[mood];
   const placement = eyePlacements[kind];
   const pair = eyePairs[kind][mood];
   const blinkTransition = {
@@ -38,7 +48,7 @@ export function MascotEyes({ kind, mood }: Props) {
   return (
     <m.g
       initial={false}
-      animate={poseTarget(gazePoses[mood], isStill)}
+      animate={poseTarget(gaze, isStill)}
       fill="none"
       strokeLinecap="round"
       className="stroke-mascot-ink"

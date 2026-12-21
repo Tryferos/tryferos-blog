@@ -25,6 +25,12 @@ export function useProjectMascotMood(
 
   return {
     mood,
+    onLift: () => {
+      send(mascotEvents.lift);
+    },
+    onDrop: () => {
+      send(mascotEvents.drop);
+    },
     handlers: {
       onPointerEnter: () => {
         send(mascotEvents.hover);

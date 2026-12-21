@@ -7,7 +7,7 @@ import type { MouseEvent } from 'react';
 import { PreviewLink } from '@/components/shared/PreviewLink';
 import { Badge } from '@/components/ui/Badge';
 import { Item } from '@/components/ui/Item';
-import { ProjectMascot } from '@/components/project-mascot/ProjectMascot';
+import { ProjectMascot } from '@/components/project-mascot/ProjectMascot.shared';
 import { useProjectMascotMood } from '@/hooks/useProjectMascotMood';
 import type { Project } from '../../types/project.types';
 import type { MascotPartProps } from '@/types/project-mascot.types';

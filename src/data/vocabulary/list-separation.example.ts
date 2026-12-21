@@ -5,7 +5,7 @@ export const listSeparationExample: TermExample = {
   linkLabel: '4 separations',
   shots: [
     {
-      label: 'Hairline borders · 4px gap',
+      label: 'Hairline borders',
       separation: listSeparations.border,
     },
     {
@@ -13,11 +13,11 @@ export const listSeparationExample: TermExample = {
       separation: listSeparations.spacing,
     },
     {
-      label: 'Subtle fill · 4px gap',
+      label: 'Subtle fill',
       separation: listSeparations.fill,
     },
     {
-      label: 'Dividers · 4px gap',
+      label: 'Dividers',
       separation: listSeparations.divider,
     },
   ],

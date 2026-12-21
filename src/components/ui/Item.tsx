@@ -53,7 +53,6 @@ const itemVariants = cva(
         sm: 'gap-2.5 px-3 py-2.5',
         xs: 'gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0',
         flush: 'gap-x-4 gap-y-1.5 p-0',
-        unpadded: 'gap-2.5 p-0',
         thumbnail: 'gap-x-6 gap-y-4 p-0',
       },
     },

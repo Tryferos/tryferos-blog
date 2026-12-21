@@ -51,12 +51,12 @@ export function SongItem({
       </Item.Content>
       <Item.Actions>
         <div className="grid items-center justify-items-end">
-          <div className="col-start-1 row-start-1">
+          <div className="col-start-1 row-start-1 transition duration-300 ease-out-quint group-hover/item:scale-90 group-hover/item:opacity-0 group-hover/item:blur-2xs group-has-focus-visible/item:scale-90 group-has-focus-visible/item:opacity-0 group-has-focus-visible/item:blur-2xs motion-reduce:transition-none">
             <SongWaveform levels={waveform} progress={progress} />
           </div>
           <span className="col-start-1 row-start-1 scale-90 opacity-0 blur-xs transition duration-300 ease-out-quint group-hover/item:scale-100 group-hover/item:opacity-100 group-hover/item:blur-none group-has-focus-visible/item:scale-100 group-has-focus-visible/item:opacity-100 group-has-focus-visible/item:blur-none motion-reduce:transition-none">
             <IconButton
-              variant="outline"
+              variant="ghost"
               size="icon-xs"
               tooltip={isPlaying ? `Pause ${title}` : `Play ${title}`}
               aria-pressed={isPlaying}

@@ -15,7 +15,7 @@ import type {
 } from '@/types/vocabulary.types';
 
 import { ShadowExample } from './components/layered-shadows/ShadowExample';
-import { SeparationExample } from './components/list-separation/SeparationExample';
+import { SeparationExplorer } from './components/list-separation/SeparationExplorer';
 import { BackToSectionLink } from '@/components/shared/BackToSectionLink';
 import { UiStyleExplorer } from './components/music-player/UiStyleExplorer';
 import { ThemedShot } from './components/ThemedShot';
@@ -37,6 +37,8 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
   const termId = termModel.id(group, term);
   const uiStyleTabs = termModel.uiStyleTabs(section, group);
   const uiStyleTab = uiStyleTabs.find(tab => tab.id === termId);
+  const separationShots = example.shots.filter(shot => 'separation' in shot);
+  const hasSeparationShots = separationShots.length > 0;
   if (uiStyleTab)
     return (
       <PageMain>
@@ -60,37 +62,40 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
         <p className="text-lg leading-relaxed text-prose">{term.meaning}</p>
       </Reveal>
       <Spacer size="xl" />
-      <Grid gap="lg" className="sm:grid-cols-2">
-        {example.shots.map((shot, index) => (
-          <Reveal
-            key={shot.label}
-            part="section"
-            position={index}
-            render={<figure />}
-          >
-            <Eyebrow>{shot.label}</Eyebrow>
-            <Spacer size="sm" />
-            {'shadow' in shot && (
-              <ShadowExample
-                shadow={shot.shadow}
-                description={shot.description}
-              />
-            )}
-            {'separation' in shot && (
-              <SeparationExample separation={shot.separation} />
-            )}
-            {'image' in shot && (
-              <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border bg-background">
-                <ThemedShot
-                  image={shot.image}
-                  alt={`${shot.label} in ${term.name.toLowerCase()}`}
-                  isPriority={index < priorityShotCount}
+      {hasSeparationShots ? (
+        <Reveal part="section" position={0}>
+          <SeparationExplorer shots={separationShots} />
+        </Reveal>
+      ) : (
+        <Grid gap="lg" className="sm:grid-cols-2">
+          {example.shots.map((shot, index) => (
+            <Reveal
+              key={shot.label}
+              part="section"
+              position={index}
+              render={<figure />}
+            >
+              <Eyebrow>{shot.label}</Eyebrow>
+              <Spacer size="sm" />
+              {'shadow' in shot && (
+                <ShadowExample
+                  shadow={shot.shadow}
+                  description={shot.description}
                 />
-              </div>
-            )}
-          </Reveal>
-        ))}
-      </Grid>
+              )}
+              {'image' in shot && (
+                <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border bg-background">
+                  <ThemedShot
+                    image={shot.image}
+                    alt={`${shot.label} in ${term.name.toLowerCase()}`}
+                    isPriority={index < priorityShotCount}
+                  />
+                </div>
+              )}
+            </Reveal>
+          ))}
+        </Grid>
+      )}
       <Spacer size="xl" />
       <Reveal part="section" position={example.shots.length}>
         <BackToSectionLink

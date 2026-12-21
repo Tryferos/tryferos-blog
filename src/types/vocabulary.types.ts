@@ -23,6 +23,8 @@ export type UiStyle =
   | 'skeuomorphism'
   | 'flat';
 
+export type SeparationShot = { label: string; separation: ListSeparation };
+
 type TermExampleShot = { label: string } & (
   | { image: ThemedImage }
   | { shadow: string; description: string }

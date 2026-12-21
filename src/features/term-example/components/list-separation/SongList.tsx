@@ -19,9 +19,8 @@ type Props = { separation: ListSeparation };
 
 export function SongList({ separation }: Props) {
   const isDivided = separation === listSeparations.divider;
-  const isSpaced = separation === listSeparations.spacing;
   return (
-    <Column render={<ul />} gap={isSpaced ? 'md' : 'sm'}>
+    <Column render={<ul />} gap="sm">
       {songs.map((song, index) => (
         <Fragment key={song.title}>
           {isDivided && index > 0 && <Separator render={<li />} size="thick" />}

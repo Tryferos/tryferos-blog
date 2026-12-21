@@ -50,18 +50,22 @@ export function SongItem({
         </Item.Description>
       </Item.Content>
       <Item.Actions>
-        <SongWaveform levels={waveform} progress={progress} />
-        <span className="scale-90 opacity-0 blur-xs transition duration-300 ease-out-quint group-hover/item:scale-100 group-hover/item:opacity-100 group-hover/item:blur-none group-has-focus-visible/item:scale-100 group-has-focus-visible/item:opacity-100 group-has-focus-visible/item:blur-none motion-reduce:transition-none">
-          <IconButton
-            variant="ghost"
-            size="icon-xs"
-            tooltip={isPlaying ? `Pause ${title}` : `Play ${title}`}
-            aria-pressed={isPlaying}
-            onClick={onToggle}
-          >
-            {isPlaying ? <IconPlayerPauseFilled /> : <IconPlayerPlayFilled />}
-          </IconButton>
-        </span>
+        <div className="grid items-center justify-items-end">
+          <div className="col-start-1 row-start-1">
+            <SongWaveform levels={waveform} progress={progress} />
+          </div>
+          <span className="col-start-1 row-start-1 scale-90 opacity-0 blur-xs transition duration-300 ease-out-quint group-hover/item:scale-100 group-hover/item:opacity-100 group-hover/item:blur-none group-has-focus-visible/item:scale-100 group-has-focus-visible/item:opacity-100 group-has-focus-visible/item:blur-none motion-reduce:transition-none">
+            <IconButton
+              variant="outline"
+              size="icon-xs"
+              tooltip={isPlaying ? `Pause ${title}` : `Play ${title}`}
+              aria-pressed={isPlaying}
+              onClick={onToggle}
+            >
+              {isPlaying ? <IconPlayerPauseFilled /> : <IconPlayerPlayFilled />}
+            </IconButton>
+          </span>
+        </div>
       </Item.Actions>
     </Item>
   );

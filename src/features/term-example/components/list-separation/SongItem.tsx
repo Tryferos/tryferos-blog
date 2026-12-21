@@ -17,7 +17,13 @@ export function SongItem({ title, artist, duration, cover, variant }: Props) {
     <Item render={<li />} variant={variant} interactive>
       <Item.Media variant="image">
         <div className="relative size-full">
-          <Image src={cover} alt="" width={80} height={80} />
+          <Image
+            src={cover}
+            alt=""
+            width={80}
+            height={80}
+            className="transition group-hover/item:blur-xs group-has-focus-visible/item:blur-xs"
+          />
           <IconButton
             variant="overlay"
             size="icon-cover"

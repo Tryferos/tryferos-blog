@@ -40,13 +40,10 @@ const itemVariants = cva(
     variants: {
       variant: {
         default: 'border-transparent',
-        outline: 'border-border',
-        muted: 'border-transparent bg-muted/50',
+        outline: 'cursor-pointer border-border hover:bg-muted',
+        muted: 'cursor-pointer border-transparent bg-muted/50 hover:bg-muted',
+        ghost: 'cursor-pointer border-transparent hover:bg-muted/75',
         plain: 'border-transparent [a]:hover:bg-transparent',
-      },
-      interactive: {
-        true: 'cursor-pointer hover:bg-muted',
-        false: '',
       },
       size: {
         default: 'gap-2.5 px-3 py-2.5',
@@ -59,7 +56,6 @@ const itemVariants = cva(
     defaultVariants: {
       variant: 'default',
       size: 'default',
-      interactive: false,
     },
   },
 );
@@ -68,7 +64,6 @@ function ItemRoot({
   className,
   variant = 'default',
   size = 'default',
-  interactive,
   render,
   ...props
 }: useRender.ComponentProps<'div'> & VariantProps<typeof itemVariants>) {
@@ -76,7 +71,7 @@ function ItemRoot({
     defaultTagName: 'div',
     props: mergeProps<'div'>(
       {
-        className: cn(itemVariants({ variant, size, interactive, className })),
+        className: cn(itemVariants({ variant, size, className })),
       },
       props,
     ),

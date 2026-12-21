@@ -10,9 +10,9 @@ import { SongItem } from './SongItem';
 
 const itemVariants = {
   border: 'outline',
-  spacing: 'plain',
+  spacing: 'ghost',
   fill: 'muted',
-  divider: 'plain',
+  divider: 'ghost',
 } as const;
 
 type Props = { separation: ListSeparation };

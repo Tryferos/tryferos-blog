@@ -7,6 +7,7 @@ import { Grid } from '@/components/shared/Grid';
 import { Spacer } from '@/components/shared/Spacer';
 import { Popover } from '@/components/ui/Popover';
 import type { SeparationShot } from '@/types/vocabulary.types';
+import { cn } from 'cn';
 
 import { SeparationDial } from './SeparationDial';
 import { SongList } from './SongList';
@@ -25,7 +26,22 @@ export function SeparationExplorer({ shots }: Props) {
         <Spacer size="sm" />
         <div className="grid place-items-center rounded-xl bg-muted px-5 py-14 md:px-8 lg:py-20">
           <Popover.Static className="w-full max-w-sm">
-            <SongList separation={active.separation} />
+            <div className="grid">
+              {shots.map((shot, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <div
+                    key={shot.separation}
+                    className={cn(
+                      'col-start-1 row-start-1',
+                      !isActive && 'invisible',
+                    )}
+                  >
+                    <SongList separation={shot.separation} />
+                  </div>
+                );
+              })}
+            </div>
           </Popover.Static>
         </div>
       </figure>

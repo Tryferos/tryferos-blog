@@ -11,10 +11,10 @@ export const listSeparationExample: TermExample = {
         'Each song sits in its own outlined box. Clear edges, but the strokes add visual noise.',
     },
     {
-      label: 'Spacing only · 8px gap',
+      label: 'Spacing only · No gap',
       separation: listSeparations.spacing,
       description:
-        'No border or fill. The gap alone groups each song, so the list feels open and calm.',
+        'No border, fill or gap. Each song’s own padding is the only space between them, so the list feels open and calm.',
     },
     {
       label: 'Subtle fill · 8px gap',

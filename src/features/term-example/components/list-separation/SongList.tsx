@@ -8,23 +8,24 @@ import type { ListSeparation } from '@/types/vocabulary.types';
 import { songs } from '../../data/songs';
 import { SongItem } from './SongItem';
 
-const itemStyles = {
-  border: { variant: 'outline', size: 'default' },
-  spacing: { variant: 'plain', size: 'unpadded' },
-  fill: { variant: 'muted', size: 'default' },
-  divider: { variant: 'plain', size: 'unpadded' },
+const itemVariants = {
+  border: 'outline',
+  spacing: 'plain',
+  fill: 'muted',
+  divider: 'plain',
 } as const;
 
 type Props = { separation: ListSeparation };
 
 export function SongList({ separation }: Props) {
   const isDivided = separation === listSeparations.divider;
+  const isSpaced = separation === listSeparations.spacing;
   return (
-    <Column render={<ul />} gap="sm">
+    <Column render={<ul />} gap={isSpaced ? 'none' : 'sm'}>
       {songs.map((song, index) => (
         <Fragment key={song.title}>
           {isDivided && index > 0 && <Separator render={<li />} size="thick" />}
-          <SongItem {...song} {...itemStyles[separation]} />
+          <SongItem {...song} variant={itemVariants[separation]} />
         </Fragment>
       ))}
     </Column>

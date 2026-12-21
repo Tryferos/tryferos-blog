@@ -90,7 +90,6 @@ const itemMediaVariants = cva(
       variant: {
         default: 'bg-transparent',
         icon: "[&_svg:not([class*='size-'])]:size-4",
-        tile: 'size-10 rounded-md bg-primary/10 text-primary [&_svg]:size-5',
         image:
           'size-10 overflow-hidden rounded-sm group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover',
         thumbnail:

@@ -1,21 +1,20 @@
 import * as m from 'motion/react-m';
 import type { ReactNode } from 'react';
 
-import { mascotPoses } from '../../data/project-mascot.geometry';
-import { mascotMotion } from '@/data/motion.tokens';
+import { mascotEmote } from '../../data/project-mascot.motion';
 
-type Props = { origin: string; children: ReactNode };
+type Props = { position?: number; children: ReactNode };
 
-export function MascotEmote({ origin, children }: Props) {
+export function MascotEmote({ position = 0, children }: Props) {
   return (
     <m.g
-      initial={{ opacity: 0, scale: mascotPoses.emotePopScale }}
-      animate={{ opacity: [...mascotMotion.emoteOpacity], scale: 1 }}
+      initial={mascotEmote.hidden}
+      animate={mascotEmote.shown}
+      exit={mascotEmote.exit}
       transition={{
-        scale: mascotMotion.emotePop,
-        opacity: mascotMotion.emoteFade,
+        ...mascotEmote.transition,
+        delay: mascotEmote.delay + position * mascotEmote.stagger,
       }}
-      className={origin}
     >
       {children}
     </m.g>

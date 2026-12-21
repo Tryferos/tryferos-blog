@@ -10,7 +10,7 @@ import { Item } from '@/components/ui/Item';
 import { ProjectMascot } from '../project-mascot/ProjectMascot';
 import { useProjectMascotMood } from '../../hooks/useProjectMascotMood';
 import type { Project } from '../../types/project.types';
-import type { MascotState } from '../../types/project-mascot.types';
+import type { MascotPartProps } from '../../types/project-mascot.types';
 
 type Props = {
   project: Project;
@@ -18,16 +18,12 @@ type Props = {
 };
 
 export function ProjectListItem({ project, onNavigate }: Props) {
-  const { mood, presses, handlers } = useProjectMascotMood();
+  const { mood, handlers } = useProjectMascotMood(project);
   if (project.href === undefined) {
     return (
       <li>
         <Item size="sm" {...handlers}>
-          <ProjectListItemContent
-            project={project}
-            mood={mood}
-            presses={presses}
-          />
+          <ProjectListItemContent project={project} mood={mood} />
           <Item.Actions>
             <Badge variant="secondary">Coming soon</Badge>
           </Item.Actions>
@@ -41,40 +37,41 @@ export function ProjectListItem({ project, onNavigate }: Props) {
   const ArrowIcon = isExternal ? IconArrowUpRight : IconArrowRight;
 
   return (
-    <Item
-      size="sm"
-      {...handlers}
-      render={
-        <Link
-          href={project.href}
-          target={isExternal ? '_blank' : undefined}
-          rel={isExternal ? 'noreferrer' : undefined}
-          onClick={onNavigate}
-        />
-      }
-    >
-      <ProjectListItemContent project={project} mood={mood} presses={presses} />
-      <Item.Actions>
-        <ArrowIcon
-          aria-hidden
-          className="size-4 text-muted-foreground group-hover/item:text-foreground"
-        />
-      </Item.Actions>
-    </Item>
+    <li>
+      <Item
+        size="sm"
+        {...handlers}
+        render={
+          <Link
+            href={project.href}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noreferrer' : undefined}
+            onClick={onNavigate}
+          />
+        }
+      >
+        <ProjectListItemContent project={project} mood={mood} />
+        <Item.Actions>
+          <ArrowIcon
+            aria-hidden
+            className="size-4 text-muted-foreground group-hover/item:text-foreground"
+          />
+        </Item.Actions>
+      </Item>
+    </li>
   );
 }
 
-type ProjectListItemContentProps = MascotState & { project: Project };
+type ProjectListItemContentProps = MascotPartProps & { project: Project };
 
 function ProjectListItemContent({
   project,
   mood,
-  presses,
 }: ProjectListItemContentProps) {
   return (
     <>
       <Item.Media className="size-10">
-        <ProjectMascot kind={project.mascot} mood={mood} presses={presses} />
+        <ProjectMascot kind={project.mascot} mood={mood} />
       </Item.Media>
       <Item.Content>
         <Item.Title size="md-static">{project.name}</Item.Title>

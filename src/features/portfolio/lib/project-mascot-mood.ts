@@ -1,47 +1,99 @@
 import {
   mascotEvents,
   mascotMoods,
+  mascotOrder,
   mascotPhases,
 } from '../data/project-mascot.config';
-import { mascotMotion } from '@/data/motion.tokens';
+import { mascotPhaseMilliseconds } from '../data/project-mascot.motion';
 import type { StateMachine, Transitions } from '@/types/state-machine.types';
 import type {
   MascotEvent,
   MascotMood,
   MascotPhase,
+  ProjectMascot,
 } from '../types/project-mascot.types';
 
-const { idle, interested, excited, excitedWhileHovered } = mascotPhases;
-const { hover, unhover, press, settle } = mascotEvents;
+const {
+  idle,
+  fidgeting,
+  lingering,
+  sleeping,
+  interested,
+  pressed,
+  excited,
+  excitedWhileHovered,
+} = mascotPhases;
+const { hover, unhover, press, release, click, settle } = mascotEvents;
+
+const unattended = { [hover]: interested, [press]: pressed, [click]: excited };
 
 const transitions: Transitions<MascotPhase, MascotEvent> = {
-  idle: { [hover]: interested, [press]: excited },
-  interested: { [unhover]: idle, [press]: excitedWhileHovered },
-  excited: { [hover]: excitedWhileHovered, [press]: excited, [settle]: idle },
+  idle: { ...unattended, [settle]: fidgeting },
+  fidgeting: { ...unattended, [settle]: lingering },
+  lingering: { ...unattended, [settle]: sleeping },
+  sleeping: unattended,
+  interested: {
+    [unhover]: idle,
+    [press]: pressed,
+    [click]: excitedWhileHovered,
+  },
+  pressed: {
+    [unhover]: idle,
+    [release]: interested,
+    [click]: excitedWhileHovered,
+  },
+  excited: { ...unattended, [hover]: excitedWhileHovered, [settle]: idle },
   excitedWhileHovered: {
     [unhover]: excited,
-    [press]: excitedWhileHovered,
+    [press]: pressed,
+    [click]: excitedWhileHovered,
     [settle]: interested,
   },
 };
 
-const settleAfterExcitement = {
-  milliseconds: mascotMotion.excitedMilliseconds,
-  event: settle,
+const settleAfter = (milliseconds: number) => ({ milliseconds, event: settle });
+const { idle: idleRest, linger, drowsy } = mascotPhaseMilliseconds;
+const sharedTimeouts = {
+  fidgeting: settleAfter(mascotPhaseMilliseconds.fidget),
+  excited: settleAfter(mascotPhaseMilliseconds.excited),
+  excitedWhileHovered: settleAfter(mascotPhaseMilliseconds.excited),
 };
 
-export const mascotMachine = {
-  initial: idle,
+const napping: StateMachine<MascotPhase, MascotEvent> = {
+  initial: sleeping,
   transitions,
   timeouts: {
-    excited: settleAfterExcitement,
-    excitedWhileHovered: settleAfterExcitement,
+    ...sharedTimeouts,
+    idle: settleAfter(drowsy),
+    lingering: settleAfter(drowsy),
   },
-} satisfies StateMachine<MascotPhase, MascotEvent>;
+};
+
+function awake(order: number): StateMachine<MascotPhase, MascotEvent> {
+  const idleFor = idleRest.base + order * idleRest.stagger;
+  const lingerFor = linger.base + order * linger.stagger;
+  return {
+    initial: idle,
+    transitions,
+    timeouts: {
+      ...sharedTimeouts,
+      idle: settleAfter(idleFor),
+      lingering: settleAfter(lingerFor),
+    },
+  };
+}
+
+export function mascotMachine(kind: ProjectMascot, isReleased: boolean) {
+  return isReleased ? awake(mascotOrder[kind]) : napping;
+}
 
 const moods: Record<MascotPhase, MascotMood> = {
   idle: mascotMoods.idle,
+  fidgeting: mascotMoods.fidgeting,
+  lingering: mascotMoods.idle,
+  sleeping: mascotMoods.sleeping,
   interested: mascotMoods.interested,
+  pressed: mascotMoods.pressed,
   excited: mascotMoods.excited,
   excitedWhileHovered: mascotMoods.excited,
 };

@@ -25,13 +25,13 @@ export const illustrationRevealTransition = {
 
 const easeOutQuart = { x1: 0.23, y1: 1, x2: 0.32, y2: 1 };
 const easeInOutQuart = { x1: 0.77, y1: 0, x2: 0.175, y2: 1 };
-const heartEaseOut = [
+export const heartEaseOut = [
   easeOutQuart.x1,
   easeOutQuart.y1,
   easeOutQuart.x2,
   easeOutQuart.y2,
 ] as const;
-const heartEaseInOut = [
+export const heartEaseInOut = [
   easeInOutQuart.x1,
   easeInOutQuart.y1,
   easeInOutQuart.x2,
@@ -207,22 +207,25 @@ export const scrollAnchorLinePixels = 96;
 export const pagePreviewOpenDelayMilliseconds = 100;
 export const pagePreviewCloseDelayMilliseconds = 0;
 
-export const mascotMotion = {
-  excitedMilliseconds: 1600,
-  navigateDelayMilliseconds: 500,
-  spring: { type: 'spring', stiffness: 520, damping: 24 },
-  burst: { duration: 0.45, ease: heartEaseOut },
-  emotePop: { type: 'spring', stiffness: 520, damping: 16 },
-  swap: { duration: 0.2, ease: heartEaseOut },
-  emoteFade: { duration: 1.5, ease: 'easeOut' },
-  emoteOpacity: [0, 1, 1, 1, 1, 0],
-  blinkStaggerSeconds: 1.3,
-  drawIn: { duration: 0.35, delay: 0.12, ease: heartEaseOut },
-  flight: { duration: 0.7, ease: heartEaseOut },
-  tickStaggerSeconds: 0.035,
-  puzzleLift: -2,
-  planeStart: { x: -8, y: 14 },
-} as const;
+export const mascotLift = 4;
+export const mascotSeconds = {
+  morph: 0.26,
+  fidget: 1.2,
+  hop: 0.8,
+  breath: 3.6,
+  blink: 8.6,
+  emoteExit: 0.25,
+  checkDraw: 0.3,
+  ripple: 0.8,
+  snore: 4,
+};
+export const mascotDelaySeconds = {
+  blink: 1.2,
+  emote: 0.3,
+  checkDraw: 0.42,
+  ripple: 0.54,
+  snore: 0.8,
+};
 
 export const sceneMotion = {
   ease: heartEaseOut,

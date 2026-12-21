@@ -2,7 +2,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import type { MouseEvent } from 'react';
 
-import { mascotMotion } from '@/data/motion.tokens';
+import { mascotPhaseMilliseconds } from '../data/project-mascot.motion';
 
 export function useDelayedNavigation() {
   const router = useRouter();
@@ -27,6 +27,6 @@ export function useDelayedNavigation() {
     timer.current = window.setTimeout(() => {
       if (isExternal) window.open(href, '_blank', 'noreferrer');
       else router.push(href);
-    }, mascotMotion.navigateDelayMilliseconds);
+    }, mascotPhaseMilliseconds.navigateDelay);
   };
 }

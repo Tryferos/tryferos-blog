@@ -1,14 +1,17 @@
-import { useEffect, useState } from 'react';
-import type { FocusEvent, MouseEvent } from 'react';
+import { useEffect } from 'react';
+import type { FocusEvent, PointerEvent } from 'react';
 
 import { mascotEvents, mascotMoods } from '../data/project-mascot.config';
 import { mascotMachine, moodOf } from '../lib/project-mascot-mood';
 import { useStateMachine } from '@/hooks/useStateMachine';
 import { playSound } from '@/lib/sounds';
+import type { Project } from '../types/project.types';
 
-export function useProjectMascotMood() {
-  const { state, send } = useStateMachine(mascotMachine);
-  const [presses, setPresses] = useState(0);
+export function useProjectMascotMood(project: Project) {
+  const isReleased = project.href !== undefined;
+  const { state, send } = useStateMachine(
+    mascotMachine(project.mascot, isReleased),
+  );
   const mood = moodOf(state);
 
   useEffect(() => {
@@ -16,31 +19,30 @@ export function useProjectMascotMood() {
     if (isExcited) playSound('mascotExcited');
   }, [mood]);
 
-  const engage = () => {
-    send(mascotEvents.hover);
-  };
   const disengage = () => {
     send(mascotEvents.unhover);
-  };
-  const press = () => {
-    send(mascotEvents.press);
-    setPresses(current => current + 1);
   };
 
   return {
     mood,
-    presses,
     handlers: {
-      onPointerEnter: engage,
+      onPointerEnter: () => {
+        send(mascotEvents.hover);
+      },
       onPointerLeave: disengage,
-      onPointerDown: press,
-      onClick: (event: MouseEvent<HTMLElement>) => {
-        const isKeyboardClick = event.detail === 0;
-        if (isKeyboardClick) press();
+      onPointerDown: (event: PointerEvent<HTMLElement>) => {
+        const isPrimaryButton = event.button === 0;
+        if (isPrimaryButton) send(mascotEvents.press);
+      },
+      onPointerUp: () => {
+        send(mascotEvents.release);
+      },
+      onClick: () => {
+        send(mascotEvents.click);
       },
       onFocus: (event: FocusEvent<HTMLElement>) => {
         const isKeyboardFocus = event.currentTarget.matches(':focus-visible');
-        if (isKeyboardFocus) engage();
+        if (isKeyboardFocus) send(mascotEvents.hover);
       },
       onBlur: disengage,
     },

@@ -8,13 +8,20 @@ export const projectMascots = {
 
 export const mascotMoods = {
   idle: 'idle',
+  fidgeting: 'fidgeting',
   interested: 'interested',
+  pressed: 'pressed',
   excited: 'excited',
+  sleeping: 'sleeping',
 } as const;
 
 export const mascotPhases = {
   idle: 'idle',
+  fidgeting: 'fidgeting',
+  lingering: 'lingering',
+  sleeping: 'sleeping',
   interested: 'interested',
+  pressed: 'pressed',
   excited: 'excited',
   excitedWhileHovered: 'excitedWhileHovered',
 } as const;
@@ -23,13 +30,23 @@ export const mascotEvents = {
   hover: 'hover',
   unhover: 'unhover',
   press: 'press',
+  release: 'release',
+  click: 'click',
   settle: 'settle',
 } as const;
 
 export const mascotBodyClassNames = {
-  codebase: 'fill-mascot-codebase',
-  vocabulary: 'fill-mascot-vocabulary',
-  travel: 'fill-mascot-travel',
-  linter: 'fill-mascot-linter',
-  skills: 'fill-mascot-skills',
+  codebase: 'text-mascot-codebase',
+  vocabulary: 'text-mascot-vocabulary',
+  travel: 'text-mascot-travel',
+  linter: 'text-mascot-linter',
+  skills: 'text-mascot-skills',
+};
+
+export const mascotOrder = {
+  codebase: 0,
+  vocabulary: 1,
+  skills: 2,
+  travel: 3,
+  linter: 4,
 };

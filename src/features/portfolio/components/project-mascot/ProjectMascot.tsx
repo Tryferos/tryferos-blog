@@ -1,107 +1,88 @@
-import { MotionConfig, useAnimate, useReducedMotion } from 'motion/react';
-import { useEffect, useId } from 'react';
+import { AnimatePresence, MotionConfig } from 'motion/react';
+import * as m from 'motion/react-m';
+import { cn } from 'cn';
 import type { ComponentType } from 'react';
 
-import { CodebaseCheck } from './CodebaseCheck';
-import { CodebaseKnob } from './CodebaseKnob';
-import { LinterRuler } from './LinterRuler';
-import { LinterShield } from './LinterShield';
+import { CodebaseTag } from './CodebaseTag';
+import { LinterCheck } from './LinterCheck';
+import { MascotBody } from './MascotBody';
 import { MascotEyes } from './MascotEyes';
-import { SkillsPlus } from './SkillsPlus';
-import { SkillsPuzzleTab } from './SkillsPuzzleTab';
-import { TravelHandle } from './TravelHandle';
-import { TravelPlane } from './TravelPlane';
-import { VocabularyBubble } from './VocabularyBubble';
-import { VocabularyTail } from './VocabularyTail';
+import { MascotSnore } from './MascotSnore';
+import { SkillsArms } from './SkillsArms';
+import { SkillsJuggle } from './SkillsJuggle';
+import { TravelRipple } from './TravelRipple';
+import { TravelShadow } from './TravelShadow';
+import { VocabularyLetters } from './VocabularyLetters';
+import { VocabularyRibbon } from './VocabularyRibbon';
 import {
   mascotBodyClassNames,
   mascotMoods,
 } from '../../data/project-mascot.config';
-import {
-  mascotGeometry,
-  mascotPoses,
-} from '../../data/project-mascot.geometry';
-import { mascotMotion } from '@/data/motion.tokens';
+import { mascotViewBox } from '../../data/project-mascot.geometry';
+import { bodyPoses } from '../../data/project-mascot.poses';
+import { poseTarget } from '../../lib/project-mascot-motion';
+import { mascotBreath, mascotMorph } from '../../data/project-mascot.motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type {
   MascotMood,
-  MascotPartProps,
+  MascotPartsByKind,
   ProjectMascot as ProjectMascotKind,
 } from '../../types/project-mascot.types';
 
-const traits: Record<ProjectMascotKind, ComponentType<MascotPartProps>> = {
-  codebase: CodebaseKnob,
-  vocabulary: VocabularyTail,
-  travel: TravelHandle,
-  linter: LinterRuler,
-  skills: SkillsPuzzleTab,
+const groundParts: MascotPartsByKind = { travel: TravelShadow };
+const backParts: MascotPartsByKind = {
+  vocabulary: VocabularyRibbon,
+  skills: SkillsArms,
 };
-
 const excitedEmotes: Record<ProjectMascotKind, ComponentType> = {
-  codebase: CodebaseCheck,
-  vocabulary: VocabularyBubble,
-  travel: TravelPlane,
-  linter: LinterShield,
-  skills: SkillsPlus,
+  codebase: CodebaseTag,
+  vocabulary: VocabularyLetters,
+  skills: SkillsJuggle,
+  travel: TravelRipple,
+  linter: LinterCheck,
 };
 
-type Props = { kind: ProjectMascotKind; mood: MascotMood; presses: number };
+const standingOrigin = 'origin-bottom! transform-view!';
+const breathless = { scaleX: 1, scaleY: 1 };
 
-export function ProjectMascot({ kind, mood, presses }: Props) {
-  const clipId = `${useId().replaceAll(/[^\w-]/g, '')}-head`;
-  const [body, animate] = useAnimate<SVGGElement>();
-  const isReducedMotion = useReducedMotion() ?? false;
+type Props = { kind: ProjectMascotKind; mood: MascotMood };
+
+export function ProjectMascot({ kind, mood }: Props) {
+  const isStill = useReducedMotion();
   const isExcited = mood === mascotMoods.excited;
-  const Trait = traits[kind];
+  const isSleeping = mood === mascotMoods.sleeping;
+  const isBreathing = isSleeping && !isStill;
+  const GroundPart = groundParts[kind];
+  const BackPart = backParts[kind];
   const ExcitedEmote = excitedEmotes[kind];
-
-  useEffect(() => {
-    const isInitialRender = presses === 0;
-    if (isInitialRender || isReducedMotion) return;
-    void animate(body.current, mascotPoses.squash, mascotMotion.spring);
-  }, [presses, isReducedMotion, animate, body]);
 
   return (
     <MotionConfig reducedMotion="user">
       <svg
-        viewBox={mascotGeometry.viewBox}
+        viewBox={mascotViewBox}
         aria-hidden
-        className="size-full overflow-visible"
+        className={cn('size-full overflow-visible', mascotBodyClassNames[kind])}
       >
-        <defs>
-          <clipPath id={clipId}>
-            <path d={mascotGeometry.head} />
-          </clipPath>
-        </defs>
-        <g ref={body} className="origin-bottom transform-fill">
-          <Trait mood={mood} />
-          <path
-            d={mascotGeometry.head}
-            className={mascotBodyClassNames[kind]}
-          />
-          <g clipPath={`url(#${clipId})`}>
-            <MascotEyes
-              kind={kind}
-              mood={mood}
-              blinkDelay={
-                mascotPoses.blinkOrder[kind] * mascotMotion.blinkStaggerSeconds
-              }
-            />
-            <rect
-              y={mascotGeometry.shadeY}
-              width="40"
-              height="40"
-              className="fill-mascot-ink/10"
-            />
-          </g>
-          <path
-            d={mascotGeometry.shine}
-            fill="none"
-            strokeWidth={mascotGeometry.strokeWidth}
-            strokeLinecap="round"
-            className="stroke-white/45"
-          />
-        </g>
-        {isExcited && <ExcitedEmote key={'excited' + String(presses)} />}
+        {GroundPart && <GroundPart mood={mood} />}
+        <m.g
+          initial={false}
+          animate={poseTarget(bodyPoses[kind][mood], isStill)}
+          className={standingOrigin}
+        >
+          <m.g
+            animate={isBreathing ? mascotBreath.keyframes : breathless}
+            transition={isBreathing ? mascotBreath.transition : mascotMorph}
+            className={standingOrigin}
+          >
+            {BackPart && <BackPart mood={mood} />}
+            <MascotBody kind={kind} mood={mood} />
+            <MascotEyes kind={kind} mood={mood} />
+          </m.g>
+        </m.g>
+        <AnimatePresence>
+          {isExcited && <ExcitedEmote key="excited" />}
+          {isSleeping && <MascotSnore key="snore" />}
+        </AnimatePresence>
       </svg>
     </MotionConfig>
   );

@@ -1,68 +1,68 @@
 import * as m from 'motion/react-m';
 
-import { mascotMoods } from '../../data/project-mascot.config';
+import { mascotMoods, mascotOrder } from '../../data/project-mascot.config';
 import {
-  mascotGeometry,
-  mascotPoses,
+  eyePlacements,
+  mascotCenterX,
 } from '../../data/project-mascot.geometry';
-import { eyeCenters, happyEyePath } from '../../lib/project-mascot-eyes';
-import { heartBlink, mascotMotion } from '@/data/motion.tokens';
+import { eyePairs, gazePoses } from '../../data/project-mascot.poses';
+import { poseTarget } from '../../lib/project-mascot-motion';
+import { eyePath } from '../../lib/project-mascot-shapes';
+import { mascotBlink, mascotMorph } from '../../data/project-mascot.motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type {
   MascotMood,
   ProjectMascot as ProjectMascotKind,
 } from '../../types/project-mascot.types';
 
-type Props = { kind: ProjectMascotKind; mood: MascotMood; blinkDelay: number };
+const blinkingMoods = new Set<MascotMood>([
+  mascotMoods.idle,
+  mascotMoods.fidgeting,
+  mascotMoods.interested,
+]);
+const sides = [
+  { name: 'left', direction: -1 },
+  { name: 'right', direction: 1 },
+] as const;
 
-export function MascotEyes({ kind, mood, blinkDelay }: Props) {
-  const isExcited = mood === mascotMoods.excited;
-  const pose = mascotPoses.eyes[kind][mood];
-  const scales = [pose.left, pose.right];
-  const swap = { ...mascotMotion.spring, opacity: mascotMotion.swap };
+type Props = { kind: ProjectMascotKind; mood: MascotMood };
+
+export function MascotEyes({ kind, mood }: Props) {
+  const isStill = useReducedMotion();
+  const isBlinking = !isStill && blinkingMoods.has(mood);
+  const placement = eyePlacements[kind];
+  const pair = eyePairs[kind][mood];
+  const blinkTransition = {
+    ...mascotBlink.transition,
+    delay:
+      mascotBlink.delay.base + mascotOrder[kind] * mascotBlink.delay.stagger,
+  };
 
   return (
-    <g className="fill-mascot-ink stroke-mascot-ink">
-      <m.g
-        initial={false}
-        animate={{ opacity: isExcited ? 0 : 1, x: pose.x, y: pose.y }}
-        transition={swap}
-      >
-        {eyeCenters.map((x, index) => (
+    <m.g
+      initial={false}
+      animate={poseTarget(gazePoses[mood], isStill)}
+      fill="none"
+      strokeLinecap="round"
+      className="stroke-mascot-ink"
+    >
+      {sides.map(({ name, direction }) => {
+        const center = {
+          x: mascotCenterX + direction * placement.gap,
+          y: placement.y,
+        };
+        const shape = pair[name];
+        const eye = { d: eyePath(center, shape), strokeWidth: shape.stroke };
+        return (
           <m.g
-            key={x}
-            initial={false}
-            animate={{ scaleY: scales[index] }}
-            transition={mascotMotion.spring}
-            className="origin-center transform-fill"
+            key={name}
+            animate={isBlinking ? mascotBlink.keyframes : { scaleY: 1 }}
+            transition={isBlinking ? blinkTransition : mascotMorph}
           >
-            <m.ellipse
-              cx={x}
-              cy={mascotGeometry.eyeY}
-              rx={mascotGeometry.eyeRadiusX}
-              ry={mascotGeometry.eyeRadiusY}
-              stroke="none"
-              animate={{ scaleY: heartBlink.scaleY }}
-              transition={{ ...heartBlink.transition, delay: blinkDelay }}
-              className="origin-center transform-fill"
-            />
+            <m.path initial={eye} animate={eye} transition={mascotMorph} />
           </m.g>
-        ))}
-      </m.g>
-      <m.g
-        initial={false}
-        animate={{ opacity: isExcited ? 1 : 0 }}
-        transition={mascotMotion.swap}
-      >
-        {eyeCenters.map(x => (
-          <path
-            key={x}
-            d={happyEyePath(x)}
-            fill="none"
-            strokeWidth={mascotGeometry.strokeWidth}
-            strokeLinecap="round"
-          />
-        ))}
-      </m.g>
-    </g>
+        );
+      })}
+    </m.g>
   );
 }

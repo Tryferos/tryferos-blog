@@ -1,9 +1,10 @@
 import { useAnimate, useMotionValue } from 'motion/react';
 import type { Timeline } from 'motion/react';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { playbackStatuses } from '@/data/playback.statuses';
 import { scenePassSlugs } from '@/data/scene.devices';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { rewardCues, rewardTimelines } from '@/lib/reward-timelines';
 import { playSceneSound } from '@/lib/scene-sounds';
 import { primeSparkle } from '@/lib/sparkle-sound';
@@ -13,16 +14,6 @@ import type {
   SceneDevice,
 } from '@/types/reward-scene.types';
 import type { RewardScene } from '@/types/vocabulary.types';
-
-const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
-
-function subscribeToMotionPreference(onChange: () => void) {
-  const preference = window.matchMedia(reducedMotionQuery);
-  preference.addEventListener('change', onChange);
-  return () => {
-    preference.removeEventListener('change', onChange);
-  };
-}
 
 export function useRewardTimeline(
   scene: RewardScene,
@@ -34,11 +25,7 @@ export function useRewardTimeline(
   const timeline = useRef<Timeline>(null);
   const isMutedRef = useRef(isMuted);
   const [status, setStatus] = useState<PlaybackStatus>(playbackStatuses.idle);
-  const isReducedMotion = useSyncExternalStore(
-    subscribeToMotionPreference,
-    () => window.matchMedia(reducedMotionQuery).matches,
-    () => false,
-  );
+  const isReducedMotion = useReducedMotion();
   const isPaused = status === playbackStatuses.paused;
 
   useEffect(() => {

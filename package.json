@@ -10,11 +10,11 @@
     "dev:convex": "convex dev",
     "build": "next build",
     "start": "next start",
-    "lint": "oxlint --deny-warnings",
-    "lint:fix": "oxlint --fix --deny-warnings",
+    "lint": "bun lint --no-script --deny-warnings",
+    "lint:fix": "bun lint --no-script --fix --deny-warnings",
     "typecheck": "next typegen && bun check --no-script && bun check --no-script -p verification",
     "unused": "knip",
-    "check": "bun lint && bun typecheck && bun fmt --check && bun unused"
+    "check": "bun typecheck && bun lint && bun fmt --check && bun unused"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -63,7 +63,7 @@
   "devDependencies": {
     "@shadcn/lint": "^0.2.5",
     "@tailwindcss/postcss": "4.3.3",
-    "@tstr/linter": "^0.24.0",
+    "@tstr/linter": "^0.25.0",
     "@types/howler": "^2.2.13",
     "@types/node": "^26.6.6",
     "@types/react": "^19",
@@ -73,8 +73,6 @@
     "husky": "^9.1.7",
     "knip": "^6.45.1",
     "lint-staged": "^17.6.0",
-    "oxlint": "^1.96.0",
-    "oxlint-tsgolint": "^7.0.2009",
     "tailwindcss": "4.3.3",
     "typescript": "^7.0.2"
   },

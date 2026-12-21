@@ -1,5 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
+  "oxlint": true,
   "entry": [
     "src/components/ui/*.tsx",
     "src/lib/highlighter.tsx",

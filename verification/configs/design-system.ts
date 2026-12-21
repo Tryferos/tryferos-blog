@@ -1,6 +1,6 @@
 // WHY: Pages that pick their own colors, sizes and one-off values drift away from the theme in globals.css.
 // SOLVES: Lets components/ui own the look of its components, so app code may only place them, and points icon-only buttons to this app's IconButton, scrolling content to its ScrollArea and dividers to its Separator.
-import type { DesignSystemOptions } from '@tstr/linter/oxlint/design-system';
+import type { DesignSystemOptions } from '@tstr/linter/bun';
 
 import { layout } from '../layout.ts';
 

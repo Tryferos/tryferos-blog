@@ -60,7 +60,7 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
         <p className="text-lg leading-relaxed text-prose">{term.meaning}</p>
       </Reveal>
       <Spacer size="xl" />
-      <Grid gap="xl" className="sm:grid-cols-2">
+      <Grid gap="lg" className="sm:grid-cols-2">
         {example.shots.map((shot, index) => (
           <Reveal
             key={shot.label}
@@ -77,10 +77,7 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
               />
             )}
             {'separation' in shot && (
-              <SeparationExample
-                separation={shot.separation}
-                description={shot.description}
-              />
+              <SeparationExample separation={shot.separation} />
             )}
             {'image' in shot && (
               <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border bg-background">

@@ -27,7 +27,7 @@ type TermExampleShot = { label: string } & (
   | { image: ThemedImage }
   | { shadow: string; description: string }
   | { uiStyle: UiStyle }
-  | { separation: ListSeparation; description: string }
+  | { separation: ListSeparation }
 );
 
 export type UiStyleTab = {

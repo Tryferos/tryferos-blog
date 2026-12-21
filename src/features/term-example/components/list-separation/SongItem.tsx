@@ -8,11 +8,19 @@ type Props = {
   duration: string;
   cover: string;
   variant: 'outline' | 'muted' | 'plain';
+  size: 'default' | 'unpadded';
 };
 
-export function SongItem({ title, artist, duration, cover, variant }: Props) {
+export function SongItem({
+  title,
+  artist,
+  duration,
+  cover,
+  variant,
+  size,
+}: Props) {
   return (
-    <Item render={<li />} variant={variant}>
+    <Item render={<li />} variant={variant} size={size}>
       <Item.Media variant="image">
         <Image src={cover} alt="" width={80} height={80} />
       </Item.Media>

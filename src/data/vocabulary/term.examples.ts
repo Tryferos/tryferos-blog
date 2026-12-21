@@ -1,6 +1,8 @@
 import { showcaseExample } from '@/lib/showcase-example';
 import type { TermExample } from '@/types/vocabulary.types';
 
+import { listSeparationExample } from './list-separation.example';
+
 import { uiStyleExamples } from './ui-style.examples';
 
 export const termExamples: Partial<Record<string, TermExample>> = {
@@ -23,6 +25,8 @@ export const termExamples: Partial<Record<string, TermExample>> = {
       },
     ],
   },
+  'depth-hairline-borders': listSeparationExample,
+  'depth-dividers-vs-spacing': listSeparationExample,
   'line-art-isometric-line-art': showcaseExample('isometric-line-art', [
     { slug: 'sync', label: 'Cloud sync setup' },
     { slug: 'servers', label: 'Hosting product page' },

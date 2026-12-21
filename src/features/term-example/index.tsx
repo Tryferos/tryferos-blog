@@ -15,6 +15,7 @@ import type {
 } from '@/types/vocabulary.types';
 
 import { ShadowExample } from './components/layered-shadows/ShadowExample';
+import { SeparationExample } from './components/list-separation/SeparationExample';
 import { BackToSectionLink } from '@/components/shared/BackToSectionLink';
 import { UiStyleExplorer } from './components/music-player/UiStyleExplorer';
 import { ThemedShot } from './components/ThemedShot';
@@ -72,6 +73,12 @@ export function TermExampleScreen({ section, group, term, example }: Props) {
             {'shadow' in shot && (
               <ShadowExample
                 shadow={shot.shadow}
+                description={shot.description}
+              />
+            )}
+            {'separation' in shot && (
+              <SeparationExample
+                separation={shot.separation}
                 description={shot.description}
               />
             )}

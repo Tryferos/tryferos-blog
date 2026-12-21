@@ -1,5 +1,6 @@
 import type { Icon } from '@tabler/icons-react';
 
+import type { listSeparations } from '@/data/list.separations';
 import type { vocabularySections } from '@/data/vocabulary/vocabulary.sections';
 import type { SearchScope } from '@/types/search.types';
 
@@ -8,6 +9,9 @@ export type VocabularySection = (typeof vocabularySections)[number];
 export type VocabularySectionSlug = VocabularySection['slug'];
 
 export type ThemedImage = { light: string; dark: string };
+
+export type ListSeparation =
+  (typeof listSeparations)[keyof typeof listSeparations];
 
 export type UiStyle =
   | 'minimalism'
@@ -23,6 +27,7 @@ type TermExampleShot = { label: string } & (
   | { image: ThemedImage }
   | { shadow: string; description: string }
   | { uiStyle: UiStyle }
+  | { separation: ListSeparation; description: string }
 );
 
 export type UiStyleTab = {

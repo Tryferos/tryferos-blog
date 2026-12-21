@@ -12,9 +12,14 @@ const separatorVariants = cva(
         default: 'bg-border',
         strong: 'bg-foreground/25',
       },
+      size: {
+        default: '',
+        thick: 'data-horizontal:h-0.5 data-vertical:w-0.5',
+      },
     },
     defaultVariants: {
       variant: 'default',
+      size: 'default',
     },
   },
 );
@@ -24,6 +29,7 @@ function Separator({
   orientation = 'horizontal',
   decorative = true,
   variant,
+  size,
   ...props
 }: SeparatorPrimitive.Props &
   VariantProps<typeof separatorVariants> & { decorative?: boolean }) {
@@ -32,7 +38,7 @@ function Separator({
       data-slot="separator"
       orientation={orientation}
       {...(decorative && { role: 'none', 'aria-orientation': undefined })}
-      className={cn(separatorVariants({ variant }), className)}
+      className={cn(separatorVariants({ variant, size }), className)}
       {...props}
     />
   );

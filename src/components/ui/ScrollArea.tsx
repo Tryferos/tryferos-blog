@@ -2,13 +2,32 @@
 
 import * as React from 'react';
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
+import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
+
+const scrollBarVariants = cva(
+  'flex touch-none transition-[opacity,color] select-none data-horizontal:h-1.5 data-horizontal:flex-col data-vertical:h-full data-vertical:w-1.5',
+  {
+    variants: {
+      visibility: {
+        always: '',
+        hover: 'opacity-0 data-hovering:opacity-100 data-scrolling:opacity-100',
+      },
+    },
+    defaultVariants: { visibility: 'always' },
+  },
+);
+
+type ScrollBarVisibility = VariantProps<typeof scrollBarVariants>['visibility'];
 
 function ScrollAreaRoot({
   className,
   children,
+  scrollBarVisibility,
   ...props
-}: ScrollAreaPrimitive.Root.Props) {
+}: ScrollAreaPrimitive.Root.Props & {
+  scrollBarVisibility?: ScrollBarVisibility;
+}) {
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
@@ -26,7 +45,7 @@ function ScrollAreaRoot({
           {children}
         </ScrollAreaPrimitive.Content>
       </ScrollAreaPrimitive.Viewport>
-      <ScrollBar />
+      <ScrollBar visibility={scrollBarVisibility} />
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>
   );
@@ -35,17 +54,15 @@ function ScrollAreaRoot({
 function ScrollBar({
   className,
   orientation = 'vertical',
+  visibility,
   ...props
-}: ScrollAreaPrimitive.Scrollbar.Props) {
+}: ScrollAreaPrimitive.Scrollbar.Props & { visibility?: ScrollBarVisibility }) {
   return (
     <ScrollAreaPrimitive.Scrollbar
       data-slot="scroll-area-scrollbar"
       data-orientation={orientation}
       orientation={orientation}
-      className={cn(
-        'flex touch-none transition-colors select-none data-horizontal:h-1.5 data-horizontal:flex-col data-vertical:h-full data-vertical:w-1.5',
-        className,
-      )}
+      className={cn(scrollBarVariants({ visibility }), className)}
       {...props}
     >
       <ScrollAreaPrimitive.Thumb

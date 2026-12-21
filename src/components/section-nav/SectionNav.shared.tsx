@@ -38,7 +38,7 @@ export function SectionNav({ links, action }: Props) {
         {action}
       </Row>
       <Spacer size="md" />
-      <ScrollArea className="min-h-0">
+      <ScrollArea scrollBarVisibility="hover" className="min-h-0">
         <Column render={<ol ref={listRef} />} gap="xs">
           {links.map((link, index) => (
             <li key={link.id}>

@@ -43,6 +43,8 @@ const itemVariants = cva(
         outline: 'cursor-pointer border-border hover:bg-muted',
         muted: 'cursor-pointer border-transparent bg-muted/50 hover:bg-muted',
         ghost: 'cursor-pointer border-transparent hover:bg-muted/75',
+        accent:
+          'cursor-pointer rounded-none border-0 border-l-2 border-l-(--item-accent) hover:bg-muted',
         plain: 'border-transparent [a]:hover:bg-transparent',
       },
       size: {

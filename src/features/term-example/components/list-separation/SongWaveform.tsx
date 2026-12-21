@@ -5,6 +5,7 @@ import { useId } from 'react';
 const maxLevel = 9;
 const bar = { width: 2, step: 3, radius: 1 };
 const waveform = { height: 20, centreShare: 0.5 };
+const marker = { width: 1 };
 
 type Props = { levels: string; progress: number };
 
@@ -22,6 +23,8 @@ export function SongWaveform({ levels, progress }: Props) {
     };
   });
   const width = bars.length * bar.step - (bar.step - bar.width);
+  const hasStarted = progress > 0;
+  const markerX = Math.min(width - marker.width, width * progress);
   const barShapes = bars.map(({ x, y, height }) => (
     <rect
       key={x}
@@ -45,6 +48,14 @@ export function SongWaveform({ levels, progress }: Props) {
       <g clipPath={`url(#${clipId})`} className="fill-primary">
         {barShapes}
       </g>
+      {hasStarted && (
+        <rect
+          x={markerX}
+          width={marker.width}
+          height={waveform.height}
+          className="fill-primary"
+        />
+      )}
     </svg>
   );
 }

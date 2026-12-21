@@ -7,6 +7,8 @@
 
   --spacing-viewport-middle: 50dvh;
 
+  --blur-2xs: 2px;
+
   --text-body: 1.125rem;
   --text-body--line-height: 1.8;
   --text-inline-code: 0.875em;

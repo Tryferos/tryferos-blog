@@ -1,10 +1,15 @@
+'use client';
+
+import { useId } from 'react';
+
 const maxLevel = 9;
 const bar = { width: 2, step: 3, radius: 1 };
 const waveform = { height: 20, centreShare: 0.5 };
 
-type Props = { levels: string };
+type Props = { levels: string; progress: number };
 
-export function SongWaveform({ levels }: Props) {
+export function SongWaveform({ levels, progress }: Props) {
+  const clipId = useId();
   const bars = levels.split('').map((level, index) => {
     const height = Math.max(
       bar.width,
@@ -17,22 +22,29 @@ export function SongWaveform({ levels }: Props) {
     };
   });
   const width = bars.length * bar.step - (bar.step - bar.width);
+  const barShapes = bars.map(({ x, y, height }) => (
+    <rect
+      key={x}
+      x={x}
+      y={y}
+      width={bar.width}
+      height={height}
+      rx={bar.radius}
+    />
+  ));
   return (
     <svg
       aria-hidden
       viewBox={`0 0 ${String(width)} ${String(waveform.height)}`}
-      className="h-5 w-15 fill-muted-foreground/60"
+      className="h-5 w-15"
     >
-      {bars.map(({ x, y, height }) => (
-        <rect
-          key={x}
-          x={x}
-          y={y}
-          width={bar.width}
-          height={height}
-          rx={bar.radius}
-        />
-      ))}
+      <clipPath id={clipId}>
+        <rect width={width * progress} height={waveform.height} />
+      </clipPath>
+      <g className="fill-muted-foreground/60">{barShapes}</g>
+      <g clipPath={`url(#${clipId})`} className="fill-primary">
+        {barShapes}
+      </g>
     </svg>
   );
 }

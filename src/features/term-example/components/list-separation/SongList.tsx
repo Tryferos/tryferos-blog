@@ -3,7 +3,7 @@ import { Fragment } from 'react';
 import { Column } from '@/components/shared/Column';
 import { Separator } from '@/components/ui/Separator';
 import { listSeparations } from '@/data/list.separations';
-import type { ListSeparation } from '@/types/vocabulary.types';
+import type { ListSeparation, SongProgress } from '@/types/vocabulary.types';
 
 import { songs } from '../../data/songs';
 import { SongItem } from './SongItem';
@@ -19,10 +19,16 @@ const itemVariants = {
 type Props = {
   separation: ListSeparation;
   playingSrc: string | null;
+  progress: SongProgress;
   onToggle: (src: string) => void;
 };
 
-export function SongList({ separation, playingSrc, onToggle }: Props) {
+export function SongList({
+  separation,
+  playingSrc,
+  progress,
+  onToggle,
+}: Props) {
   const isDivided = separation === listSeparations.divider;
   const isSpaced = separation === listSeparations.spacing;
   return (
@@ -34,6 +40,7 @@ export function SongList({ separation, playingSrc, onToggle }: Props) {
             {...song}
             variant={itemVariants[separation]}
             isPlaying={playingSrc === song.audio}
+            progress={progress[song.audio] ?? 0}
             onToggle={() => {
               onToggle(song.audio);
             }}

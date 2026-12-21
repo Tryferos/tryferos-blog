@@ -17,7 +17,7 @@ type Props = { shots: SeparationShot[] };
 
 export function SeparationExplorer({ shots }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const { playingSrc, toggle } = useSongPlayer();
+  const { playingSrc, progress, toggle } = useSongPlayer();
   const active = shots[activeIndex];
   if (active === undefined) return null;
 
@@ -40,6 +40,7 @@ export function SeparationExplorer({ shots }: Props) {
                 <SongList
                   separation={shot.separation}
                   playingSrc={playingSrc}
+                  progress={progress}
                   onToggle={toggle}
                 />
               </Popover.Static>

@@ -14,7 +14,6 @@ const itemVariants = {
   fill: 'muted',
   divider: 'ghost',
   accent: 'accent',
-  waveform: 'ghost',
 } as const;
 
 type Props = { separation: ListSeparation };
@@ -22,17 +21,12 @@ type Props = { separation: ListSeparation };
 export function SongList({ separation }: Props) {
   const isDivided = separation === listSeparations.divider;
   const isSpaced = separation === listSeparations.spacing;
-  const hasWaveform = separation === listSeparations.waveform;
   return (
     <Column render={<ul />} gap={isSpaced ? 'none' : 'xs'}>
       {songs.map((song, index) => (
         <Fragment key={song.title}>
           {isDivided && index > 0 && <Separator render={<li />} size="thick" />}
-          <SongItem
-            {...song}
-            hasWaveform={hasWaveform}
-            variant={itemVariants[separation]}
-          />
+          <SongItem {...song} variant={itemVariants[separation]} />
         </Fragment>
       ))}
     </Column>

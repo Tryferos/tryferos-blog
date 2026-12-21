@@ -2,7 +2,7 @@ import { listSeparations } from '@/data/list.separations';
 import type { TermExample } from '@/types/vocabulary.types';
 
 export const listSeparationExample: TermExample = {
-  linkLabel: '6 separations',
+  linkLabel: '5 separations',
   shots: [
     {
       label: 'Hairline borders',
@@ -23,10 +23,6 @@ export const listSeparationExample: TermExample = {
     {
       label: 'Accent border',
       separation: listSeparations.accent,
-    },
-    {
-      label: 'Unique waveform',
-      separation: listSeparations.waveform,
     },
   ],
 };

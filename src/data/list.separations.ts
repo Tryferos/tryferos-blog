@@ -4,5 +4,4 @@ export const listSeparations = {
   fill: 'fill',
   divider: 'divider',
   accent: 'accent',
-  waveform: 'waveform',
 } as const;

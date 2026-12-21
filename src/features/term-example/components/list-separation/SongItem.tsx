@@ -24,10 +24,10 @@ export function SongItem({ title, artist, duration, cover, variant }: Props) {
       </Item.Content>
       <Item.Actions>
         <div className="grid place-items-center">
-          <span className="col-start-1 row-start-1 text-muted-foreground tabular-nums transition group-hover/item:opacity-0 group-has-focus-visible/item:opacity-0">
+          <span className="col-start-1 row-start-1 text-muted-foreground tabular-nums transition duration-300 ease-out-quint group-hover/item:scale-60 group-hover/item:opacity-0 group-hover/item:blur-xs group-has-focus-visible/item:scale-60 group-has-focus-visible/item:opacity-0 group-has-focus-visible/item:blur-xs motion-reduce:transition-none">
             {duration}
           </span>
-          <span className="col-start-1 row-start-1 opacity-0 transition group-hover/item:opacity-100 group-has-focus-visible/item:opacity-100">
+          <span className="col-start-1 row-start-1 scale-60 opacity-0 blur-xs transition duration-300 ease-out-quint group-hover/item:scale-100 group-hover/item:opacity-100 group-hover/item:blur-none group-has-focus-visible/item:scale-100 group-has-focus-visible/item:opacity-100 group-has-focus-visible/item:blur-none motion-reduce:transition-none">
             <IconButton
               variant="ghost"
               size="icon-xs"

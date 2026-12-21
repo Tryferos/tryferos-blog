@@ -27,7 +27,7 @@ export function SongList({ separation }: Props) {
           {isDivided && index > 0 && <Separator render={<li />} size="thick" />}
           <SongItem
             {...song}
-            position={index + 1}
+
             variant={itemVariants[separation]}
           />
         </Fragment>

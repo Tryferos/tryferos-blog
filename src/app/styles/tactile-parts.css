@@ -57,6 +57,31 @@
         inset 0 -1px 1px var(--glint);
     }
   }
+
+  .tactile-badge {
+    position: relative;
+    border-radius: 25%;
+    box-shadow:
+      0 0 0 1px light-dark(#72193233, #72193299),
+      0 1px 0 1px light-dark(#a33c5b, #84203e),
+      0 4px 8px var(--ambient);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(#ffffff26, transparent 60%);
+      box-shadow:
+        inset 0 1px 1px #ffacc0,
+        inset 0 -1px 1px #77072833;
+    }
+  }
+
+  .tactile-engraved {
+    text-shadow: 0 1px light-dark(white, #000a);
+  }
 }
 
 @utility tactile-cap {

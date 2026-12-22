@@ -8,11 +8,14 @@ import { flushSync } from 'react-dom';
 import { IconButton } from '@/components/shared/IconButton';
 import { playSound } from '@/lib/sounds';
 import { pullBlanket } from '@/lib/pull-blanket';
+import { cn } from 'cn';
 import { ThemeBlanket } from './ThemeBlanket';
 
 const themes = { light: 'light', dark: 'dark' } as const;
 
-export function ThemeToggle() {
+type Props = { isRaised?: boolean };
+
+export function ThemeToggle({ isRaised = false }: Props) {
   const { resolvedTheme, setTheme } = useTheme();
   const [takeover, setTakeover] = useState<keyof typeof themes>();
   const blanket = useRef<SVGSVGElement>(null);
@@ -60,12 +63,13 @@ export function ThemeToggle() {
   return (
     <>
       <IconButton
-        variant="subtle"
+        variant={isRaised ? 'playback' : 'subtle'}
+        size={isRaised ? 'icon-field' : 'icon-playback'}
         tooltip="Toggle theme"
         onClick={event => {
           void toggle(event.currentTarget);
         }}
-        className="-mr-2.5 size-11"
+        className={cn(!isRaised && '-mr-2.5')}
       >
         <IconMoon aria-hidden className="size-5 dark:hidden" />
         <IconSun aria-hidden className="hidden size-5 dark:block" />

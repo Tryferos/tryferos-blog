@@ -13,8 +13,10 @@ export function SiteLogo({ href }: Props) {
       gap="sm"
       className="shrink-0 items-center"
     >
-      <BrandMark />
-      <span className="font-header text-lg font-semibold tracking-tight">
+      <span className="tactile-badge">
+        <BrandMark />
+      </span>
+      <span className="font-header text-lg font-semibold tracking-tight tactile-engraved">
         {siteHandle}
       </span>
     </Row>

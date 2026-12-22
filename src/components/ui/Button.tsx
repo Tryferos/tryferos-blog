@@ -41,6 +41,7 @@ const buttonVariants = cva(
         'icon-lg': 'size-9',
         'icon-playback':
           "size-11 rounded-xl [&_svg:not([class*='size-'])]:size-5",
+        'icon-field': 'size-10 rounded-xl',
         playback: 'h-11 rounded-xl px-3.5',
         'icon-round': 'size-11 rounded-full',
         field: 'h-10.5 justify-start gap-2.5 rounded-xl pr-2 pl-3.5',

@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 
 import { Row } from '@/components/shared/Row';
 import { ThemeToggle } from '@/components/shared/theme-toggle/ThemeToggle';
-import { Separator } from '@/components/ui/Separator';
 
 import { ScrollAwareHeader } from './ScrollAwareHeader';
 import { SiteLogo } from './SiteLogo';
@@ -16,10 +15,9 @@ export function SiteHeader({ homeHref, search }: Props) {
         <Row gap="lg" className="h-18 items-center">
           <SiteLogo href={homeHref} />
           {search}
-          <ThemeToggle />
+          <ThemeToggle isRaised />
         </Row>
       </div>
-      <Separator />
     </ScrollAwareHeader>
   );
 }

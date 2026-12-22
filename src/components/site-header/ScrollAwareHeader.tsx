@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
-import { headerToggleScrollPixels } from '@/data/motion.tokens';
+import { headerToggleScrollPixels, sceneMotion } from '@/data/motion.tokens';
 import { useStateMachine } from '@/hooks/useStateMachine';
 import type { StateMachine, Transitions } from '@/types/state-machine.types';
 
@@ -28,6 +28,10 @@ const headerMachine = {
   initial: headerStates.shown,
   transitions,
 } satisfies StateMachine<HeaderState, HeaderEvent>;
+
+const keyStyle: CSSProperties & Record<'--key-travel', string> = {
+  '--key-travel': `${String(sceneMotion.press.travelPixels)}px`,
+};
 
 type Props = { children: ReactNode };
 
@@ -82,7 +86,8 @@ export function ScrollAwareHeader({ children }: Props) {
       ref={headerRef}
       data-site-header=""
       data-hidden={isHidden || undefined}
-      className="sticky top-0 z-40 bg-background transition-transform duration-300 ease-out data-hidden:not-focus-within:-translate-y-full motion-reduce:transition-none"
+      style={keyStyle}
+      className="sticky top-0 z-40 tactile-bar transition-transform duration-300 ease-out data-hidden:not-focus-within:-translate-y-5/4 motion-reduce:transition-none"
     >
       {children}
     </header>

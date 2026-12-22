@@ -48,7 +48,7 @@
       filter: drop-shadow(0 1px light-dark(#fff, #0009));
     }
 
-    &[data-part='play'] {
+    &.playback-key-primary {
       box-shadow:
         inset 0 2px 1px var(--rim),
         inset 0 -1px 1px #77072866,
@@ -58,7 +58,7 @@
         1px 7px 6px var(--ambient);
     }
 
-    &[data-part='play'],
+    &.playback-key-primary,
     &[data-active] {
       --cap: #dc5779;
       --lip: var(--primary);

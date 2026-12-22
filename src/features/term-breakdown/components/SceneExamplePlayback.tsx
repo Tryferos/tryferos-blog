@@ -55,9 +55,8 @@ export function SceneExamplePlayback({
       <Row gap="sm" className="items-center">
         <IconButton
           tooltip={isPlaying ? 'Pause' : 'Play'}
-          variant="playback"
+          variant="playback-primary"
           size="icon-playback"
-          data-part="play"
           data-engaged={isPlaying}
           disabled={isPlayDisabled}
           onClick={() => {

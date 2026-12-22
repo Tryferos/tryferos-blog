@@ -70,6 +70,7 @@
     "@types/react-dom": "^19",
     "@webgpu/types": "^0.1.74",
     "babel-plugin-react-compiler": "^1.0.0",
+    "eslint-plugin-react-you-might-not-need-an-effect": "^1.3.0",
     "husky": "^9.1.7",
     "knip": "^6.45.1",
     "lint-staged": "^17.6.0",

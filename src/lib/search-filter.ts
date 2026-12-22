@@ -29,15 +29,13 @@ export function filterSearchGroups<Link extends SearchLink>(
   const entryByHref = new Map<string, SearchMatch<Link>>();
 
   for (const { group, entries } of indexedGroups) {
-    const matchedLinks = collectMatchedLinks(
-      group,
-      entries,
-      query,
-      entryByHref,
-    );
+    const matchedLinks = matchLinks(entries, query);
     const hasMatches = matchedLinks.length > 0;
     if (!hasMatches) continue;
     matchedGroups.push({ title: group.title, links: matchedLinks });
+    for (const link of matchedLinks) {
+      entryByHref.set(link.href, { group, link });
+    }
   }
 
   return {
@@ -48,21 +46,13 @@ export function filterSearchGroups<Link extends SearchLink>(
   };
 }
 
-function collectMatchedLinks<Link extends SearchLink>(
-  group: SearchGroupOf<Link>,
+function matchLinks<Link extends SearchLink>(
   entries: IndexedSearchEntry<Link>[],
   query: string,
-  entryByHref: Map<string, SearchMatch<Link>>,
 ): Link[] {
-  const isAllMatch = query === '';
-  const matchedLinks: Link[] = [];
-  for (const entry of entries) {
-    const isMatch = isAllMatch || entry.searchText.includes(query);
-    if (!isMatch) continue;
-    matchedLinks.push(entry.link);
-    entryByHref.set(entry.link.href, { group, link: entry.link });
-  }
-  return matchedLinks;
+  return entries
+    .filter(({ searchText }) => searchText.includes(query))
+    .map(({ link }) => link);
 }
 
 export function sliceSearchGroups<Link extends SearchLink>(

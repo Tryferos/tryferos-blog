@@ -196,13 +196,9 @@ function CalendarDayButton({
 }: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
   const defaultClassNames = getDefaultClassNames();
 
-  const ref = React.useRef<HTMLButtonElement>(null);
-  React.useEffect(() => {
-    if (modifiers.focused) ref.current?.focus();
-  }, [modifiers.focused]);
-
   return (
     <Button
+      ref={modifiers.focused ? focusButton : null}
       variant="ghost"
       size="icon"
       data-day={day.date.toLocaleDateString(locale?.code)}
@@ -223,6 +219,10 @@ function CalendarDayButton({
       {...props}
     />
   );
+}
+
+function focusButton(button: HTMLButtonElement | null) {
+  button?.focus();
 }
 
 export const Calendar = Object.assign(CalendarRoot, {

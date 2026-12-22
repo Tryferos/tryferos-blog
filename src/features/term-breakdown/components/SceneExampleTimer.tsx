@@ -1,16 +1,12 @@
-import NumberFlow from '@number-flow/react';
 import { useMotionValueEvent, type MotionValue } from 'motion/react';
 import { useState } from 'react';
 
-import { sceneMotion } from '@/data/motion.tokens';
+import { DrumCounter } from '@/components/shared/DrumCounter';
 
-const millisecondsPerSecond = 1000;
-const spinTiming = {
-  duration: sceneMotion.quick * millisecondsPerSecond,
-  easing: 'ease-out',
-};
 const secondsPerMinute = 60;
-const pairFormat = { minimumIntegerDigits: 2, useGrouping: false };
+const pairDigits = 2;
+const timerDigits = 4;
+const minutesPlace = 100;
 
 type Props = { elapsedSeconds: MotionValue<number> };
 
@@ -24,19 +20,11 @@ export function SceneExampleTimer({ elapsedSeconds }: Props) {
     <time
       className="scene-timer"
       dateTime={`PT${String(elapsed)}S`}
-      aria-label={`Elapsed time ${String(minutes)}:${String(seconds).padStart(pairFormat.minimumIntegerDigits, '0')}`}
+      aria-label={`Elapsed time ${String(minutes)}:${String(seconds).padStart(pairDigits, '0')}`}
     >
-      <NumberFlow
-        aria-hidden
-        value={minutes}
-        format={pairFormat}
-        spinTiming={spinTiming}
-      />
-      <NumberFlow
-        aria-hidden
-        value={seconds}
-        format={pairFormat}
-        spinTiming={spinTiming}
+      <DrumCounter
+        value={minutes * minutesPlace + seconds}
+        digits={timerDigits}
       />
     </time>
   );

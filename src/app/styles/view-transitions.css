@@ -3,6 +3,21 @@
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+::view-transition-group(.letter) {
+  animation-duration: 550ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(.letter),
+::view-transition-new(.letter) {
+  height: 100%;
+  object-fit: scale-down;
+}
+
+::view-transition-old(.letter) {
+  animation-duration: 150ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),

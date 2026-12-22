@@ -1,0 +1,308 @@
+@layer components {
+  .letter-scene,
+  .letter-colors {
+    --envelope-outside: light-dark(oklch(0.87 0.055 78), oklch(0.4 0.035 62));
+    --envelope-fold: light-dark(oklch(0.84 0.06 77), oklch(0.36 0.035 62));
+    --envelope-inside: light-dark(oklch(0.72 0.06 72), oklch(0.27 0.025 60));
+    --envelope-edge: light-dark(oklch(0.72 0.06 72), oklch(0.52 0.04 65));
+    --envelope-reverse: light-dark(oklch(0.72 0.06 72), oklch(0.56 0.045 66));
+    --letter-paper: light-dark(oklch(0.995 0.005 90), oklch(0.24 0.008 60));
+    --letter-rule: light-dark(oklch(0.88 0.015 80), oklch(0.36 0.01 60));
+  }
+
+  .letter-scene {
+    container-type: inline-size;
+  }
+
+  .letter-envelope {
+    --envelope-height: calc(100cqw * 380 / 600);
+    --flap-height: calc(100cqw * 220 / 600);
+    --notch-height: calc(100cqw * 132 / 600);
+    perspective: 75rem;
+    perspective-origin: 50% calc(100% - var(--envelope-height));
+    transform-origin: 50% calc(100% - var(--envelope-height) / 2);
+  }
+
+  .letter-panel {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    width: 100%;
+    height: var(--envelope-height);
+  }
+
+  .letter-pocket {
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .letter-pocket-face {
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: calc(var(--envelope-height) - var(--notch-height));
+  }
+
+  .letter-flap {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% - var(--envelope-height));
+    height: var(--flap-height);
+    transform-origin: 50% 0;
+    pointer-events: none;
+  }
+
+  .letter-flap-open {
+    transform: rotateX(180deg);
+  }
+
+  .letter-flap-closed {
+    z-index: 30;
+    transform: rotateX(90deg);
+  }
+
+  .letter-seal {
+    position: absolute;
+    left: 50%;
+    top: calc(100% - var(--envelope-height) + var(--flap-height));
+    translate: -50% -60%;
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .letter-mark {
+    position: absolute;
+    top: 3cqw;
+    right: 3.5cqw;
+    width: max(5.25rem, 19cqw);
+    rotate: 11deg;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .letter-shadow {
+    position: absolute;
+    inset-inline: 1.5%;
+    bottom: -0.75rem;
+    height: calc(100cqw * 370 / 600);
+    border-radius: 1.5rem;
+    background: light-dark(#45382b, #000);
+    filter: blur(1rem);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .letter-stamper {
+    --stamper-size: max(6.25rem, 23cqw);
+    position: absolute;
+    top: calc(var(--stamper-size) / -2);
+    left: calc(var(--stamper-size) / -2);
+    z-index: 50;
+    width: var(--stamper-size);
+    height: var(--stamper-size);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .letter-stamper-shadow {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: light-dark(#45382b, #000);
+    filter: blur(0.5rem);
+  }
+
+  .letter-stamper-body {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 36% 28%,
+      #b98556,
+      #8a5a35 62%,
+      #6b4326
+    );
+    box-shadow:
+      inset 0 0 0 0.3rem #54331c,
+      inset 0 0 0 0.4rem #d9a878,
+      inset 0 -0.5rem 0.8rem #0004;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    &::before {
+      inset: 21%;
+      background: radial-gradient(
+        circle at 35% 25%,
+        #e2b588,
+        #ab7647 55%,
+        #7d4f2d
+      );
+      box-shadow:
+        0 0.35rem 0.6rem #0006,
+        inset 0 0.1rem 0.15rem #fff5;
+    }
+
+    &::after {
+      inset: 30% 46% 54% 32%;
+      background: #fff6;
+      filter: blur(0.2rem);
+      rotate: -28deg;
+    }
+  }
+
+  .letter-stage {
+    --helper: clamp(11rem, 42cqw, 15rem);
+    --unit: calc(var(--helper) / 40);
+    position: absolute;
+    left: calc(var(--unit) * -20);
+    top: calc(var(--unit) * -44);
+    width: var(--helper);
+    height: var(--helper);
+    pointer-events: none;
+  }
+
+  .letter-helper {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    transform-origin: 50% 75%;
+    opacity: 0;
+  }
+
+  .letter-helper-arms {
+    opacity: 0;
+  }
+
+  .letter-sheet {
+    position: absolute;
+    left: calc(var(--unit) * (20 - 34 * 19 / 60));
+    top: calc(var(--unit) * 27);
+    width: calc(var(--unit) * 34 * 38 / 60);
+    height: calc(var(--unit) * 34);
+    perspective: var(--perspective);
+  }
+
+  .letter-folding {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    opacity: 0;
+    filter: drop-shadow(0 0.25rem 0.4rem light-dark(#45382b66, #0009));
+  }
+
+  .letter-plane,
+  .letter-plane-half,
+  .letter-plane-keel,
+  .letter-plane-wing {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  .letter-plane {
+    width: 100%;
+    opacity: 0;
+  }
+
+  .letter-plane-half {
+    left: 50%;
+    width: 50%;
+    transform-origin: 0 50%;
+  }
+
+  .letter-plane-mirrored {
+    transform: scaleX(-1);
+  }
+
+  .letter-plane-keel {
+    left: 0;
+    width: calc(100% * 46 / 190);
+    transform-origin: 0 50%;
+  }
+
+  .letter-plane-wing {
+    left: 100%;
+    width: calc(100% * 144 / 46);
+    transform-origin: 0 50%;
+  }
+
+  .letter-plane-panel {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .letter-sleeve {
+    position: relative;
+    z-index: 10;
+    padding-inline: 4cqw;
+    clip-path: inset(-100vh -2rem 0);
+  }
+
+  .letter-paper {
+    position: relative;
+    padding: max(1.5rem, 6cqw) max(1.25rem, 6cqw)
+      calc(var(--envelope-height) + 1.5rem);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--letter-paper);
+    box-shadow:
+      0 0 0 1px var(--letter-rule),
+      0 8px 24px -12px light-dark(#45382b40, #0008);
+  }
+}
+
+@utility letter-glide {
+  animation: letter-glide 0.9s var(--ease-out-quint) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes letter-glide {
+  from {
+    translate: var(--glide-x) var(--glide-y);
+  }
+}
+
+@utility letter-line {
+  box-shadow: inset 0 -1px var(--letter-rule);
+  caret-color: var(--ring);
+  transition: box-shadow 150ms ease-out;
+
+  &:focus-visible {
+    box-shadow: inset 0 -2px var(--ring);
+  }
+
+  &[aria-invalid='true'] {
+    box-shadow: inset 0 -2px var(--destructive);
+  }
+}
+
+@utility letter-ruled {
+  --rule: var(--letter-rule);
+  caret-color: var(--ring);
+  background: repeating-linear-gradient(
+      transparent 0 calc(2rem - 1px),
+      var(--rule) calc(2rem - 1px) 2rem
+    )
+    local;
+
+  &:focus-visible {
+    --rule: color-mix(in srgb, var(--ring) 45%, transparent);
+  }
+
+  &[aria-invalid='true'] {
+    --rule: color-mix(in srgb, var(--destructive) 50%, transparent);
+  }
+}

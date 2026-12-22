@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#storybook/*": "./.storybook/*.ts"
+  },
   "scripts": {
     "prepare": "husky",
     "dev": "bun run --parallel dev:next dev:convex",
@@ -10,6 +13,7 @@
     "dev:convex": "convex dev",
     "build": "next build",
     "start": "next start",
+    "storybook": "storybook dev -p 6006",
     "lint": "bun lint --no-script --deny-warnings",
     "lint:fix": "bun lint --no-script --fix --deny-warnings",
     "typecheck": "next typegen && bun check --no-script && bun check --no-script -p verification",
@@ -27,6 +31,7 @@
     "@shadcn/react": "^0.3.1",
     "@stefanprobst/rehype-extract-toc": "^3.0.0",
     "@tabler/icons-react": "^3.52.0",
+    "@tanstack/react-form": "^1.33.6",
     "@types/mdx": "^2.0.14",
     "@ui-sdk/core": "^0.1.0-beta.25",
     "@ui-sdk/react": "^0.1.0-beta.25",
@@ -53,6 +58,8 @@
     "recharts": "3.8.0",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
+    "resend": "^6.51.0",
+    "server-only": "^0.0.1",
     "shadcn": "^4.23.0",
     "shiki": "^4.6.0",
     "sonner": "^2.0.8",
@@ -62,6 +69,7 @@
   },
   "devDependencies": {
     "@shadcn/lint": "^0.2.5",
+    "@storybook/nextjs-vite": "^11.1.0",
     "@tailwindcss/postcss": "4.3.3",
     "@tstr/linter": "^0.27.0",
     "@types/howler": "^2.2.13",
@@ -74,8 +82,10 @@
     "husky": "^9.1.7",
     "knip": "^6.45.1",
     "lint-staged": "^17.6.0",
+    "storybook": "^11.1.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.5"
   },
   "packageManager": "bun@1.5.0",
   "trustedDependencies": []

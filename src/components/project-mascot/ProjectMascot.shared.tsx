@@ -5,8 +5,8 @@ import type { ComponentType } from 'react';
 
 import { CodebaseTag } from './CodebaseTag';
 import { LinterCheck } from './LinterCheck';
-import { MascotBody } from './MascotBody';
-import { MascotEyes } from './MascotEyes';
+import { MascotBody } from './MascotBody.shared';
+import { MascotEyes } from './MascotEyes.shared';
 import { MascotSnore } from './MascotSnore';
 import { SkillsArms } from './SkillsArms';
 import { SkillsJuggle } from './SkillsJuggle';

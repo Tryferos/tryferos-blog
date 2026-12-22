@@ -9,6 +9,7 @@ import { Row } from '@/components/shared/Row';
 import { ThemeToggle } from '@/components/shared/theme-toggle/ThemeToggle';
 import { ownerName, ownerRole } from '@/data/site.config';
 import { ConnectBubble } from './components/ConnectBubble';
+import { ContactLink } from './components/ContactLink';
 import { PreAiLink } from './components/PreAiLink';
 import { ProfileLinks } from './components/ProfileLinks';
 import { ProjectList } from './components/project-list/ProjectList';
@@ -50,6 +51,7 @@ export function PortfolioScreen() {
                   <ConnectBubble />
                 </div>
               </div>
+              <ContactLink />
             </Column>
             <Column
               render={

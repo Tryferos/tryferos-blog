@@ -15,14 +15,7 @@ export function HeartCount({ total }: Props) {
   const unit = isSingular ? ' tap' : ' taps';
 
   useEffect(() => {
-    const hasHearts = total > 0;
-    if (hasHearts) {
-      void animate(
-        scope.current,
-        { scale: [heartScoreBumpScale, 1] },
-        heartBounceSpring,
-      );
-    }
+    void animate(scope.current, bumpOf(total), heartBounceSpring);
   }, [total, animate, scope]);
 
   return (
@@ -34,4 +27,9 @@ export function HeartCount({ total }: Props) {
       <NumberFlow value={total} suffix={unit} />
     </span>
   );
+}
+
+function bumpOf(total: number) {
+  const hasHearts = total > 0;
+  return { scale: [hasHearts ? heartScoreBumpScale : 1, 1] };
 }

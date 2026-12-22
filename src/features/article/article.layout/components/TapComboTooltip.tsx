@@ -13,21 +13,9 @@ const firstShownCount = 2;
 type Props = { combo: TapCombo | undefined };
 
 export function TapComboTooltip({ combo }: Props) {
-  const [scope, animate] = useAnimate<HTMLSpanElement>();
   const count = combo?.count ?? 0;
   const isShown = count >= firstShownCount;
   const anchorY = (combo?.pageY ?? 0) - tapComboCursorGap;
-
-  useEffect(() => {
-    const isStacking = count > firstShownCount;
-    if (isStacking) {
-      void animate(
-        scope.current,
-        { scale: [tapComboTooltip.bumpScale, 1] },
-        tapComboTooltip.bump,
-      );
-    }
-  }, [count, animate, scope]);
 
   return createPortal(
     <AnimatePresence>
@@ -50,16 +38,35 @@ export function TapComboTooltip({ combo }: Props) {
           transition={tapComboTooltip.follow}
           className="pointer-events-none absolute top-0 left-0 z-50"
         >
-          <span
-            ref={scope}
-            className="relative block origin-bottom -translate-x-1/2 -translate-y-full rounded-md bg-foreground px-3 py-1.5 text-xs font-bold text-background tabular-nums"
-          >
-            <NumberFlow value={combo.count} prefix="+" />
-            <span className="absolute top-full left-1/2 size-2.5 -translate-1/2 rotate-45 rounded-xs bg-foreground" />
-          </span>
+          <ComboBubble count={combo.count} />
         </motion.span>
       )}
     </AnimatePresence>,
     document.body,
   );
+}
+
+type ComboBubbleProps = { count: number };
+
+function ComboBubble({ count }: ComboBubbleProps) {
+  const [scope, animate] = useAnimate<HTMLSpanElement>();
+
+  useEffect(() => {
+    void animate(scope.current, bumpOf(count), tapComboTooltip.bump);
+  }, [count, animate, scope]);
+
+  return (
+    <span
+      ref={scope}
+      className="relative block origin-bottom -translate-x-1/2 -translate-y-full rounded-md bg-foreground px-3 py-1.5 text-xs font-bold text-background tabular-nums"
+    >
+      <NumberFlow value={count} prefix="+" />
+      <span className="absolute top-full left-1/2 size-2.5 -translate-1/2 rotate-45 rounded-xs bg-foreground" />
+    </span>
+  );
+}
+
+function bumpOf(count: number) {
+  const isStacking = count > firstShownCount;
+  return { scale: [isStacking ? tapComboTooltip.bumpScale : 1, 1] };
 }

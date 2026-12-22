@@ -81,7 +81,7 @@ function CommandInput({
     return (
       <div
         data-slot="command-input-wrapper"
-        className="dialog-well flex h-12 min-w-0 flex-1 items-center gap-3 rounded-xl px-4"
+        className="tactile-well flex h-12 min-w-0 flex-1 items-center gap-3 rounded-xl px-4"
       >
         <IconSearch className="size-5 shrink-0 text-muted-foreground" />
         {startContent}
@@ -210,7 +210,7 @@ function CommandItem({
         !isCard &&
           'items-center gap-2 px-2 py-1.5 data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground',
         isCard &&
-          'flex-col items-stretch overflow-hidden data-selected:text-foreground max-md:dialog-cap max-md:mb-3 max-md:rounded-xl! md:data-selected:dialog-cap md:px-2.5 md:py-2',
+          'flex-col items-stretch overflow-hidden data-selected:text-foreground max-md:tactile-cap max-md:mb-3 max-md:rounded-xl! md:data-selected:tactile-cap md:px-2.5 md:py-2',
         className,
       )}
       {...props}

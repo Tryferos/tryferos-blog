@@ -12,7 +12,7 @@ type Props = SearchPreviewProps<TermLink>;
 export function TermPreview({ group, link, onNavigate }: Props) {
   return (
     <Column gap="md">
-      <div className="dialog-window rounded-xl">
+      <div className="tactile-window rounded-xl">
         <TermPlate href={link.plateHref} scene={link.scene} />
       </div>
       <PreviewHeading

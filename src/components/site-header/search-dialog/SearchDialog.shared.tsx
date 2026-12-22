@@ -62,7 +62,7 @@ export function SearchDialog<Link extends SearchLink>({
           onSearchAll={state.searchAll}
           onClear={state.clearSearch}
         />
-        <div className="dialog-well flex min-h-0 flex-1 overflow-hidden rounded-xl">
+        <div className="tactile-well flex min-h-0 flex-1 overflow-hidden rounded-xl">
           <SearchResults
             groups={renderedGroups}
             activeHref={activeHref}

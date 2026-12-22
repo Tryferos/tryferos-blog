@@ -14,7 +14,7 @@ type Props = SearchPreviewProps<ArticleLink>;
 export function ArticlePreview({ group, link, onNavigate }: Props) {
   return (
     <Column gap="md">
-      <div className="dialog-window rounded-xl">
+      <div className="tactile-window rounded-xl">
         <Image
           src={link.illustration.src}
           alt={link.illustration.alt}

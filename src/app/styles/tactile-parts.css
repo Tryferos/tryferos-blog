@@ -1,5 +1,5 @@
 @layer components {
-  .dialog-well {
+  .tactile-well {
     position: relative;
     background: linear-gradient(
       light-dark(#eeebe5, #171513),
@@ -33,7 +33,7 @@
     }
   }
 
-  .dialog-window {
+  .tactile-window {
     position: relative;
     overflow: hidden;
     box-shadow:
@@ -58,7 +58,7 @@
   }
 }
 
-@utility dialog-cap {
+@utility tactile-cap {
   background: linear-gradient(
     light-dark(#fffefa, #403c39),
     light-dark(#f3f1ec, #2f2c2a)

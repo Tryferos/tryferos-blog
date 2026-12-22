@@ -13,11 +13,12 @@ const spinTiming = {
 type Props = {
   value: number;
   digits: number;
+  size?: 'default' | 'sm';
 };
 
-export function DrumCounter({ value, digits }: Props) {
+export function DrumCounter({ value, digits, size = 'default' }: Props) {
   return (
-    <span className="drum-counter" aria-hidden>
+    <span className="drum-counter" data-size={size} aria-hidden>
       <NumberFlow
         value={value}
         format={{ minimumIntegerDigits: digits, useGrouping: false }}

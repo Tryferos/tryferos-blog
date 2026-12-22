@@ -48,8 +48,6 @@ export function SearchResults<Link extends SearchLink>({
   const hasResults = totalCount > 0;
 
   useEffect(() => {
-    const hasActiveHref = activeHref !== '';
-    if (!hasActiveHref) return;
     listRef.current
       ?.querySelector(
         `[data-slot="command-item"][data-value="${CSS.escape(activeHref)}"]`,

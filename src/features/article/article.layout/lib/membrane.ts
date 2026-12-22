@@ -228,7 +228,9 @@ export function startMembrane(
       }
       stop = driveMembrane(scene, canvas, onTap);
     },
-    () => undefined,
+    () => {
+      phase = nextState(lifecycle, phase, dispose);
+    },
   );
 
   return () => {

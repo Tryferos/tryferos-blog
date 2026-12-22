@@ -25,7 +25,7 @@ const buttonVariants = cva(
         'playback-primary':
           'playback-key playback-key-primary focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-ring disabled:opacity-100 motion-reduce:transition-none',
         field:
-          'border-foreground/10 bg-card font-normal text-muted-foreground shadow-xs hover:border-foreground/20',
+          'tactile-well border-0 font-normal text-muted-foreground active:not-aria-[haspopup]:translate-y-0',
       },
       size: {
         default:

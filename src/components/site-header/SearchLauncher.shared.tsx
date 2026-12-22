@@ -80,7 +80,7 @@ export function SearchLauncherTrigger({
       <IconSearch />
       <span className="flex-1 truncate text-left max-sm:sr-only">{label}</span>
       {modLabel !== null && (
-        <Kbd className="max-sm:hidden">
+        <Kbd variant="raised" className="max-sm:hidden">
           {modLabel} {shortcutKey.toUpperCase()}
         </Kbd>
       )}

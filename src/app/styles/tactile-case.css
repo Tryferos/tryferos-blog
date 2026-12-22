@@ -1,5 +1,6 @@
 @layer components {
   .tactile-case,
+  .tactile-well,
   .scene-device-switch,
   .scene-playback {
     --glint: light-dark(#ffffffbf, #fff4e716);

@@ -21,7 +21,8 @@
         inset 0 0 0 1px var(--shade);
     }
 
-    &:has(input:focus-visible)::after {
+    &:has(input:focus-visible)::after,
+    &:is(button):hover::after {
       box-shadow:
         inset 0 1px 2px light-dark(#45382b4d, #000c),
         inset 0 3px 8px light-dark(#45382b2e, #0009),

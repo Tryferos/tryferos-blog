@@ -1,7 +1,6 @@
 'use client';
 
 import { Command } from '@/components/ui/Command';
-import { Separator } from '@/components/ui/Separator';
 import { useSearchState } from '@/hooks/useSearchState';
 import type {
   SearchControls,
@@ -63,8 +62,7 @@ export function SearchDialog<Link extends SearchLink>({
           onSearchAll={state.searchAll}
           onClear={state.clearSearch}
         />
-        <Separator />
-        <div className="flex min-h-0 flex-1">
+        <div className="dialog-well flex min-h-0 flex-1 overflow-hidden rounded-xl">
           <SearchResults
             groups={renderedGroups}
             activeHref={activeHref}

@@ -6,7 +6,6 @@ import {
 
 import { Row } from '@/components/shared/Row';
 import { Kbd } from '@/components/ui/Kbd';
-import { Separator } from '@/components/ui/Separator';
 import type { SearchCopy } from '@/types/search.types';
 
 const singleResult = 1;
@@ -17,22 +16,21 @@ export function SearchFooter({ count, noun }: Props) {
   const isSingleResult = count === singleResult;
   return (
     <div className="shrink-0 max-md:hidden">
-      <Separator />
-      <div className="bg-muted/50 px-4 py-2.5 text-xs text-muted-foreground">
+      <div className="px-2 text-xs text-muted-foreground">
         <Row gap="md" className="items-center">
           <Row gap="xs" className="items-center">
             <Kbd.Group>
-              <Kbd>
+              <Kbd variant="raised">
                 <IconArrowUp />
               </Kbd>
-              <Kbd>
+              <Kbd variant="raised">
                 <IconArrowDown />
               </Kbd>
             </Kbd.Group>
             to move
           </Row>
           <Row gap="xs" className="items-center">
-            <Kbd>
+            <Kbd variant="raised">
               <IconCornerDownLeft />
             </Kbd>
             to open

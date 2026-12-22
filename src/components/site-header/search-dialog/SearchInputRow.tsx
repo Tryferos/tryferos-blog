@@ -36,8 +36,8 @@ export function SearchInputRow({
       : `Search ${scopeTitle.toLowerCase()}…`;
 
   return (
-    <div className="shrink-0 pr-3">
-      <Row className="items-center">
+    <div className="shrink-0">
+      <Row gap="sm" className="items-center">
         <Command.Input
           ref={inputRef}
           variant="bare"

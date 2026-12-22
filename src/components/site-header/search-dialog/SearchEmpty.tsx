@@ -36,11 +36,15 @@ export function SearchEmpty({ search, noun, onClear, wider }: Props) {
       <Empty.Content>
         <Row gap="sm" className="justify-center">
           {wider && (
-            <Button size="pill" onClick={wider.onSearchAll}>
+            <Button
+              variant="playback-primary"
+              size="pill"
+              onClick={wider.onSearchAll}
+            >
               Search all {noun.many}
             </Button>
           )}
-          <Button variant="outline" size="pill" onClick={onClear}>
+          <Button variant="playback" size="pill" onClick={onClear}>
             Clear search
           </Button>
         </Row>

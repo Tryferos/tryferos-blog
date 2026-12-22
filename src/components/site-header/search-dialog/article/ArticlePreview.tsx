@@ -14,12 +14,14 @@ type Props = SearchPreviewProps<ArticleLink>;
 export function ArticlePreview({ group, link, onNavigate }: Props) {
   return (
     <Column gap="md">
-      <Image
-        src={link.illustration.src}
-        alt={link.illustration.alt}
-        sizes="28rem"
-        className="h-auto w-full rounded-xl"
-      />
+      <div className="dialog-window rounded-xl">
+        <Image
+          src={link.illustration.src}
+          alt={link.illustration.alt}
+          sizes="28rem"
+          className="h-auto w-full"
+        />
+      </div>
       <PreviewHeading
         eyebrow={group.title}
         title={link.title}

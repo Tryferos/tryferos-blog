@@ -24,7 +24,7 @@ export function SearchPreview<Link extends SearchLink>({
   return (
     <>
       <Separator orientation="vertical" className="max-md:hidden" />
-      <div className="flex min-w-0 flex-1 bg-muted/50 max-md:hidden">
+      <div className="flex min-w-0 flex-1 max-md:hidden">
         <ScrollArea className="min-h-0 flex-1">
           <div className="p-5">
             {renderPreview({

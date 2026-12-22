@@ -19,9 +19,9 @@ function CommandRoot({
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        'flex size-full flex-col overflow-hidden bg-popover text-popover-foreground',
-        variant === 'default' && 'rounded-xl! p-1',
-        variant === 'bare' && 'min-h-0 flex-1',
+        'flex size-full flex-col text-popover-foreground',
+        variant === 'default' && 'overflow-hidden rounded-xl! bg-popover p-1',
+        variant === 'bare' && 'min-h-0 flex-1 gap-3',
         className,
       )}
       {...props}
@@ -53,9 +53,9 @@ function CommandDialog({
       </Dialog.Header>
       <Dialog.Content
         className={cn(
-          'top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0',
+          'top-1/3 translate-y-0 p-3',
           variant === 'search' &&
-            'flex h-160 md:top-1/2 md:-translate-y-1/2 max-h-[calc(100dvh-8rem)] flex-col gap-0 sm:max-w-4xl max-md:top-12 max-md:bottom-0 max-md:h-auto max-md:max-h-none max-md:max-w-full max-md:rounded-b-none!',
+            'flex h-160 md:top-1/2 md:-translate-y-1/2 max-h-[calc(100dvh-8rem)] flex-col gap-0 sm:max-w-4xl max-md:top-12 max-md:bottom-0 max-md:h-auto max-md:max-h-none max-md:max-w-full max-md:rounded-b-none',
           className,
         )}
         showCloseButton={showCloseButton}
@@ -81,7 +81,7 @@ function CommandInput({
     return (
       <div
         data-slot="command-input-wrapper"
-        className="flex h-14 min-w-0 flex-1 items-center gap-3 px-4"
+        className="dialog-well flex h-12 min-w-0 flex-1 items-center gap-3 rounded-xl px-4"
       >
         <IconSearch className="size-5 shrink-0 text-muted-foreground" />
         {startContent}
@@ -210,7 +210,7 @@ function CommandItem({
         !isCard &&
           'items-center gap-2 px-2 py-1.5 data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground',
         isCard &&
-          'flex-col items-stretch overflow-hidden data-selected:bg-muted data-selected:text-foreground max-md:mb-2.5 max-md:rounded-xl! max-md:border md:px-2.5 md:py-2',
+          'flex-col items-stretch overflow-hidden data-selected:text-foreground max-md:dialog-cap max-md:mb-3 max-md:rounded-xl! md:data-selected:dialog-cap md:px-2.5 md:py-2',
         className,
       )}
       {...props}

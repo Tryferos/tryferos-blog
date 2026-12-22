@@ -24,7 +24,7 @@ export function ArticleResult({ link, search, onSelect }: Props) {
         className="h-auto w-full md:hidden"
       />
       <Row gap="sm" className="items-center">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-muted-foreground max-md:hidden">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg dialog-well text-muted-foreground max-md:hidden">
           <IconFileText />
         </span>
         <div className="min-w-0 flex-1 max-md:p-3.5">

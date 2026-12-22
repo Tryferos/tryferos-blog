@@ -7,7 +7,7 @@ type Props = { title: string; label: string; onLeave: () => void };
 export function SearchScopeChip({ title, label, onLeave }: Props) {
   return (
     <Button
-      variant="secondary"
+      variant="playback"
       size="xs"
       tabIndex={-1}
       onMouseDown={event => {

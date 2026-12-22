@@ -1,14 +1,15 @@
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
-import { Kbd } from '@/components/ui/Kbd';
 
 export function SearchClose() {
   return (
     <Dialog.Close
-      render={<Button variant="ghost" size="lg" aria-label="Close search" />}
+      render={
+        <Button variant="playback" size="playback" aria-label="Close search" />
+      }
     >
-      <Kbd className="max-md:hidden">Esc</Kbd>
-      <span className="text-base font-medium text-link md:hidden">Cancel</span>
+      <span className="max-md:hidden">Esc</span>
+      <span className="md:hidden">Cancel</span>
     </Dialog.Close>
   );
 }

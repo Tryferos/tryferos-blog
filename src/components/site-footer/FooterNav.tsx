@@ -14,7 +14,9 @@ export function FooterNav({ group }: Props) {
   const id = `footer-${group.title.toLowerCase()}`;
   return (
     <nav aria-labelledby={id} className="flex-1 basis-50">
-      <Eyebrow id={id}>{group.title}</Eyebrow>
+      <Eyebrow id={id} className="tactile-engraved">
+        {group.title}
+      </Eyebrow>
       <Spacer size="md" />
       <div className="text-sm">
         <Column render={<ul />} gap="sm">

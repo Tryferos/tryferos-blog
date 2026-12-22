@@ -27,8 +27,7 @@ export function SiteFooter({
   navGroups,
 }: Props) {
   return (
-    <footer className="bg-background">
-      <Separator />
+    <footer className="tactile-base">
       <div className="mx-auto w-full max-w-page px-6">
         <Spacer size="xl" />
         <Row wrap gap="xl">

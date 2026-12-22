@@ -12,34 +12,34 @@ export function useSongPlayer() {
   const [playingSrc, setPlayingSrc] = useState<string | null>(null);
   const [progress, setProgress] = useState<SongProgress>({});
   const players = useRef(new Map<string, Howl>());
+  const progressFrame = useRef(0);
 
   useEffect(() => {
     const loaded = players.current;
     return () => {
+      cancelAnimationFrame(progressFrame.current);
       for (const player of loaded.values()) player.unload();
     };
   }, []);
 
-  useEffect(() => {
-    const player =
-      playingSrc === null ? undefined : players.current.get(playingSrc);
-    let frame = 0;
+  const trackProgress = (src: string, player: Howl) => {
     const update = () => {
-      if (playingSrc === null || player === undefined) return;
       const duration = player.duration();
       const hasDuration = duration > 0;
       if (hasDuration)
         setProgress(previous => ({
           ...previous,
-          [playingSrc]: player.seek() / duration,
+          [src]: player.seek() / duration,
         }));
-      frame = requestAnimationFrame(update);
+      progressFrame.current = requestAnimationFrame(update);
     };
     update();
-    return () => {
-      cancelAnimationFrame(frame);
-    };
-  }, [playingSrc]);
+  };
+
+  const clearPlaying = () => {
+    cancelAnimationFrame(progressFrame.current);
+    setPlayingSrc(null);
+  };
 
   const resetProgress = (src: string) => {
     setProgress(previous => ({ ...previous, [src]: 0 }));
@@ -53,12 +53,12 @@ export function useSongPlayer() {
       html5: true,
       volume: songVolume,
       onend: () => {
-        setPlayingSrc(null);
+        clearPlaying();
         resetProgress(src);
       },
       onloaderror: (_id, error) => {
         logger.warn(`Couldn’t load ${src}`, error);
-        setPlayingSrc(null);
+        clearPlaying();
       },
     });
     players.current.set(src, player);
@@ -71,13 +71,16 @@ export function useSongPlayer() {
     const isSameSong = playingSrc === src;
     if (isSameSong) {
       current?.pause();
-      setPlayingSrc(null);
+      clearPlaying();
       return;
     }
     current?.stop();
+    cancelAnimationFrame(progressFrame.current);
     if (playingSrc !== null) resetProgress(playingSrc);
-    playerFor(src).play();
+    const player = playerFor(src);
+    player.play();
     setPlayingSrc(src);
+    trackProgress(src, player);
   };
 
   return { playingSrc, progress, toggle };

@@ -3,6 +3,7 @@ import { designSystem } from './verification/configs/design-system.ts';
 import { layout } from './verification/layout.ts';
 
 export default tstr({
+  style: true,
   layout,
   ignorePatterns: ['.agents/**', '.claude/**'],
   designSystem,

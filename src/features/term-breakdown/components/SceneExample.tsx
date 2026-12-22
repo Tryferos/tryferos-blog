@@ -46,7 +46,7 @@ export function SceneExample({
   }
 
   return (
-    <figure className="scene-console" data-status={status}>
+    <figure className="scene-console tactile-case" data-status={status}>
       <figcaption>{label}</figcaption>
       <Column gap="md">
         <div className="scene-display" data-device={device}>
